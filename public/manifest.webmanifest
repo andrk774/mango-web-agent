@@ -1,0 +1,40 @@
+{
+  "name": "Mango Web Agent",
+  "id": "/agent/",
+  "short_name": "Mango Web",
+  "start_url": "/agent/",
+  "scope": "/agent/",
+  "display": "standalone",
+  "background_color": "#f6f7fc",
+  "theme_color": "#5548e9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Мои виджеты",
+      "url": "/agent/#plugins/widgets"
+    },
+    {
+      "name": "Автомонтаж",
+      "url": "/agent/#plugins/autocut"
+    },
+    {
+      "name": "Mango Router",
+      "url": "/agent/?tool=routers"
+    },
+    {
+      "name": "Android",
+      "url": "/agent/?tool=android"
+    }
+  ]
+}

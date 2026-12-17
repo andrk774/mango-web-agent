@@ -1,0 +1,359 @@
+.daily94 {
+  max-width: 940px;
+  margin: auto;
+  --paper: white;
+  --accent: #5850dc;
+  --tint: #f0efff;
+}
+.dark .daily94 {
+  --paper: #1c2130;
+  --accent: #b7b0ff;
+  --tint: #312e50;
+}
+.daily94 h1 {
+  font-size: clamp(25px, 3.5vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 9px 0 25px;
+}
+.daily94 h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.daily94 small,
+.daily94 p {
+  color: var(--muted);
+  font-weight: 400;
+}
+.daily94 .d94-top,
+.d94-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.d94-top {
+  justify-content: space-between;
+  color: var(--muted);
+}
+.d94-top > span:first-letter {
+  text-transform: uppercase;
+}
+#d94-check i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #13a477;
+  box-shadow: 0 0 0 4px #13a47719;
+}
+#d94-check.warn i {
+  background: #e58a2e;
+  box-shadow: 0 0 0 4px #e58a2e1a;
+}
+.d94-box,
+.d94-result {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 30px #3028880b;
+}
+#compose.d94-box {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  box-shadow: 0 9px 32px #4c3ce514;
+}
+#compose.d94-box:focus-within {
+  border-color: var(--accent);
+}
+.daily94 #d94-task {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  font-size: 18px;
+  padding: 4px;
+  resize: vertical;
+  min-height: 82px;
+  margin: 0 0 12px;
+}
+.daily94 .d94-pick {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 14px;
+}
+.daily94 #d94-agent {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  border: 0;
+  width: auto;
+  max-width: 200px;
+  padding: 4px;
+  box-shadow: none;
+}
+#d94-agent option {
+  background: var(--paper);
+}
+.daily94 .d94-keep {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.d94-keep input {
+  margin: 0;
+  accent-color: var(--brand);
+}
+.d94-ideas {
+  margin: 17px 0 0;
+  gap: 8px;
+}
+.d94-ideas button {
+  border-radius: 18px;
+  color: var(--muted);
+}
+.d94-ideas button:hover {
+  color: var(--accent);
+}
+.d94-result {
+  margin-top: 18px;
+}
+.d94-result strong {
+  color: var(--accent);
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+#d94-output,
+#d94-status {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+.d94-heading {
+  margin: 29px 0 13px;
+}
+.d94-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+.d94-links button {
+  border-radius: 14px;
+  text-align: left;
+  justify-content: start;
+  padding: 17px 16px;
+  gap: 13px;
+}
+.d94-links button > span {
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--accent);
+  padding: 10px;
+  display: flex;
+}
+.d94-links button > span svg {
+  width: 21px;
+  height: 21px;
+}
+.d94-links button:nth-child(2) > span {
+  color: #16826d;
+  background: #e0f7f0;
+}
+.d94-links button:nth-child(3) > span {
+  color: #1a7cc2;
+  background: #e2f3ff;
+}
+.d94-links button:nth-child(4) > span {
+  color: #c55734;
+  background: #ffede6;
+}
+.d94-links button:nth-child(5) > span {
+  color: #9b4ebc;
+  background: #f6eaff;
+}
+.d94-links button:nth-child(6) > span {
+  color: #986212;
+  background: #fff3d6;
+}
+.d94-links b,
+.d94-links small {
+  display: block;
+}
+.d94-links b {
+  font-size: 15px;
+  font-weight: 620;
+}
+.d94-links small {
+  font-size: 12.5px;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+#d94-tools {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+  color: var(--muted);
+}
+#d94-tools a {
+  margin: 5px;
+}
+#d94-layout h1 {
+  margin: 0;
+}
+#d94-upload {
+  border: 1.5px dashed var(--accent);
+  margin-top: 24px;
+  background: color-mix(in srgb, var(--tint) 50%, var(--paper));
+  overflow-wrap: anywhere;
+}
+#d94-upload label {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 16px;
+}
+#d94-upload input {
+  margin: 15px 0;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+#d94-file::file-selector-button {
+  background: var(--paper);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 16px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+.d94-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.d94-preview h2 {
+  margin: 10px 0;
+}
+#d94-snap,
+#d94-frame {
+  width: 100%;
+  border: 1px solid var(--line);
+  max-height: 520px;
+  overflow: auto;
+  object-fit: contain;
+  object-position: top;
+}
+#d94-frame .mock > * {
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+}
+#d94-frame .mock > *:hover {
+  outline: 2px dashed var(--accent);
+}
+.d94-fields {
+  margin: 0 0 14px;
+}
+.d94-fields label {
+  min-width: 0;
+}
+.d94-fields input[type='number'] {
+  width: 83px;
+}
+.d94-fields input[type='color'] {
+  width: 55px;
+  height: 38px;
+  padding: 3px;
+}
+.d94-fields select {
+  width: 196px;
+}
+#d94-code,
+#d94-text {
+  width: 100%;
+}
+#d94-code {
+  font: 13px/1.55 monospace;
+}
+@media (max-width: 800px) {
+  .d94-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .daily94 h1 {
+    margin: 11px 0 19px;
+  }
+  .daily94 .d94-box,
+  .d94-result {
+    padding: 13px;
+  }
+  .daily94 .d94-pick {
+    width: 100%;
+  }
+  .daily94 #d94-task {
+    font-size: 16px;
+  }
+  .d94-heading {
+    margin: 23px 0 9px;
+    gap: 3px;
+  }
+  .daily94 .d94-heading h2 {
+    font-size: 16px;
+  }
+  .d94-links {
+    gap: 8px;
+  }
+  .d94-links button {
+    padding: 11px 10px;
+    gap: 9px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .d94-links button > span {
+    padding: 7px;
+  }
+  .d94-links button > span svg {
+    width: 18px;
+    height: 18px;
+  }
+  .d94-links small {
+    font-size: 12px;
+  }
+  .d94-links b {
+    font-size: 14px;
+  }
+  .d94-preview {
+    grid-template-columns: 100%;
+  }
+  #d94-snap {
+    max-height: 260px;
+  }
+  .d94-top {
+    font-size: 12px;
+  }
+  #d94-check {
+    padding: 3px;
+    font-size: 12px;
+  }
+  .d94-ideas button {
+    font-size: 12px;
+  }
+}

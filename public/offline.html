@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="mango-reconnect" content="1">
+  <meta name="referrer" content="no-referrer">
+  <title>Восстановление связи · Mango</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;font:16px/1.5 system-ui,sans-serif;background:#f6f7fc;color:#152344}
+    main{max-width:480px;background:#fff;padding:clamp(22px,5vw,38px);border:1px solid #e2e5f2;border-radius:22px;box-shadow:0 12px 48px #2529720b}
+    header{display:flex;gap:10px;align-items:center;font-weight:650}
+    header span{display:grid;place-items:center;width:34px;height:34px;background:#5346e6;border-radius:11px;color:white;font-size:21px}
+    h1{font-size:24px;line-height:1.25;margin:28px 0 10px}
+    p{color:#536281;margin:8px 0 18px}
+    #status{font-size:14px;min-height:42px}
+    a{display:block;text-align:center;font-size:15px;text-decoration:none;color:#5144d7;font-weight:600;padding:11px;border-radius:11px}
+    #retry{background:#5144d7;color:white;margin-bottom:6px}
+    #retry:hover{background:#4136c7}
+    #offline-tools:hover{background:#5144d70d}
+    @media(prefers-color-scheme:dark){body{background:#141723;color:#f2f3ff}main{background:#1b2031;border-color:#303853}p{color:#bbc5db}a{color:#b3adff}}
+  </style>
+  <script defer src="./reconnect93.js"></script>
+</head>
+<body>
+  <main>
+    <header><span>M</span>Mango Web Agent</header>
+    <h1 id="reconnect-title">Связь с Mango прервалась</h1>
+    <p id="hint">Для этого раздела нужно подключение к серверу.</p>
+    <p id="status" role="status">Проверяем подключение…</p>
+    <a id="retry" href="./">Повторить подключение</a>
+    <a id="offline-tools" href="./router-offline.html">Автономные инструменты</a>
+  </main>
+</body>
+</html>

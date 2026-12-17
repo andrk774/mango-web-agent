@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Mango · История YouTube",
+  "description": "Чтение доступных просмотров в открытой вкладке «Мои действия» Google. Всё обрабатывается на устройстве.",
+  "version": "10.2.1",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Mango · История YouTube",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}

@@ -1,0 +1,30 @@
+[Unit]
+Description=Mango Web Agent (private, loopback)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=mango
+Group=mango
+UMask=0077
+StateDirectory=mango12
+StateDirectoryMode=0700
+WorkingDirectory=/opt/mango12
+Environment=HOME=/var/lib/mango12
+Environment=MANGO_DB=/var/lib/mango12/mango.sqlite
+Environment=MANGO_CLOUD_BACKUP=1
+Environment=MANGO_PORT=3092
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/env /opt/mango12/.venv/bin/python -u run.py
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=90
+KillMode=mixed
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

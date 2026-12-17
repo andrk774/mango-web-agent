@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Mango · Практика",
+  "version": "10.0.0",
+  "minimum_chrome_version": "106",
+  "description": "Перенос выбранного решения из Mango в редактор на hh.ru с отдельным подтверждением отправки.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": { "default_popup": "popup.html", "default_title": "Mango · Практика" }
+}

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="__MANGO_POLICY__" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mango · Автономный редактор</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #141c30;
+        color: #eef3ff;
+        margin: 0;
+        padding: 18px;
+        font: 14px/1.5 system-ui;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+      }
+      header,
+      nav,
+      footer,
+      section {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      b {
+        font-size: 17px;
+        margin-right: auto;
+      }
+      small {
+        color: #73e3c7;
+      }
+      button,
+      input,
+      select,
+      label {
+        font: inherit;
+        color: inherit;
+        background: #24304b;
+        border: 1px solid #45506b;
+        border-radius: 9px;
+        max-width: 100%;
+        padding: 7px 11px;
+      }
+      button,
+      label {
+        cursor: pointer;
+      }
+      button:hover,
+      label:hover {
+        background: #364766;
+      }
+      input,
+      select {
+        min-width: 0;
+        flex: 1;
+      }
+      textarea {
+        width: 100%;
+        font: 14px/1.55 monospace;
+        tab-size: 4;
+        border-radius: 10px;
+        border: 1px solid #3a4965;
+        padding: 12px;
+        resize: vertical;
+        color: #dfecff;
+        background: #0d1422;
+        min-height: 225px;
+        height: 40vh;
+      }
+      output,
+      p {
+        color: #bfcbdf;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 8px 0;
+      }
+      summary {
+        cursor: pointer;
+        margin: 8px 0;
+      }
+      #save {
+        background: #6558ed;
+        border-color: #6558ed;
+      }
+      #hash {
+        font: 12px/1.6 monospace;
+        color: #89d5f6;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><b>Mango / Редактор</b><small>● Без сети</small></header>
+      <nav>
+        <label for="add">Открыть файлы</label
+        ><input
+          hidden
+          type="file"
+          id="add"
+          multiple
+          accept=".txt,.md,.csv,.json,.py,.cs,.rs,.js,.ts,.css,.xml,.srt,.log,.yaml,.yml"
+        /><button id="new">Создать</button><button id="save">Скачать копию</button>
+      </nav>
+      <section>
+        <select id="docs" aria-label="Документы"></select
+        ><button id="close">Закрыть файл</button>
+      </section>
+      <textarea
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        id="text"
+        aria-label="Редактор"
+        placeholder="Пишите здесь или откройте текстовый файл"
+      ></textarea>
+      <output id="stat"></output>
+      <footer>
+        <input id="line" aria-label="Команда" placeholder="find текст или goto 5" /><button id="run">
+          Выполнить
+        </button>
+      </footer>
+      <details>
+        <summary>Сравнить тексты и вычислить SHA-256</summary>
+        <section>
+          <select id="other" aria-label="Сравнить с файлом"></select
+          ><button id="compare">Сравнить</button><button id="digest">SHA-256</button>
+        </section>
+        <output id="hash"></output>
+      </details>
+      <output id="note" role="status"></output>
+      <p>
+        Команды редактора — find, goto, stats, sha256. До 12 файлов UTF-8 по 512 КиБ. Вкладки хранятся только
+        в памяти. Скачайте изменения перед выходом.
+      </p>
+    </main>
+    <script>
+      'use strict';
+      const el = (id) => document.getElementById(id),
+        box = el('text'),
+        note = (t) => (el('note').textContent = t);
+      let files = [],
+        index = 0,
+        serial = 0;
+      function changed() {
+        const dirty = files.some((x) => x.dirty);
+        if (parent !== window) parent.postMessage({ mangoDesk: true, dirty }, '*');
+      }
+      function stats() {
+        el('stat').textContent =
+          `Строк ${box.value.split('\n').length}  ·  UTF-8  ${new TextEncoder().encode(box.value).length} Б  ${files[index].dirty ? '· Изменено' : ''}`;
+        changed();
+      }
+      function show(i) {
+        el('close').textContent = 'Закрыть файл';
+        index = i;
+        box.value = files[i].text;
+        note('');
+        el('hash').textContent = '';
+        for (const id of ['docs', 'other']) {
+          const s = el(id);
+          s.replaceChildren(...files.map((v, k) => new Option((v.dirty ? '• ' : '') + v.name, k)));
+          s.value = id === 'docs' ? i : (i + 1) % files.length;
+        }
+        stats();
+      }
+      function addFile(name, text) {
+        if (files.length === 12) return note('Достигнут лимит открытых файлов.');
+        files.push({ name, text, dirty: false });
+        show(files.length - 1);
+      }
+      el('new').onclick = () => addFile('Заметка-' + ++serial + '.txt', '');
+      el('new').click();
+      el('docs').onchange = (e) => show(+e.target.value);
+      el('close').onclick = () => {
+        if (files[index].dirty && el('close').textContent !== 'Удалить изменения') {
+          el('close').textContent = 'Удалить изменения';
+          return;
+        }
+        files.splice(index, 1);
+        if (files.length) show(0);
+        else el('new').click();
+      };
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (e.target !== el('close')) el('close').textContent = 'Закрыть файл';
+        },
+        true,
+      );
+      el('add').onchange = async (e) => {
+        const list = [...e.target.files];
+        e.target.value = '';
+        if (list.length + files.length > 12) return note('Слишком много файлов.');
+        let rejected = 0;
+        for (const f of list)
+          try {
+            if (f.size > 524288 || !/\.(txt|md|csv|json|py|cs|rs|js|ts|css|xml|srt|log|ya?ml)$/i.test(f.name))
+              throw Error();
+            const text = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer());
+            if (text.includes('\0')) throw Error();
+            addFile(f.name, text.replace(/\r\n?/g, '\n'));
+          } catch {
+            rejected++;
+          }
+        if (rejected) note('Пропущено файлов из-за размера или формата — ' + rejected);
+      };
+      box.oninput = () => {
+        Object.assign(files[index], { text: box.value, dirty: true });
+        el('docs').options[index].textContent = '• ' + files[index].name;
+        el('hash').textContent = '';
+        el('close').textContent = 'Закрыть файл';
+        stats();
+      };
+      el('save').onclick = () => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([box.value], { type: 'text/plain;charset=utf-8' }));
+        link.download = files[index].name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 15000);
+        files[index].dirty = false;
+        show(index);
+        note('Проверьте загрузку копии перед выходом.');
+      };
+      async function sha(text) {
+        if (!crypto.subtle) throw Error('SHA-256 доступен в защищённом контексте браузера.');
+        return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))]
+          .map((n) => n.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      el('digest').onclick = async () => {
+        const v = box.value;
+        try {
+          const h = await sha(v);
+          if (v === box.value) el('hash').textContent = 'SHA-256 · UTF-8 / LF\n' + h;
+        } catch (err) {
+          note(err.message);
+        }
+      };
+      el('compare').onclick = () => {
+        const a = box.value.split('\n'),
+          b = files[+el('other').value].text.split('\n'),
+          out = [];
+        let count = 0;
+        for (let i = 0; i < Math.max(a.length, b.length); i++)
+          if (a[i] !== b[i]) {
+            count++;
+            if (count <= 20)
+              out.push(`${i + 1} − ${(a[i] ?? '∅').slice(0, 160)}\n  + ${(b[i] ?? '∅').slice(0, 160)}`);
+          }
+        el('hash').textContent = count
+          ? 'Различий по номерам строк — ' + count + ' (первые 20)\n' + out.join('\n')
+          : 'Тексты совпадают';
+      };
+      el('run').onclick = () => {
+        const [cmd, ...rest] = el('line').value.trim().split(' '),
+          q = rest.join(' '),
+          v = box.value;
+        if (cmd === 'stats') {
+          stats();
+          return note('Слов — ' + (v.match(/\S+/g) || []).length);
+        }
+        if (cmd === 'sha256') {
+          document.querySelector('details').open = true;
+          return el('digest').click();
+        }
+        let pos = -1,
+          len = 0;
+        if (cmd === 'find' && q) {
+          pos = v.indexOf(q, box.selectionEnd);
+          if (pos < 0) pos = v.indexOf(q);
+          len = q.length;
+        } else if (cmd === 'goto' && /^\d+$/.test(q) && +q >= 1 && +q <= v.split('\n').length) {
+          pos =
+            +q === 1
+              ? 0
+              : v
+                  .split('\n')
+                  .slice(0, +q - 1)
+                  .join('\n').length + 1;
+          len = v.split('\n')[+q - 1].length;
+        } else return note('Доступны find текст, goto номер, stats и sha256.');
+        if (pos < 0) return note('Текст не найден.');
+        box.focus();
+        box.setSelectionRange(pos, pos + len);
+        const n = v.slice(0, pos).split('\n').length;
+        box.scrollTop = Math.max(0, (n - 4) * parseFloat(getComputedStyle(box).lineHeight));
+        note('Строка ' + n);
+      };
+      el('line').onkeydown = (e) => {
+        if (e.key === 'Enter') el('run').click();
+      };
+    </script>
+  </body>
+</html>

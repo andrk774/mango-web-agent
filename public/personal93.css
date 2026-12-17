@@ -1,0 +1,92 @@
+#pt-card,.pt-tools,#pt-typing{display:flex;align-items:center;gap:12px}
+#pt-card{padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:var(--br-bg);margin-top:20px}
+#pt-card small,#pt-view small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:3px}
+#pt-card .cn-mark,#pt-view .cn-mark{flex-shrink:0;width:36px;height:36px}
+#pt-card .grow,#pt-view .grow{min-width:0}
+#pt-view[open]{display:flex;flex-direction:column;gap:10px;width:min(1200px,98vw);max-width:none;max-height:98dvh;height:92dvh;border:1px solid var(--line);padding:0 15px 12px;margin:auto;overflow:auto;box-sizing:border-box}
+#pt-view::backdrop{background:rgba(12,20,42,.55)}
+#pt-view #pt-stage{display:flex;flex:auto;min-height:180px;min-width:0;overflow:auto;border-radius:10px;background:#e7edf3}
+#pt-frame{display:block;flex:none;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;touch-action:none;user-select:none;outline-offset:-2px;cursor:pointer}
+#pt-stage.pt-big #pt-frame{max-width:none;max-height:none;width:130%}
+#pt-typing input{min-width:0;flex:1}
+#pt-view .pt-tools{flex-wrap:wrap;gap:6px}
+#pt-view .pt-note{margin:0}
+#pt-view #pt-retry{margin:auto}
+@media(max-width:600px){
+ #pt-card{flex-wrap:wrap;padding:12px}
+ #pt-card button{width:100%}
+ #pt-view[open]{padding:0 7px 8px;width:100vw;height:100dvh;max-height:none;border:0;border-radius:0;gap:6px}
+
+ #pt-view small{font-size:11px}
+ #pt-view .pt-tools button{font-size:12px;padding:6px}
+ #pt-view .pt-tools .grow{display:none}
+ #pt-typing input{font-size:16px}
+ #pt-view .pt-tools{justify-content:space-between}
+}
+#pt-view .br-tabs{flex:none;border-radius:0;margin:0 -15px;max-width:none;padding-left:15px}
+#pt-view .br-tab{gap:9px;min-height:37px;padding:0 4px 0 13px;font-size:14px}
+#pt-view #pt-close{padding:5px;width:30px}
+#pt-view .br-livebar{margin:-8px 0 0;padding-left:0;padding-right:0}
+#pt-view #pt-status{margin:-10px 0 0 3px}
+@media(max-width:600px){#pt-view .br-tabs{margin:0 -7px}#pt-view .br-livebar{margin-top:-2px}#pt-view #pt-status{margin-top:-4px}}
+#pt-view .pt-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-7px}
+#pt-view #pt-status{margin:0 0 0 3px}
+#pt-view #pt-hint{color:#a54b15;margin:0}
+#pt-view.pt-studying>:not(.br-tabs):not(#pt-study){display:none!important}
+#pt-study{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;padding:0 12px 30px;line-height:1.55}
+#pt-study .ch-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0 14px;border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:1}
+#pt-study h2,#pt-study h3,#pt-study p{margin:0}
+#pt-study h2{font-size:21px;letter-spacing:-.4px}
+#pt-study h3{font-size:18px}
+#pt-study #ch-main{max-width:860px;margin:20px auto}
+#pt-study .ch-confirm{max-width:650px;margin:6vh auto;padding:26px;background:var(--soft);border-radius:18px}
+#pt-study .ch-confirm,#pt-study #ch-main,#pt-study .ch-box{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+#pt-study .ch-box{border:1px solid var(--line);padding:19px;border-radius:16px}
+#pt-study #ch-stats{display:flex;flex-wrap:wrap;gap:7px}
+#pt-study #ch-stats span{padding:6px 12px;border-radius:14px;background:var(--soft)}
+#pt-study #ch-stats b{color:var(--brand);margin-left:4px}
+#pt-study progress{width:100%;accent-color:var(--brand)}
+#pt-study #ch-answer,#pt-study #ch-note{white-space:pre-line}
+#pt-study #ch-note{margin-bottom:12px}
+#pt-study input{min-width:120px;flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:10px}
+#pt-study article{border-top:1px solid var(--line);padding:12px 0}
+#pt-study article b{color:var(--brand);font-size:13px}
+#pt-study button{white-space:normal}
+@media (max-width:600px){
+ #pt-study{padding:0 5px 16px}
+ #pt-study .ch-head{gap:6px}
+ #pt-study .ch-head .grow{flex-basis:100%}
+ #pt-study h2{font-size:17px}
+ #pt-study .ch-confirm,#pt-study .ch-box{padding:13px;margin:0 auto}
+ #pt-study input{font-size:16px}
+ #pt-view .pt-controls{margin:0}
+ #pt-view #pt-read{font-size:12px;padding:6px 8px}
+}
+#pt-study #ch-network{background:#fff4d8;color:#68430d;border-radius:10px;padding:12px;margin-top:10px}
+#pt-study #ch-network button{margin:4px 6px}
+#pt-view #pt-cloud{align-self:center;margin-top:18px}
+#ch-directory>div{display:flex;align-items:center;padding:9px 0;gap:10px;border-top:1px solid var(--line)}
+#ch-directory label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}
+#pt-study #ch-directory input{min-width:18px;width:18px;height:18px;flex:none;accent-color:var(--brand)}
+#pt-study #ch-results article{white-space:pre-line}
+#pt-study #ch-results article::first-line{font-weight:700;color:var(--brand)}
+#pt-study #ch-main>.row{flex-wrap:wrap}
+#pt-study .kb-check{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
+#pt-study .kb-check input{flex:none;min-width:18px;width:18px;height:18px;accent-color:var(--brand)}
+#pt-study .kb-insights .row,.kb-docs,.kb-docs span{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kb-docs{min-width:0}
+.kb-docs small:empty,.kb-docs span:empty{display:none}
+.kb-docs[aria-busy=true] button{opacity:.65;cursor:progress}
+#pt-study .kb-insights summary,.kb-docs a{cursor:pointer;color:var(--brand);font-weight:600}
+#pt-study #ch-links{display:grid;gap:9px;max-height:240px;overflow:auto;overflow-wrap:anywhere;margin-top:10px}
+#pt-study #ch-links a{padding:9px 12px;border-radius:10px;background:var(--soft);color:var(--brand)}
+#pt-study #ch-store-label{flex:1 1 200px}
+#pt-study .kb-insights [aria-pressed=true]{background:var(--soft);color:var(--brand)}
+
+#ch-material summary{cursor:pointer;font-weight:650;color:var(--brand)}
+#ch-material[open]{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#ch-material input[type=file],#ch-material textarea{max-width:100%;width:100%;min-width:0}
+#ch-material input::file-selector-button{padding:8px 12px;border:1px solid var(--line);background:var(--soft);color:var(--brand);border-radius:9px;cursor:pointer}
+#ch-material textarea{resize:vertical;line-height:1.55}
+#ch-bg-hint{flex:1 1 230px}
+#pt-study .kb-insights .row{flex-wrap:wrap}

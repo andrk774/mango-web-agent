@@ -1,0 +1,217 @@
+#plugins6 .n8 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#plugins6 .n8 p {
+  color: var(--muted);
+  margin: 10px 0 16px;
+}
+#plugins6 .n8 pre,
+#rt-answer {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: 420px;
+  overflow: auto;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+#plugins6 .n8 pre:not(:empty),
+#rt-answer:not(:empty) {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+#plugins6 .n8 :is(details, hr) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 10px 0;
+}
+#plugins6 .n8 summary {
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+#plugins6 .n8 .row {
+  margin: 12px 0;
+}
+#plugins6 .n8 :is(select, input) {
+  width: auto;
+  max-width: 100%;
+}
+#plugins6 .n8 label :is(select, input:not([type='checkbox'])) {
+  width: 100%;
+}
+#plugins6 .n8 .rt-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+#plugins6 .n8 .rt-line .row {
+  margin: 0;
+}
+#plugins6 .n8 .rt-line span {
+  min-width: 0;
+}
+.n8-photo,
+.n8-glyph {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 11px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--pbg);
+  color: var(--ink);
+}
+#rt-thumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.n8-stats {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  margin: 14px 0;
+}
+.n8-stats > div {
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 14px;
+}
+.n8-stats strong {
+  display: block;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.n8-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 8px calc(var(--level) * min(4vw, 28px));
+  position: relative;
+}
+.n8-node:before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 2px;
+  background: var(--line);
+}
+.n8-node button {
+  padding: 8px;
+  font-size: 13px;
+}
+#plugins6 .n8-card {
+  flex: 1;
+  text-align: left;
+  justify-content: flex-start;
+  min-width: 0;
+  border-radius: 13px;
+}
+.n8-card small {
+  display: block;
+  font-weight: 400;
+  padding-top: 4px;
+}
+.n8-card span {
+  min-width: 0;
+}
+.n8-freq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(27px, 1fr));
+  gap: 8px 4px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--muted);
+  margin: 12px 0 18px;
+}
+.n8-freq span {
+  display: flex;
+  align-items: flex-end;
+  background: var(--soft);
+  height: 76px;
+  margin-bottom: 4px;
+  border-radius: 5px;
+}
+.n8-freq i {
+  background: var(--pine);
+  width: 100%;
+  border-radius: 5px;
+}
+.n8-usage > div:last-child {
+  display: flex;
+  background: var(--soft);
+  height: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.n8-usage i {
+  background: var(--ink);
+}
+.n8-usage i + i {
+  background: var(--pine);
+}
+#router7 .rt-tabs {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+}
+#router7 .rt-tabs button {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+#apk-editor {
+  font-family: ui-monospace, monospace;
+  line-height: 1.5;
+  tab-size: 2;
+}
+#plugins6 .n8 button {
+  min-height: 38px;
+}
+@media print {
+  body:has(#rt-paper) *:not(:has(#rt-paper), #rt-paper, #rt-paper *) {
+    display: none !important;
+  }
+  body:has(#rt-paper),
+  body:has(#rt-paper) :has(#rt-paper) {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    background: white !important;
+    color: black !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+  body #router7 #rt-paper[hidden] {
+    display: block !important;
+    font-size: 10pt;
+  }
+  #rt-paper table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  #rt-paper td,
+  #rt-paper th {
+    padding: 6px;
+    border: 1px solid #bbb;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  #rt-paper tr {
+    break-inside: avoid;
+  }
+  #rt-paper p {
+    color: black;
+    white-space: pre-line;
+  }
+}

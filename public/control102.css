@@ -1,0 +1,43 @@
+#control102{--c-good:#10745e;overflow-wrap:anywhere}
+body.dark #control102{--c-good:#57dfba}
+#c102-status{margin-top:9px;font-size:13px}
+.c102-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:25px 0 3px;gap:12px}
+.c102-metrics>div{border-radius:16px;padding:17px 19px;background:var(--soft);display:grid;gap:5px;color:var(--muted);font-size:13px}
+.c102-metrics b{font-size:23px;letter-spacing:-.6px;color:var(--brand)}
+.c102-metrics div:first-child{background:#e5f8f0;color:#337062}
+.c102-metrics div:first-child b{color:#10745e}
+.c102-grid,#c102-list{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:16px}
+.c102-grid .panel{display:flex;flex-direction:column;gap:10px}
+.c102-grid .panel p{font-size:13px}
+.c102-empty{padding:18px 6px;text-align:center;max-width:290px;margin:auto}
+.c102-empty .ico{display:block;margin:0 auto 9px;color:var(--brand);height:32px;width:32px}
+.c102-empty p{color:var(--muted)}
+#c102-sync{color:var(--c-good)}
+#c102-history{margin-top:auto;align-self:flex-start}
+.c102-job{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+#c102-list{margin-top:15px;gap:3px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#c102-list button{justify-content:space-between;text-align:left;white-space:normal}
+#c102-list small{color:var(--c-good)}
+#c102-list small.c102-warn{color:#df7343}
+#control102 summary{font-size:16px;font-weight:600}
+#d94-workspace,.d94-actions{margin:16px 0;gap:12px}
+#d94-workspace label,.d94-actions label{flex:1;min-width:145px}
+#d94-workspace select,.d94-actions select{width:100%;max-width:100%}
+#d94-frame .mock [hidden]{display:none!important}
+#d94-frame button{min-width:0;letter-spacing:normal}
+@media(max-width:1000px){
+ .c102-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ .c102-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-width:650px){
+ #control102 h1{font-size:24px}
+ #control102 .panel{padding:15px}
+ .c102-metrics>div{padding:13px;font-size:12px}
+ .c102-metrics b{font-size:21px}
+ #c102-list{grid-template-columns:1fr}
+ #control102 button,#d94-layout button:not(.mock button),#control102 summary,#mosaic93 .mx-row button{min-height:44px}
+ #d94-workspace label,.d94-actions label{flex-basis:100%}
+ #d94-layout input:not([type=checkbox]),#d94-layout select,#mosaic93 input:not([type=checkbox]),#ac-lang,#ac-topic{font-size:16px}
+ #d94-workspace button,.d94-actions button{flex:auto}
+ #d94-frame{overscroll-behavior:contain;max-height:60vh}
+}

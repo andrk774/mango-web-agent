@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><title>Практика · Mango</title>
+  <style>
+    body {
+      width: 362px;
+      margin: 18px;
+      font: 14px/1.5 system-ui;
+      color: #192549;
+    }
+    h1 {
+      font-size: 19px;
+      letter-spacing: -0.04em;
+      margin: 0 0 10px;
+    }
+    h1 span {
+      color: #594bea;
+    }
+    small,
+    p {
+      color: #536079;
+    }
+    button,
+    textarea {
+      font: inherit;
+      border: 1px solid #ced4e7;
+      border-radius: 10px;
+      box-sizing: border-box;
+      padding: 9px;
+      background: white;
+      color: inherit;
+    }
+    textarea {
+      padding: 12px;
+      width: 100%;
+      font: 13px/1.55 monospace;
+      background: #f6f8fe;
+      resize: vertical;
+    }
+    button {
+      font-weight: 600;
+      cursor: pointer;
+      margin: 5px 1px;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    #fill,
+    #send,
+    #take {
+      background: #5145db;
+      color: white;
+      border-color: transparent;
+    }
+    #send {
+      width: 100%;
+    }
+    #note {
+      color: #384285;
+      overflow-wrap: anywhere;
+    }
+    #review {
+      background: #fff5df;
+      padding: 12px;
+      border-radius: 9px;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+    #code {
+      white-space: pre;
+    }
+  </style>
+  <body>
+    <h1><span>Mango</span> · Практика</h1>
+    <p id="where"></p>
+    <button id="take" hidden>Взять код из Mango</button>
+    <label
+      >Решение<textarea
+        id="code"
+        wrap="off"
+        rows="10"
+        spellcheck="false"
+        placeholder="Вставьте свой код или возьмите его из Mango"
+      ></textarea>
+    </label>
+    <small
+      >Код хранится в памяти расширения до закрытия браузера или очистки. Используйте подсказки только там,
+      где они разрешены.</small
+    >
+    <div><button id="fill" hidden>Вставить код</button> <button id="clear">Очистить</button></div>
+    <div id="note" role="status"></div>
+    <section hidden id="review">
+      <b>Подтверждение отправки</b>
+      <p>Попытка может засчитаться сразу. Проверьте задачу, выбранный язык и весь код выше.</p>
+      <label><input type="checkbox" id="accept" /> Я проверил решение и разрешаю отправку на hh.ru</label>
+      <button id="send" disabled>Отправить решение</button>
+    </section>
+    <script src="editor.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

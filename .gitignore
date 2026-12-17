@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+models/
+data/
+work/
+*.sqlite*
+.env*
+*.log
+
+vision-models/
