@@ -41,6 +41,12 @@
   "gpt-4.1-mini",
   "https://api.openai.com/v1/chat/completions"
  ],
+ "mozg": [
+  "Mozg AI",
+  "chat",
+  "",
+  "https://api.mozg.world/v1/chat/completions"
+ ],
  "kimi": [
   "Kimi · Moonshot",
   "chat",

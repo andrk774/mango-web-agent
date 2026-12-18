@@ -10,6 +10,23 @@ with tempfile.TemporaryDirectory() as tmp,server(tmp),sync_playwright() as pw:
     p.on('dialog',lambda d:d.accept())
     p.goto(base+'#browser')
     try:
+        # Requests declined at the API boundary get the same privacy headers as pages.
+        for response,code in [(p.request.get(base+'api/vpn'),403),
+                              (p.request.get(base),200),
+                              (p.request.get(base+'start102.css'),200)]:
+            assert response.status==code, response.status
+            assert response.headers['x-content-type-options']=='nosniff'
+            assert response.headers['referrer-policy']=='no-referrer'
+            assert response.headers.get('content-security-policy')
+            assert response.headers['cache-control']==('private, no-cache' if response.url.endswith('.css') else 'no-store')
+        for width in (320,390,768):
+            p.set_viewport_size(dict(width=width,height=844))
+            expect(p.locator('.br-saved .br-yt-shortcut').first).to_be_visible()
+            for selector in ['.br-saved','#br-sections','#br-top']:
+                assert p.locator(selector).first.evaluate('e=>e.scrollWidth<=e.clientWidth+1'), (width,selector)
+            assert p.locator('#br-omni').bounding_box()['width']>=155, width
+            expect(p.get_by_role('button',name='',exact=True)).to_have_count(0)
+        p.set_viewport_size(dict(width=1400,height=940))
         p.click('[data-br=vpn]')
         expect(p.locator('.br-vpn11 strong')).not_to_contain_text('Проверяем сеть')
         p.click('.br-vpn11 summary')

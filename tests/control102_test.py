@@ -11,9 +11,15 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import control102
+
+if __name__ == "__main__":
+    assert "app" not in sys.modules
+    assert "diagnostics6.css" in control102.dependencies()["diagnostics"]
+    assert not control102.inspect()
+
 import app
 import brain10
-import control102
 
 
 def check():

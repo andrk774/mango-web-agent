@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 out = Path("work")
 out.mkdir(exist_ok=True)
-base = "http://127.0.0.1:3051/agent/"
+base = "http://127.0.0.1:" + str(int(os.getenv("MANGO_TEST_PORT", "3051"))) + "/agent/"
 
 
 def upload(sel, name, content):
@@ -24,6 +24,14 @@ def export(sel):
 
 def fit():
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), p.url
+
+
+def wait_playing(selector, prop):
+    for _ in range(60):
+        if p.locator(selector).evaluate("(el,key) => el[key] > 0", prop):
+            return
+        p.wait_for_timeout(100)
+    raise AssertionError((selector, prop, p.inner_text("#d-media")))
 
 
 def goto(k):
@@ -41,24 +49,65 @@ with sync_playwright() as driver:
     browser = driver.chromium.launch(
         headless=True,
         executable_path=os.getenv("CHROME_PATH", "/usr/bin/chromium"),
-        args=["--enable-unsafe-swiftshader"],
+        args=["--enable-unsafe-swiftshader", "--use-fake-device-for-media-stream"],
     )
     for w in (1330, 360):
-        p = browser.new_page(viewport={"width": w, "height": 945})
+        p = browser.new_page(viewport={"width": w, "height": 945}, permissions=["camera", "microphone"])
         p.set_default_timeout(6500)
         errors = []
         p.on("pageerror", lambda e, log=errors: log.append(str(e)))
         p.on("console", lambda msg: print(msg.text[:180]) if msg.type == "error" else None)
         p.on("dialog", lambda d: d.accept())
+        if w < 500:
+            p.add_init_script("""{
+                const serial = new EventTarget();
+                let n = 0;
+                serial.requestPort = async () => {
+                    if (++n === 1) throw new DOMException('cancel', 'NotFoundError');
+                    return serial;
+                };
+                Object.defineProperty(navigator, 'serial', {value:serial});
+            }""")
         goto("diagnostics")
         p.wait_for_selector("#d-system table")
         fit()
         capture("diagnostics")
         r = export("#d-json")
         assert r["schema"] == "mango-device/1"
+        assert "hardware" not in r
+        p.click("#d-camera")
+        wait_playing("#d-preview", "videoWidth")
+        fit()
+        p.evaluate("window.testCamera = document.querySelector('#d-preview').srcObject.getVideoTracks()[0]")
+        p.click("#d-microphone")
+        wait_playing("#d-level", "value")
+        assert p.evaluate("window.testCamera.readyState === 'ended'")
+        p.click("#d-stopMedia")
+        assert p.is_hidden("#d-level") and p.is_disabled("#d-stopMedia")
+        p.click("#d-camera")
+        wait_playing("#d-preview", "videoWidth")
+        p.evaluate("window.testCamera = document.querySelector('#d-preview').srcObject.getVideoTracks()[0]")
+        p.click('[data-dtab="speed"]')
+        assert p.evaluate("window.testCamera.readyState === 'ended'")
+        p.click('[data-dtab="device"]')
+        if w < 500:
+            p.click("#d-serial")
+            p.wait_for_selector('#d-port:has-text("не выбран")')
+            p.click("#d-serial")
+            p.wait_for_selector('#d-port:has-text("разрешил доступ")')
+            p.evaluate("navigator.serial.dispatchEvent(new Event('disconnect'))")
+            p.wait_for_selector('#d-port:has-text("отключено")')
+            fit()
+        else:
+            print("Web Serial API available", p.evaluate("!!navigator.serial?.requestPort"))
         r["runtimes"] = [dict(name="Microsoft.NETCore.App", version="8.0.10")]
+        r["hardware"] = dict(adb="ok", serial_ports=3, android=dict(usb=1, unauthorized=2))
         upload("#d-local", "device.json", json.dumps(r))
         p.wait_for_selector('#d-title:has-text("Ваш")')
+        p.wait_for_selector('#d-system tr:has-text("Android по USB") td:has-text("1")')
+        p.wait_for_selector('#d-system tr:has-text("Нужно разрешение") td:has-text("2")')
+        assert export("#d-json")["hardware"] == r["hardware"]
+        fit()
         upload(
             "#d-dot",
             "app.runtimeconfig.json",
@@ -136,7 +185,7 @@ with sync_playwright() as driver:
         p.click("#ua-demo")
         try:
             p.wait_for_selector("#ua-preview canvas")
-            p.wait_for_function("document.querySelector('#ua-time').value>0")
+            wait_playing("#ua-time", "value")
             p.select_option("#ua-clip", "1")
             p.click("#ua-play")
             assert p.inner_text("#ua-play") == "Играть"
@@ -147,7 +196,7 @@ with sync_playwright() as driver:
             capture("viewer")
             upload("#ua-file", "test.obj", "v 0 0 0\nv 0 1 0\nv 1 0 0\nf 1 2 3\n")
             p.wait_for_selector('#ua-info:has-text("клипов — 0")')
-            p.set_input_files("#ua-file", "public/icon-192.png")
+            p.set_input_files("#ua-file", Path(__file__).resolve().parents[1] / "public/icon-192.png")
             p.wait_for_selector("#ua-preview img")
             assert "192" in p.inner_text("#ua-info")
             upload(

@@ -216,14 +216,18 @@ with sync_playwright() as pw:
                 rect=frame.bounding_box()
                 item=p.evaluate("t=>current.screen.controls.find(c=>c.label===t)",label)
                 assert item,label
-                return (rect['x']+(item['x']+item['w']/2)*rect['width']/1180,
-                        rect['y']+(item['y']+item['h']/2)*rect['height']/740)
+                vp=p.evaluate("current.screen.viewport")
+                return (rect['x']+(item['x']+item['w']/2)*rect['width']/vp['width'],
+                        rect['y']+(item['y']+item['h']/2)*rect['height']/vp['height'])
 
             def pointer(op,fn):
                 with p.expect_response(lambda r:r.url.endswith('/pointer') and r.request.post_data_json['op']==op) as res:
                     fn()
                 assert res.value.status==200,(res.value.status,res.value.text()[:120])
-                return res.value.json()
+                reply=res.value.json()
+                if 'screen' in reply and 'controls' in reply['screen']:
+                    p.wait_for_function("cs=>JSON.stringify(current.screen.controls)===JSON.stringify(cs)",arg=reply['screen']['controls'])
+                return reply
             x,y=hit('Поиск материалов')
             pointer('move',lambda:p.mouse.move(x,y))
             pointer('wheel',lambda:p.mouse.wheel(0,40))

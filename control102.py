@@ -10,9 +10,9 @@ from typing import Annotated, Literal
 import psutil
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-import app as a
-import brain10
-import daily94
+
+# The release checker can hash the UI without importing the web server.
+# Import the runtime only when a handler actually needs it.
 
 root = Path(__file__).resolve().parent
 router = APIRouter(prefix="/agent/api/plugins/control")
@@ -96,6 +96,8 @@ class Upload(Strict):
 
 
 def version():
+    import app as a
+
     return a.get(KEY, KEY, False) or {
         "id": KEY,
         "version": 0,
@@ -111,6 +113,8 @@ async def download():
 
 @router.post("/sync")
 async def upload(body: Upload):
+    import app as a
+
     # One writer, including the version comparison. Do not yield in the transaction.
     a.db.execute("BEGIN IMMEDIATE")
     try:
@@ -147,7 +151,7 @@ groups = {
     "android8.js": "android",
     "router7.js network8.js network93.js": "routers",
     "recent6.js": "recent",
-    "diagnostics6.js": "diagnostics",
+    "diagnostics6.js diagnostics6.css": "diagnostics",
     "unity6.js": "unity",
     "pdf.min.mjs pdf.worker.min.mjs": "pdf",
     "sheet6.js sheet6.html univer.full.umd.js": "sheets",
@@ -155,14 +159,14 @@ groups = {
     "video.js": "video",
     "creator.js": "creator",
     "connections93.js": "links",
-    "ui.js terminal11.js browser93.js browser93.css activity102.js start102.css valley102.svg tabagent.js Mango-YouTube.zip": "web",
+    "ui.js terminal11.js browser93.js browser93.css media12.js media12.css activity102.js start102.css valley102.svg tabagent.js Mango-YouTube.zip control102.js control102.css": "web",
     "tools6.js": "mail drive ai finance pets developer health templates pages office",
 }
 
 
 def dependencies():
     return {
-        key: set(("ui.js plus.js plugins6.js tools6.js " + files).split()) | ({"team11.js","team11.css"} if key=="dashboard" else set())
+        key: set(("ui.js plus.js plugins6.js tools6.js " + files).split()) | ({"team11.js","team11.css","models11.json"} if key=="dashboard" else set())
         for files, keys in groups.items()
         for key in keys.split()
     }
@@ -197,11 +201,13 @@ async def integrity(refresh=False):
     async with lock:
         if not cache or time.monotonic() - cache["stamp"] > (5 if refresh else 300):
             broken = await asyncio.to_thread(inspect)
-            cache.update(stamp=time.monotonic(), broken=broken, checked=a.now())
+            cache.update(stamp=time.monotonic(), broken=broken, checked=int(time.time()))
 
 
 @router.get("/health")
 async def health(refresh: bool = False):
+    import app as a
+    import daily94
     import plugins6
 
     await integrity(refresh)
@@ -236,6 +242,9 @@ async def health(refresh: bool = False):
 
 @router.get("/jobs")
 async def jobs():
+    import brain10
+    import daily94
+
     pending = brain10.active()
     ids = {j["id"] for j in pending}
     recent = [j for j in brain10.rows(brain10.JOB, 12) if j["id"] not in ids]

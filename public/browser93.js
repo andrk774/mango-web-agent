@@ -19,11 +19,42 @@ const browser93 = (() => {
   const directSites=new Set(['web.telegram.org','accounts.google.com','mail.google.com','drive.google.com','photos.google.com']);
   // Google account data must stay in the browser where the user signed in.
   const deviceHosts=new Set(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','studio.youtube.com','youtu.be','myactivity.google.com','one.google.com']);
-  const onDevice=url=>url&&deviceHosts.has(new URL(url).hostname.replace(/\.$/,''));
+  // Personal pages stay on the device. Only public YouTube home/search can use the cloud job.
+  function onDevice(url){
+    if(!url)return false;
+    const u=new URL(url),host=u.hostname.replace(/\.$/,'');
+    return deviceHosts.has(host)&&!media12.youtubeHome(u);
+  }
+  function inline(url){
+    const data=media12.address(url);
+    return data&&(data.video||data.site==='photos')?data:null;
+  }
+  async function openYouTube(url){
+    const target=media12.address(url);
+    if(target?.site!=='youtube'||target.video)return false;
+    const version=epoch;
+    if(document.documentElement.dataset.mangoYoutube==='panel'&&await media12.native(url))return true;
+    if(version!==epoch)return true;
+    let check;
+    try{check=await api('plugins/control/youtube-site',{})}catch{return version!==epoch}
+    if(version!==epoch)return true;
+    if(check.state!=='proxy'||check.code!==403)return false;
+    await media12.open({...target,sourcePage:url,blocked:true,method:'google'});
+    return true;
+  }
+  function optionsFor(url){
+    const rule=media12.address(url);
+    if(rule)return rule;
+    const host=new URL(url).hostname.replace(/^www\./,'');
+    if(host==='reddit.com')return {site:'reddit'};
+    if(host==='bsky.app')return {site:'bluesky'};
+    return null;
+  }
   const personal=url=>url&&(onDevice(url)||directSites.has(new URL(url).hostname));
   let previous=null,section='search',searchId=0;
   const button=(op,caption,ico='',value='',cls='small')=>
     `<button type="button" data-br="${op}" data-value="${esc(value)}" class="${cls}">${ico?icon(ico):''}${esc(caption)}</button>`;
+  const mozgChat=url=>url==='https://app.mozg.world/chat'||url==='https://app.mozg.world/chat/';
   function address(source){
     const text=source.trim();
     if(!text)throw Error('Введите адрес сайта или запрос.');
@@ -130,6 +161,9 @@ const browser93 = (() => {
     return `<nav class="br-saved" aria-label="Панель закладок">
       <button type="button" data-terminal class="small ghost" title="Терминал · Ctrl + &#96;"><b aria-hidden="true">›_</b> Терминал</button>
       <button type="button" data-br="vpn" class="small ghost" title="Системный VPN на сервере Mango">VPN</button>
+      <button type="button" data-br="media" class="small ghost">Медиа</button>
+      <button type="button" data-br="google-media" class="small ghost">Фото и YouTube</button>
+      <button type="button" data-br="mozg" class="small ghost">Mozg AI</button>
       <button type="button" data-br="personal" class="small ghost"><span class="br-plane">➤</span>Личный Telegram</button>
       <a class="br-yt-shortcut" href="#youtube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect fill="#ec3041" x="1" y="4" width="22" height="16" rx="5"/><path fill="white" d="M10 8l7 4-7 4Z"/></svg>Мой YouTube</a>
       ${saved}${btn('mode','История','repeat','small ghost','history')}</nav>`;
@@ -209,7 +243,7 @@ const browser93 = (() => {
     el.placeholder=ya?(section==='search'?'Поиск Яндекса':'Яндекс · '+sections[section][0]):'Поиск или адрес сайта';
     $('br-telegram').hidden=!/^(?:(?:веб|web)\s*)?(?:telegram|телеграмм?|тг|tg)(?:\s*(?:web|веб|онлайн|вход))?$/i.test(value);
     $('br-tip').textContent=url?
-      personal93.matches(url)?'Откроется личный Telegram в Mango. Вход сохранится для этого браузера.':(personal(url)?'Откроется на вашем устройстве. Вход остаётся в вашем браузере.':'Откроется в облачном Chromium. Только публичные страницы без входа.'):
+      inline(url)?'Откроется в Mango. Видео и фотографии загружаются только с вашего разрешения.':personal93.matches(url)?'Откроется личный Telegram в Mango. Вход сохранится для этого браузера.':(personal(url)?'Откроется на вашем устройстве. Вход остаётся в вашем браузере.':'Откроется в облачном Chromium. Только публичные страницы без входа.'):
       (external[source]?'Результаты откроются в новой вкладке.':'Результаты появятся в Mango.');
   }
   function openExternal(href,title){
@@ -237,8 +271,7 @@ const browser93 = (() => {
     previous=null;
     $('br-results').hidden=true;
   }
-  function mount(youtube){
-    activity102.mount(youtube);
+  function initAddress(){
     completeAddress($('br-omni'));
     $('br-top').onsubmit=e=>{
       e.preventDefault();
@@ -254,6 +287,10 @@ const browser93 = (() => {
       el.disabled=!url;
     };
     $('br-omni').oninput();
+  }
+  function mount(youtube){
+    activity102.mount(youtube);
+    initAddress();
     $('urls').oninput=()=>{
       update();
       clearResults();
@@ -285,6 +322,10 @@ const browser93 = (() => {
   }
   async function run(raw,options={}) {
     const url=address(raw);
+    const media=inline(url);
+    if(media&&!options.steps?.length&&!options.q)return media12.open(media);
+    if(url&&!options.steps?.length&&!options.q&&!options.actions?.length&&media12.address(url)?.site==='youtube'&&await openYouTube(url))return;
+    if(mozgChat(url)&&!options.steps?.length&&!options.q)return go('team11',{mozg:true});
     if(personal93.matches(url))return mosaic93.telegramFor(url);
     if(personal(url)){
       if(options.steps?.length||options.q)throw Error('Для прямого входа уберите команды и вопрос. Личная страница доступна только на вашем устройстве.');
@@ -690,6 +731,9 @@ const browser93 = (() => {
       e.preventDefault();
       try{
         const dest=address(field.value);
+        if(dest&&media12.address(dest)?.site==='youtube'){
+          fromBar(dest).catch(err=>notify(err.message));return;
+        }
         if(dest&&!personal(dest)){
           field.blur();
           field.value=field.dataset.page;
@@ -865,11 +909,23 @@ const browser93 = (() => {
       }
       if(op==='save-omni')return toggle($('br-omni').value,false);
       if(op==='vpn')return await vpnDialog();
+      if(op==='google-media')return go('integrations',{connect:'google',scope:'media'});
+      if(op==='media'){
+        const src=current?.screen?.url||$('br-omni')?.value||$('urls')?.value||'';
+        let target;
+        try{target=optionsFor(address(src))}catch{}
+        return media12.open(target||{site:'youtube'});
+      }
+      if(op==='mozg')return go('team11',{mozg:true});
       if(op==='personal')return personal93.open();
       if(op==='open'){
         // Keep saved public pages in Mango. Account-only destinations use their own viewer.
         const url=address(value);
         if(!url)throw Error('Проверьте адрес сайта.');
+        const media=inline(url);
+        if(media)return media12.open(media);
+        if(media12.address(url)?.site==='youtube')return await run(url);
+        if(mozgChat(url))return go('team11',{mozg:true});
         if(personal93.matches(url))return mosaic93.telegramFor(url);
         if(onDevice(url))return openExternal(url,'Открыть '+label(url));
         b.disabled=true;
@@ -889,7 +945,43 @@ const browser93 = (() => {
       }
     }catch(err){notify(err.message)}
   });
-  return {panel,mount,live,refresh,run,fromBar,manage,tabs,toggle,stars,starIcon,address,personal};
+  function bar(root,url){
+    const strip=document.createElement('div');
+    strip.className='br93 br-pagebar';
+    strip.innerHTML=tabs()+omnibox();
+    const heading=strip.querySelector('.br-start-tab [data-br=focus]');
+    if(heading)heading.textContent=label(url);
+    root.prepend(strip);
+    $('br-omni').value=url;
+    initAddress();
+    const reload=strip.querySelector('[title="Обновить"]');
+    reload.removeAttribute('data-a');
+    reload.onclick=()=>fromBar(url).catch(e=>notify(e.message));
+  }
+  function recovery(job){
+    let url;
+    try{url=address(job.config.urls[0])}catch{return}
+    if(!url)return;
+    bar(main,url);
+    const media=optionsFor(url);
+    const reason=String(job.message||'');
+    const msg=/прокси.*403/i.test(reason)?'Сеть Cloud не разрешила соединение с сайтом. Вход в аккаунт не меняет этот сетевой запрет.':
+      /проверку браузера/i.test(reason)?'Проверка сайта требует вашего участия. В облачном окне Mango она не поддерживается.':
+      /403/.test(reason)?'Сайт отказал в загрузке. Для некоторых страниц требуется вход или разрешение сервиса.':
+      'Попробуйте другой адрес или откройте страницу на своём устройстве.';
+    const box=document.createElement('section');
+    box.className='br-recover';
+    box.innerHTML=`<strong>${esc(label(url))}</strong><p>${esc(msg)}</p><div class="row">
+      ${media?'<button class="primary" data-recover="media">Инструменты '+({youtube:'YouTube',photos:'Google Фото',bluesky:'Bluesky',reddit:'Reddit'})[media.site]+'</button>':''}
+      ${media?.site==='youtube'?'<button data-recover="google">Подключить YouTube</button>':''}
+      <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Открыть на устройстве ↗</a></div>`;
+    const toolbar=main.querySelector('.toolbar');
+    if(toolbar)toolbar.before(box);else main.append(box);
+    box.querySelector('[data-recover=media]')?.addEventListener('click',()=>media12.open(media));
+    box.querySelector('[data-recover=google]')?.addEventListener('click',()=>go('integrations',{connect:'google',scope:'youtube'}));
+  }
+  return {panel,mount,live,refresh,run,fromBar,manage,tabs,toggle,stars,starIcon,address,personal,bar,recovery};
+
 })();
 
 // Local panel for the public viewer. The personal viewer never binds these controls.
@@ -903,7 +995,7 @@ function attachDevTools(view,stage,frame,nav,send,coord){
   nav.append(toggle);
   const panel=document.createElement('section');
   panel.id='dt-panel';panel.hidden=true;
-  const tabs={elements:'Элементы',styles:'Стили',network:'Сеть',console:'Консоль',source:'Код',ai:'✦ ИИ Mango'};
+  const tabs={elements:'Элементы',overview:'Обзор UI',styles:'Стили',network:'Сеть',console:'Консоль',source:'Код',ai:'✦ ИИ Mango'};
   panel.innerHTML=`<div class="dt-bar">
     <button type="button" id="dt-pick" title="Выбрать элемент на странице" aria-pressed="false">⌖ Выбрать</button>
     <button type="button" id="dt-refresh" title="Обновить данные" aria-label="Обновить данные">${icon('repeat')}</button>
@@ -963,6 +1055,28 @@ function attachDevTools(view,stage,frame,nav,send,coord){
     const el=data.element, out=get('output');
     const row=(k,v)=>`<div><b>${esc(k)}</b> <code>${esc(v)}</code></div>`;
     text('info',el?`Окно ${el.viewport.join(' × ')} · Страница ${el.page.join(' × ')} · DOM ${el.load} мс`:'Снимок вкладки');
+    if(chosen==='overview'){
+      const summary=data.overview;
+      if(!summary){text('info','Обновите сервер Mango для обзора интерфейса.');return}
+      const labels={links:'Ссылки',buttons:'Кнопки',fields:'Поля',headings:'Заголовки',images:'Изображения',
+        noAlt:'Изображения без alt',noName:'Проверить подписи',small:'Размер меньше 24 px',overflow:'Выход за ширину окна, px'};
+      const rows=Object.entries(labels).map(([key,label])=>[label,summary[key]]);
+      text('info','Ширина '+summary.width+' px · Проверено элементов '+summary.checked+(summary.limited?' · Первые 3 000 элементов':''));
+      out.innerHTML='<div class="dt-bar"><button type="button" id="dt-save-csv">Скачать CSV</button><button type="button" id="dt-save-json">Скачать JSON</button></div>'+
+        rows.map(([name,count])=>row(name,count)).join('')+
+        '<p>Предварительная проверка текущей страницы без перехода по ссылкам. Отчёт содержит только счётчики. Скрытые элементы и встроенные страницы исключены.</p>';
+      const exportSummary=(format)=>{
+        const csv=format==='csv';
+        const content=csv?'\uFEFF'+[['Показатель','Количество'],['Ширина окна',summary.width],['Проверено',summary.checked],['Ограниченная выборка',summary.limited],...rows].map(([k,v])=>'"'+k+'";'+v).join('\r\n'):JSON.stringify(summary,null,2);
+        const a=document.createElement('a');
+        const href=URL.createObjectURL(new Blob([content],{type:csv?'text/csv;charset=utf-8':'application/json'}));
+        a.href=href;a.download='Mango-UI.'+format;out.append(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(href),60000);
+      };
+      get('save-csv').onclick=()=>exportSummary('csv');
+      get('save-json').onclick=()=>exportSummary('json');
+      return;
+    }
     if(chosen==='network'){
       out.innerHTML='<table><thead><tr><th>Домен</th><th>Тип</th><th>Статус</th><th>Байт</th><th>мс</th></tr></thead><tbody>'+
         data.network.slice().reverse().map(r=>'<tr>'+[r.host,r.kind,r.status,r.size??'—',r.ms??'—'].map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';
@@ -1013,7 +1127,7 @@ function attachDevTools(view,stage,frame,nav,send,coord){
     if(focus)panel.scrollIntoView({block:'nearest'});
     const page=job.screen.url;
     try{
-      const r=await api('jobs/'+job.id+'/pointer',{op:'inspect',page,...pos,scope:code?scope:'inspect',
+      const r=await api('jobs/'+job.id+'/pointer',{op:'inspect',page,...pos,scope:code?scope:tab==='overview'?'overview':'inspect',
         defaults:get('defaults').checked,scripts:tab==='source'&&get('scripts').checked});
       if(!valid(id)||page!==job.screen.url)return;
       if(r.unavailable)throw Error('Этот блок недоступен. Выберите другой элемент или страницу.');

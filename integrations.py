@@ -47,7 +47,7 @@ async def select(s:Engine):
 async def test_model():
     model=a.ai.ollama or a.ai.choice
     start=time.monotonic()
-    answer=await a.ai.ask('Назови фрукт из данных одним словом.','Манго',16,task='default')
+    answer=await a.ai.ask('Какой фрукт назван в источнике? Ответь одним словом.','Фрукт — манго.',42,task='default')
     if not answer:raise Problem('Нет ответа от модели.')
     return dict(model=model,seconds=round(time.monotonic()-start,1),sample=answer[:70])
 

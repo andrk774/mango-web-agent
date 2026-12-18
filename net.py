@@ -76,6 +76,10 @@ class Net:
                             if len(data)>limit:raise Problem('Ответ сайта слишком большой.')
                         selected={k.lower():v for k,v in r.headers.items() if k.lower() in ('content-type','etag','last-modified','content-security-policy','access-control-allow-origin','x-frame-options','x-content-type-options','content-language')}
                         return dict(url=url,status=r.status,headers=selected,body=bytes(data))
+                except aiohttp.ClientHttpProxyError as exc:
+                    if exc.status==403:
+                        raise Problem('Сетевой прокси запретил подключение к '+host+' (HTTP 403). Проверьте доступ к сайту на сервере Mango.') from None
+                    raise Problem('Прокси не установил соединение с '+host+' (HTTP '+str(exc.status)+').') from None
                 except (aiohttp.ClientError,TimeoutError,OSError,ValueError):raise Problem('Сайт '+host+' не ответил или недоступен из Cloud.')
         raise Problem('Слишком много перенаправлений.')
 

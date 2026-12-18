@@ -2,10 +2,13 @@
 import asyncio
 import base64
 import hashlib
+import html
 import json
 import os
 import re
 import secrets
+import stat
+from pathlib import Path
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -137,6 +140,8 @@ async def remote(url, token="", method="GET", *, image=False, **kwargs):
     if app.net.allowed and not any(host == d or host.endswith("." + d) for d in app.net.allowed):
         raise Problem("Домен сервиса не разрешён в настройках Mango.")
     headers = {"User-Agent": "MangoWebAgent/9.3"}
+    if host == "oauth.reddit.com":
+        headers["User-Agent"] = "web:github.com/andrk774/mango-web-agent:12.0 (read-only)"
     if host == "api.github.com":
         headers.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
     if token:
@@ -156,6 +161,27 @@ async def remote(url, token="", method="GET", *, image=False, **kwargs):
                         409: "Конфликт. Для Telegram проверьте webhook и другие запущенные копии бота.",
                         429: "Исчерпан лимит запросов. Повторите позднее.",
                     }.get(r.status, "Сервис не принял запрос.")
+                    if r.status==403:
+                        if host=="photospicker.googleapis.com":
+                            reason="Проверьте Google Photos Picker API и заново разрешите выбор фотографий."
+                        elif host.endswith(".googleusercontent.com"):
+                            reason="Ссылка на миниатюру могла устареть. Загрузите список выбранного заново."
+                        elif host=="www.googleapis.com" and "/youtube/v3/" in url:
+                            reason="Проверьте YouTube Data API v3, квоту и доступ к YouTube в подключении Google."
+                        elif host=="oauth.reddit.com":
+                            reason="Для Reddit нужен одобренный доступ к Data API и право read."
+                    if r.status==403 and host in ("www.googleapis.com", "photospicker.googleapis.com"):
+                        try:
+                            problem=json.loads(await r.content.read(16384))["error"]
+                            causes={v.get("reason") for name in ("details","errors") for v in problem.get(name,[]) if isinstance(v,dict)}
+                            if causes & {"quotaExceeded","dailyLimitExceeded","rateLimitExceeded","RATE_LIMIT_EXCEEDED"}:
+                                reason="Google ограничил число запросов. Проверьте квоту проекта и повторите позже."
+                            elif causes & {"SERVICE_DISABLED","accessNotConfigured"}:
+                                reason="Google пока не активировал этот API. Проверьте проект и повторите через несколько минут."
+                            elif causes & {"ACCESS_TOKEN_SCOPE_INSUFFICIENT","insufficientPermissions"}:
+                                reason="Не хватает права чтения. Подключите Google заново и подтвердите выбранное разрешение."
+                        except (ValueError,KeyError,TypeError,AttributeError,RecursionError):
+                            pass
                     raise Problem(f"HTTP {r.status}. {reason}")
                 raw = bytearray()
                 async for chunk in r.content.iter_chunked(65536):
@@ -172,6 +198,8 @@ async def remote(url, token="", method="GET", *, image=False, **kwargs):
                         raise Problem("Telegram отклонил запрос.")
                     return data["result"]
                 return data
+    except aiohttp.ClientHttpProxyError as exc:
+        raise Problem(f"Сеть Cloud не установила соединение с {host} (HTTP {exc.status}).") from None
     except (aiohttp.ClientError, OSError, ValueError, TimeoutError):
         raise Problem("Нет ответа сервиса. Перед повторной отправкой проверьте результат у получателя.") from None
 
@@ -180,13 +208,57 @@ async def telegram(token, action, **values):
     return await remote(f"https://api.telegram.org/bot{token}/{action}", method="POST", json=values)
 
 
+MEDIA_SCOPES = ("photos", "youtube")
+
+
+def media_client():
+    """Only the installed Cloud API or an explicit private file may use this dedicated client."""
+    path = os.getenv("MANGO_GOOGLE_MEDIA_FILE")
+    if not path:
+        if (os.getenv("MANGO_CLOUD_BACKUP") != "1" or
+                os.getenv("MANGO_GIT_DIR") != str(Path(__file__).resolve().parent)):
+            return None
+        path = Path(os.getenv("MANGO_CLOUD_ROOT", "/workspace/.mango-cloud")) / "private/mango-web-agent/google.json"
+    try:
+        p = Path(path)
+        if not p.is_absolute() or not hasattr(os,"O_NOFOLLOW") or not hasattr(os,"getuid"):
+            return None
+        parent = p.parent.stat()
+        if parent.st_uid != os.getuid() or parent.st_mode & 0o077 or p.parent.is_symlink():
+            return None
+        fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd,"rb") as file:
+            meta = os.fstat(fd)
+            if (not stat.S_ISREG(meta.st_mode) or meta.st_nlink != 1 or meta.st_uid != os.getuid()
+                    or meta.st_mode & 0o077 or meta.st_size > 16384):
+                return None
+            settings = json.loads(file.read(16385))["web"]
+        client, secret = settings["client_id"], settings["client_secret"]
+        (uri,) = settings["redirect_uris"]
+        u = urlsplit(uri)
+        if (u.scheme != "https" or not u.hostname or u.netloc != u.hostname or u.query or u.fragment
+                or u.path != "/agent/google-return.html" or uri != "https://" + u.hostname + u.path
+                or not re.fullmatch(r"[a-z0-9-]+\.apps\.googleusercontent\.com", client)
+                or not re.fullmatch(r"[a-zA-Z0-9_-]{16,512}", secret)):
+            return None
+        return client, secret, uri
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, RecursionError):
+        return None
+
+
+def default_google():
+    return all(os.getenv("MANGO_GOOGLE_" + k) for k in ("CLIENT_ID","CLIENT_SECRET","REDIRECT_URI"))
+
+
 def info(tab):
+    media = media_client()
     return dict(accounts={k: dict(label=v.label, chat=v.chat, scopes=v.scopes,
                                 seconds=max(0, int(v.until - time.monotonic())),
                                 listening=bool(v.listener and not v.listener.done()), note=v.note)
                           for k, v in tab.accounts.items()},
-                oauthConfigured=all(os.getenv("MANGO_GOOGLE_" + k) for k in
-                                    ("CLIENT_ID", "CLIENT_SECRET", "REDIRECT_URI")))
+                oauthConfigured=bool(media) or default_google(),
+                mediaRedirect=media[2] if media else "",
+                otherGoogleConfigured=default_google())
 
 
 async def connect(tab, service, d):
@@ -220,7 +292,16 @@ def oauth_start(tab, d):
             or not (url.scheme == "https" or
                     (url.scheme == "http" and url.hostname in {"localhost", "127.0.0.1"}))):
         raise Problem("Откройте личную HTTPS-ссылку Mango или localhost.")
-    if info(tab)["oauthConfigured"]:
+    keys = d.get("scopes")
+    if not isinstance(keys, list) or not keys or any(k not in SCOPES for k in keys):
+        raise Problem("Выберите нужные разрешения Google.")
+    keys = list(dict.fromkeys(keys))
+    media = media_client()
+    if media and set(keys).issubset(MEDIA_SCOPES):
+        client, secret, expected = media
+        if origin != expected:
+            raise Problem("Откройте Google из личной ссылки Mango, указанной при настройке приложения.")
+    elif default_google():
         if origin != os.environ["MANGO_GOOGLE_REDIRECT_URI"]:
             raise Problem("Адрес возврата не совпадает с настройками сервера.")
         client = os.environ["MANGO_GOOGLE_CLIENT_ID"]
@@ -229,9 +310,8 @@ def oauth_start(tab, d):
         client = string(d, "client", 240)
         secret = string(d, "secret", 512)
     checked(client, r"[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com", "Нужен OAuth Client ID веб-приложения Google.")
-    keys = d.get("scopes")
-    if not isinstance(keys, list) or not keys or any(k not in SCOPES for k in keys):
-        raise Problem("Выберите нужные разрешения Google.")
+    if media and client == media[0] and not set(keys).issubset(MEDIA_SCOPES):
+        raise Problem("Этот клиент Google предназначен для Фото и YouTube. Для других сервисов нужен отдельный клиент.")
     state = secrets.token_urlsafe(32)
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
@@ -388,18 +468,76 @@ async def youtube(tab,d):
     return dict(rows=rows,label=title,page=result.get("nextPageToken",""),view=view)
 
 
+async def youtube_videos(tab, d):
+    """Public videos only. Personal collections use the separate signed YouTube actions."""
+    query = string(d, "query", 100, False)
+    page = string(d, "page", 512, False)
+    params = dict(part="snippet", maxResults=12)
+    if page:
+        params["pageToken"] = checked(page, r"[\w=-]+", "Откройте первую страницу результатов заново.")
+    if query:
+        params.update(type="video", q=query)
+        endpoint = "search"
+    else:
+        params.update(chart="mostPopular")
+        endpoint = "videos"
+    account = google(tab, "youtube")
+    data = await remote("https://www.googleapis.com/youtube/v3/" + endpoint, account.token, params=params)
+    rows = []
+    for item in data["items"]:
+        uid = item.get("id")
+        if isinstance(uid, dict):
+            uid = uid.get("videoId")
+        if not isinstance(uid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}", uid):
+            continue
+        snippet = item.get("snippet", {})
+        rows.append(dict(title=html.unescape(snippet.get("title", "")),
+                         text=snippet.get("channelTitle", ""), when=snippet.get("publishedAt", "")[:10],
+                         url="https://www.youtube.com/watch?v=" + uid))
+    return dict(items=rows, note="YouTube · " + ("Результаты поиска" if query else "Популярное"),
+                nextPage=data.get("nextPageToken", ""))
+
+
+async def media_search(tab, d):
+    """Do not store a Reddit token or include it in a URL."""
+    from media12 import canonical
+    if d.get("site") == "youtube":
+        return await youtube_videos(tab, d)
+    query=string(d,"query",100)
+    rows=[]
+    if d.get("site")=="reddit" and d.get("approved") is True:
+        token=credential(string(d,"token",4096))
+        data=await remote("https://oauth.reddit.com/search",token,
+                          params=dict(q=query,sort="relevance",limit=15,raw_json=1,type="link"))
+        for item in data["data"]["children"]:
+            if item.get("kind")!="t3":
+                continue
+            post=item["data"]
+            url=canonical("reddit","https://www.reddit.com/comments/"+str(post.get("id",""))+"/")
+            if url:
+                rows.append(dict(title=str(post.get("title",""))[:250],
+                                 text=str(post.get("selftext",""))[:600],url=url))
+        return dict(items=rows,note="Reddit Data API · результаты поиска")
+    raise Problem("Выберите источник и подтвердите доступ.")
+
+
 async def photos(tab, d):
     c = google(tab, "photos")
     action = d["view"]
     if action == "select":
         data = await remote(PICKER + "/sessions", c.token, "POST", json={})
         uri = data["pickerUri"]
-        if urlsplit(uri).scheme != "https" or urlsplit(uri).hostname != "photospicker.google.com":
+        if (urlsplit(uri).scheme != "https" or urlsplit(uri).netloc != "photospicker.google.com"
+                or any(ord(ch)<33 or ch==chr(92) for ch in uri)):
             raise Problem("Проверьте адрес выбора Google Фото.")
         c.picker = data["id"]
         c.photo_page = ""
         c.images.clear()
-        return dict(picker=uri)
+        config=data.get("pollingConfig", {})
+        def seconds(field, default):
+            value=config.get(field,"")
+            return float(value[:-1]) if isinstance(value,str) and re.fullmatch(r"[0-9]{1,8}(?:[.][0-9]{1,9})?s",value) else default
+        return dict(picker=uri,interval=max(3,seconds("pollInterval",5)),timeout=min(300,seconds("timeoutIn",180)))
     if not c.picker:
         raise Problem("Сначала откройте выбор Google Фото.")
     if action == "image":
@@ -407,10 +545,12 @@ async def photos(tab, d):
         if not url:
             raise Problem("Повторите выбор фотографии.")
         return dict(image=await remote(url + "=w640-h640", c.token, image=True))
-    if action not in ("list","more") or (action=="more" and not c.photo_page):
+    if action not in ("list","more","pending") or (action=="more" and not c.photo_page):
         raise Problem("Выберите действие Google Фото.")
     ready = await remote(PICKER + "/sessions/" + quote(c.picker, safe=""), c.token)
     if not ready.get("mediaItemsSet"):
+        if action=="pending":
+            return dict(waiting=True)
         raise Problem("Завершите выбор в Google Фото и вернитесь сюда.")
     rows, images = [], {}
     args = dict(sessionId=c.picker, pageSize=100)
@@ -603,6 +743,8 @@ async def dispatch(tab, op, d):
         if d["view"] in ("drive", "sheets", "calendar"):
             return await read_google(tab, d)
         return await github(tab, d)
+    if op == "media-search":
+        return await media_search(tab,d)
     if op == "photos":
         return await photos(tab, d)
     if op == "listen":

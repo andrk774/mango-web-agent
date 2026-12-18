@@ -72,6 +72,13 @@ class Diagnostics:
             if source and source not in self.scripts:self.scripts.append(source)
 
     async def snapshot(self,page,x,y,scope,defaults,scripts):
+        if scope=='overview':
+            counts=await page.evaluate(OVERVIEW)
+            # Keep only numbers and known keys, even on an untrusted page.
+            if not isinstance(counts,dict):
+                return dict(unavailable=True)
+            keys=('links','buttons','fields','images','headings','noAlt','noName','small','checked','width','overflow','limited')
+            return dict(overview={k:v if type(v:=counts.get(k)) is int and 0<=v<=100000 else 0 for k in keys})
         if scope in ('page','element'):
             data=await page.evaluate(MARKUP,dict(x=x,y=y,scope=scope,defaults=defaults))
             if not data or not data.get('html'):
@@ -139,3 +146,31 @@ def public_script(raw):
     if re.search(r'(?i)token|password|credential|authorization|\bcookie|localstorage|sessionstorage|secret|api[_-]?key|bearer |private[_-]?key|[a-z0-9_-]{40,}|\x00',source):
         return ''
     return source
+
+# Current page only. No text, link destinations, screenshots or form data leave the page.
+OVERVIEW = r'''()=>{
+ const root=document.documentElement;
+ const out={links:0,buttons:0,fields:0,images:0,headings:0,noAlt:0,noName:0,small:0,checked:0,
+    width:root.clientWidth,overflow:Math.max(0,root.scrollWidth-root.clientWidth),limited:0};
+ const nodes=document.querySelectorAll('a[href],button,[role=button],input:not([type=hidden]),select,textarea,img,h1,h2,h3,h4,h5,h6');
+ out.limited=Number(nodes.length>3000);
+ for(let i=0;i<Math.min(nodes.length,3000);i++){
+   const el=nodes[i],r=el.getBoundingClientRect();
+   if(!r.width||!r.height||getComputedStyle(el).visibility!=='visible'||el.closest('[hidden],[inert],[aria-hidden=true]'))continue;
+   out.checked++;
+   if(el.matches('img')){
+     out.images++;
+     if(!el.hasAttribute('alt'))out.noAlt++;
+   }else if(el.matches('h1,h2,h3,h4,h5,h6'))out.headings++;
+   else{
+     if(el.matches('button,[role=button],input[type=button],input[type=submit],input[type=reset]'))out.buttons++;
+     else if(el.matches('a'))out.links++;
+     else out.fields++;
+     if(r.width<24||r.height<24)out.small++;
+     if(!el.matches('[aria-label],[aria-labelledby],[title],[alt],input[type=submit],input[type=reset]')&&
+       !el.labels?.length&&!el.querySelector('img[alt],svg title')&&
+       !(el.matches('button,a,[role=button]')&&el.textContent.trim()))out.noName++;
+   }
+ }
+ return out;
+}'''

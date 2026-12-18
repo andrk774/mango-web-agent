@@ -11,6 +11,14 @@
   margin: 0 0 14px;
   min-width: 0;
 }
+.dx #d-preview, .dx #d-level {
+  display: block;
+  width: min(100%, 320px);
+  border-radius: 10px;
+}
+.dx #d-level {
+  height: 24px;
+}
 #plugins6 .dxTabs {
   gap: 5px;
   border-bottom: 1px solid var(--line);
@@ -55,6 +63,9 @@
 .dxNote {
   font-size: 14px;
   margin: 10px 0;
+}
+#r-result {
+  white-space: pre-wrap;
 }
 #d-msg {
   color: #a02e24;

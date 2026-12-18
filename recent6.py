@@ -9,11 +9,13 @@ from urllib.parse import urlencode, urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from net import Problem, compact, norm
+from media12 import SKY, canonical, index_url, read as media_read, HANDLE
 
 PROVIDERS = {
     "hn": "Hacker News",
     "github": "GitHub",
     "reddit": "Reddit",
+    "youtube": "YouTube · ссылки в Hacker News",
     "bluesky": "Bluesky",
     "jobs": "Вакансии HN",
     "market": "Polymarket",
@@ -29,7 +31,8 @@ class Topic(BaseModel):
     topic: str = Field(min_length=2, max_length=100)
     until: int | None = Field(None, ge=0)
     days: int = Field(default=30, ge=1, le=30)
-    sources: list[str] = Field(default_factory=lambda: ["hn", "github", "reddit"], min_length=1, max_length=10)
+    sources: list[str] = Field(default_factory=lambda: ["hn", "github", "reddit"], min_length=1, max_length=11)
+    alternate: bool = False
 
     @field_validator("sources")
     @classmethod
@@ -84,7 +87,41 @@ async def _source(net, key, q, start, end):
                 )
             )
 
-    if key in ("hn", "jobs"):
+    if key in ("reddit_links","youtube"):
+        site = "reddit" if key == "reddit_links" else "youtube"
+        data = await media_read(net.reader, index_url(site,q))
+        for hit in data["hits"]:
+            link = canonical(site,hit.get("url"))
+            if link:
+                add(hit["created_at"],link,hit.get("title"),
+                    "Ссылка на Hacker News. Дата, баллы и число ответов относятся к обсуждению в HN.",
+                    hit.get("points"),hit.get("num_comments"),"баллы HN")
+    elif key == "authors":
+        if q.startswith("@") and re.fullmatch(HANDLE,q[1:].lower()):
+            actors=[{"handle":q[1:].lower()}]
+        else:
+            result=await _read(net.reader, SKY+"app.bsky.actor.searchActors",q=q,limit=3)
+            actors=result["actors"][:3]
+        async def feed(handle):
+            return await _read(net.reader, SKY+"app.bsky.feed.getAuthorFeed",
+                               actor=handle,limit=12,filter="posts_no_replies")
+        feeds=await asyncio.gather(*(feed(a["handle"]) for a in actors
+                                     if re.fullmatch(HANDLE,a.get("handle",""))),return_exceptions=True)
+        if feeds and all(isinstance(x,Exception) for x in feeds):
+            raise Problem("Не удалось загрузить публичные ленты.")
+        for f in feeds:
+            if not isinstance(f,dict):continue
+            for entry in f.get("feed",[]):
+                if "reason" in entry:continue
+                post=entry["post"]
+                record=post["record"]
+                author=post["author"]["handle"]
+                link=canonical("bluesky","https://bsky.app/profile/"+author+"/post/"+post["uri"].split("/")[-1])
+                text=record.get("text","")
+                if link and text:
+                    add(record["createdAt"],link,"@"+author+" · "+text[:100],text[100:],
+                        post.get("likeCount"),post.get("replyCount"),"лайки")
+    elif key in ("hn", "jobs"):
         data = await _read(
             net,
             "https://hn.algolia.com/api/v1/search",
@@ -261,12 +298,25 @@ async def report(net, query, now=None):
         try:
             for attempt in range(2):
                 try:
-                    section["items"] = await asyncio.wait_for(
-                        _source(net, key, query.topic, start, end), timeout=18
-                    )
+                    try:
+                        section["items"] = await asyncio.wait_for(
+                            _source(net, key, query.topic, start, end), timeout=18
+                        )
+                    except Problem as err:
+                        if (not query.alternate or key not in ("reddit","bluesky")
+                                or not re.search(r"HTTP 403\b",str(err)) or "прокси" in str(err).lower()):
+                            raise
+                        method,label=(("reddit_links","Reddit · ссылки в Hacker News")
+                                      if key=="reddit" else ("authors","Bluesky · ленты найденных авторов"))
+                        section["directError"]="HTTP 403"
+                        section["name"]=label
+                        section["items"]=await asyncio.wait_for(
+                            _source(net,method,query.topic,start,end),timeout=18)
+                        section["note"]=("Сайт отклонил анонимный поиск. Даты и оценки относятся к Hacker News."
+                                         if key=="reddit" else "Поиск постов недоступен. Запрос использован для поиска авторов. Показаны их сообщения за период.")
                     break
                 except (TimeoutError, OSError, Problem) as exc:
-                    if attempt or (isinstance(exc, Problem) and not re.search(r"\b50[234]\b", str(exc))):
+                    if attempt or section.get("directError") or (isinstance(exc, Problem) and not re.search(r"\b50[234]\b", str(exc))):
                         raise
                     await asyncio.sleep(0.4)
         except Problem as e:
@@ -275,7 +325,7 @@ async def report(net, query, now=None):
             section["error"] = "Источник не ответил вовремя."
         except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError):
             section["error"] = "Формат ответа не распознан."
-        last_status[key] = dict(ok=not section["error"], time=int(datetime.now(timezone.utc).timestamp()))
+        last_status[key] = dict(ok=not (section["error"] or section.get("directError")), time=int(datetime.now(timezone.utc).timestamp()))
         return section
 
     async with _slots:

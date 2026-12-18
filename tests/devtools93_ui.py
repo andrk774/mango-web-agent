@@ -14,6 +14,21 @@ with tempfile.TemporaryDirectory(dir=ROOT/'work') as temp, server(Path(temp)), s
     p.wait_for_selector('#screen',timeout=25000)
     p.locator('#dt-toggle').click(timeout=4000)
     expect(p.locator('#dt-output')).to_contain_text('body')
+    p.click('[data-dt=overview]')
+    expect(p.locator('#dt-output')).to_contain_text('Проверить подписи')
+    for format in ['json','csv']:
+        with p.expect_download(timeout=8000) as download:
+            p.click('#dt-save-'+format)
+        result=download.value
+        assert result.suggested_filename=='Mango-UI.'+format
+        report=Path(result.path()).read_text(encoding='utf-8-sig')
+        assert 'http' not in report and '@' not in report
+        if format=='json':
+            import json
+            counts=json.loads(report)
+            assert counts['checked']>0 and counts['buttons']>0 and all(type(x)==int for x in counts.values())
+        else:
+            assert 'Кнопки' in report and 'Ширина окна' in report
     p.click('[data-dt=network]')
     expect(p.locator('#dt-output')).to_contain_text('200')
     expect(p.locator('#dt-output')).to_contain_text('document')

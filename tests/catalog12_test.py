@@ -1,4 +1,4 @@
-"""Protocol tests for the 19 catalog entries. Network calls are replaced with fixtures."""
+"""Protocol tests for the 20 catalog entries. Network calls are replaced with fixtures."""
 from pathlib import Path
 import sys
 import unittest
@@ -12,8 +12,24 @@ from net import Problem
 class Catalog(unittest.IsolatedAsyncioTestCase):
     setUp=Models.setUp
 
+    async def test_local_diagnostics(self):
+        async def local(url, **kw):
+            self.assertTrue(url.startswith('http://127.0.0.1:'))
+            if '7860' in url:
+                return []
+            return {'data':[{'id':'local-qwen'}]}
+        with patch.object(team.engines, 'models', AsyncMock(side_effect=OSError('offline'))), \
+             patch.object(team, 'rpc', local):
+            result=await team.status()
+            self.assertEqual(result['found'], {'ollama':[], 'studio':['local-qwen'], 'image':[]})
+            self.assertEqual(result['engineStatus'], {'ollama':'unavailable','studio':'ready','image':'empty'})
+        with patch.object(team, 'rpc', AsyncMock(return_value={'data':'invalid'})):
+            self.assertEqual((await team.engine_status('studio'))[0],'invalid')
+            self.assertEqual(await team.discover('image'),[])
+        self.assertEqual(team.budget()['calls'],0)
+
     async def test_catalog(self):
-        self.assertEqual(len(team.registry),19)
+        self.assertEqual(len(team.registry),20)
         async def rpc(url,body=None,headers=None,**kwargs):
             if url.startswith('http://127.0.0.1:7860/'):
                 self.assertEqual(body['override_settings']['sd_model_checkpoint'],'local-image')
@@ -41,8 +57,33 @@ class Catalog(unittest.IsolatedAsyncioTestCase):
                 result=await team.result(job['id'])
                 self.assertEqual(result['state'],'done',(pid,result))
                 self.assertTrue(result['image'] if kind=='image' else result['text']=='OK')
-        self.assertEqual(team.budget()['calls'],11)
-        print('19 adapters passed with synthetic responses')
+        self.assertEqual(team.budget()['calls'],12)
+        print('20 adapters passed with synthetic responses')
+
+    async def test_mozg(self):
+        auth=dict(provider='mozg',credential='FAKE_SECRET',online=True)
+        expected={'Authorization':'Bearer FAKE_SECRET'}
+        model='mori/black-maximum'
+        with patch.object(team,'rpc',AsyncMock(return_value={'data':[{'id':model}]})) as rpc:
+            ids=await team.available(team.CatalogRequest(**auth))
+            self.assertEqual(ids,{'models':[model]})
+            rpc.assert_awaited_once_with('https://api.mozg.world/v1/models',headers=expected,timeout=12)
+        response={'choices':[{'message':{'content':'Ответ FAKE_SECRET'}}],'usage':{'total_tokens':42}}
+        with patch.object(team,'rpc',AsyncMock(return_value=response)) as rpc:
+            for mid in ['FAKE_SECRET','mori_sk_fixture',model]:
+                with self.assertRaises(Problem):
+                    await team.start(team.Order(**dict(auth,online=mid!=model),model=mid,prompt='Тест'))
+            rpc.assert_not_called()
+            job=await team.start(team.Order(**auth,model=model,prompt='Тест',limit=256))
+            await team.running[job['id']]
+            result=await team.result(job['id'])
+            self.assertEqual(result['text'],'Ответ [скрыто]')
+            self.assertEqual(result['tokens'],42)
+            url,body,headers=rpc.call_args.args
+            self.assertEqual(url,'https://api.mozg.world/v1/chat/completions')
+            self.assertEqual(headers,expected)
+            self.assertEqual((body['model'],body['max_tokens']),(model,256))
+            self.assertNotIn('FAKE_SECRET',str(body))
 
     async def test_discovery(self):
         keys={'credential':'FAKE_SECRET','online':True}

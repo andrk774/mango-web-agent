@@ -1,5 +1,5 @@
 'use strict';
-Object.assign(modes, { plugins: ['Плагины', 'Каталог плагинов', 'Mango Web Agent 9.3'] });
+Object.assign(modes, { plugins: ['Плагины', 'Каталог плагинов', 'Mango Web Agent 12'] });
 Object.assign(paths, {
   plugins: 'M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM17.5 3v7M14 6.5h7',
   pages: 'M4 4h11a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3zM4 18a3 3 0 0 1 3-3h11M8 8h6',
@@ -107,7 +107,7 @@ function p6Catalog(data) {
     'Выключены',
   ];
   main.innerHTML = `<section id="plugins6">
- <div class="row p6top"><div><div class="p6eyebrow">MANGO WEB AGENT &nbsp; / &nbsp; 9.3</div><h1>Каталог плагинов</h1></div>
+ <div class="row p6top"><div><div class="p6eyebrow">MANGO WEB AGENT &nbsp; / &nbsp; 12</div><h1>Каталог плагинов</h1></div>
  <div class="grow"></div>${p6Button('open', 'Обзор', 'dashboard', 'small')}${p6Button('open', 'Магазин', 'store', 'small')}${p6Button('install', 'Установить JSON', '', 'primary', 'plus')}</div>
  <div class="row p6bar"><label class="p6query">${icon('search')}<input type="search" id="p6q" aria-label="Найти плагин" placeholder="Поиск по названию или функции" value="${esc(p6Filter.q)}"></label>
  ${p6Button('open', 'Создать шаблон', 'templates', 'small', 'plugins')}</div>

@@ -35,21 +35,54 @@ const connections93 = (() => {
   async function mount(c={}){
     const root=$('cn-modal');
     if (!root) return;
-    root.onclose=()=>{root.replaceChildren();root._data=null};
+    root.onclose=()=>{clearTimeout(root._data?.pickerTimer);root.replaceChildren();root._data=null};
     try {
       const info=await call('status');
       if(!root.isConnected)return;
       update(info);
       if(sessionStorage.getItem('mango.connections.return')==='google'){
         sessionStorage.removeItem('mango.connections.return');
+        const query=sessionStorage.getItem('mango.youtube.resume');
+        sessionStorage.removeItem('mango.youtube.resume');
+        if(query!==null&&info.accounts.google?.scopes?.includes('youtube')){
+          return go('browser',{media:{site:'youtube',method:'google',q:query}});
+        }
         open('google',info);
       } else if (Object.hasOwn(names,c.connect)) {
         open(c.connect,info);
+        if(c.scope==='youtube')root._data.youtubeQuery=c.youtubeQuery;
+        if(c.connect==='google'&&['media','photos','youtube'].includes(c.scope)){
+          const current=info.accounts.google?.scopes||[];
+          const chosen=c.scope==='media'?['photos','youtube']:[c.scope];
+          const requested=new Set([...current.filter(x=>!info.mediaRedirect||['photos','youtube'].includes(x)),...chosen]);
+          for(const option of root.querySelectorAll('[name=cn-scope]'))option.checked=requested.has(option.value);
+          const setup=root.querySelector('[name=cn-scope]').closest('details');
+          setup.open=!chosen.every(x=>current.includes(x));
+          $('cn-feedback').textContent=c.scope==='media'?'Разрешения можно выбрать по отдельности.':c.scope==='photos'?'Google Фото · доступ только к выбранным фотографиям и видео.':'YouTube · чтение и поиск видео.';
+        }
         if(c.archive && $('cn-archive'))$('cn-archive').closest('details').open=true;
       }
     } catch { if(root.isConnected)$('cn-hint').textContent='Проверьте доступность сервера и хранилища вкладки.' }
   }
   function googleForm(info,a){
+    if(info.mediaRedirect){
+      const ready=callback===info.mediaRedirect&&window.self===window.top;
+      const existing=a?.scopes||[];
+      const media=existing.filter(x=>['photos','youtube'].includes(x));
+      const start=info.mediaRedirect.replace(/google-return\.html$/,'#google-media');
+      return `<details id="cn-google-media" ${media.length?'':'open'}><summary>Google Фото и YouTube</summary>
+        <p>Выберите доступ для этой вкладки. Mango сможет читать данные до часа. Снимки вы выбираете сами.</p>
+        ${['photos','youtube'].map(k=>`<label class="cn-check"><input type="checkbox" name="cn-scope" value="${k}" ${!media.length||media.includes(k)?'checked':''}>${esc(scopes[k])}</label>`).join('')}
+        ${ready?`<p>${action('oauth','Войти через Google','primary')}</p>`:
+          `<p>Откройте Mango в отдельной вкладке браузера, чтобы Google смог вернуть вас сюда.</p>${linkBtn(start,'Открыть Mango для входа')}`}
+        <small>Доступ к остальным фотографиям и полной истории просмотров не предоставляется.</small></details>
+        <details><summary>Другие сервисы Google</summary>
+        <p>Для каждого подключения используется один клиент. Новый вход заменит текущее подключение Google в этой вкладке.</p>
+        ${info.otherGoogleConfigured?'':`<code>${esc(callback)}</code>${action('copy','Скопировать адрес','small')}
+           ${field('client','Client ID','…apps.googleusercontent.com')}${field('secret','Client secret','','password')}`}
+        ${Object.entries(scopes).filter(([k])=>!['photos','youtube'].includes(k)).map(([k,t])=>`<label class="cn-check"><input type="checkbox" name="cn-other-scope" value="${k}" ${existing.includes(k)?'checked':''}>${esc(t)}</label>`).join('')}
+        <p>${action('oauth-other','Подключить другой сервис')}</p></details>`;
+    }
     return `<details ${a?'':'open'}><summary>${a?'Изменить разрешения':'Настроить вход Google'}</summary>
       ${info.oauthConfigured?'<p>Приложение OAuth настроено на сервере.</p>':`<p>Нужен ваш клиент OAuth типа «Веб-приложение». В Google Cloud включите нужные API и добавьте точный адрес возврата.</p>
       <code>${esc(callback)}</code>${action('copy','Скопировать адрес','small')}
@@ -79,7 +112,7 @@ const connections93 = (() => {
       ${has('drive')||has('catalog')?field('query','Поиск файлов','Часть названия или пустое поле')+action('drive','Найти на Диске'):''}
       ${has('sheets')?field('sheet','Ссылка или ID таблицы')+field('page','Лист','По умолчанию первый')+action('sheets','Прочитать A1:J20'):''}
       <div class="row">${has('calendar')?action('calendar','Ближайшие события'):''}
-      ${has('youtube')?action('subscriptions','Подписки YouTube')+action('liked','Понравившиеся')+action('playlists','Плейлисты')+linkBtn('https://myactivity.google.com/product/youtube','История на устройстве'):''}
+      ${has('youtube')?action('yt-open','Поиск на YouTube')+action('subscriptions','Подписки YouTube')+action('liked','Понравившиеся')+action('playlists','Плейлисты')+linkBtn('https://myactivity.google.com/product/youtube','История на устройстве'):''}
       ${has('photos')?action('select','Выбрать в Google Фото')+action('list','Загрузить список выбранного'):''}</div>`);
   }
   function editor(k,a){
@@ -110,7 +143,7 @@ const connections93 = (() => {
     const a=info.accounts[k];
     modal._data={k,info,rows:[]};
     modal.innerHTML=`<div class="row"><h2>${names[k]}</h2><div class="grow"></div>${action('close','Закрыть','small')}</div>
-      ${a?`<div class="cn-account"><b>${esc(a.label)}</b><small>До ${Math.ceil(a.seconds/60)} мин</small>${action('disconnect','Отключить','small')}</div>`:'<small>Вводите ключи только на своём личном сервере Mango.</small>'}
+      ${a?`<div class="cn-account"><b>${esc(a.label)}</b><small>До ${Math.ceil(a.seconds/60)} мин</small>${action('disconnect','Отключить','small')}</div>`:k==='google'&&info.mediaRedirect?'<small>Клиент Google настроен · чтение по вашему разрешению</small>':'<small>Вводите ключи только на своём личном сервере Mango.</small>'}
       ${setup(k,info,a)}<section id="cn-output" hidden></section>${editor(k,a)}
       <output id="cn-feedback" role="status"></output>`;
     if($('cn-kind'))$('cn-kind').onchange=editKind;
@@ -204,12 +237,22 @@ const connections93 = (() => {
       }
       if(key==='disconnect'){showInfo(await call('disconnect',{service}));return}
       if(key==='copy'){await navigator.clipboard.writeText(callback);note('Адрес скопирован.');return}
-      if(key==='oauth'){
-        const scopes=Array.from(modal.querySelectorAll('[name="cn-scope"]:checked'),i=>i.value);
-        const payload={client:input('client'),secret:input('secret'),redirect:callback,scopes};
+      if(key==='yt-open'){modal.close();return go('browser',{media:{site:'youtube',method:'google',q:data.youtubeQuery}})}
+      if(key==='oauth'||key==='oauth-other'){
+        const selector=key==='oauth'?'cn-scope':'cn-other-scope';
+        const scopes=Array.from(modal.querySelectorAll(`[name="${selector}"]:checked`),i=>i.value);
+        if(!scopes.length)throw Error('Выберите хотя бы одно разрешение.');
+        const payload={redirect:callback,scopes};
+        if(key==='oauth-other'||!data.info.mediaRedirect)Object.assign(payload,{client:input('client'),secret:input('secret')});
         if($('cn-secret'))$('cn-secret').value='';
         const r=await call('oauth',payload);
-        if(valid()&&new URL(r.url).origin==='https://accounts.google.com')location.assign(r.url);
+        if(valid()&&new URL(r.url).origin==='https://accounts.google.com'){
+          sessionStorage.removeItem('mango.youtube.resume');
+          const q=data.youtubeQuery;
+          if(scopes.includes('youtube')&&typeof q==='string'&&q.length<=100&&!q.includes('://'))
+            sessionStorage.setItem('mango.youtube.resume',q);
+          location.assign(r.url);
+        }
         return;
       }
       if(key==='listen'||key==='stop'){
@@ -237,6 +280,10 @@ const connections93 = (() => {
          const r=await call('read',key==='yt-next'?{view:data.view,page:data.page}:{view:key});
          if(valid())results(r)
       }
+      if(['select','list','more'].includes(key)){
+        clearTimeout(data.pickerTimer);
+        data.pickerRun=(data.pickerRun||0)+1;
+      }
       if(['repos','issues','pulls','commits','runs','drive','calendar','sheets','select','list','more'].includes(key)){
         const params={view:key};
         if(service==='github')params.repo=input('repo');
@@ -246,7 +293,24 @@ const connections93 = (() => {
         if(!valid())return;
         if(r.picker){
           const out=$('cn-output');out.hidden=false;
-          out.innerHTML=linkBtn(r.picker,'Открыть Google Фото')+'<p>Отметьте фото, завершите выбор и нажмите «Загрузить список выбранного» в Mango.</p>';
+          out.innerHTML=linkBtn(r.picker,'Открыть Google Фото')+'<p>Отметьте снимки и завершите выбор. Когда вернётесь в Mango, список загрузится автоматически. Можно также нажать «Загрузить список выбранного».</p>';
+          const run=data.pickerRun;
+          const expires=Date.now()+1000*(r.timeout??180);
+          const delay=Math.max(3000,1000*(r.interval||5));
+          const current=()=>valid()&&run===data.pickerRun;
+          async function poll(){
+            if(!current())return;
+            if(Date.now()>=expires)return note('Автопроверка завершена. Нажмите «Загрузить список выбранного».');
+            if(document.hidden){data.pickerTimer=setTimeout(poll,delay);return}
+            try{
+              const result=await call('photos',{view:'pending'});
+              if(!current())return;
+              if(result.waiting)data.pickerTimer=setTimeout(poll,delay);
+              else{results(result);note('Выбранные материалы загружены.')}
+            }catch(err){if(current())note(err.message+' Можно загрузить список вручную.')}
+          }
+          if(delay<expires-Date.now())data.pickerTimer=setTimeout(poll,delay);
+          out.scrollIntoView({block:'nearest'});
         } else results(r);
       }
       if(key==='report'){
@@ -292,5 +356,5 @@ const connections93 = (() => {
       else notify(err.message);
     } finally{button.disabled=false}
   });
-  return {panel,mount,entry};
+  return {panel,mount,entry,status:()=>call('status'),mediaSearch:body=>call('media-search',body)};
 })();

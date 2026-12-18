@@ -210,7 +210,7 @@
   .br-launch .br-ya .br-bar>.ico,.br-launch .br-bar>.ico{display:none}
   .br-launch .br-ya .br-bar input#urls{font-size:16px}
   .br-launch .br-ya .br-bar input#urls::placeholder{font-size:15px}
-  .br-launch .br-sections{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:3px}
+  .br-launch .br-sections{flex-wrap:wrap;gap:3px}
   .br-launch .br-sections button.ghost{padding:6px 10px;font-size:13px}
   .br-launch .br-options{gap:3px;margin:7px 0}
   .br-launch .br-options select{font-size:13px;padding:7px 5px;max-width:122px}
@@ -251,7 +251,16 @@
 }
 @media(max-width:420px) {
   .br-saved button.small.ghost,.br-saved .br-yt-shortcut{padding-inline:5px;gap:4px;font-size:12px}
-  .br-saved .br-yt-shortcut{display:none}
+  .br-saved .br-yt-shortcut{display:inline-flex}
+  .br93 .br-homebar{
+    display:grid;grid-template-columns:repeat(3,36px) minmax(0,1fr) 36px 36px;
+    gap:3px;padding:4px 2px 7px
+  }
+  .br-homebar #br-omni{grid-row:2;grid-column:1/6;width:100%}
+  .br-homebar .br-star{grid-row:1;grid-column:5}
+  .br-homebar .br-wide11{grid-row:1;grid-column:6}
+  .br-homebar button[type=submit]{grid-row:2;grid-column:6}
+  .br-homebar button:is(.icon,.br-star){width:36px;min-height:36px}
 }
 @media(max-width:379px) {
   .br-personal #pt-card{grid-template-columns:1fr}
@@ -324,3 +333,11 @@ dialog.br-vpn11{max-width:min(485px,94vw);max-height:90dvh;box-sizing:border-box
 .br-vpn11 strong{font-size:14px;display:block;color:var(--brand);margin:16px 0}
 .br-vpn11 select{display:block;margin-top:6px;width:100%}
 .br-vpn11 details{margin:18px 0}.br-vpn11 summary{cursor:pointer}
+
+@media(max-width:600px){
+  .br93 .br-saved{
+    flex-wrap:wrap;gap:3px;max-height:122px;overflow:auto;overscroll-behavior:contain
+  }
+  .br93 .br-saved :is(button.small.ghost,.br-yt-shortcut){min-height:36px}
+  .br93 .br-saved button:last-child{margin-left:0}
+}

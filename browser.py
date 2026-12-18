@@ -221,6 +221,8 @@ class Tab:
                 if doc:self.error='Отправка данных на этом сайте требует отдельного браузера.'
                 return await route.abort()
             if doc and req.frame!=self.p.main_frame:return await route.abort()
+            if doc and urlsplit(req.url).hostname in ('www.reddit.com','reddit.com') and 'js_challenge=' in req.url:
+                raise Problem('Reddit запросил проверку браузера. Откройте сайт на своём устройстве.')
             if doc and self.cmd.navigate and hasattr(self,'origin_host') and req.url!=DEMO:
                 if urlsplit(address(req.url)).hostname!=self.origin_host:raise Problem('Переход на другой сайт остановлен.')
             if self.count>=100 or self.total>15000000:return await route.abort()
@@ -229,7 +231,11 @@ class Tab:
             if doc and self.cmd.mode=='fetch' and self.count==1:
                 if self.cmd.if_none_match:validators['If-None-Match']=self.cmd.if_none_match
                 if self.cmd.if_modified_since:validators['If-Modified-Since']=self.cmd.if_modified_since
-            args=(req.url,3500000 if doc else 1700000,self.lang,validators)
+            # Modern sites ship application bundles larger than images and documents.
+            limit=3500000 if doc else 1700000
+            if self.cmd.mode=='browser' and req.resource_type=='script':
+                limit=max(0, 15_000_000-self.total)
+            args=(req.url,limit,self.lang,validators)
             network=self.b.net.reader if self.cmd.mode=='browser' else self.b.net
             if doc and self.cmd.navigate and hasattr(self,'origin_host'):
                 rs=await network.read(*args,origin_host=self.origin_host)
@@ -243,6 +249,9 @@ class Tab:
                 return await route.fulfill(status=200,content_type='text/html',body='<title>HTTP 304</title><p>HTTP 304</p>')
             if doc and self.cmd.navigate and hasattr(self,'origin_host'):
                 if urlsplit(rs['url']).hostname!=self.origin_host:raise Problem('Перенаправление на другой сайт остановлено.')
+            if self.total+len(rs['body'])>15_000_000:
+                if doc:self.error='Страница превысила лимит загрузки вкладки.'
+                return await route.abort()
             self.total+=len(rs['body'])
             if doc:
                 self.meta={k:rs['headers'][k] for k in ('etag','last-modified') if k in rs['headers']}
@@ -274,6 +283,11 @@ class Tab:
             await self.p.goto(self.url,wait_until='domcontentloaded',timeout=25000)
             await self.p.wait_for_timeout(850)
         except PWError:raise Problem(self.error or 'Не удалось открыть страницу за 25 секунд.')
+        if self.error:raise Problem(self.error)
+        if self.cmd.mode=='browser' and urlsplit(self.url).hostname=='bsky.app':
+            # The public client renders its initial feed asynchronously.
+            try:await self.p.wait_for_function("()=>document.body?.innerText.trim().length>180",timeout=4600)
+            except PWError:pass
         if self.error:raise Problem(self.error)
         self.origin_host=urlsplit(self.url).hostname
     async def extract(self):

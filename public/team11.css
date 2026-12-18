@@ -31,3 +31,37 @@
 .m11 details label,#m11-memory label{margin:10px 0}
 @media(max-width:540px){.m11 nav button{font-size:12px;padding:9px 4px}.m11-head{gap:8px}.m11-mark{width:39px;height:39px;border-radius:12px;font-size:24px}.m11 #m11-refresh{font-size:12px;padding:7px}.m11 .m11-controls{gap:10px}.m11 .m11-primary{flex:1}}
 
+
+/* Mozg shares the catalog's session-only connection form. */
+#m11-models.m11-only-mozg > :not(#m11-list):not(#m11-checkstatus),
+#m11-models.m11-only-mozg #m11-list > :not([data-provider=mozg]){display:none}
+#m11-models.m11-only-mozg #m11-list{grid-template-columns:1fr}
+#m11-checkstatus:empty{display:none}
+#m11-mozg .mz-links summary{color:#ffd1b4}
+#m11-mozg a svg{vertical-align:-2px}
+#m11-mozg summary:hover{color:#fff}
+#m11-mozg-limit{max-width:240px;margin:12px 0}
+.m11 .mz-intro{padding:clamp(16px,3vw,26px);border-radius:20px;background:radial-gradient(ellipse at 97% 0,#45291f,transparent 53%),#1b1b1e;color:#fff;--p:#ff9b60;--mut:#d3caca;--l:#4a4140;--f:#fff;--sheet:#28272a}
+.m11 .mz-heading,.m11 .mz-links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.m11 .mz-heading h2{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:680;letter-spacing:-.5px;margin:0;color:#fff}
+.m11 .mz-heading svg,.m11 .mz-plans span{color:#ffa672}
+.m11 .mz-heading a,.m11 .mz-heading a:hover{background:#ff924f;color:#281406;font-weight:650;border:0;padding:10px 16px}
+.m11 .mz-heading a:hover{background:#ffa771}
+.m11 .mz-intro h3{color:#fff;font-size:14px;margin:20px 0 9px}
+.m11 .mz-picks,.m11 .mz-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m11 .mz-picks button{text-align:left;padding:12px 14px;font-weight:600;font-size:14px}
+.m11 .mz-picks button[aria-pressed=true]{border-color:#ff995b;background:#493023;color:#ffbb91}
+.m11 .mz-picks button[aria-pressed=true]::after{content:'✓';float:right}
+.m11 .mz-links{align-items:flex-start;border-top:1px solid var(--l);padding-top:13px}
+.m11 .mz-links details,.m11 .mz-links a{background:none;border:0;box-shadow:none;padding:0;border-radius:0;color:#ffd1b4;font-size:13px}
+.m11 .mz-links details[open]{flex-basis:100%}
+.m11 .mz-links a:hover{text-decoration:underline}
+.m11 .mz-links summary{gap:10px;justify-content:start}
+.m11 .mz-links summary:after{content:'▾'}
+.m11 .mz-links details[open] summary:after{transform:rotate(180deg)}
+.m11 .mz-plans{grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));margin:14px 0 9px}
+.m11 .mz-plans div{display:grid;gap:4px;padding:13px;background:var(--sheet);border:1px solid var(--l);border-radius:12px;color:#fff}
+.m11 .mz-plans b{font-size:21px}.m11 .mz-plans span{font-size:12px}
+.m11 .mz-links small{color:var(--mut);font-size:12px}
+.m11-only-mozg [data-choose=mozg],.m11-only-mozg [data-set=mozg]:last-child{background:#5944e6;color:#fff;border-color:transparent}
+@media(max-width:620px){.m11 .mz-picks{grid-template-columns:1fr;gap:6px}.m11 .mz-picks button{padding:10px 12px}.m11 .mz-heading a{padding:9px}.m11 .mz-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.m11 .mz-plans div{padding:10px}.m11 .mz-plans b{font-size:17px}}

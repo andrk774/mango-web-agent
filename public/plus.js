@@ -33,6 +33,7 @@ function notifyChanges(){
  }
 }
 function releaseView(){
+ media12.leave();
  control102.leave();
  academy.leave();
  brain10.leave();
@@ -357,6 +358,10 @@ setInterval(async()=>{
  const target=location.hash.slice(1)||(['android','routers'].includes(tool8)?'plugins/'+tool8:'');
  if(target)history.replaceState(null,'',location.pathname+(['android','routers'].includes(tool8)?'?tool='+tool8:''));
  window.addEventListener('hashchange',()=>{
+   if(location.hash==='#google-media')return go('integrations',{connect:'google',scope:'media'});
+   const media=media12.route(location.hash.slice(1));
+   if(media)return media12.open(media);
+   if(location.hash==='#mozg')return go('team11',{mozg:true});
    if(['#today','#layout','#shelf','#team11','#brain','#academy','#control'].includes(location.hash))return go(location.hash.slice(1));
    if(location.hash==='#personal-telegram')return go('browser').then(()=>{if(mode==='browser')personal93.open()});
    if(/^#integrations\/(telegram|google|github)$/.test(location.hash))return go('integrations',{connect:location.hash.slice(14),archive:true});
@@ -366,6 +371,10 @@ setInterval(async()=>{
    const match=/^#plugins(?:\/([a-z0-9_-]+))?$/i.exec(location.hash);
    if(match)go('plugins',{id:match[1]});
  });
+ if(target==='google-media')return go('integrations',{connect:'google',scope:'media'});
+ const media=media12.route(target);
+ if(media)return media12.open(media);
+ if(target==='mozg')return go('team11',{mozg:true});
  if(target==='youtube')await go('browser',{youtube:true});
  else if(target==='mosaic')await go('browser',{mosaic:true});
  else if(target==='personal-telegram'){await go('browser');if(mode==='browser')personal93.open()}

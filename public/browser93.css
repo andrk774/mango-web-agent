@@ -292,3 +292,13 @@ main:has(.br93),main:has(.br-live){max-width:1560px;padding:16px clamp(12px,2vw,
  #t11-log{padding:8px 13px}
  #t11 input{font-size:16px}
 }
+
+.br-pagebar{margin:0 0 20px;min-width:0}
+.br-recover{margin:24px 0 16px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow-wrap:anywhere}
+.br-recover p{max-width:62ch;line-height:1.6}
+.br-recover .row{gap:12px;flex-wrap:wrap}
+.br-recover a{font-weight:550}
+@media(max-width:1120px){
+  :is(.br93,.br-live) .br-saved{flex-wrap:wrap;max-height:122px;gap:3px;overflow:auto;overscroll-behavior:contain}
+  :is(.br93,.br-live) .br-saved button:last-child{margin-left:0}
+}

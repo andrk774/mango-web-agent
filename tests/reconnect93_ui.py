@@ -65,10 +65,25 @@ def main():
                 p.press(field,'Enter')
                 p.wait_for_function('url=>window.popup===url',arg=url,timeout=3000)
                 p.evaluate('window.popup=null')
+        # Site appears accessible, then the actual browser job fails.
+        p.route('**/api/plugins/control/youtube-site',lambda r:r.fulfill(json=dict(state='ok',code=200)))
         p.fill('#urls','https://www.youtube.com/')
         p.click('[data-br=bookmark]')
+        requests=[]
+        def deny(route):
+            if route.request.method!='POST':return route.continue_()
+            requests.extend(route.request.post_data_json['urls'])
+            route.fulfill(json={'id':'7'*20})
+        p.route('**/api/jobs',deny)
+        p.route('**/api/jobs/'+'7'*20,lambda r:r.fulfill(json=dict(id='7'*20,mode='browser',state='error',title='YouTube',
+            created=1750000000,config={'urls':requests,'mode':'browser'},message='Сетевой прокси · HTTP 403')))
         p.click('#br-stars [data-br=open]')
-        assert p.evaluate('window.popup')=='https://www.youtube.com/'
+        expect(p.locator('.br-recover')).to_be_visible()
+        expect(p.locator('#br-omni')).to_have_value('https://www.youtube.com/')
+        assert requests==['https://www.youtube.com/'] and not p.evaluate('window.popup')
+        p.click('[data-recover=media]')
+        expect(p.locator('#md-form')).to_be_visible()
+        assert p.url.endswith('#media/youtube') and not p.evaluate('window.popup')
         assert not errors, errors
         print('Offline tools, direct Google links, mobile/desktop and bookmarks OK')
         browser.close()

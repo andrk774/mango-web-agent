@@ -48,6 +48,14 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.client.get("/agent/mango_doctor.py").status_code, 200)
         self.assertEqual(self.client.get("/agent/mango_assets.py").status_code, 200)
 
+    def test_readiness(self):
+        url = "/agent/api/ready"
+        self.assertEqual(self.client.get(url).json(), {"mango": True})
+        with patch.object(app, "db") as unavailable:
+            unavailable.execute.side_effect = app.sqlite3.OperationalError("test unavailable")
+            self.assertEqual(self.client.get(url).status_code, 503)
+        self.assertEqual(self.client.get(url).status_code, 200)
+
     def test_disabled(self):
         for plugin, path, body in [
             ("diagnostics", "source", {"source": "x=3"}),
@@ -90,6 +98,34 @@ class Catalog(unittest.TestCase):
 
 
 class Local(unittest.TestCase):
+    def test_devices(self):
+        with patch("mango_doctor.shutil.which", return_value=None):
+            self.assertEqual(mango_doctor.devices()["adb"], "missing")
+        with patch("mango_doctor.shutil.which", return_value="/test/adb"), patch(
+            "mango_doctor.subprocess.run"
+        ) as run:
+            run.return_value.stdout = "List of devices attached\n"
+            data = mango_doctor.devices()
+            self.assertEqual(data["adb"], "ok")
+            self.assertEqual(sum(data["android"].values()), 0)
+            run.return_value.stdout += (
+                "private1 device usb:1-5 model:Private\n"
+                "private2 unauthorized usb:2\nemulator-5554 device\n"
+                "private3 offline\nprivate4 device transport_id:1\nprivate5 no permissions\n"
+            )
+            with patch.dict(os.environ, {"ADB_SERVER_SOCKET": "tcp:example.invalid:5555"}):
+                data = mango_doctor.devices()
+            args, kw = run.call_args
+            self.assertEqual(args[0][1:], ["-H", "127.0.0.1", "-P", "5037", "devices", "-l"])
+            self.assertNotIn("ADB_SERVER_SOCKET", kw["env"])
+            self.assertEqual(data["android"], dict(usb=1, unconfirmed=1, emulator=1,
+                                                   unauthorized=1, offline=1, other=1))
+            self.assertNotIn("private", json.dumps(data).lower())
+            run.return_value.stdout = "unexpected"
+            self.assertEqual(mango_doctor.devices()["adb"], "error")
+            run.side_effect = OSError()
+            self.assertEqual(mango_doctor.devices()["adb"], "error")
+
     def test_compat(self):
         values = {
             "dotnet": "Microsoft.NETCore.App 8.0.10 [/private/path]",
@@ -98,6 +134,7 @@ class Local(unittest.TestCase):
         with patch.object(mango_doctor, "_output", lambda *args, **kw: values.get(args[0], "")):
             data = mango_doctor.snapshot()
         self.assertNotIn("/private", str(data))
+        self.assertNotIn("hardware", data)
         self.assertEqual(data["gpus"][0]["util"], 88)
         self.assertEqual(data["runtimes"][0]["version"], "8.0.10")
 

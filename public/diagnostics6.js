@@ -1,7 +1,7 @@
 'use strict';
 function p6Diagnostics(root) {
   const tabs = {
-    device: 'GPU и .NET',
+    device: 'Устройства, GPU и .NET',
     paper: 'Редактор',
     python: 'Схема Python',
     speed: 'Задержки',
@@ -20,8 +20,13 @@ function p6Diagnostics(root) {
 <div id="d-device">${p6Panel(`<div class="row"><h3 id="d-title">Сервер Mango</h3><div class="grow"></div>${button('refresh', 'Обновить')}${button('json', 'Отчёт JSON')}</div>
 <div id="d-system" role="status">Проверяю компоненты…</div>
 <details><summary>Сравнить с вашим компьютером</summary><p>Скачайте <a href="mango_doctor.py" download>mango_doctor.py</a>. Выполните в своём окружении Python 3.10 или новее.</p>
-<pre>python mango_doctor.py -o device.json</pre>${input('local', 'Показать отчёт вместо сервера · локально', '.json')}</details>
+<pre>python mango_doctor.py --devices -o device.json</pre><p>Опция --devices считает последовательные порты и устройства Android через локальный ADB. Может запуститься служба ADB. Серийные номера в отчёт не входят.</p>${input('local', 'Показать отчёт вместо сервера · локально', '.json')}</details>
 ${p6Row(p6Button('open', 'Модели ИИ', 'ai') + p6Button('open', 'Разработка', 'developer'))}`)}
+${p6Panel(`<h3>Перед звонком</h3><p>Проверьте камеру или микрофон этого устройства. Изображение и звук остаются в браузере. Проверка остановится через 30 секунд.</p>
+<div class="row">${button('camera', 'Камера')}${button('microphone', 'Микрофон')}${button('stopMedia', 'Остановить')}</div>
+<p id="d-media" role="status"></p><video id="d-preview" width="320" muted playsinline hidden></video>
+<meter id="d-level" min="0" max="1" value="0" aria-label="Уровень микрофона" hidden></meter>`)}
+${p6Panel(`<h3>Последовательный порт</h3><p>Выберите порт платы в окне браузера. Mango проверит доступность порта без открытия, чтения и записи.</p>${button('serial', 'Выбрать порт')}<p id="d-port" role="status"></p>`)}
 ${p6Panel(`<h3>Среда запуска .NET</h3><p>Сверьте требования приложения с выбранным устройством. Проверка учитывает ветку и номер исправления. Настройки rollForward и архитектуру приложения проверьте отдельно.</p>${input('dot', 'Файл приложения *.runtimeconfig.json · локально', '.json')}<div id="d-match"></div><h3>Публикация Native AOT</h3><p>Прочитать свойства MSBuild на устройстве. Импорт, условия и сборка не выполняются.</p>${input('proj', 'Проект .NET или профиль публикации', '.csproj,.pubxml')}<div id="d-aot"></div>`)}</div>
 <div id="d-paper" hidden>${p6Row(`<a href="desk6.html" download="Mango-Desk.html">Скачать редактор HTML</a>${p6Link('desk6.html', 'Ещё одно окно')}`)}
 <p>Только выбранные файлы. Содержимое остаётся в этом окне. Скачайте копии до выхода.</p><div id="d-frame"></div></div>
@@ -67,12 +72,130 @@ ${input('py', 'Исходник .py · до 48 000 символов', '.py')}<te
       dirty = e.data.dirty === true;
   }
   window.addEventListener('message', message);
-  p6Cleanup = () => window.removeEventListener('message', message);
+  const preview = el('preview'), level = el('level'), mediaStatus = el('media');
+  const stopButton = el('stopMedia');
+  let stream, audio, frame, timeout, attempt = 0;
+  function stopMedia(reason = 'Проверка завершена.') {
+    if (stopButton.disabled) return;
+    attempt++;
+    clearTimeout(timeout);
+    cancelAnimationFrame(frame);
+    stream?.getTracks().forEach((track) => track.stop());
+    stream = null;
+    preview.srcObject = null;
+    preview.hidden = level.hidden = stopButton.disabled = true;
+    level.value = 0;
+    audio?.close().catch(() => {});
+    audio = null;
+    mediaStatus.textContent = reason;
+  }
+  function stopOnHide() {
+    if (document.hidden) stopMedia();
+  }
+  async function checkMedia(video) {
+    stopMedia();
+    if (!navigator.mediaDevices?.getUserMedia) {
+      mediaStatus.textContent = 'Откройте Mango в отдельном окне через HTTPS или localhost.';
+      return;
+    }
+    const id = ++attempt;
+    stopButton.disabled = false;
+    mediaStatus.textContent = 'Ожидаю разрешения браузера…';
+    timeout = setTimeout(() => stopMedia('Время проверки истекло.'), 30000);
+    try {
+      if (!video) audio = new AudioContext();
+      const input = await navigator.mediaDevices.getUserMedia({video, audio: !video});
+      if (id !== attempt) {
+        input.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      stream = input;
+      stream.getTracks()[0].onended = () => {
+        if (id === attempt) stopMedia('Устройство отключено.');
+      };
+      if (video) {
+        preview.srcObject = input;
+        preview.hidden = false;
+        await preview.play();
+        if (id === attempt) mediaStatus.textContent = 'Камера включена. Проверьте изображение.';
+      } else {
+        await audio.resume();
+        if (id !== attempt) return;
+        const meter = audio.createAnalyser();
+        audio.createMediaStreamSource(input).connect(meter);
+        const samples = new Float32Array(meter.fftSize);
+        level.hidden = false;
+        mediaStatus.textContent = 'Скажите несколько слов. Следите за уровнем сигнала.';
+        function measure() {
+          if (id !== attempt) return;
+          meter.getFloatTimeDomainData(samples);
+          let peak = 0;
+          for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+          level.value = peak;
+          frame = requestAnimationFrame(measure);
+        }
+        measure();
+      }
+    } catch (e) {
+      if (id !== attempt) return;
+      stopMedia(e.name === 'NotAllowedError'
+        ? 'Нет разрешения. Проверьте доступ в браузере или откройте Mango в отдельной вкладке.'
+        : e.name === 'NotFoundError' ? 'Устройство не обнаружено.' : 'Не удалось включить устройство. Проверьте подключение и занятость.');
+    }
+  }
+  stopButton.disabled = true;
+  on('camera', () => checkMedia(true));
+  on('microphone', () => checkMedia(false));
+  on('stopMedia', () => stopMedia());
+  const stopOnExit = () => stopMedia();
+  window.addEventListener('pagehide', stopOnExit);
+  document.addEventListener('visibilitychange', stopOnHide);
+  let selectedPort;
+  const serial = navigator.serial;
+  const portStatus = el('port');
+  const explainSerial = 'Откройте Mango в отдельной вкладке Chrome или Edge через HTTPS или localhost. Если Web Serial недоступен, используйте отчёт с компьютера.';
+  if (!serial?.requestPort) {
+    el('serial').disabled = true;
+    portStatus.textContent = explainSerial;
+  }
+  function disconnected(e) {
+    if (e.target === selectedPort) {
+      selectedPort = null;
+      portStatus.textContent = 'Устройство отключено. Подключите его и выберите порт ещё раз.';
+    }
+  }
+  serial?.addEventListener('disconnect', disconnected);
+  on('serial', async () => {
+    const btn = el('serial');
+    btn.disabled = true;
+    selectedPort = null;
+    portStatus.textContent = 'Ожидаю выбора порта…';
+    try {
+      const port = await serial.requestPort();
+      if (!root.isConnected) return;
+      selectedPort = port;
+      portStatus.textContent = port.connected === false
+        ? 'Порт выбран, устройство сейчас отключено.'
+        : 'Браузер разрешил доступ к выбранному порту. Обмен данными не запускался.';
+    } catch (e) {
+      portStatus.textContent = e.name === 'NotFoundError' ? 'Порт не выбран.' : explainSerial;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  p6Cleanup = () => {
+    stopMedia();
+    window.removeEventListener('pagehide', stopOnExit);
+    document.removeEventListener('visibilitychange', stopOnHide);
+    window.removeEventListener('message', message);
+    serial?.removeEventListener('disconnect', disconnected);
+  };
   p6Dirty = () => dirty || edited;
   const buttons = root.querySelectorAll('[data-dtab]');
   for (const b of buttons)
     b.onclick = () => {
       const k = b.dataset.dtab;
+      if (k !== 'device') stopMedia();
       error('');
       for (const t of buttons) t.setAttribute('aria-pressed', String(t === b));
       for (const key in tabs) el(key).hidden = k !== key;
@@ -170,6 +293,27 @@ ${input('py', 'Исходник .py · до 48 000 символов', '.py')}<te
       (rows.length ? p6Table([['Свойство', 'Значение', 'Условие'], ...rows]) : '') +
       '<p>Native AOT создаёт приложение под конкретную ОС и архитектуру. Заранее проверьте совместимость библиотек и динамической загрузки кода.</p>';
   });
+  function hardware(h) {
+    if (!h) return '';
+    const n = (v) => Number.isSafeInteger(v) && v >= 0 ? v : 'Нет данных';
+    const rows = [
+      ['Устройства компьютера', 'Результат'],
+      ['Последовательные порты', n(h.serial_ports)],
+      ['Локальный ADB', h.adb === 'ok' ? 'Доступен' : h.adb === 'missing' ? 'Не установлен' : 'Нет ответа'],
+    ];
+    if (h.adb === 'ok') {
+      const a = h.android || {};
+      rows.push(
+        ['Android по USB, доступ разрешён', n(a.usb)],
+        ['Подключены, тип связи неизвестен', n(a.unconfirmed)],
+        ['Эмуляторы', n(a.emulator)],
+        ['Нужно разрешение на Android', n(a.unauthorized)],
+        ['Нет связи', n(a.offline)],
+        ['Другой статус', n(a.other)],
+      );
+    }
+    return p6Table(rows);
+  }
   function device(r, local) {
     if (
       r?.schema !== 'mango-device/1' ||
@@ -191,6 +335,7 @@ ${input('py', 'Исходник .py · до 48 000 символов', '.py')}<te
     el('title').textContent = local ? 'Ваш компьютер' : 'Сервер Mango';
     el('system').innerHTML =
       stats(metrics) +
+      (local ? hardware(r.hardware) : '') +
       (r.gpus.length
         ? p6Table([
             ['NVIDIA', 'Драйвер', 'Память, МиБ', 'Загрузка'],

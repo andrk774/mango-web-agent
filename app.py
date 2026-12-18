@@ -390,7 +390,14 @@ async def lifespan(app):
     shelf95.start()
     brain10.start()
     monitor102 = asyncio.create_task(control102.monitor())
+    app.state.public_checks = availability12.Checks()
+    check = getattr(app.state, "poll_ready", None)
+    app.state.journal = availability12.Journal(DB, check) if check else None
+    journal = asyncio.create_task(app.state.journal.run()) if check else None
     yield
+    if journal:
+        journal.cancel()
+        await asyncio.gather(journal, return_exceptions=True)
     monitor102.cancel()
     await asyncio.gather(monitor102,return_exceptions=True)
     await team11.close()
@@ -419,11 +426,33 @@ app=FastAPI(lifespan=lifespan,docs_url=None,redoc_url=None,openapi_url=None)
 app.state.stopping = lambda: False
 @app.middleware('http')
 async def headers(req:Request,call):
-    if req.url.path.startswith('/agent/api/'):
-        if req.headers.get('x-mango')!='1' or req.headers.get('sec-fetch-site','same-origin') not in ('same-origin','none'):return JSONResponse({'detail':'Откройте Mango Web Agent.'},403)
-        if int(req.headers.get('content-length','0'))>(25*1024**2 if req.url.path=='/agent/api/knowledge/material' else 41*1024**2 if req.url.path.startswith('/agent/api/plugins/unity/export/') else 65*1024**2 if req.url.path in ('/agent/api/video/inspect','/agent/api/video/cut') else 5*1024**2 if req.url.path=='/agent/api/creator/csv' else 512000 if req.url.path.startswith('/agent/api/plugins/') else 13*1024**2 if req.url.path in ['/agent/api/files','/agent/api/speech'] else 1600000 if req.url.path.startswith('/agent/api/knowledge/report/') else 60000):return JSONResponse({},413)
-    r=await call(req)
+    path=req.url.path
+    r=None
+    if path.startswith('/agent/api/'):
+        if req.headers.get('x-mango')!='1' or req.headers.get('sec-fetch-site','same-origin') not in ('same-origin','none'):
+            r=JSONResponse({'detail':'Откройте Mango Web Agent.'},403)
+        else:
+            limit=60000
+            if path=='/agent/api/knowledge/material': limit=25*1024**2
+            elif path.startswith('/agent/api/plugins/unity/export/'): limit=41*1024**2
+            elif path in ('/agent/api/video/inspect','/agent/api/video/cut'): limit=65*1024**2
+            elif path=='/agent/api/creator/csv': limit=5*1024**2
+            elif path.startswith('/agent/api/plugins/'): limit=512000
+            elif path in ('/agent/api/files','/agent/api/speech'): limit=13*1024**2
+            elif path.startswith('/agent/api/knowledge/report/'): limit=1600000
+            length=req.headers.get('content-length','0')
+            if not length.isascii() or not length.isdecimal():
+                r=JSONResponse({'detail':'Некорректный размер запроса.'},400)
+            elif len(length.lstrip('0'))>len(str(limit)) or int(length.lstrip('0') or '0')>limit:
+                r=JSONResponse({'detail':'Превышен допустимый размер запроса.'},413)
+    # Include privacy and cache headers on refusals as well as successful requests.
+    if r is None:
+        r=await call(req)
     r.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; form-action 'none'"})
+    if path=='/agent/' and r.status_code==200:
+        r.headers['Content-Security-Policy']=r.headers['Content-Security-Policy'].replace(
+            "img-src 'self'", "img-src 'self' https://i.ytimg.com/vi/")
+        r.headers['Content-Security-Policy']+="; frame-src 'self' https://www.youtube.com/embed/ https://www.youtube-nocookie.com/embed/"
     if (req.url.path.startswith('/agent/') and req.url.path.count('/')==2
             and req.url.path.endswith(('.js','.css','.mjs','.svg','.png')) and r.status_code in (200,304)):
         r.headers['Cache-Control']='private, no-cache'
@@ -474,11 +503,34 @@ async def vpn_select(choice:vpn11.Choice):
 
 @app.get('/agent/api/ready')
 async def ready():
+    try:
+        db.execute("SELECT 1 FROM items LIMIT 1").fetchone()
+    except sqlite3.Error:
+        raise HTTPException(503, "База Mango временно недоступна.") from None
     return {'mango':True}
 
 static_files=StaticFiles(directory=ROOT/'public')
 @app.get('/agent/{file}')
 async def files(file:str,request:Request):
+    if file=='Mango-YouTube-Panel.zip':
+        import zipfile
+        origin=request.query_params.get('origin','http://127.0.0.1:3000')
+        if re.fullmatch(r'https://[a-z0-9-]{1,50}--preview\.chatgpt\.site',origin):
+            match=origin+'/agent/*'
+        elif re.fullmatch(r'http://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?',origin):
+            match=origin.rsplit(':',1)[0]+'/agent/*' if origin.count(':')==2 else origin+'/agent/*'
+        else:
+            raise HTTPException(400,'Скачайте панель с личного адреса Mango.')
+        folder=ROOT/'youtube-panel'
+        manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+        manifest['content_scripts'][0]['matches']=[match]
+        buffer=io.BytesIO()
+        with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as package:
+            package.writestr('manifest.json',json.dumps(manifest,ensure_ascii=False,indent=2))
+            for name in ('bridge.js','worker.js','url.js','playback.js','panel.html','panel.js','panel.css','README.txt'):
+                package.write(folder/name,name)
+        return Response(buffer.getvalue(),media_type='application/zip',
+                        headers={'Content-Disposition':'attachment; filename="Mango-YouTube-Panel.zip"'})
     if file in ('Mango-Unity-Editor.unitypackage','Mango-Unity-Demo.unitypackage'):
         plugins6.active('unity')
         return FileResponse(ROOT/'examples'/file,media_type='application/octet-stream',filename=file)
@@ -508,7 +560,7 @@ async def files(file:str,request:Request):
     if file in ('academy-py.bin','academy-lib.bin','academy-js.bin','academy-sql.bin'):
         return FileResponse(ROOT/'public'/file,media_type='application/octet-stream')
     if file=='Mango-YouTube.zip':return FileResponse(ROOT/'public'/file,filename=file)
-    if file not in ('tripo11.js','team11.js','team11.css','activity102.js','start102.css','valley102.svg','tabagent.js','control102.js','control102.css','workspace101.js','gsap.min.js','academy.css','academy.js','academy-tasks.js','academy-editor.js','academy-worker.js','brain10.css','brain10.js','shelf95.js','shelf95.css','daily94.js','daily94.css','reconnect93.js','channel93.js','personal93.js','personal93.css','terminal11.js','browser93.js','browser93.css','mosaic93.js','mosaic93.css','connections93.js','connections93.css','google-return.html','google-return.js','studio93.js','studio93.css','assets93.js','forma93.js','zip93.js','desk92.js','desk92.css','mov92.js','movtobase92.html','suite9.js','office9.js','suite9.css','office9.css','modelview9.js','router-offline.html','network8.js','network8.css','network93.js','network93.css','platform8.js','android8.js','router7.js','router7.css','workbench7.js','code7.js','code7.css','inspect6.mjs','recent6.js','diagnostics6.css','diagnostics6.js','unity6.css','unity6.js','plugins6.js','plugins6.css','tools6.js','sheet6.html','sheet6.js','univer.css','univer.full.umd.js','ru-RU.js','pdf.min.mjs','pdf.worker.min.mjs','pptxgen.bundle.js','ui.js','style.css','plus.css','plus.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','sw.js','offline.html','en.json','v3.js','v3.css','coverage.html','v4.js','v4.css','video.js','video.css','creator.js','vidiq.js','video-demo.mp4','video-example.csv'):raise HTTPException(404)
+    if file not in ('media12.css','media12.js','tripo11.js','team11.js','team11.css','activity102.js','start102.css','valley102.svg','tabagent.js','control102.js','control102.css','workspace101.js','gsap.min.js','academy.css','academy.js','academy-tasks.js','academy-editor.js','academy-worker.js','brain10.css','brain10.js','shelf95.js','shelf95.css','daily94.js','daily94.css','reconnect93.js','channel93.js','personal93.js','personal93.css','terminal11.js','browser93.js','browser93.css','mosaic93.js','mosaic93.css','connections93.js','connections93.css','google-return.html','google-return.js','studio93.js','studio93.css','assets93.js','forma93.js','zip93.js','desk92.js','desk92.css','mov92.js','movtobase92.html','suite9.js','office9.js','suite9.css','office9.css','modelview9.js','router-offline.html','network8.js','network8.css','network93.js','network93.css','platform8.js','android8.js','router7.js','router7.css','workbench7.js','code7.js','code7.css','inspect6.mjs','recent6.js','diagnostics6.css','diagnostics6.js','unity6.css','unity6.js','plugins6.js','plugins6.css','tools6.js','sheet6.html','sheet6.js','univer.css','univer.full.umd.js','ru-RU.js','pdf.min.mjs','pdf.worker.min.mjs','pptxgen.bundle.js','ui.js','style.css','plus.css','plus.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','sw.js','offline.html','en.json','v3.js','v3.css','coverage.html','v4.js','v4.css','video.js','video.css','creator.js','vidiq.js','video-demo.mp4','video-example.csv'):raise HTTPException(404)
     if file.endswith(('.js','.css','.mjs','.svg','.png')):
         return await static_files.get_response(file,request.scope)
     return FileResponse(ROOT/'public'/file)
@@ -559,7 +611,7 @@ class Pointer(BaseModel):
     model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
     op:Literal['find','link','inspect','move','wheel','click','double','drag','back','forward','reload','selection','field','navigate']
     match:int=Field(0,ge=-1,le=500)
-    scope:Literal['inspect','page','element']='inspect'
+    scope:Literal['inspect','page','element','overview']='inspect'
     defaults:bool=False
     scripts:bool=False
     destination:str=Field('',max_length=2400)
@@ -697,8 +749,10 @@ async def delprofile(key:str):
     delete('profile',key);return {'ok':True}
 import extensions as ext
 import atlas, pool4
-import control102
+import control102, availability12, media12
+app.include_router(media12.router)
 app.include_router(control102.router)
+app.include_router(availability12.router)
 app.include_router(academy102.router)
 import team11
 app.include_router(team11.router)

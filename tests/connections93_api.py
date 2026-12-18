@@ -37,7 +37,7 @@ class Connections(unittest.TestCase):
         transport = patch('connections93.remote',new_callable=AsyncMock)
         self.http = transport.start()
         self.addCleanup(transport.stop)
-        env = patch.dict(os.environ, MANGO_GOOGLE_CLIENT_ID='',MANGO_GOOGLE_CLIENT_SECRET='')
+        env = patch.dict(os.environ, MANGO_GOOGLE_CLIENT_ID='',MANGO_GOOGLE_CLIENT_SECRET='',MANGO_CLOUD_BACKUP='0',MANGO_GOOGLE_MEDIA_FILE='')
         env.start()
         self.addCleanup(env.stop)
 
@@ -122,6 +122,43 @@ class Connections(unittest.TestCase):
         self.post('read',400,view='calendar')
         self.assertEqual(self.http.await_count,2)
 
+    def test_media_client(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,MANGO_GOOGLE_MEDIA_FILE=folder+'/google.json'):
+            f=Path(folder)/'google.json'
+            client="demo-client.apps.googleusercontent.com"
+            fixture=dict(client_id=client,client_secret=KEY,redirect_uris=[REDIRECT])
+            f.write_text(json.dumps(dict(web=fixture)))
+            f.chmod(0o644)
+            self.assertFalse(self.post('status')['oauthConfigured'])
+            f.chmod(0o600)
+            result=self.post('status')
+            self.assertTrue(result['oauthConfigured'])
+            self.assertEqual(result['mediaRedirect'],REDIRECT)
+            self.assertNotIn(client,str(result))
+            self.post('oauth',400,redirect=REDIRECT.replace('example.org','example.com'),scopes=['photos'])
+            self.post('oauth',400,redirect=REDIRECT,scopes=['gmail','photos'])
+            self.post('oauth',400,redirect=REDIRECT,client=client,secret=KEY,scopes=['gmail'])
+            def start():
+                r=self.post('oauth',redirect=REDIRECT,scopes=['photos','youtube'])
+                q=parse_qs(urlsplit(r['url']).query)
+                self.assertEqual(q['client_id'],[client])
+                self.assertEqual(q['scope'][0].split(),['openid','email',mod.GOOGLE+mod.SCOPES['photos'],mod.GOOGLE+mod.SCOPES['youtube']])
+                return q['state'][0]
+            denied=start()
+            self.post('return',400,error=True,state=denied)
+            self.post('return',400,state=denied,code='invalid')
+            expired=start()
+            mod.tabs[TAB].oauth['until']=0
+            self.post('return',400,state=expired,code='expired')
+            self.assertEqual(self.http.await_count,0)
+            state=start()
+            self.http.side_effect=[dict(scope=mod.GOOGLE+mod.SCOPES['photos']+' '+mod.GOOGLE+mod.SCOPES['youtube'],access_token=KEY,expires_in=3600),
+                                   dict(email_verified=True,email='test@example.org')]
+            a=self.post('return',code='one',state=state)
+            self.assertEqual(a['accounts']['google']['scopes'],['photos','youtube'])
+            self.assertEqual(self.http.await_args_list[0].kwargs['data']['client_secret'],KEY)
+            self.post('return',400,state=state,code='one')
+
     def test_github(self):
         self.post('read',400,view='commits',repo='../x')
         self.post('preview',400,kind='issue',text='Test',repo='abc/test')
@@ -189,6 +226,51 @@ class Connections(unittest.TestCase):
         self.post('photos',400,view='image',key='external')
         self.post('photos',view='image',key=result['rows'][0]['imageKey'])
         self.assertEqual(self.http.await_args.args[0],'https://lh3.googleusercontent.com/example=w640-h640')
+
+    def test_youtube_home(self):
+        self.post('media-search',400,site='reddit',query='')
+        self.account(scopes=['youtube'])
+        self.http.return_value={'items':[{'id':'AbCDef01234','snippet':{'title':'A &amp; B'}},
+                                         {'id':'bad','snippet':{}}], 'nextPageToken':'abc=='}
+        data=self.post('media-search',site='youtube',query='')
+        self.assertEqual([r['title'] for r in data['items']],['A & B'])
+        self.assertEqual(data['nextPage'],'abc==')
+        self.assertEqual(self.http.await_args.args[0],'https://www.googleapis.com/youtube/v3/videos')
+        self.assertEqual(self.http.await_args.kwargs['params'],dict(chart='mostPopular',part='snippet',maxResults=12))
+        self.post('media-search',site='youtube',query='topic',page='abc==')
+        self.assertEqual(self.http.await_args.kwargs['params']['pageToken'],'abc==')
+        self.post('media-search',400,site='youtube',query='topic',page='bad&x=0')
+        self.assertEqual(self.http.await_count,2)
+
+    def test_media_services(self):
+        self.post('media-search',400,site='youtube',query='topic')
+        self.account(scopes=['photos'])
+        self.post('media-search',400,site='youtube',query='topic')
+        self.post('media-search',400,site='reddit',query='topic',token=KEY)
+        self.http.assert_not_called()
+        self.account(scopes=['youtube'])
+        self.http.return_value={'items':[{'id':{'videoId':'AbCDef01234'},'snippet':{'title':'Title'}}]}
+        data=self.post('media-search',site='youtube',query='topic')
+        self.assertEqual(data['items'][0]['url'],'https://www.youtube.com/watch?v=AbCDef01234')
+        self.assertEqual(self.http.call_args.args[0],'https://www.googleapis.com/youtube/v3/search')
+        self.http.return_value={'data':{'children':[{'kind':'t3','data':{'id':'test23','title':'Example'}}]}}
+        data=self.post('media-search',site='reddit',query='topic',token=KEY,approved=True)
+        self.assertEqual(data['items'][0]['title'],'Example')
+        self.assertEqual(self.http.call_args.args,('https://oauth.reddit.com/search',KEY))
+        self.assertNotIn(KEY,str(self.http.call_args.kwargs))
+
+    def test_picker_wait(self):
+        self.account(scopes=['photos'])
+        self.http.side_effect=[
+            {'id':'sid','pickerUri':'https://photospicker.google.com/start',
+                'pollingConfig':{'pollInterval':'8.2s','timeoutIn':'90s'}},
+            {'mediaItemsSet':False},{'mediaItemsSet':True},{'mediaItems':[]},
+            {'id':'sid','pickerUri':'https://photospicker.google.com.example/start'}]
+        session=self.post('photos',view='select')
+        self.assertEqual((session['interval'],session['timeout']),(8.2,90))
+        self.assertTrue(self.post('photos',view='pending')['waiting'])
+        self.assertEqual(self.post('photos',view='pending')['rows'],[])
+        self.post('photos',400,view='select')
 
     def test_errors(self):
         self.post('connect',400,token=KEY,service='telegram',chat='wrong')

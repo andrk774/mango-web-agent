@@ -28,7 +28,7 @@ class Assistant:
         engine,model=self.route(task)
         return dict(engine='Ollama' if engine=='ollama' else 'llama.cpp',model=model,
                     available=bool(model) if engine=='ollama' else (WEIGHTS.parent/model).is_file())
-    def respond(self,question,context,stop,limit,code=False,choice=None,private=False,daily=False):
+    def respond(self,question,context,stop,limit,code=False,choice=None,private=False,daily=False,structured=False,json_fields=None):
         choice=choice or self.choice
         if stop.is_set():return ''
         if self.model and self.loaded!=choice:
@@ -98,13 +98,33 @@ class Assistant:
             prompt=shorten(question,600)+'\n'+shorten(context,1700)
         else:
             prompt=shorten(question,350)+'\nДанные:\n'+shorten(context,1950)
+        options={}
+        if structured:
+            system+=' Верни ровно один JSON-объект без Markdown. При извлечении полей не включай в значение точку конца предложения. Числа записывай без кавычек, даты и время строками. Отсутствующие значения обозначай null.'
+            options['response_format']={'type':'json_object'}
+            if json_fields:
+                options['response_format']['schema']={
+                    'type':'object','properties':{k:{'type':v} for k,v in json_fields.items()},
+                    'required':list(json_fields),'additionalProperties':False}
+                system+=' Обязательные поля и типы: '+json.dumps(json_fields,ensure_ascii=False)
         out=''
         for part in self.model.create_chat_completion(messages=[dict(role='system',content=system),dict(role='user',content=prompt)],
-                                temperature=0.1,max_tokens=limit,stream=True):
+                                temperature=0.1,max_tokens=limit,stream=True,**options):
             if stop.is_set():break
             if code and part['choices'][0].get('finish_reason')=='length':
                 raise Problem('Ответ модели слишком длинный. Выделите меньший фрагмент.')
             out+=part['choices'][0]['delta'].get('content') or ''
+        if structured and not stop.is_set():
+            try:
+                parsed=json.loads(out)
+                if not isinstance(parsed,dict):
+                    raise ValueError()
+                if json_fields:
+                    types={'number':(int,float),'integer':(int,),'string':(str,),'boolean':(bool,)}
+                    if parsed.keys()!=json_fields.keys() or any(type(parsed[k]) not in types[v] for k,v in json_fields.items()):
+                        raise ValueError()
+            except ValueError:
+                raise Problem('Не получен полный JSON-объект. Уточните поля или сократите задание.') from None
         return (out.strip(), consumed) if consumed else out.strip()
 
     async def private_summary(self, question, context):
@@ -133,17 +153,17 @@ class Assistant:
     async def fields(self,fields,text):
         import re
         prompt='Ответь одним JSON-объектом. Извлеки значения полей: '+json.dumps(fields,ensure_ascii=False)+'. Для каждого ключа верни дословную короткую цитату из данных, без перевода. Для отсутствующих полей верни пустую строку.'
-        answer=await self.ask(prompt,text,245)
+        answer=await self.ask(prompt,text,245,structured=self.route('general')[0]=='local')
         try:data=json.loads(answer[answer.index('{'):answer.rindex('}')+1])
         except (ValueError,TypeError):data={}
         source=' '.join(text.split())
         out={}
         for k in fields:
             val=data.get(k) if isinstance(data,dict) else None
-            val=' '.join(str(val or '').split())[:400]
+            val=' '.join(str(val if val is not None else '').split())[:400]
             out[k]=val if val and val in source else ''
         return out
-    async def ask(self,q,context,limit=290,*,code=False,task=None,daily=False,baseline=False):
+    async def ask(self,q,context,limit=290,*,code=False,task=None,daily=False,baseline=False,structured=False,json_fields=None):
         engine,model=('local',WEIGHTS.name) if baseline else self.route(task or ('code' if code else 'general'))
         if engine=='ollama':
             import engines
@@ -151,7 +171,7 @@ class Assistant:
         if not (WEIGHTS.parent/model).is_file():raise Problem('Нет локальной модели. Запустите установку Qwen.')
         stop=threading.Event()
         try:
-            return await asyncio.wait_for(asyncio.get_running_loop().run_in_executor(self.pool,self.respond,q,context,stop,limit,code,model,False,daily),210)
+            return await asyncio.wait_for(asyncio.get_running_loop().run_in_executor(self.pool,self.respond,q,context,stop,limit,code,model,False,daily,structured,json_fields),210)
         except Problem:raise
         except Exception:raise Problem('Локальная модель не завершила расчёт. Повторите запрос позднее.')
         finally:stop.set()

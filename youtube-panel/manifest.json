@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "name": "Mango · YouTube",
+  "description": "YouTube в обычной вкладке с боковой панелью Mango и локальной проверкой воспроизведения.",
+  "version": "1.0.0",
+  "permissions": ["sidePanel"],
+  "action": {"default_title": "Mango · Открыть панель YouTube"},
+  "background": {"service_worker": "worker.js"},
+  "side_panel": {"default_path": "panel.html"},
+  "content_scripts": [
+    {"matches": ["http://127.0.0.1/agent/*"], "js": ["bridge.js"], "run_at":"document_end"},
+    {"matches": ["https://www.youtube.com/*"], "js": ["playback.js"], "run_at":"document_end"}
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
+  }
+}

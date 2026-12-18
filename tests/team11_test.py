@@ -35,11 +35,22 @@ class Models(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(team.budget()['tokens'],17)
         self.assertNotIn('FAKE_SECRET',str(app.listing('usage11')))
     async def test_refusal(self):
+        with self.assertRaises(Problem):
+            await team.start(self.kimi.model_copy(update={'structured':True}))
+        self.assertEqual(team.budget()['calls'],0)
         with patch.dict(os.environ,{'MANGO_TEAM_DAILY_CALLS':'0'}):
             with self.assertRaisesRegex(Problem,'лимит'):await team.start(self.kimi)
         for update in [{'online':False},{'provider':'qwen'},{'provider':'other'}]:
             with self.assertRaises(Problem):await team.start(self.kimi.model_copy(update=update))
         self.assertEqual(team.budget()['calls'],0)
+    async def test_structured_local(self):
+        with patch.object(app.ai,'ask',AsyncMock(return_value='{"count":0}')) as ask:
+            result=await team.generate(team.Order(provider='qwen',prompt='JSON',structured=True))
+            self.assertEqual(result['text'],'{"count":0}')
+            self.assertTrue(ask.await_args.kwargs['structured'])
+            self.assertEqual(await app.ai.fields(['count'],'Количество 0'),{'count':'0'})
+        self.assertEqual(team.budget()['calls'],0)
+
     async def test_cancel(self):
         job=await team.start(team.Order(provider='qwen',prompt='тест'))
         key=job['id']

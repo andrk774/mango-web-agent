@@ -51,6 +51,27 @@ def main():
                     p.screenshot(path=ROOT / f"work/{name}-{w}.png", full_page=True)
             p.set_viewport_size(dict(width=1420, height=940))
 
+        checks=[]
+        def public_services(route):
+            checks.append(route.request.post_data_json)
+            route.fulfill(json=dict(checked=1750000000,services=[
+                dict(key="github",name="GitHub API",state="ok",code=200),
+                dict(key="youtube",name="YouTube",state="proxy",code=403),
+            ]))
+        p.route("**/plugins/control/connections",public_services)
+        expect(p.locator("#c102-hours span")).to_have_count(24)
+        expect(p.locator("#c102-uptime")).to_contain_text("Без замеров")
+        assert not checks
+        p.click("#c102-check")
+        expect(p.locator("#c102-net")).to_contain_text("Отказ сетевого прокси")
+        expect(p.locator("#c102-connection")).to_contain_text("1 из 2")
+        with p.expect_download() as download:
+            p.click("#c102-export")
+        import json
+        report=json.loads(download.value.path().read_text())
+        assert report["connections"]["services"][1]["code"]==403
+        assert report["schema"]=="mango-availability/1"
+        assert checks==[{"confirm":True}]
         fit("control102")
         p.goto(base + "#layout")
         p.click("#d94-blank")

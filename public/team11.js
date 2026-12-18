@@ -30,7 +30,7 @@ const team11=(()=>{
    return order.find(id=>list.includes(id))||list[0];
  }
  const externalTools={copilot:['GitHub Copilot','https://github.com/features/copilot'],continue:['Continue','https://www.continue.dev/'],cline:['Cline','https://cline.bot/'],aider:['Aider','https://aider.chat/'],codex:['Codex','https://chatgpt.com/codex']};
- async function mount(parent){
+ async function mount(parent,mozgStart=false){
    const view=document.createElement('div');view.className='m11';parent.replaceChildren(view);
    view.textContent='Проверяем подключённые модели…';
    let cfg,store;
@@ -55,20 +55,29 @@ const team11=(()=>{
    const projectKey=()=>'/'+currentProject;
    const save=async()=>{
      store.project=currentProject;
-     try{if(ide)await bridge('save',store);else localStorage.setItem(localState,JSON.stringify(store))}
-     catch{note('Не удалось сохранить настройки. Проверьте место на диске.')}
+     try{if(ide)await bridge('save',store);else localStorage.setItem(localState,JSON.stringify(store));return true}
+     catch{note('Не удалось сохранить настройки. Проверьте место на диске.');return false}
    };
+   const hasMozg=!ide&&!!cat('mozg');
+   let mozgModels=null;
+   const outIcon='<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="M4 12 12 4M4 4h8v8"/></svg>';
+   const black=[['fast','Fast'],['standard','Standard'],['maximum','Maximum']];
+   const plans=[['Старт','800','750'],['PRO','2 100','2 000'],['VIP','5 000','6 100'],['ULTRA','16 900','21 200']];
+   const titleFor=id=>id==='mozg'?name(id)+' · '+model(id):name(id);
    const pill=(key,text)=>`<button type="button" data-section="${key}">${text}</button>`;
-   const options=ids=>ids.map(id=>`<option value="${safe(id)}">${safe(name(id))}</option>`).join('');
+   const options=ids=>ids.map(id=>`<option value="${safe(id)}">${safe(titleFor(id))}</option>`).join('');
    view.innerHTML=`<div class="m11-head"><span class="m11-mark" aria-hidden="true">✦</span><div><small>MANGO</small><h1>Команда ИИ</h1></div><button id="m11-refresh" title="Проверить подключения">Обновить</button></div>
-    <nav>${pill('chat','Задание')}${pill('models','Подключения')}${pill('memory','Память проекта')}</nav>
+    <nav>${pill('chat','Задание')}${pill('models','Подключения')}${hasMozg?pill('mozg','Mozg AI'):''}${pill('memory','Память проекта')}</nav>
     <section id="m11-chat">
     <div class="m11-paper">
-      <div class="m11-line"><label>Режим<select id="m11-mode"><option value="one">Один помощник</option><option value="compare">Сравнить ответы</option><option value="team">Команда разработки</option><option value="research">Исследование</option><option value="image">Изображение</option></select></label>
+      <div class="m11-line"><label>Режим<select id="m11-mode"><option value="one">Один помощник</option>${ide?'':'<option value="json">JSON · Qwen</option>'}<option value="compare">Сравнить ответы</option><option value="team">Команда разработки</option><option value="research">Исследование</option><option value="image">Изображение</option></select></label>
       <label>Модель<select id="m11-first"></select></label>
       <label id="m11-alt">Второй участник<select id="m11-second"></select></label></div>
       <p id="m11-hint"></p>
+      ${hasMozg?'<label id="m11-mozg-limit" hidden>Лимит ответа Mozg за вызов<select id="m11-tokens"><option value="256">256 токенов</option><option value="512" selected>512 токенов</option><option value="1100">1 100 токенов</option></select></label>':''}
+      ${ide?'':'<div id="m11-format" hidden><label>Поля JSON (необязательно)<input id="m11-fields" placeholder="name:string, count:integer" maxlength="600" autocomplete="off"></label><small>До 12 полей. Типы — string, number, integer, boolean. Для неизвестных значений оставьте список пустым.</small></div>'}
       <textarea id="m11-task" maxlength="2200" rows="5" placeholder="Например, предложи два варианта реализации и проверь крайние случаи…" aria-label="Задание"></textarea>
+      ${ide?'':'<div class="m11-controls"><button id="m11-draft">Сохранить черновик</button><button id="m11-clearDraft" hidden>Удалить черновик</button><small id="m11-draftState" role="status"></small></div>'}
       <div class="m11-controls"><label><input type="checkbox" id="m11-local" checked> Только локально</label><label><input type="checkbox" id="m11-memo"> Память · <span id="m11-project"></span></label>
       <label><input type="checkbox" id="m11-reserve" checked> Резервная модель</label></div>
       <div class="m11-controls"><label>Лимит вызовов <select id="m11-limit"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
@@ -76,11 +85,26 @@ const team11=(()=>{
     </div>
     <div id="m11-out"></div>
     </section>
+    ${hasMozg?`<section id="m11-mozg" hidden>
+      <div class="mz-intro">
+        <div class="mz-heading"><h2><svg width="21" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M13 2 2 14h8l-1 8 11-13h-8z"/></svg>Mozg AI</h2>
+        <a href="https://app.mozg.world/chat" target="_blank" rel="noopener noreferrer">Чат на сайте ${outIcon}</a></div>
+        <p>На сайте доступен автовыбор модели в режимах «Быстрый», «Стандарт» и «Максимум».</p>
+        <h3>Модель для заданий в Mango</h3>
+        <div class="mz-picks">${black.map(([id,title])=>`<button type="button" data-mozg-model="mori/black-${id}" aria-pressed="false">Black ${title}</button>`).join('')}</div>
+        <p id="m11-mozg-info" role="status">Выберите вариант Black или запросите список моделей своего тарифа.</p>
+        <div class="mz-links"><details><summary>Тарифы за месяц</summary>
+          <div class="mz-plans">${plans.map(([plan,price,credits])=>`<div><strong>${plan}</strong><b>${price} ₽</b><span>${credits} кредитов</span></div>`).join('')}</div>
+          <small>Цены на 18.12.2026. <a href="https://mozg.world/" target="_blank" rel="noopener noreferrer">Проверить условия ${outIcon}</a></small>
+        </details><a href="https://mozg.world/docs" target="_blank" rel="noopener noreferrer">Документация ${outIcon}</a></div>
+      </div>
+      <p>Создайте ключ в профиле Mozg в разделе «API-ключи». Доступен с тарифа «Старт». Ключ действует в Mango до перезагрузки страницы. Проверка и задания расходуют кредиты после подтверждения.</p>
+    </section>`:''}
     <section id="m11-models" hidden>
       <h2>Подключения</h2>
       <p>Ключи действуют до ${ide?'закрытия панели':'перезагрузки страницы'}. Для облачных моделей укажите доступный в аккаунте ID. Сохранение настройки не вызывает модель.</p>
       <div class="m11-controls"><button id="m11-checklocal">Проверить локальные модели</button><button id="m11-checkall">Проверить все настроенные</button><button id="m11-cancelchecks" hidden>Остановить</button></div>
-      <p id="m11-checkstatus" role="status"></p><div id="m11-list"></div>
+      <p id="m11-stats"></p><p id="m11-checkstatus" role="status"></p><div id="m11-list"></div>
       <h2>Инструменты разработки</h2><div id="m11-tools" class="m11-controls"></div>
       <p>${ide?'Расширения запускаются отдельно. Для Aider выберите установленную программу.':'Эти инструменты работают отдельно. Скопируйте результат для передачи в редактор.'}</p>
     </section>
@@ -97,20 +121,69 @@ const team11=(()=>{
      get('meter').textContent=`Внешние вызовы за сутки  ${cfg.usage.calls} / ${cfg.cap}   ·   Токенов по отчётам  ${cfg.usage.tokens}   ·   Память  ${mb(cfg.ram)} МБ   ·   Свободно  ${mb(cfg.free)} МБ`;
    }
    function renderModels(){
+     // A previous probe cannot confirm a connection that disappeared.
+     for(const id of checks.keys())if(!ready(id))checks.delete(id);
      const opened=[...view.querySelectorAll('details[open][data-provider]')].map(x=>x.dataset.provider);
      const confirmed=entries.filter(([id])=>ready(id)&&checks.get(id)?.ok).length;
-     get('checkstatus').textContent='В каталоге '+entries.length+' · настроено '+entries.filter(([id])=>ready(id)).length+' · ответили в этой панели '+confirmed+'. Тест отправляет короткий пример без задания и памяти. Общая проверка включает генерацию изображений, если она настроена.';
+     const local=textIds(false).length;
+     get('checkstatus').textContent='';
+     get('stats').textContent='В каталоге '+entries.length+' · настроено '+entries.filter(([id])=>ready(id)).length+' · ответили в этой панели '+confirmed+'. Локальных текстовых моделей настроено '+local+'. Проверка использует короткий пример без задания и памяти проекта.';
      get('list').innerHTML=entries.map(([id,[title,kind]])=>{
        const available=ready(id),cloud=remote(kind),picks=cfg.found[kind]||[];
        const last=available&&checks.get(id);
-       const label=last?(last.ok?'Есть ответ':'Сбой')+' · '+last.time:available?'Не проверена':cloud?(model(id)?'Нужен ключ':'Укажите ID и ключ'):picks.length?'Выберите модель':'Сервис недоступен';
+       const issue=kind==='base'?'Нет файла модели':kind==='native'?'Настройте Mango IDE':
+         ({empty:'Нет доступных моделей',invalid:'Ошибка списка моделей'})[cfg.engineStatus?.[kind]]||'Сервис недоступен';
+       const label=last?(last.ok?'Есть ответ':'Сбой')+' · '+last.time:available?'Не проверена':cloud?(model(id)?'Нужен ключ':'Укажите ID и ключ'):picks.length?'Выберите модель':issue;
        const desc=kind==='image'?'Локальный Forge, порт 7860. Выберите соответствующий чекпойнт.':kind==='ollama'?'Ollama, порт 11434':kind==='studio'?'LM Studio, порт 1234':kind==='base'?'Локальная Qwen через Mango Web Agent':kind==='native'?'Настроенная модель Mango IDE':id==='yandex'?'Укажите полный modelUri и API-ключ':id==='gigachat'?'Используйте действующий токен доступа':new URL(cat(id)[3]).hostname;
        return `<details data-provider="${id}" ${opened.includes(id)?'open':''}><summary><b>${safe(title)}</b><span class="${last?.ok?'m11-ok':''}">${safe(label)}</span></summary><p>${safe(desc)}</p>${last?'<p>'+safe(last.info)+'</p>':''}
        ${cloud?'<label>ID модели<input data-model maxlength="160" autocomplete="off" value="'+safe(model(id))+'"></label>'+(ide?'':'<label>Ключ или токен<input data-key type="password" autocomplete="off" maxlength="5000"></label>'):picks.length?'<select aria-label="Модель" data-model>'+picks.map(x=>'<option '+(x===model(id)?'selected':'')+'>'+safe(x)+'</option>').join('')+'</select>':''}
        <div class="m11-controls">${!ide&&cfg.providersWithList?.includes(id)?'<button data-list="'+id+'">Получить список моделей</button>':''}${cloud||picks.length?'<button data-set="'+id+'">'+(cloud?'Настроить':'Выбрать')+'</button>':''}${cloud&&available?'<button data-drop="'+id+'">Забыть ключ</button>':''}${available?'<button data-test="'+id+'">Проверить</button><button data-choose="'+id+'">К заданию →</button>':''}</div></details>`;
      }).join('');
      get('tools').innerHTML=Object.entries(externalTools).map(([id,[title,url]])=>ide?`<button data-launch="${id}">${title}${cfg.installed?.includes(id)?' ✓':''}</button>`:`<a href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`).join('');
+     if(hasMozg){
+       const detail=mozgDetail();
+       if(mozgModels)attachList(detail,'mozg',mozgModels);
+       detail.querySelector('[data-model]').oninput=syncMozg;
+       detail.querySelector('[data-key]').oninput=()=>{
+         mozgModels=null;
+         detail.querySelector('[data-available]')?.remove();
+         syncMozg();
+       };
+       syncMozg();
+     }
      meter();
+   }
+   function attachList(detail,id,models){
+     const field=detail.querySelector('[data-model]');
+     const selector=document.createElement('select');
+     selector.setAttribute('aria-label','Список моделей '+name(id));
+     selector.add(new Option('Выберите ID модели',''));
+     for(const m of models)selector.add(new Option(m,m));
+     selector.onchange=()=>{
+       if(selector.value)field.value=selector.value;
+       if(id==='mozg')syncMozg();
+     };
+     detail.querySelector('[data-available]')?.remove();
+     selector.dataset.available=id;
+     field.after(selector);
+     return selector;
+   }
+   function mozgDetail(){return get('list').querySelector('[data-provider=mozg]')}
+   function syncMozg(){
+     if(!hasMozg)return;
+     const detail=mozgDetail(),field=detail.querySelector('[data-model]');
+     const list=detail.querySelector('[data-available]'),value=field.value.trim();
+     if(list)list.value=value;
+     for(const b of get('mozg').querySelectorAll('[data-mozg-model]')){
+       const mid=b.dataset.mozgModel;
+       b.setAttribute('aria-pressed',String(mid===value));
+       const missing=list&&![...list.options].some(o=>o.value===mid);
+       b.disabled=busy||!!missing;
+       b.title=missing?'Нет в полученном списке':mid;
+     }
+     get('mozg-info').textContent=ready('mozg')&&model('mozg')===value&& !detail.querySelector('[data-key]').value?'Модель настроена. Нажмите «К заданию», чтобы написать запрос.':
+       list?'Получен список моделей. Варианты вне списка приглушены.':
+       value?'Укажите ключ и нажмите «Настроить».':'Выберите вариант Black или запросите список моделей своего тарифа.';
    }
    function select(key){
      section=key;
@@ -118,23 +191,67 @@ const team11=(()=>{
        b.setAttribute('aria-pressed',String(key===b.dataset.section));
        get(b.dataset.section).hidden=b.dataset.section!==key;
      }
+     if(hasMozg){
+       const show=key==='mozg';
+       get('models').classList.toggle('m11-only-mozg',show);
+       if(show){
+         get('models').hidden=false;
+         mozgDetail().open=true;
+       }
+       if(show||location.hash==='#mozg')history.replaceState(null,'',show?'#mozg':'#team11');
+     }
    }
    function renderPicks(){
      const mode=val('mode'),image=mode==='image',pair=['compare','team','research'].includes(mode);
-     const ids=image?entries.filter(([id,[,k]])=>k==='image'&&ready(id)).map(([id])=>id):textIds(!get('local').checked);
+     const ids=mode==='json'?(cfg.base?['qwen']:[]):image?entries.filter(([id,[,k]])=>k==='image'&&ready(id)).map(([id])=>id):textIds(!get('local').checked);
      const first=val('first'),second=val('second');
-     get('first').innerHTML=(!image?'<option value="auto">Автовыбор</option>':'')+options(ids);
+     get('first').innerHTML=(!image&&mode!=='json'?'<option value="auto">Автовыбор</option>':'')+options(ids);
      if(ids.includes(first))get('first').value=first;
      get('second').innerHTML=options(ids);
      get('second').value=ids.includes(second)?second:ids[1]||ids[0]||'';
      get('alt').hidden=!pair;
+     if(!ide)get('format').hidden=mode!=='json';
+     get('reserve').closest('label').hidden=mode==='json'||image;
      get('hint').textContent=!ids.length?'Нет доступных моделей. Проверьте раздел «Подключения».':({
+       json:'Qwen вернёт JSON-объект локально. Перечислите поля и укажите типы значений.',
        one:'Автовыбор учитывает тему запроса и доступные модели.',
        compare:'Два независимых ответа. У одной модели можно сравнить два подхода.',
        team:'Mango и Artex работают параллельно. Затем редактор сверяет предложения. В IDE результат можно передать Codex.',
        research:'Исследователь и аналитик подготовят выводы, затем редактор объединит их.',
        image:'Генерация в локальном Forge. Укажите описание изображения.'})[mode];
      get('start').disabled=busy||!ids.length;
+     showLimit();
+   }
+   function showLimit(){
+     if(!hasMozg)return;
+     get('mozg-limit').hidden=val('first')!=='mozg'&&(get('alt').hidden||val('second')!=='mozg');
+     if(val('mode')==='one'&&val('first')){
+       get('hint').textContent=val('first')==='mozg'?'За каждый запрос Mozg списывает кредиты по вашему тарифу.':
+         val('first')==='auto'?'Автовыбор учитывает тему запроса и доступные модели.':'';
+     }
+   }
+   const draftKey=()=>localState+'.draft'+projectKey();
+   function updateDraft(restore=false){
+     if(ide)return;
+     try{
+       const draft=localStorage.getItem(draftKey());
+       if(restore)get('task').value=draft||'';
+       get('clearDraft').hidden=draft===null;
+       get('draftState').textContent=draft===null?'Только в этом браузере':draft===val('task')?'Черновик сохранён':'Изменения не сохранены';
+     }catch{get('draftState').textContent='Хранилище браузера недоступно'}
+   }
+   if(!ide){
+     get('task').oninput=()=>updateDraft();
+     get('draft').onclick=async()=>{
+       if(!val('task').trim())return note('Введите задание для черновика.');
+       if(!await save())return;
+       try{localStorage.setItem(draftKey(),val('task'));updateDraft();note('Черновик сохранён в этом браузере.')}
+       catch{note('Не удалось сохранить черновик. Проверьте место в браузере.')}
+     };
+     get('clearDraft').onclick=()=>{
+       try{localStorage.removeItem(draftKey());updateDraft();note('Сохранённая копия удалена. Текст остаётся в редакторе.')}
+       catch{note('Не удалось удалить черновик.')}
+     };
    }
    function projects(){
      get('project').textContent=currentProject;
@@ -147,17 +264,30 @@ const team11=(()=>{
      for(const el of view.querySelectorAll('select,input,textarea,button:not(#m11-stop)'))el.disabled=on;
      get('stop').hidden=!on;
      get('cancelchecks').hidden=!(on&&section==='models');
-     get('cancelchecks').disabled=false;renderPicks();
+     get('cancelchecks').disabled=false;renderPicks();syncMozg();
    }
    get('name').onchange=()=>get('context').value=store.projects['/'+val('name').trim()]||'';
    get('save').onclick=async()=>{
      if(!val('name').trim())return note('Введите название проекта.');
+     const changed=currentProject!==val('name').trim();
+     if(changed&&!ide&&val('task').trim()){
+       try{
+         if(localStorage.getItem(draftKey())!==val('task')&&!confirm('Открыть другой проект? Несохранённый текст задания будет потерян.'))return;
+       }catch{return note('Проверьте доступ к хранилищу перед сменой проекта.')}
+     }
      currentProject=val('name').trim();store.projects[projectKey()]=val('context');
-     projects();await save();select('chat');
+     projects();if(changed)updateDraft(true);
+     if(await save())select('chat');
    };
    get('erase').onclick=async()=>{
-     delete store.projects['/'+val('name').trim()];projects();await save();
+     const key='/'+val('name').trim();
+     if(!ide){
+       try{localStorage.removeItem(localState+'.draft'+key);updateDraft()}
+       catch{return note('Не удалось удалить черновик.')}
+     }
+     delete store.projects[key];projects();await save();
    };
+   get('first').onchange=get('second').onchange=showLimit;
    get('mode').onchange=get('local').onchange=renderPicks;
    get('refresh').onclick=async()=>{
      try{cfg=await bridge('status');renderModels();renderPicks();note('Подключения обновлены.')}catch(e){note(e.message)}
@@ -170,7 +300,7 @@ const team11=(()=>{
    }
    function deliver(card,id,result){
      const p=card.querySelector('p');
-     p.textContent=name(id)+(result.tokens?' · '+result.tokens+' ток.':'');
+     p.textContent=titleFor(id)+(result.tokens?' · '+result.tokens+' ток.':'');
      if(result.image){
        const img=document.createElement('img');img.alt='Результат генерации';
        img.src='data:image/'+(result.image.startsWith('iVBOR')?'png':'jpeg')+';base64,'+result.image;
@@ -190,23 +320,27 @@ const team11=(()=>{
      const d=b.dataset;
      try{
        if(d.section)select(d.section);
+       if(d.mozgModel&&hasMozg){
+         const detail=mozgDetail();
+         detail.open=true;
+         detail.querySelector('[data-model]').value=d.mozgModel;
+         syncMozg();return;
+       }
        if(d.list&&!ide){
          const id=d.list,detail=b.closest('details');
-         const input=detail.querySelector('[data-key]'),field=detail.querySelector('[data-model]');
+         const input=detail.querySelector('[data-key]');
          const credential=input.value.trim()||vault.get(id);
          if(!credential){get('checkstatus').textContent='Введите ключ для запроса списка моделей.';input.focus();return}
          if(!confirm('Получить список у '+new URL(cat(id)[3]).hostname+'? Mango передаст ключ этому провайдеру. Задание и файлы не отправляются.'))return;
          b.disabled=true;
          try{
            const {models}=await bridge('available',{provider:id,online:true,credential});
-           if(!detail.isConnected)return;
-           const selector=document.createElement('select');
-           selector.setAttribute('aria-label','Список моделей '+name(id));
-           selector.add(new Option('Выберите ID модели',''));
-           for(const m of models)selector.add(new Option(m,m));
-           selector.onchange=()=>{if(selector.value)field.value=selector.value};
-           detail.querySelector('[data-available]')?.remove();
-           selector.dataset.available=id;field.after(selector);
+           if(!detail.isConnected||credential!==(input.value.trim()||vault.get(id)))return;
+           const selector=attachList(detail,id,models);
+           if(id==='mozg'){
+             if(!input.value.trim())mozgModels=models;
+             syncMozg();
+           }
            get('checkstatus').textContent='Получено моделей — '+models.length+'. Выберите ID для чата, нажмите «Настроить» и проверьте ответ.';
            selector.focus();
          }catch(e){get('checkstatus').textContent=e.message}
@@ -235,19 +369,29 @@ const team11=(()=>{
            if(ide){if(!await bridge('key',{provider:id}))return;cfg.keys.push(id)}
            else{
              const el=detail.querySelector('[data-key]');
+             if(id==='mozg'&&(!/^[a-zA-Z0-9_./:@+-]{1,160}$/.test(value)||/^mori_sk_/i.test(value)||value===el.value.trim()||value===vault.get(id)))
+               throw Error('В поле ID укажите название модели из списка Mozg. Ключ вводите отдельно.');
              if(!el.value.trim()&&!vault.has(id))throw Error('Введите ключ для текущего сеанса.');
+             if(id==='mozg'){
+               const list=detail.querySelector('[data-available]');
+               mozgModels=list?[...list.options].slice(1).map(o=>o.value):null;
+             }
              if(el.value.trim())vault.set(id,el.value.trim());el.value='';
            }
          }
-         checks.delete(id);store.models[id]=value;await save();renderModels();renderPicks();note('Настройка сохранена. Нажмите «Проверить».');
+         checks.delete(id);store.models[id]=value;const saved=await save();renderModels();renderPicks();if(saved)note(id==='mozg'?'Настройка сохранена. Можно перейти к заданию.':'Настройка сохранена. Нажмите «Проверить».');
        }
        if(d.drop){
+         if(d.drop==='mozg')mozgModels=null;
          if(ide){await bridge('forget',{provider:d.drop});cfg.keys=cfg.keys.filter(id=>id!==d.drop)}
          checks.delete(d.drop);vault.delete(d.drop);renderModels();renderPicks();note('Сеансовый ключ удалён.');
        }
        if(d.choose){
+         const detail=b.closest('details');
+         if(d.choose==='mozg'&&(detail.querySelector('[data-model]').value.trim()!==model('mozg')||detail.querySelector('[data-key]').value.trim()))
+           return note('Сначала нажмите «Настроить», чтобы применить изменения.');
          get('mode').value=cat(d.choose)[1]==='image'?'image':'one';
-         get('local').checked=!outside(d.choose);renderPicks();get('first').value=d.choose;select('chat');get('task').focus();
+         get('local').checked=!outside(d.choose);renderPicks();get('first').value=d.choose;showLimit();select('chat');get('task').focus();
        }
      }catch(e){note(e.message)}
    });
@@ -277,7 +421,7 @@ const team11=(()=>{
      const images=ids.filter(id=>cat(id)[1]==='image');
      if(cloud.length||images.length){
        const warning=['Проверить настроенные модели? По одному запросу без файлов и памяти проекта.',
-         cloud.length?'Внешних запросов — '+cloud.length+' ('+cloud.map(name).join(', ')+'). Возможна оплата. Остаток дневного лимита Mango — '+Math.max(0,cfg.cap-cfg.usage.calls)+'.':'',
+         cloud.length?'Внешних запросов — '+cloud.length+' ('+cloud.map(titleFor).join(', ')+'). Возможна оплата. Остаток дневного лимита Mango — '+Math.max(0,cfg.cap-cfg.usage.calls)+'.':'',
          images.length?'Будут созданы тестовые изображения в '+images.map(name).join(', ')+'. Это может занять несколько минут.':''].filter(Boolean).join(' ');
        if(!(ide?await bridge('confirm',{warning}):confirm(warning)))return;
      }
@@ -302,6 +446,17 @@ const team11=(()=>{
    async function invokeProvider(id,prompt,context,probe){
      const order={provider:id,model:model(id),prompt,context,limit:probe?128:cat(id)[1]==='base'?380:1100,online:!!outside(id)};
      if(ide)return bridge('run',order);
+     if(id==='mozg'&&!probe)order.limit=Number(val('tokens'));
+     if(!probe&&val('mode')==='json'){
+       order.structured=true;
+       if(val('fields').trim()){
+         const pairs=val('fields').split(',').map(item=>item.split(':').map(x=>x.trim()));
+         if(pairs.length>12||new Set(pairs.map(([key])=>key)).size!==pairs.length||
+            pairs.some(pair=>pair.length!==2||!/^[a-zа-яё_][a-zа-яё_0-9]{0,39}$/i.test(pair[0])||!['number','integer','string','boolean'].includes(pair[1])))
+           throw Error('Проверьте типы и уникальность полей. Пример — name:string, count:integer.');
+         order.json_fields=Object.fromEntries(pairs);
+       }
+     }
      if(order.online)order.credential=vault.get(id);
      const job=await bridge('run',order);active.add(job.id);
      let failures=0;
@@ -326,15 +481,16 @@ const team11=(()=>{
    get('start').onclick=async()=>{
      const q=val('task').trim(),m=val('mode'),online=!get('local').checked;
      if(!q||busy)return note('Введите задание.');
+     if(m==='json'&&(!cfg.base||val('first')!=='qwen'))return note('Для JSON нужна локальная Qwen.');
      const mem=get('memo').checked?store.projects[projectKey()]||'':'';
      const first=val('first')==='auto'?suggest(q,textIds(online)):val('first'),second=val('second');
-     const count=['one','image'].includes(m)?1:m==='compare'?2:3;
+     const count=['one','image','json'].includes(m)?1:m==='compare'?2:3;
      const cap=Number(val('limit'));
      if(cap<count)return note('Для этого режима нужно минимум '+count+' вызова.');
      const targets=[...new Set([first,...(count>1?[second]:[])].filter(outside))];
      if(targets.length){
        if(!online)return note('Отключите локальный режим для внешнего запроса.');
-       const warning='Передать задание'+(mem?' и память проекта':'')+(count===3?', а также промежуточные ответы':'')+' в '+targets.map(name).join(', ')+'? До '+count+' платных запросов по тарифам сервисов.';
+       const warning='Передать задание'+(mem?' и память проекта':'')+(count===3?', а также промежуточные ответы':'')+' в '+targets.map(titleFor).join(', ')+'? До '+count+' платных запросов по тарифам сервисов.';
        if(!(ide?await bridge('confirm',{warning}):confirm(warning)))return;
      }
      block(true);stopped=false;recent=[];get('out').replaceChildren();
@@ -352,7 +508,7 @@ const team11=(()=>{
        try{return await invoke(id)}
        catch(e){
          const fallback=textIds(false).find(k=>k!==id);
-         if(!stopped&&m!=='image'&&get('reserve').checked&&fallback&&used<cap){
+         if(!stopped&&m!=='image'&&m!=='json'&&get('reserve').checked&&fallback&&used<cap){
            card.querySelector('h3').textContent+=' · резерв';
            const reason=document.createElement('small');reason.textContent=name(id)+' · '+e.message;card.insertBefore(reason,p);
            try{return await invoke(fallback)}catch(err){p.textContent=err.message;return ''}
@@ -380,7 +536,7 @@ const team11=(()=>{
        try{cfg=await bridge('status');renderModels();meter()}catch{}
      }
    };
-   projects();renderModels();renderPicks();select('chat');
+   projects();updateDraft(true);renderModels();renderPicks();select(mozgStart&&hasMozg?'mozg':'chat');
    if(ide&&cfg.selection){get('task').value=cfg.selection.slice(0,2200);note('Выделение добавлено в черновик. Проверьте текст перед отправкой.')}
  }
  if(ide)mount(document.body);

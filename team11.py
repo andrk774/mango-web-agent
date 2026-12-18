@@ -4,6 +4,7 @@ import json
 import os
 import re
 import time
+from typing import Annotated, Literal
 from pathlib import Path
 
 import aiohttp
@@ -36,11 +37,14 @@ class Order(BaseModel):
     context: str = Field(default="", max_length=6500)
     credential: SecretStr = SecretStr("")
     online: bool = False
+    structured: bool = False
+    json_fields: dict[Annotated[str,Field(pattern=r'^[a-zA-Zа-яА-ЯёЁ_][a-zA-Zа-яА-ЯёЁ_0-9]{0,39}$')],
+                      Literal['number','integer','string','boolean']] = Field(default_factory=dict,max_length=12)
     limit: int = Field(default=420, ge=64, le=1400)
 
 
 # Discovery is separate from generation and never accepts an arbitrary destination.
-LIST_PROVIDERS = frozenset({"openai", "kimi", "claude", "gemini", "deepseek", "grok",
+LIST_PROVIDERS = frozenset({"openai", "mozg", "kimi", "claude", "gemini", "deepseek", "grok",
                             "mistral", "codestral", "gigachat"})
 
 
@@ -90,6 +94,9 @@ async def rpc(url, body=None, headers=None, maximum=1500000, timeout=110):
                                   allow_redirects=False) as r:
             if r.status!=200:
                 why={401:"проверьте ключ",403:"нет доступа",404:"проверьте модель",429:"лимит провайдера"}
+                if url.startswith("https://api.mozg.world/"):
+                    why.update({402:"проверьте подписку, кредиты и лимит ключа. Попробуйте уменьшить длину ответа",
+                                403:"проверьте доступ к модели по тарифу и права ключа"})
                 raise Problem(f"HTTP {r.status} · "+why.get(r.status,"запрос отклонён"))
             raw=bytearray()
             async for part in r.content.iter_chunked(65536):
@@ -99,17 +106,35 @@ async def rpc(url, body=None, headers=None, maximum=1500000, timeout=110):
             return json.loads(raw)
 
 
-async def discover(kind):
+async def engine_status(kind):
+    """Probe local endpoints only. An empty catalogue is a valid response."""
     try:
         if kind=='ollama':
-            return await engines.models()
-        if kind=='image':
-            rows=await rpc('http://127.0.0.1:7860/sdapi/v1/sd-models', timeout=2)
-            return [x['title'] for x in rows if isinstance(x.get('title'),str)][:100]
-        rows=await rpc('http://127.0.0.1:1234/v1/models', timeout=2)
-        return [x['id'] for x in rows['data'] if re.fullmatch(model_re,x.get('id',''))][:100]
-    except (Problem,OSError,ValueError,KeyError,TypeError,AttributeError,aiohttp.ClientError):
-        return []
+            names=await engines.models()
+        else:
+            if kind=='image':
+                rows=await rpc('http://127.0.0.1:7860/sdapi/v1/sd-models', timeout=2)
+                key='title'
+            elif kind=='studio':
+                rows=(await rpc('http://127.0.0.1:1234/v1/models', timeout=2))['data']
+                key='id'
+            else:
+                return 'invalid', []
+            if not isinstance(rows,list):
+                return 'invalid', []
+            names=[x[key] for x in rows if isinstance(x,dict) and isinstance(x.get(key),str)
+                   and x[key].strip() and (kind=='image' or re.fullmatch(model_re,x[key]))][:100]
+            if rows and not names:
+                return 'invalid', []
+        return ('ready' if names else 'empty'), names
+    except (Problem,OSError,aiohttp.ClientError):
+        return 'unavailable', []
+    except (ValueError,KeyError,TypeError,AttributeError):
+        return 'invalid', []
+
+
+async def discover(kind):
+    return (await engine_status(kind))[1]
 
 
 def budget():
@@ -126,8 +151,10 @@ def ceiling():
 @router.get('/status')
 async def status():
     names=['ollama','studio','image']
-    found=dict(zip(names,await asyncio.gather(*(discover(k) for k in names))))
-    return dict(catalog=registry,providersWithList=sorted(LIST_PROVIDERS),found=found,base=WEIGHTS.is_file(),usage=budget(),cap=ceiling(),
+    results=await asyncio.gather(*(engine_status(k) for k in names))
+    states={k:s for k,(s,_) in zip(names,results)}
+    found={k:models for k,(_,models) in zip(names,results)}
+    return dict(catalog=registry,providersWithList=sorted(LIST_PROVIDERS),found=found,engineStatus=states,base=WEIGHTS.is_file(),usage=budget(),cap=ceiling(),
                 ram=psutil.Process().memory_info().rss,free=daily94.capacity(),active=len(running))
 
 
@@ -167,16 +194,17 @@ def decode(kind,data):
 async def base(order):
     async with local_slots:
         args=(order.prompt,order.context,min(480,order.limit))
+        options=dict(daily='centre',baseline=True,structured=order.structured,json_fields=order.json_fields)
         # No shared llama.cpp context is ever used by two threads concurrently.
         if local_slots.locked() and not daily94.slots.locked() and daily94.capacity()>2200*1024**2:
             async with daily94.slots:
                 if daily94.expiry:
                     daily94.expiry.cancel()
                 try:
-                    return await daily94.second.ask(*args,daily='centre',baseline=True)
+                    return await daily94.second.ask(*args,**options)
                 finally:
                     daily94.expiry=asyncio.create_task(daily94.cool())
-        return await a.ai.ask(*args,daily='centre',baseline=True)
+        return await a.ai.ask(*args,**options)
 
 
 async def generate(order):
@@ -233,10 +261,16 @@ async def start(order: Order):
     if order.provider not in registry or not order.prompt.strip():
         raise Problem('Проверьте модель и задание.')
     kind=registry[order.provider][1]
+    if order.json_fields and not order.structured:
+        raise Problem('Для типизированных полей выберите режим JSON.')
+    if order.structured and kind!='base':
+        raise Problem('Режим JSON доступен только для локальной Qwen.')
     if kind not in ('base','image') and not re.fullmatch(model_re,order.model):
         raise Problem('Укажите идентификатор модели.')
     if kind in cloud:
-        checked_key(order)
+        key=checked_key(order)
+        if order.provider=="mozg" and (order.model.startswith("mori_sk_") or key==order.model):
+            raise Problem("В поле модели укажите ID из списка Mozg.")
         counter=budget()
         if counter['calls']>=ceiling():
             raise Problem('Дневной лимит внешних вызовов исчерпан.')

@@ -4,13 +4,14 @@ function p6Recent(root) {
     hn: 'Hacker News',
     github: 'GitHub',
     reddit: 'Reddit',
+    youtube: 'YouTube · ссылки в Hacker News',
     stack: 'Stack Overflow',
     bluesky: 'Bluesky',
     jobs: 'Вакансии HN',
     market: 'Polymarket',
     dev:'DEV · один тег',openalex:'OpenAlex',arxiv:'arXiv',
   };
-  root.innerHTML = `<div class="dx">${p6Panel(`<h3>Что обсуждают по вашей теме</h3><div>${p6Link('movtobase92.html', 'Обзор канала @movtobase')}</div><p>До десяти результатов на площадку. Запрос получат только отмеченные источники.</p>
+  root.innerHTML = `<div class="dx">${p6Panel(`<h3>Что обсуждают по вашей теме</h3><div>${p6Link('movtobase92.html', 'Обзор канала @movtobase')}</div><p>До десяти результатов на площадку. Отметьте источники, которым можно передать запрос.</p>
 <label>Тема<input id="r-topic" placeholder="Например, Blender" maxlength="100" type="text"></label>
 <div class="dxSources">${Object.entries(sources)
     .map(
@@ -18,6 +19,7 @@ function p6Recent(root) {
         `<label><input type="checkbox" value="${k}" ${['hn', 'github', 'reddit'].includes(k) ? 'checked' : ''}>${name}</label>`,
     )
     .join('')}</div>
+<label class="row"><input type="checkbox" id="r-alternate">Если поиск недоступен, искать ссылки Reddit в Hacker News и читать ленты авторов Bluesky по теме</label>
 <div class="row"><select id="r-days" aria-label="Период">${opts({ 1: 'За сутки', 7: 'За 7 дней', 14: 'За 14 дней', 30: 'За 30 дней' }, 30)}</select><button class="primary" id="r-go">Собрать отчёт</button><button id="r-demo">Пример</button></div>
 <small>Период считается по датам публикаций в UTC. Доступность зависит от сети и правил источника.</small>`)}
 <div id="r-status" role="status" hidden class="dxNote"></div>
@@ -59,6 +61,15 @@ ${p6Row(p6Button('mode', 'Видео и расшифровки', 'video') + p6Li
         }
       }
     });
+  function alternative(s){
+    if(!s.error||!['reddit','bluesky'].includes(s.key))return '';
+    const caption=s.key==='reddit'?'Искать ссылки в Hacker News':'Найти авторов в Bluesky';
+    return `<button class="small" data-media-site="${s.key}">${caption}</button>`;
+  }
+  el('sources').addEventListener('click',event=>{
+    const b=event.target.closest('[data-media-site]');
+    if(b)media12.open({site:b.dataset.mediaSite,q:data.topic});
+  });
   function render() {
     const rows = mine
       .filter((r) => r.date >= data.start.slice(0, 10) && r.date <= data.end.slice(0, 10))
@@ -92,7 +103,8 @@ ${p6Row(p6Button('mode', 'Видео и расшифровки', 'video') + p6Li
     el('sources').innerHTML = groups
       .map(
         (s) => `<section><h3>${esc(s.name)} · ${s.items.length}</h3>
-${s.error ? `<p>Не удалось получить данные. ${esc(s.error)}</p>` : !s.items.length ? '<p>За период ничего не найдено.</p>' : ''}
+${s.note ? `<p>${esc(s.note)}</p>` : ''}
+${s.error ? `<p>Не удалось получить данные. ${esc(s.error)}</p>${alternative(s)}` : !s.items.length ? '<p>За период ничего не найдено.</p>' : ''}
 ${s.key === 'market' ? '<small>Цена исхода на момент запроса. Показаны только новые рынки.</small>' : ''}
 ${s.items
   .map(
@@ -123,6 +135,7 @@ ${(r.quotes || []).map((q) => `<blockquote>${esc(q.text)} · ${q.score}</blockqu
           ...digest.map(g=>clean(g.title)+' · '+g.sources.length+' площадок\n'+g.refs.map(r=>'- '+clean(r.name)+' '+r.date.slice(0,10)+' '+(r.url?'<'+encodeURI(r.url)+'>':'')).join('\n')),
           ...groups.flatMap((s) => [
             '## ' + s.name,
+            clean(s.note),
             clean(s.error) || (!s.items.length ? 'Нет результатов.' : ''),
             ...s.items.flatMap((r) => [
               '### ' + clean(r.title),
@@ -173,7 +186,7 @@ ${(r.quotes || []).map((q) => `<blockquote>${esc(q.text)} · ${q.score}</blockqu
     el('body').hidden = true;
     msg('Собираю публикации…');
     try {
-      const r = await api('plugins/recent/search', { topic, days: Number(v('days')), sources });
+      const r = await api('plugins/recent/search', { topic, days: Number(v('days')), sources, alternate:el('alternate').checked });
       if (root.isConnected && serial === epoch) {
         msg('');
         set(r, true);
@@ -231,6 +244,7 @@ ${(r.quotes || []).map((q) => `<blockquote>${esc(q.text)} · ${q.score}</blockqu
         topic: data.topic,
         days,
         sources,
+        alternate:el('alternate').checked,
         until: Math.floor(Date.parse(data.end) / 1000),
       });
       if (!root.isConnected || epoch !== serial) return;

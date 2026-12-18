@@ -3,7 +3,7 @@ import os,re,shutil,sys,subprocess
 from pathlib import Path
 SITES={'telegram':'https://web.telegram.org/','google':'https://accounts.google.com/','gemini':'https://gemini.google.com/app',
        'claude':'https://claude.ai/','chatgpt':'https://chatgpt.com/','github':'https://github.com/',
-       'notion':'https://www.notion.so/'}
+       'mozg':'https://app.mozg.world/chat','notion':'https://www.notion.so/'}
 
 def launch(name,site):
     if not re.fullmatch('[a-z][a-z0-9-]{0,31}',name) or site not in SITES:raise SystemExit('Укажите имя профиля и сайт из списка.')
