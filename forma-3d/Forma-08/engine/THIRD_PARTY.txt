@@ -1,0 +1,43 @@
+Mango Forma 3D 0.8 · Windows x64, requires 0.6 portable base. Runtime notices refer to that base.
+
+OpenAI Shap-E https://github.com/openai/shap-e/tree/50131012ee11c9d2617f3886c10f000d3c7a3b43
+OpenAI CLIP https://github.com/openai/CLIP/tree/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+See third_party for MIT notices. Corgi test image by the Shap-E project, shap_e/examples/example_data/corgi.png.
+Compact Shap-E text model, decoder and CLIP text tower derived by block quantization (pack_text.py).
+OpenAI download URLs and source checksums are recorded in weights.json for provenance. Inference uses no downloader.
+
+TripoSR, Copyright (c) 2024 Tripo AI & Stability AI, MIT. See third_party/TripoSR-LICENSE.txt.
+https://github.com/VAST-AI-Research/TripoSR
+https://huggingface.co/stabilityai/TripoSR/tree/5b521936b01fbe1890f6f9baed0254ab6351c04a
+Compact TripoSR model derived from model.ckpt by block quantization (pack_sr.py).
+photo.py uses a local PyTorch implementation of the forward pass, with a log-density isosurface and vertex colors.
+Tripo Studio commercial models and SDKs are not included. This project is independently developed.
+
+Three.js 0.180.0 and fflate 0.8.2. Licenses embedded in Forma.html and included in studio/third_party.
+Python 3.13.17 embeddable ZIP (python.org, x64), PSF license in runtime/LICENSE.txt.
+SHA256 of original archive 9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38
+Go runtime and standard library, see engine/third_party/Go-LICENSE.txt.
+Windows Python packages are expanded under runtime/packages. See individual license notices and .dist-info folders.
+CPU runtime subset, without C++ headers/static libraries, non-runtime type stubs and selected upstream tests. The original wheel hashes used to build it are in windows.lock. Original wheel RECORD files refer to the unmodified distributions. The release file manifest is SHA256SUMS.
+
+
+xatlas-python 0.0.11, MIT. https://github.com/mworchel/xatlas-python (license in runtime/packages/xatlas-0.0.11.dist-info/licenses).
+UV atlas library xatlas by Jonathan Young (MIT), https://github.com/jpcy/xatlas
+
+Microsoft Visual C++ runtime libraries are Microsoft components. The unmodified msvcp140.dll (14.40.33810.0) supplied in the NumPy wheel is also placed beside the embedded interpreter under its original name for PyTorch and xatlas. The file in numpy.libs remains intact. See the runtime package licenses. Copyright Microsoft Corporation.
+Optional GPU integrations (not included as upstream model code or weights in the base ZIP). Separate licensing applies to each additional download.
+Tencent Hunyuan3D 2.1 shape: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1 and https://huggingface.co/tencent/Hunyuan3D-2.1
+Microsoft TRELLIS.2 and TRELLIS: https://github.com/microsoft/TRELLIS.2 and https://github.com/microsoft/TRELLIS
+Meta DINOv3: https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m
+See GPU_RU.md and engine/install_gpu.py for dependencies and intended revisions.
+
+0.8 local vision weights. Apache License, Version 2.0, see third_party/Apache-2.0.txt.
+U²-NetP by Xuebin Qin et al. https://github.com/xuebinqin/U-2-Net
+Source export via rembg, https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+Original SHA-256 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8
+Changes in matte.npz: selected the foreground graph, translated operators and stored the parameters as NumPy arrays.
+Depth Anything V2 Small by Lihe Yang et al. https://github.com/DepthAnything/Depth-Anything-V2
+https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/main/model.safetensors
+Original SHA-256 3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70
+Changes in depth.npz: block-wise quantization of large matrices, int8 values and float16 scales, numeric NPZ archive.
+Both conversions are documented in pack_vision.py. Pure PyTorch inference implementation in vision.py.
