@@ -1,0 +1,43 @@
+name: Verify and stage Mango Browser 13 beta
+on:
+  push:
+    branches: [mango-browser-13]
+    paths: ['.github/workflows/mango-browser-13.yml']
+permissions:
+  contents: write
+jobs:
+  desktop:
+    if: github.repository == 'andrk774/mango-web-agent'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test and build the UI
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build
+      - name: Build and compare every file with the tested distribution
+        run: |
+          mkdir -p models
+          curl -fsSL --retry 3 -o ../electron.zip https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip
+          curl -fsSL --retry 3 -o models/qwen.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf
+          python3 tools/package.py ../electron.zip ../out
+          python3 release/verify.py ../out
+      - name: Upload only to the existing draft for this beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: andrk774/mango-web-agent
+          TAG: browser-v13.0.0-beta.1
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          test "$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)" = 5f455f7015e357cd2e84b6161a6c9103cb91ba1e
+          gh release upload "$TAG" ../out/*.zip ../out/SHA256SUMS.txt
