@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src blob:; img-src 'self' data:; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Mango Browser 13</title>
+<link rel="stylesheet" href="../dist/ui.css">
+</head>
+<body>
+<nav id="rail">
+  <button data-act="home" class="logo" title="Главная"><img src="mango.svg" alt="Mango"></button>
+  <button data-act="browser" data-icon="globe" title="Браузер"></button>
+  <button data-act="bookmarks" data-icon="star" title="Закладки · Ctrl+Shift+B"></button>
+  <button data-act="shelf" data-icon="library" title="Полка"></button>
+  <button data-act="editor" data-icon="code" title="Редактор кода"></button>
+  <button data-act="terminal" data-icon="terminal" title="Терминал"></button>
+  <i></i>
+  <button data-act="spaces" data-icon="spaces" title="Профили, расширения и память"></button>
+  <button data-act="settings" data-icon="settings" title="Настройки"></button>
+</nav>
+<header>
+  <div id="titlebar"><strong>Mango <small>13</small></strong><label id="workspace" title="Рабочее пространство"><span data-icon="user"></span><select id="profile" aria-label="Рабочее пространство"></select></label><div id="tabs"></div><button data-act="new" title="Новая вкладка · Ctrl+T" data-icon="plus"></button></div>
+  <div id="toolbar">
+    <button data-act="back" data-icon="back" title="Назад"></button>
+    <button data-act="forward" data-icon="forward" title="Вперёд"></button>
+    <button data-act="reload" data-icon="reload" title="Обновить"></button>
+    <form id="urlform"><span id="urlIcon" data-icon="search"></span><input id="url" aria-label="Адрес" placeholder="Поиск или адрес сайта" autocomplete="off" spellcheck="false">
+      <button type="button" data-act="star" data-icon="star" title="Добавить в закладки"></button>
+      <button type="button" data-act="clip" data-icon="bookmark" title="На полку · Ctrl+D"></button>
+    </form>
+    <button data-act="pin" data-icon="pin" title="Не выгружать эту вкладку"></button>
+    <button data-act="external" data-icon="external" title="Открыть в системном браузере"></button>
+    <button data-act="artex" class="label"><span data-icon="spark"></span>Artex<span data-icon="panel"></span></button>
+  </div>
+</header>
+<main>
+  <section id="browser">
+    <div id="surface" hidden></div>
+    <div id="problem" hidden class="center"><h2>Страница не загрузилась</h2><p id="error"></p><div class="row"><button class="primary" data-act="reload">Обновить</button><button class="outline" data-act="external">Системный браузер</button></div></div>
+    <div id="home">
+      <div id="panorama">
+        <div class="scene"><h1>С чего начнём?</h1>
+        <form id="searchForm"><span data-icon="search"></span><input id="search" aria-label="Поиск в интернете" placeholder="Запрос или адрес сайта" autocomplete="off"><button title="Найти" data-icon="arrow"></button></form>
+        </div>
+      </div>
+      <div class="homeBody">
+        <div class="row"><h2>Быстрый доступ</h2><button class="link" data-act="spaces"><span id="spaceTitle"></span><span data-icon="settings"></span></button></div>
+        <div id="quick"></div><div id="favorites"></div>
+        <div class="row"><h2>На полке</h2><button class="link" data-act="shelf">Все записи<span data-icon="arrow"></span></button></div>
+        <div id="recent"></div>
+      </div>
+    </div>
+  </section>
+  <section id="spaces" class="pad" hidden>
+    <div class="row"><h1>Рабочие пространства</h1><button data-act="browser" title="Вернуться в браузер" data-icon="x"></button></div>
+    <div id="profiles"></div>
+    <article>
+      <h2>Управление профилями</h2>
+      <p>У каждого профиля свои сайты, вкладки, расширения и полка. Редактор и терминал общие на этом компьютере.</p>
+      <form class="row wrap" id="profileForm"><input id="profileName" class="field" required maxlength="32" placeholder="Название профиля" aria-label="Название профиля"><button class="primary" value="create">Создать</button><button value="rename" class="outline">Переименовать текущий</button></form>
+    </article>
+    <article>
+      <div class="row wrap"><h2><span data-icon="memory"></span>Экономия памяти</h2><span class="badge" id="usage"></span></div>
+      <p>Выгружать фоновые вкладки текущего профиля после простоя. При выборе сайт загрузится заново. Закрепите важные вкладки, чтобы сохранить состояние страниц.</p>
+      <div class="row wrap"><select class="field" id="idle" aria-label="Время простоя"><option value="0">Никогда</option><option value="5">5 минут</option><option value="15">15 минут</option><option value="30">30 минут</option><option value="60">1 час</option></select><button class="outline" data-act="sleep">Выгрузить фоновые во всех профилях</button></div>
+    </article>
+    <article>
+      <div class="row wrap"><h2><span data-icon="addons"></span>Расширения</h2><button class="primary" data-act="install"><span data-icon="plus"></span>Из папки</button></div>
+      <p>Выберите папку с manifest.json. Поддерживаются совместимые расширения Chromium Manifest V3. После подключения обновите открытые страницы.</p>
+      <div id="addons"></div>
+    </article>
+  </section>
+  <section id="bookmarks" hidden class="pad">
+    <div class="row"><h1>Закладки</h1><button data-act="addMark" class="primary"><span data-icon="plus"></span>Добавить</button></div>
+    <form id="markForm" hidden>
+      <input required id="markTitle" class="field" maxlength="350" placeholder="Название" aria-label="Название закладки">
+      <input required id="markLink" class="field" type="url" maxlength="8192" placeholder="https://" aria-label="Адрес закладки">
+      <input id="folder" list="folders" class="field" maxlength="45" placeholder="Папка или новое название" aria-label="Папка"><datalist id="folders"></datalist>
+      <label><input id="share" type="checkbox"> Показывать во всех профилях на этом компьютере</label>
+      <div class="row"><button type="button" id="cancelMark">Отмена</button><button class="primary" id="saveMark">Сохранить</button></div>
+    </form>
+    <input class="field" id="markSearch" placeholder="Поиск по названию, адресу и папке" aria-label="Искать закладки">
+    <div id="groups"></div>
+  </section>
+  <section id="shelf" hidden class="pad">
+    <div class="row"><h1>Моя полка</h1><button class="primary" data-act="addNote"><span data-icon="plus"></span>Заметка</button></div>
+    <input id="filter" class="field" placeholder="Искать в названии, тексте или ссылке" aria-label="Поиск по базе знаний">
+    <div id="noteList"></div>
+  </section>
+  <section id="note" hidden class="pad">
+    <div class="row"><h1 id="noteHeading">Новая запись</h1><button data-act="cancelNote" title="Отмена" data-icon="x"></button></div>
+    <form id="noteForm">
+      <input id="noteTitle" maxlength="350" required class="field" placeholder="Название" aria-label="Название">
+      <input id="noteUrl" maxlength="8192" class="field" placeholder="Ссылка на источник (по желанию)" aria-label="Ссылка">
+      <textarea id="noteText" maxlength="60000" placeholder="Текст заметки" aria-label="Текст заметки" class="field"></textarea>
+      <div class="row"><button type="button" id="deleteNote" class="danger" data-icon="trash" title="Удалить запись"></button><button class="primary" id="keep">Сохранить</button></div>
+    </form>
+  </section>
+  <section id="editor" hidden class="dark">
+    <div class="bar"><strong id="fileName"></strong><i></i><button data-act="newDoc" data-icon="plus" title="Новый файл"></button><button data-act="openDoc" data-icon="folder" title="Открыть файл"></button><button data-act="save" data-icon="save" title="Сохранить · Ctrl+S"></button><button data-act="saveAs">Сохранить как</button></div>
+    <div id="code"></div>
+  </section>
+  <section id="terminal" hidden class="dark">
+    <div class="bar"><strong id="termName">Терминал</strong><i></i><button data-act="startShell">Запустить</button><button data-act="stopShell">Завершить</button></div>
+    <div id="term"></div>
+  </section>
+  <section id="settings" hidden class="pad">
+    <h1>Настройки</h1>
+    <article><h2>Помощник Artex</h2>
+      <p>Команды выполняются сразу. Локальная модель загружается в память при первом вопросе. Можно выбрать свой GGUF или работать только с командами.</p>
+      <input hidden type="file" id="modelFile" accept=".gguf">
+      <div class="row"><button id="chooseGGUF" class="primary">Выбрать GGUF</button><button class="outline" id="dropGGUF" hidden>Выгрузить</button>
+      <button class="link" data-act="getModel">Модели Qwen</button></div>
+      <button id="getQwen" class="link">Скачать Qwen2.5 · 1,12 ГБ</button><p id="ggufInfo">Подходит Qwen2.5 Instruct 1.5B Q4_K_M. Размер файла до 2 ГиБ.</p>
+      <p>Обнаружение моделей Ollama на этом компьютере запускается кнопкой «Обновить».</p>
+      <div class="row"><select id="model" class="field" aria-label="Модель Artex"></select><button class="outline" data-act="models">Обновить</button></div>
+      <p id="modelInfo"></p>
+      <button class="link" data-act="ollama">Сайт Ollama <span data-icon="external"></span></button>
+      <p>Пример установки модели в терминале после установки Ollama</p><code>ollama pull qwen2.5:3b</code>
+    </article>
+    <article><h2>Обмен полки через папку</h2>
+      <p>Только заметки и ссылки. Выберите выделенную папку OneDrive, Dropbox или другого облачного диска на двух компьютерах. Используйте отдельную папку для каждого профиля. При смене профиля обмен отключается. Задайте одинаковый пароль для шифрования. Храните его отдельно.</p>
+      <p>Обмен каждые 30 секунд, пока Mango открыт. При повторном запуске папку нужно подключить снова. При конфликте остаётся последняя правка.</p>
+      <p id="syncInfo"></p>
+      <form id="connect"><input id="pass" class="field" required minlength="10" maxlength="500" type="password" autocomplete="off" placeholder="Пароль от 10 символов" aria-label="Пароль полки"><button class="primary">Выбрать папку</button></form>
+      <div id="connected" class="row" hidden><button data-act="syncNow" class="primary">Синхронизировать</button><button data-act="syncOff" class="outline">Отключить</button></div>
+    </article>
+    <article><h2>Голос и клавиатура</h2><p>Микрофон в Artex принимает одну команду на русском через Windows. Проверьте текст и нажмите Enter. Если русский распознаватель недоступен, используйте Win + H в поле ввода.</p>
+      <p>«Открой Telegram», «Вкладка два», «Предыдущая вкладка», «Закрой вкладку», «Открой редактор», «Найди на полке …».</p>
+      <p>Ctrl + T &nbsp; новая вкладка · Ctrl + W &nbsp; закрыть · Ctrl + Shift + T &nbsp; вернуть · Ctrl + L &nbsp; адрес · Ctrl + Tab &nbsp; переключить · Ctrl + D &nbsp; сохранить на полку</p>
+    </article>
+  </section>
+</main>
+<aside id="assistant">
+  <div class="row asideHead"><h2><span class="emblem" data-icon="spark"></span>Artex AI</h2><button data-act="clear" title="Очистить диалог" data-icon="clear"></button><button data-act="artex" data-icon="x" title="Скрыть панель"></button></div>
+  <div id="chat">
+    <div id="intro">
+      <div class="star" data-icon="spark"></div>
+      <h2>Чем помочь?</h2>
+      <p>Управляйте вкладками, ищите на полке или задайте вопрос локальной модели.</p>
+      <div class="suggestions">
+        <button data-act="summary"><span data-icon="text"></span>Кратко о странице</button>
+        <button data-act="lookup"><span data-icon="library"></span>Найти на полке</button>
+        <button data-act="sleep"><span data-icon="memory"></span>Освободить память</button>
+        <button data-act="hint"><span data-icon="mic"></span>Команды для вкладок</button>
+      </div>
+    </div>
+    <div id="messages"></div>
+  </div>
+  <div id="composer">
+    <div class="row modelRow"><button data-act="settings" id="aiMode"></button></div>
+    <form id="ask">
+      <textarea id="prompt" maxlength="5000" rows="3" aria-label="Сообщение Artex" placeholder="Спросите или дайте команду…"></textarea>
+      <div class="row"><select id="source" aria-label="Контекст" title="Что передать помощнику"><option value="none">Без контекста</option><option value="page">Страница</option><option value="editor">Код</option><option value="shelf">Полка</option></select><i></i>
+      <button type="button" data-act="voice" title="Голосовая команда" data-icon="mic"></button>
+      <button id="stopAI" type="button" hidden title="Остановить генерацию" data-icon="x"></button><button id="submit" title="Отправить" data-icon="up"></button></div>
+    </form>
+  </div>
+</aside>
+<div id="toast" role="status" hidden></div>
+<script src="../dist/ui.js"></script>
+</body></html>
