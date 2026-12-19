@@ -2,7 +2,9 @@
 
 Настольная бета 13.0.0-beta.1 для Windows x64. В полной сборке есть Chromium на Electron и локальная Qwen2.5 1.5B. Для запуска, диалога с Artex, редактора, терминала и полки не нужны сервер Mango, подписка и ключи API. Веб-сайты загружаются через сеть компьютера.
 
-[Исходники и запуск](desktop/README.md) · [Модель и лицензия](desktop/MODEL.md) · [Результаты тестов](desktop/release/TESTS-RU.md) · [Контрольные суммы ZIP](desktop/release/SHA256SUMS.txt)
+**[Скачать Windows x64 с локальной моделью · 1,26 ГБ](https://github.com/andrk774/mango-web-agent/releases/download/browser-v13.0.0-beta.1/Mango-Browser-13-Windows-x64-Offline.zip)** · [Бета-релиз и исходный ZIP](https://github.com/andrk774/mango-web-agent/releases/tag/browser-v13.0.0-beta.1)
+
+[Исходники и запуск](desktop/README.md) · [Модель и лицензия](desktop/MODEL.md) · [Результаты тестов](desktop/release/TESTS-RU.md) · [Контрольные суммы ZIP с GitHub](desktop/release/SHA256SUMS.txt)
 
 ![Главное окно Mango Browser 13](desktop/release/home.png)
 

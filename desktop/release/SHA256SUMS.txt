@@ -1,2 +1,2 @@
-ef2b355f458c3f325c2971b806fc4d6166b8844ba28f45b3d5c3beabb5b9b5e6  Mango-Browser-13-Windows-x64-Offline.zip
-ce8f539b7ce4f3daaf595843c695339600e45b51e18bbb760004145a38cec65b  Mango-Browser-13-Source.zip
+75193428f5dc04167cf0143d5bf1b5ad0aad00ec47fadd1f1076dc1e9ebcc6ce  Mango-Browser-13-Windows-x64-Offline.zip
+9e3db52a6e72ad881a742a2bc463c8c68364f26d6033f562957a0503105d9209  Mango-Browser-13-Source.zip
