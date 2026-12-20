@@ -1,0 +1,8 @@
+**/node_modules/
+**/__pycache__/
+**/Mango-Local/Output/*
+!**/Mango-Local/Output/.gitkeep
+**/Mango-Local/Input/*
+!**/Mango-Local/Input/corgi.png
+!**/Mango-Local/Input/pawn.png
+!**/Mango-Local/Input/right.png
