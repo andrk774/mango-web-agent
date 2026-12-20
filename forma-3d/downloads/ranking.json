@@ -1,0 +1,37 @@
+{
+  "chosen": "Тонкие детали",
+  "candidates": [
+    {
+      "id": 0,
+      "name": "Баланс",
+      "score": 97.1,
+      "front": 0.9633,
+      "depth": 0.9545,
+      "predicted": {},
+      "badEdges": 0,
+      "mainPart": 1
+    },
+    {
+      "id": 1,
+      "name": "Тонкие детали",
+      "score": 97.59,
+      "front": 0.97,
+      "depth": 0.959,
+      "predicted": {},
+      "badEdges": 0,
+      "mainPart": 1
+    },
+    {
+      "id": 2,
+      "name": "Устойчивый объём",
+      "score": 96.008,
+      "front": 0.9472,
+      "depth": 0.9533,
+      "predicted": {},
+      "badEdges": 0,
+      "mainPart": 0.9996
+    }
+  ],
+  "grid": 96,
+  "predicted": []
+}
