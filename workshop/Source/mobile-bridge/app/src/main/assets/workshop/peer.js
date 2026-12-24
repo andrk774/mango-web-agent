@@ -30,7 +30,7 @@ async function persist(){
 function disconnect(){
  if(busy)throw Error('Синхронизация ещё идёт');
  if(db?.uploads?.length||db?.records?.queue?.length)throw Error('Дождитесь отправки файлов или сохраните их копии и очистите очередь.');
- if(!confirm('Удалить подключение, локальную копию и несохранённую очередь с этого устройства?'))return;
+ if(!confirm('Удалить подключение, локальную копию проекта, колоды этой привязки и несохранённую очередь с этого устройства?'))return;
  closing=true;clearInterval(timer);return call('forget').then(()=>location.reload())
 }
 function tasks(){
@@ -231,6 +231,11 @@ async function start(){
  db=session.data?.device?session.data:{device:session.device,seq:0,cards:{},known:{},queue:[],files:{},blobs:{}};
  draw();sync();timer=setInterval(sync,4000);if(session.approve){approvalPoll();setInterval(approvalPoll,1300)}
 }
+$('academy365').onclick=()=>{
+ if(busy||!saved)return;
+ if(dirty&&!confirm('Открыть Академию без сохранения правок?'))return;
+ if(mobile)MangoNative.academy();else location.assign('/academy365.html')
+};
 $('back').onclick=()=>{if(dirty&&!confirm('Вернуться без сохранения?'))return;if(mobile)MangoNative.close();else location.href='/'};
 safe(start)()
 

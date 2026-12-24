@@ -29,7 +29,7 @@ public final class SyncActivity extends Activity {
     private static String utf(byte[] b){return new String(b,StandardCharsets.UTF_8);}
     private static byte[] bytes(String s){return s.getBytes(StandardCharsets.UTF_8);}
     private void js(String s){
-        runOnUiThread(()->{if(!closed&&web!=null&&web.getUrl()!=null&&web.getUrl().equals(PAGE+"peer.html"))web.evaluateJavascript(s,null);});
+        runOnUiThread(()->{if(!closed&&web!=null&&web.getUrl()!=null&&(web.getUrl().equals(PAGE+"peer.html")||web.getUrl().equals(PAGE+"academy365.html")))web.evaluateJavascript(s,null);});
     }
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);
@@ -42,9 +42,9 @@ public final class SyncActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
                 String target=r.getUrl().toString();
-                for(String f:new String[]{"peer.html","peer.js","peer.css"}){
+                for(String f:new String[]{"peer.html","peer.js","peer.css","academy365.html","academy365.css","cards-core.js","academy365.js","ocr365/eng.traineddata.gz","ocr365/rus.traineddata.gz","ocr365/tesseract-core-lstm.wasm.js","ocr365/tesseract.min.js","ocr365/worker.min.js"}){
                     if((PAGE+f).equals(target)&&r.isForMainFrame()==f.endsWith(".html")){
-                        try{return new WebResourceResponse(f.endsWith(".html")?"text/html":f.endsWith(".css")?"text/css":"text/javascript","UTF-8",getAssets().open("workshop/"+f));}
+                        try{return new WebResourceResponse(f.endsWith(".html")?"text/html":f.endsWith(".css")?"text/css":f.endsWith(".gz")?"application/gzip":"text/javascript",f.endsWith(".gz")?null:"UTF-8",getAssets().open("workshop/"+f));}
                         catch(IOException ignored){}
                     }
                 }
@@ -105,9 +105,39 @@ public final class SyncActivity extends Activity {
             return new JSONObject(utf(WorkshopWire.post(con,binding.getString("token"),bytesToSend)));
         }finally{con.disconnect();current=null;}
     }
+    private AtomicFile academyFile(String id)throws IOException{
+        if(!id.matches("guest|[0-9a-f]{32}"))throw new IOException();
+        return new AtomicFile(new File(getNoBackupFilesDir(),"academy365-"+id+".json"));
+    }
+    private String bindingId()throws Exception{
+        return identity.getBaseFile().exists()?new JSONObject(utf(identity.readFully())).getString("device"):"guest";
+    }
     JSONObject dispatch(JSONObject request)throws Exception{
         String action=request.getString("action");
-        if(action.equals("forget")){replica.delete();identity.delete();return new JSONObject();}
+        if(action.equals("forget")){
+            String id=bindingId();
+            if(!id.equals("guest"))academyFile(id).delete();
+            replica.delete();identity.delete();return new JSONObject();
+        }
+        if(action.equals("academyRead")||action.equals("academySave")){
+            synchronized(SyncActivity.class){
+                String id=bindingId();
+                AtomicFile file=academyFile(id);
+                JSONObject local=file.getBaseFile().exists()?new JSONObject(utf(file.readFully())):
+                    new JSONObject("{\"version\":0,\"data\":{\"decks\":[],\"tries\":[]}}");
+                if(action.equals("academyRead")){
+                    String root=id.equals("guest")?"":new JSONObject(utf(identity.readFully())).optString("academy","");
+                    return local.put("profile",id).put("root",root);
+                }
+                int version=local.getInt("version");
+                if(!id.equals(request.getString("profile"))||version!=request.getInt("version"))
+                    return new JSONObject().put("error","Копия изменилась. Откройте Академию заново.");
+                JSONObject data=request.getJSONObject("data");
+                if(bytes(data.toString().replace("\\/","/")).length>6*1024*1024)throw new IOException();
+                put(file,new JSONObject().put("data",data).put("days",request.getJSONArray("days")).put("version",version+1));
+                return new JSONObject().put("version",version+1);
+            }
+        }
         if(action.equals("read")&&!identity.getBaseFile().exists())return new JSONObject();
         if(action.equals("join")){
             if(identity.getBaseFile().exists())throw new IOException();
@@ -146,10 +176,13 @@ public final class SyncActivity extends Activity {
         }
         if(!action.equals("send"))throw new IOException();
         JSONObject payload=request.getJSONObject("request");
-        if(!payload.getString("op").matches("sync|get|approval|answer|gpu|dbput|dbdelta|catalog|fetch|publish|archive"))throw new IOException();
+        if(!payload.getString("op").matches("sync|get|approval|answer|gpu|dbput|dbdelta|catalog|fetch|publish|archive|academy"))throw new IOException();
+        if(payload.getString("op").equals("academy")&&!link.getString("device").equals(request.optString("profile")))throw new IOException();
         return post(link,payload.put("device",link.getString("device")).put("project",link.getString("project")));
     }
     public final class Native {
+        @JavascriptInterface public void academy(){runOnUiThread(()->{if(!closed)web.loadUrl(PAGE+"academy365.html");});}
+        @JavascriptInterface public void projects(){runOnUiThread(()->{if(!closed)web.loadUrl(PAGE+"peer.html");});}
         @JavascriptInterface public void scan(){
             runOnUiThread(()->startActivityForResult(new Intent().setClassName(SyncActivity.this,"org.mango.controldeck.DeckScan").putExtra("hub",true),1));
         }

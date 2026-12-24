@@ -290,7 +290,11 @@ class Sync:
                 check(type(dbs)==list and len(dbs)<=len(SPACES) and all(k in SPACES for k in dbs))
                 enroll=d.get('enroll') is True
                 if enroll:check(owner['kind']=='local' and dbs and d['role']=='edit','Для своего второго ПК выберите изменение и хотя бы одну базу')
-                token=secrets.token_urlsafe(32);self.ticket={token:dict(gpu=d.get('gpu') is True,enroll=enroll,dbs=sorted(set(dbs)),spaces=sorted(set(spaces)),approve=d.get('approve') is True,role=d['role'],files=d.get('files') is True,until=time.monotonic()+120,label=text(d['label'],60))}
+                academy=d.get('academy','')
+                if academy:
+                    import academy365
+                    check(any(a['root']==academy for a in academy365.choices(self,owner)),'Нет такой колоды')
+                token=secrets.token_urlsafe(32);self.ticket={token:dict(academy=academy,gpu=d.get('gpu') is True,enroll=enroll,dbs=sorted(set(dbs)),spaces=sorted(set(spaces)),approve=d.get('approve') is True,role=d['role'],files=d.get('files') is True,until=time.monotonic()+120,label=text(d['label'],60))}
                 return dict(code=f'mangobridge://hub/{h.ip}/{h.server_port}/{h.pin}/{token}',fp=h.pin[:8].upper())
             if op=='cancel':
                 if 'code' in d:self.ticket.pop(d['code'].rsplit('/',1)[-1],None)
@@ -322,10 +326,14 @@ class Sync:
                 owner['devices'][key]=item;self.profile.write(owner)
                 with self.p.lock:
                     s=self.p.load();self.p.log(s,{},'Привязка · '+item['label']+' · '+item['role'])
-                return dict(token=secret,gpu=item.get('gpu',False),enroll=item.get('enroll',False),dbs=item['dbs'],spaces=item['spaces'],approve=item['approve'],identity=owner['id'],role=item['role'],device=item['device'],project=s['id'],account=owner['id'][:12],name=s['name'])
+                return dict(token=secret,academy=item.get('academy',''),gpu=item.get('gpu',False),enroll=item.get('enroll',False),dbs=item['dbs'],spaces=item['spaces'],approve=item['approve'],identity=owner['id'],role=item['role'],device=item['device'],project=s['id'],account=owner['id'][:12],name=s['name'])
             dev=owner['devices'].get(sha(token.encode()))
             check(dev and d.get('device')==dev['device'],'Доступ отозван')
             with self.p.lock:check(d['project']==self.p.load()['id'],'Проект изменился')
+            if d['op']=='academy':
+                import academy365
+                check(dev.get('academy'),'Обмен колодой не разрешён')
+                return academy365.update(self,owner,d,dev['academy'])
             if d['op']=='gpu':
                 check(dev.get('gpu') is True,'Нет права видеть GPU')
                 return self.app.gpu.snapshot()

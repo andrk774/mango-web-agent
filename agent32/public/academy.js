@@ -143,6 +143,7 @@ const academy = (() => {
         '<div class="ac-heading"><h1><span>' +
         icon('academy') +
         '</span>Mango Academy</h1>' +
+        (!exam ? '<a href="/agent/academy365.html" target="_blank" rel="noopener">Карточки</a>' : '') +
         (exam
           ? '<div class="ac-time">' +
             icon('acClock') +

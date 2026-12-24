@@ -230,6 +230,9 @@ class Workshop:
         if role in ('comment','edit'):permitted.add('comment')
         if role=='edit':permitted.update(['create','save'])
         check(role=='owner' or op in permitted,'Роль не разрешает это действие')
+        if op=='academy':
+            import academy365
+            return academy365.command(self,d)
         if op=='gpu':return self.gpu.command(d)
         if op=='tabgrant':return self.reader.issue(d['url'])
         if op=='tabdrop':self.reader.revoke();return {}
@@ -490,6 +493,7 @@ class Handler(BaseHTTPRequestHandler):
         pages={'/':('index.html','text/html; charset=utf-8'),'/style.css':('style.css','text/css'),'/app.js':('app.js','text/javascript')}
         for f,mime in [('gpu.html','text/html; charset=utf-8'),('gpu.js','text/javascript'),('gpu.css','text/css'),('reading.html','text/html; charset=utf-8'),('reading.js','text/javascript'),('records.js','text/javascript'),('artex.html','text/html; charset=utf-8'),('artex.js','text/javascript'),('merge.js','text/javascript'),('qrcode.js','text/javascript'),('owner.js','text/javascript'),('folders.js','text/javascript'),('peer.js','text/javascript'),('peer.html','text/html; charset=utf-8'),('peer.css','text/css')]:
             pages['/'+f]=(f,mime)
+        for f,mime in [('academy365.html', 'text/html; charset=utf-8'), ('academy365.css', 'text/css'), ('cards-core.js', 'text/javascript'), ('academy365.js', 'text/javascript'), ('ocr365/eng.traineddata.gz', 'application/gzip'), ('ocr365/rus.traineddata.gz', 'application/gzip'), ('ocr365/tesseract-core-lstm.wasm.js', 'text/javascript'), ('ocr365/tesseract.min.js', 'text/javascript'), ('ocr365/worker.min.js', 'text/javascript')]:pages['/'+f]=(f,mime)
         if self.path in ('/Forma.html','/Review.html') and self.headers.get('Host')==self.server.host:
             try:html,policy=drafts.page(self.path[1:-5],self.server.app.gpu.render_mode() if self.path=='/Forma.html' else 'normal')
             except Exception:return self.reply(b'{}',code=404)
@@ -505,7 +509,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:message='Вход не подтверждён. Проверьте профиль, адрес Mango ID и повторите вход.'
             return self.reply(message.encode(),'text/plain; charset=utf-8')
         if self.path not in pages or self.headers.get('Host')!=self.server.host:return self.reply(b'{}',code=404)
-        f,typ=pages[self.path];self.reply((BASE/f).read_bytes(),typ)
+        f,typ=pages[self.path]
+        academy="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'"
+        self.reply((BASE/f).read_bytes(),typ,policy=academy if f=='academy365.html' or f.startswith('ocr365/') else None)
     def do_POST(self):
         try:
             if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get('Host')!=self.server.host or not re.fullmatch('/api/[a-z]+',self.path):return self.reply(b'{}',code=403)
@@ -538,6 +544,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('--device-only',action='store_true');cli.add_argument('--port',type=int,default=0);cli.add_argument('--project',type=Path,required=True)
     cli.add_argument('--model',type=Path,action='append',default=[])
     cli.add_argument('--agent-port',type=int,default=0);cli.add_argument('--no-browser',action='store_true')
+    cli.add_argument('--academy',action='store_true')
     cli.add_argument('--gpu-center',action='store_true')
     cli.add_argument('--public-review',action='store_true')
     args=cli.parse_args()
@@ -560,7 +567,7 @@ if __name__=='__main__':
             import fcntl
             fcntl.flock(single,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except OSError:sys.exit('Проект уже открыт')
-    h=serve(app,args.port);url='http://'+h.host+('/gpu.html#' if args.gpu_center else '/#')+app.key
+    h=serve(app,args.port);url='http://'+h.host+('/academy365.html#' if args.academy else '/gpu.html#' if args.gpu_center else '/#')+app.key
     print(url,flush=True)
     if not args.no_browser:webbrowser.open(url)
     try:h.serve_forever()
