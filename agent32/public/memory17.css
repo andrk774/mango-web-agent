@@ -1,0 +1,11 @@
+.mv #mv-list{max-height:420px;overflow:auto;padding:3px}
+.mv #mv-list div{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.mv #mv-list input{accent-color:var(--pfocus);width:17px;height:17px;flex-shrink:0}
+.mv #mv-list div button{flex:1;display:block;text-align:left;justify-content:start;overflow-wrap:anywhere;padding:10px}
+.mv #mv-list p{font-weight:400;font-size:13px}
+.mv pre{white-space:pre-wrap;overflow:auto;max-height:300px;overflow-wrap:anywhere;background:var(--soft);padding:12px;font:14px/1.55 system-ui}
+.mv summary{margin:14px 0;cursor:pointer;color:var(--pfocus)}
+.mv textarea{display:block;width:100%;resize:vertical;padding:12px;font:14px/1.5 system-ui;color:inherit;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--pbase)}
+.mv #mv-keep{margin:10px 0}
+.mv #mv-answer{white-space:pre-wrap}
+.mv #mv-model{max-width:100%}

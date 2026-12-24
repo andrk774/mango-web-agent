@@ -1,0 +1,8 @@
+{
+  "name": "Mango.WebAgent.Editor",
+  "rootNamespace": "Mango.WebAgent.Editor",
+  "includePlatforms": ["Editor"],
+  "references": [],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}

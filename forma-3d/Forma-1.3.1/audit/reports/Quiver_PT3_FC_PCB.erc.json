@@ -1,0 +1,780 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T18:08:20+0000",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/f2534c95-e92f-4df4-bedf-9ed84b3d963f",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [AXK5S00047YG]",
+                            "pos": {
+                                "x": 0.508,
+                                "y": 1.4986
+                            },
+                            "uuid": "88461805-6791-4ee3-860e-7bf31fe40001"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [AXK5S00047YG]",
+                            "pos": {
+                                "x": 0.508,
+                                "y": 1.4986
+                            },
+                            "uuid": "88461805-6791-4ee3-860e-7bf31fe40001"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol J3 [AXK5S00047YG]",
+                            "pos": {
+                                "x": 1.27,
+                                "y": 1.4986
+                            },
+                            "uuid": "fb952769-45ba-4ec3-ae4d-d622c9c5a225"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J3 [AXK5S00047YG]",
+                            "pos": {
+                                "x": 1.27,
+                                "y": 1.4986
+                            },
+                            "uuid": "fb952769-45ba-4ec3-ae4d-d622c9c5a225"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED1 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 2.4384
+                            },
+                            "uuid": "d706b97b-181b-4921-b3dc-f76ccb8e5e8b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED1 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.4826,
+                                "y": 2.4384
+                            },
+                            "uuid": "d706b97b-181b-4921-b3dc-f76ccb8e5e8b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED2 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.6477,
+                                "y": 2.44094
+                            },
+                            "uuid": "1d809ffe-c54a-4a4d-aa11-410a76de0fbc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED2 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.6477,
+                                "y": 2.44094
+                            },
+                            "uuid": "1d809ffe-c54a-4a4d-aa11-410a76de0fbc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED3 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.81026,
+                                "y": 2.44348
+                            },
+                            "uuid": "ddbcbd79-63a3-4b8a-b53f-102fbd4402c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED3 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.81026,
+                                "y": 2.44348
+                            },
+                            "uuid": "ddbcbd79-63a3-4b8a-b53f-102fbd4402c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [AXK5S00347YG]",
+                            "pos": {
+                                "x": 2.58064,
+                                "y": 0.32512
+                            },
+                            "uuid": "9162ae4f-5db9-44dd-a2f9-686487488bbe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [AXK5S00347YG]",
+                            "pos": {
+                                "x": 2.58064,
+                                "y": 0.32512
+                            },
+                            "uuid": "9162ae4f-5db9-44dd-a2f9-686487488bbe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED4 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.97536,
+                                "y": 2.44348
+                            },
+                            "uuid": "60870b85-dbb3-4f04-a89e-4c5793b2773e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED4 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.97536,
+                                "y": 2.44348
+                            },
+                            "uuid": "60870b85-dbb3-4f04-a89e-4c5793b2773e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED5 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.14046,
+                                "y": 2.44348
+                            },
+                            "uuid": "dfbc4bd9-1f3f-4f23-9c31-41683f264a0f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED5 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.14046,
+                                "y": 2.44348
+                            },
+                            "uuid": "dfbc4bd9-1f3f-4f23-9c31-41683f264a0f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED7 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.30048,
+                                "y": 2.44602
+                            },
+                            "uuid": "d6646ae0-32e7-453e-a48a-9ff3831f0899"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED7 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.30048,
+                                "y": 2.44602
+                            },
+                            "uuid": "d6646ae0-32e7-453e-a48a-9ff3831f0899"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED8 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.45796,
+                                "y": 2.44602
+                            },
+                            "uuid": "ead11aa5-9526-47b3-94d4-b2c028242014"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED8 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.45796,
+                                "y": 2.44602
+                            },
+                            "uuid": "ead11aa5-9526-47b3-94d4-b2c028242014"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol F1 [NANOSMDC035F-2]",
+                            "pos": {
+                                "x": 2.85496,
+                                "y": 0.35052
+                            },
+                            "uuid": "2be80d76-1e4d-421f-96c8-6958cbf19032"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F1 [NANOSMDC035F-2]",
+                            "pos": {
+                                "x": 2.85496,
+                                "y": 0.35052
+                            },
+                            "uuid": "2be80d76-1e4d-421f-96c8-6958cbf19032"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED6 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.62052,
+                                "y": 2.44348
+                            },
+                            "uuid": "b378778d-a716-40f4-9312-4f5f228bdac7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED6 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.62052,
+                                "y": 2.44348
+                            },
+                            "uuid": "b378778d-a716-40f4-9312-4f5f228bdac7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL3 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.3368,
+                                "y": 1.91008
+                            },
+                            "uuid": "6394b1df-79f8-40c5-89bc-27f8aa6ceca9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL3 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.3368,
+                                "y": 1.91008
+                            },
+                            "uuid": "6394b1df-79f8-40c5-89bc-27f8aa6ceca9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [SMDJ5.0CA]",
+                            "pos": {
+                                "x": 2.3368,
+                                "y": 2.11328
+                            },
+                            "uuid": "5090bebc-716f-4cca-b1b9-76af230dd1bc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [SMDJ5.0CA]",
+                            "pos": {
+                                "x": 2.3368,
+                                "y": 2.11328
+                            },
+                            "uuid": "5090bebc-716f-4cca-b1b9-76af230dd1bc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL4 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.73812,
+                                "y": 1.91008
+                            },
+                            "uuid": "1c8095e0-826c-43c7-88b5-326a7557b34b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL4 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.73812,
+                                "y": 1.91008
+                            },
+                            "uuid": "1c8095e0-826c-43c7-88b5-326a7557b34b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL6 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.73812,
+                                "y": 2.13614
+                            },
+                            "uuid": "088d01e6-d56f-40cc-ac62-1b9a5aacc279"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL6 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.73812,
+                                "y": 2.13614
+                            },
+                            "uuid": "088d01e6-d56f-40cc-ac62-1b9a5aacc279"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol F2 [NANOSMDC035F-2]",
+                            "pos": {
+                                "x": 2.4511,
+                                "y": 2.59842
+                            },
+                            "uuid": "decd0dd7-ac54-48e9-94d8-fba6bc14aa58"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F2 [NANOSMDC035F-2]",
+                            "pos": {
+                                "x": 2.4511,
+                                "y": 2.59842
+                            },
+                            "uuid": "decd0dd7-ac54-48e9-94d8-fba6bc14aa58"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol D3 [DFLS240L-7]",
+                            "pos": {
+                                "x": 2.4765,
+                                "y": 2.59842
+                            },
+                            "uuid": "5656ed52-aebd-466d-ade1-fc6e48c732f3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D3 [DFLS240L-7]",
+                            "pos": {
+                                "x": 2.4765,
+                                "y": 2.59842
+                            },
+                            "uuid": "5656ed52-aebd-466d-ade1-fc6e48c732f3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL8 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.73812,
+                                "y": 2.35458
+                            },
+                            "uuid": "30c45527-8007-4325-b5aa-ccfe61c9a537"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL8 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 2.73812,
+                                "y": 2.35458
+                            },
+                            "uuid": "30c45527-8007-4325-b5aa-ccfe61c9a537"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol JP1 [SolderJumper_2_Open]",
+                            "pos": {
+                                "x": 2.41046,
+                                "y": 2.7305
+                            },
+                            "uuid": "86c4b2e9-4166-4eae-8b95-eabfaff72ec0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol F3 [NANOSMDC035F-2]",
+                            "pos": {
+                                "x": 2.44856,
+                                "y": 2.7305
+                            },
+                            "uuid": "b3e5c69d-573c-40cc-bc24-2bb1b3ec94b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F3 [NANOSMDC035F-2]",
+                            "pos": {
+                                "x": 2.44856,
+                                "y": 2.7305
+                            },
+                            "uuid": "b3e5c69d-573c-40cc-bc24-2bb1b3ec94b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL1 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.18262,
+                                "y": 1.90246
+                            },
+                            "uuid": "66fc6d27-1d71-47a5-9314-6653689c94eb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL1 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.18262,
+                                "y": 1.90246
+                            },
+                            "uuid": "66fc6d27-1d71-47a5-9314-6653689c94eb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL7 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.18262,
+                                "y": 2.22504
+                            },
+                            "uuid": "b33e5088-fdf0-4204-90c0-6c7d0fcd2bd1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL7 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.18262,
+                                "y": 2.22504
+                            },
+                            "uuid": "b33e5088-fdf0-4204-90c0-6c7d0fcd2bd1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol D2 [SMDJ5.0CA]",
+                            "pos": {
+                                "x": 3.18262,
+                                "y": 2.42824
+                            },
+                            "uuid": "90875840-d744-4fe4-a7b4-2d9ba0d43c13"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D2 [SMDJ5.0CA]",
+                            "pos": {
+                                "x": 3.18262,
+                                "y": 2.42824
+                            },
+                            "uuid": "90875840-d744-4fe4-a7b4-2d9ba0d43c13"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL2 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.59156,
+                                "y": 1.90246
+                            },
+                            "uuid": "a92d7615-d916-49af-8163-9a734eacc770"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL2 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.59156,
+                                "y": 1.90246
+                            },
+                            "uuid": "a92d7615-d916-49af-8163-9a734eacc770"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol FL5 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.59156,
+                                "y": 2.12852
+                            },
+                            "uuid": "43cba141-e711-4610-8320-493dc2af0789"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol FL5 [NFM21PC104R1E3D]",
+                            "pos": {
+                                "x": 3.59156,
+                                "y": 2.12852
+                            },
+                            "uuid": "43cba141-e711-4610-8320-493dc2af0789"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "Quiver_PT3_FC_PCB.kicad_sch"
+}

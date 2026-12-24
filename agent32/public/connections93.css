@@ -1,0 +1,23 @@
+.conn93{margin:0 0 20px;overflow-wrap:anywhere}
+.conn93 h2{margin:5px 0;font-size:18px}
+.cn-grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.cn-grid button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px 12px;text-align:left;align-items:start;height:auto;padding:16px;border-radius:16px;white-space:normal}
+.cn-grid strong{font-size:16px}.cn-grid small{font-weight:400;min-height:36px}
+.cn-mark{grid-row:1/4;border-radius:12px;margin:0;background:#e4f2ff;color:#146db3;display:grid;place-items:center;width:40px;height:40px;font-weight:bold;font-size:18px}
+.cn-mark.github{background:#27283d;color:white;font-size:14px}.cn-mark.google{background:#e5f7f0;color:#12815b}
+.cn-grid [data-status-cn]{font-size:12px;color:var(--brand)}.cn-grid .linked{color:#098362}
+#cn-modal{width:min(590px,95vw);max-height:90dvh;overflow:auto;padding:clamp(14px,4vw,24px);border:1px solid var(--line);border-radius:20px;color:inherit;margin:auto}
+#cn-modal::backdrop{background:#131e4073}
+#cn-modal :is(.row,label,p,details,output,code,article){margin:12px 0}
+#cn-modal :is(input:not([type=checkbox]),textarea,select,output,code){display:block;min-width:0;width:100%;max-width:100%;margin-top:5px}
+#cn-modal :is(input,textarea,select,button,a){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#cn-modal textarea{white-space:pre-wrap}
+#cn-modal label{display:block}#cn-modal input[type=checkbox]{flex-shrink:0}
+#cn-modal .cn-check,.cn-account{display:flex;align-items:center;gap:9px}
+#cn-modal :is(details,code),#cn-check,.cn-account{padding:12px 14px;background:var(--soft);border-radius:13px}
+#cn-modal summary{font-weight:600;cursor:pointer}
+#cn-modal code,#cn-modal pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.cn-account{background:#e7f8ef;flex-wrap:wrap;margin:12px 0}
+#cn-list{max-height:42dvh;overflow:auto}#cn-list article{border-top:1px solid var(--line);padding:10px 0}
+#cn-list img{max-width:100%}#cn-feedback{color:#4540ad;font-weight:600}#cn-feedback a{margin-left:8px}
+@media(max-width:790px){.cn-grid{grid-template-columns:minmax(0,1fr);gap:7px}.cn-grid small{min-height:0}.cn-grid button{padding:12px;gap:3px 10px}#cn-modal input,#cn-modal textarea{font-size:16px}}

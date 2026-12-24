@@ -1,0 +1,8 @@
+{
+  "name": "com.mango.webagent.editor",
+  "displayName": "Mango Unity Tools",
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "description": "Import local Unity packages, create materials from colour textures and create prefabs from imported models.",
+  "license": "MIT"
+}

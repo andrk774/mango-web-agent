@@ -1,0 +1,398 @@
+#brain10 {
+  --paper: white;
+  --b-faint: #f6f7fe;
+  --b-accent: #5145d7;
+  --b-edge: #e0e4f2;
+  margin: 0 auto;
+  max-width: 1090px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding-bottom: 55px;
+}
+.dark #brain10 {
+  --paper: #202639;
+  --b-faint: #292e47;
+  --b-accent: #c0b9ff;
+  --b-edge: #3d4460;
+}
+#brain10 [hidden] {
+  display: none !important;
+}
+#brain10 * {
+  min-width: 0;
+}
+#brain10 h1 {
+  font-size: clamp(24px, 3vw, 33px);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+#brain10 h2 {
+  font-size: 19px;
+  margin: 18px 0 10px;
+  letter-spacing: -0.03em;
+}
+#brain10 .b-logo {
+  background: linear-gradient(145deg, #7766fc, #4334d3);
+  border-radius: 14px;
+  padding: 10px;
+  display: grid;
+  color: white;
+}
+#brain10 .b-logo svg {
+  width: 24px;
+  height: 24px;
+}
+#brain10 .b-row,
+.b-line,
+.b-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#brain10 .b-tabs {
+  gap: 2px;
+  margin: 21px 0 24px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--b-edge);
+}
+#brain10 .b-tab {
+  white-space: nowrap;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 10px 10px 0 0;
+  color: var(--muted);
+  font-weight: 550;
+  border-bottom: 3px solid transparent;
+}
+#brain10 .b-tab[aria-pressed='true'] {
+  color: var(--b-accent);
+  border-color: var(--b-accent);
+  background: var(--b-faint);
+}
+#brain10 .b-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 254px;
+  gap: 28px;
+}
+#brain10 .b-side {
+  border-left: 1px solid var(--b-edge);
+  padding-left: 19px;
+}
+#brain10 .b-side .b-row,
+.b-line {
+  justify-content: space-between;
+}
+#brain10 .b-side h2 {
+  margin: 0;
+}
+#brain10 .b-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 21px;
+}
+#brain10 .b-card {
+  padding: 18px;
+  border: 1px solid var(--b-edge);
+  background: var(--paper);
+  border-radius: 18px;
+  margin: 12px 0;
+}
+#brain10 .b-tiles article {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+#brain10 article p {
+  margin: 0 auto auto 0;
+  white-space: pre-line;
+  line-height: 1.55;
+  font-size: 14px;
+}
+#brain10 .b-composer {
+  margin: 0 0 8px;
+  padding: 20px;
+  border-radius: 22px;
+  box-shadow: 0 6px 26px #3435760b;
+}
+#brain10 .b-composer:focus-within {
+  border-color: var(--b-accent);
+}
+#brain10 #b10-q {
+  padding: 0 1px;
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 100px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  width: 100%;
+}
+#brain10 .b-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+#brain10 label {
+  font-size: 13px;
+  line-height: 1.55;
+  display: block;
+  color: var(--muted);
+}
+#brain10 input:not([type='checkbox']),
+#brain10 textarea,
+#brain10 select {
+  width: 100%;
+  padding: 10px 11px;
+  margin: 4px 0 8px;
+  border-radius: 10px;
+}
+#brain10 select {
+  font-size: 14px;
+}
+#brain10 input[type='checkbox'] {
+  vertical-align: middle;
+  height: 18px;
+  width: 18px;
+  accent-color: #5448ed;
+}
+#brain10 label.b-line {
+  display: flex;
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+#brain10 .b-line {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--b-edge);
+}
+#brain10 .b-line:last-child {
+  border: 0;
+}
+#brain10 .b-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid var(--b-edge);
+  border-radius: 16px;
+  background: var(--paper);
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: normal;
+}
+#brain10 .b-action:hover,
+#brain10 .b-task:hover {
+  background: var(--b-faint);
+  border-color: var(--b-accent);
+}
+#brain10 .b-action > span {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  background: #efedff;
+  color: #5645ce;
+  border-radius: 12px;
+}
+#brain10 .b-action:nth-child(4n + 2) > span {
+  background: #dcf8f1;
+  color: #007465;
+}
+#brain10 .b-action:nth-child(4n + 3) > span {
+  background: #fff0da;
+  color: #ac5b00;
+}
+#brain10 .b-action:nth-child(4n + 4) > span {
+  background: #e6f1ff;
+  color: #1e67b6;
+}
+#brain10 small,
+#brain10 .b-hint {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+#brain10 small {
+  display: block;
+}
+#brain10 summary {
+  color: var(--b-accent);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+#brain10 details[open] summary {
+  margin-bottom: 8px;
+}
+#brain10 .b-send {
+  border-top: 1px solid var(--b-edge);
+  padding-top: 13px;
+  margin-top: 12px;
+}
+#brain10 .b-empty,
+.b-model {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--b-faint);
+  margin-top: 15px;
+  font-size: 14px;
+}
+#brain10 .b-empty {
+  color: var(--muted);
+  line-height: 1.7;
+}
+#brain10 .b-empty svg,
+#brain10 .b-model svg {
+  margin-right: 5px;
+  vertical-align: middle;
+  color: var(--b-accent);
+}
+#brain10 button.b-task {
+  display: block;
+  text-align: left;
+  padding: 14px 8px;
+  white-space: normal;
+  width: 100%;
+  border: 1px solid transparent;
+  border-bottom-color: var(--b-edge);
+  border-radius: 6px;
+  background: transparent;
+}
+#brain10 .b-task strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#brain10 .b-question {
+  width: fit-content;
+  max-width: 90%;
+  border-radius: 16px 16px 4px 16px;
+  margin: 8px 0 18px auto;
+  background: var(--b-faint);
+  padding: 13px 18px;
+  white-space: pre-wrap;
+}
+#brain10 .b-answer {
+  margin: 12px 0 22px;
+  line-height: 1.65;
+}
+#brain10 .b-answer > .b-row:last-child {
+  margin-top: 12px;
+}
+#brain10 progress {
+  accent-color: #5344e7;
+  width: 100%;
+  height: 7px;
+}
+#brain10 pre {
+  font: inherit;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+#brain10 #b10-result[data-code='true'] {
+  font: 14px/1.65 monospace;
+  background: #1b1f36;
+  color: #eff3ff;
+  padding: 15px;
+  border-radius: 12px;
+}
+#brain10 .b-state {
+  color: var(--muted);
+  font-size: 13px;
+}
+#brain10 .b-state.running,
+#brain10 .b-state.waiting {
+  color: var(--b-accent);
+}
+#brain10 .b-state.error,
+#brain10 .b-warn {
+  color: #bc5325;
+}
+#brain10 .b-warn {
+  background: #fff5da;
+  padding: 10px;
+  border-radius: 10px;
+}
+#brain10 #b10-tests label {
+  flex: 1 1 160px;
+}
+#brain10 .b-ref {
+  padding: 10px;
+  font-size: 14px;
+  background: var(--b-faint);
+  border-radius: 12px;
+  margin: 6px 0;
+}
+@media (max-width: 1220px) {
+  #brain10 .b-grid {
+    grid-template-columns: 1fr;
+  }
+  #brain10 .b-side {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 690px) {
+  #brain10 .b-picks {
+    grid-template-columns: 1fr 1fr;
+  }
+  #brain10 .b-picks label:first-child {
+    grid-column: 1/-1;
+  }
+  #brain10 .b-tiles {
+    grid-template-columns: 1fr;
+  }
+  #brain10 .b-tab {
+    font-size: 13px;
+    padding: 10px 7px;
+  }
+  #brain10 .b-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 15px 0;
+  }
+  #brain10 .b-composer {
+    padding: 13px;
+  }
+  #brain10 .b-row {
+    gap: 6px;
+  }
+  #brain10 .b-logo {
+    padding: 7px;
+  }
+  #brain10 .b-send .primary {
+    flex: 1 0 100%;
+  }
+  #brain10 .b-send .ghost {
+    flex: 1;
+    padding: 7px;
+  }
+  #brain10 .b-row > button {
+    white-space: normal;
+  }
+  #brain10 h1 {
+    font-size: 22px;
+  }
+  #brain10 .b-action {
+    padding: 12px;
+  }
+  #brain10 .b-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

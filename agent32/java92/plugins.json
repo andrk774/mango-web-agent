@@ -1,0 +1,30 @@
+{
+  "NvChad": [
+    "https://codeload.github.com/NvChad/NvChad/tar.gz/87d6a41ec07ab995de912a892749b6b4805ad2b3",
+    "879a964f453d1df0c1c257b3797c3790a80afedc3dc944f2334a6ef960e20081"
+  ],
+  "ui": [
+    "https://codeload.github.com/NvChad/ui/tar.gz/efb7edef6789548fd02ac88b8d47b3e344031c53",
+    "8e17501142d6dfd67ee9991664893486fc58295046f187e53998dc00912bc064"
+  ],
+  "base46": [
+    "https://codeload.github.com/NvChad/base46/tar.gz/d870ec89a7b2f28c4accce515f97b7bcc5b9d200",
+    "594043ef692144689283dd7516227f10bccd0bd9ed89b03958e836a7db61284e"
+  ],
+  "volt": [
+    "https://codeload.github.com/nvzone/volt/tar.gz/4351c5cd790a0d39491c4d5c75dd62d7db3d3414",
+    "77f7ba91c81be051077e581abb6bd55901ad5b9f1240afa3c24ddd29d1055bb7"
+  ],
+  "nvim-web-devicons": [
+    "https://codeload.github.com/nvim-tree/nvim-web-devicons/tar.gz/a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
+    "d10112407edbaeb43ccbe07f17eb1a92d245a1f7cb619d0fffe9c2bca282d042"
+  ],
+  "lazy.nvim": [
+    "https://codeload.github.com/folke/lazy.nvim/tar.gz/332b4cbc8bf61589b6ff58ce42fca80173154669",
+    "5cfb1ebf83dcc4f5bf96ec09221510ad9291355ec1c1008234a3ace8226aa31c"
+  ],
+  "plenary.nvim": [
+    "https://codeload.github.com/nvim-lua/plenary.nvim/tar.gz/74b06c6c75e4eeb3108ec01852001636d85a932b",
+    "d9e7562417b49f4c9c0bf6f7edeb1d798665d967dbfaad428b893c28f36478ba"
+  ]
+}

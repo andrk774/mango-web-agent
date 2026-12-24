@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango Control Deck</title>
+<link rel="icon" href="/deck/mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f29;--quiet:#5a7169;--line:#dae4de;--accent:#086851;--bg:#f3f6f2;--cream:#fcf7eb;--gold:#ffbe48}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,40px);letter-spacing:-1.4px;line-height:1.16}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:16px}
+a,button{color:var(--accent);font:inherit;cursor:pointer;text-decoration:none;font-weight:600}
+button{background:none;border:0;padding:0;text-align:inherit}
+a:hover,button:hover{filter:brightness(.9);text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.55;cursor:default;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e58b16;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1200px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.row,.brand,.btn,.pill{display:flex;align-items:center;gap:10px}
+.row{flex-wrap:wrap;justify-content:space-between}
+header .row{min-height:78px;padding:12px 0}.brand{font-size:21px;font-weight:750;letter-spacing:-.8px}.brand img{width:39px}
+.btn{justify-content:center;font-size:14px;border:1px solid var(--line);padding:11px 16px;color:var(--ink);border-radius:12px;background:white;min-height:44px}
+.btn:hover{text-decoration:none;background:#f0f6ee}.btn.go{background:var(--accent);color:white;border-color:transparent}
+.btn.gold{background:var(--gold);color:#1e302a;border-color:transparent}
+.btn.danger{color:#9b3930}.full{width:100%}
+.pill{color:var(--quiet);font-size:13px;font-weight:600;gap:7px}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#96a39c;box-shadow:0 0 0 4px #97a5a014;margin-right:3px}
+.pill.on:before{background:#16a979;box-shadow:0 0 0 4px #21b48618}
+main{padding:32px 0 18px}
+.title{margin-bottom:24px}.over{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1.4px;margin-bottom:7px}
+#machine{overflow-wrap:anywhere}
+.small,.sub,small{font-size:14px;color:var(--quiet)}
+main>.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(338px,1fr);gap:20px;align-items:start}
+.card{padding:24px;background:white;border:1px solid var(--line);border-radius:23px;box-shadow:0 4px 12px #112e2410}
+.stage{background:radial-gradient(ellipse at right top,#275750,transparent 65%),#102f2b;padding:24px;border-radius:22px;color:#fff;overflow:hidden;position:relative}
+.stage .over{color:#a8ccbf;margin-bottom:3px}.stage h2{font-size:26px}.stage .sub{color:#c2d6cf;margin:14px 0 18px;line-height:1.6}
+.stage .btn:not(.gold){background:#ffffff0b;color:white;border-color:#ffffff30}
+#layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));background:#0d1919;gap:6px;aspect-ratio:2.06;border:2px solid #5c746a;border-radius:25px;box-shadow:0 12px 22px #08151155,inset 0 0 0 4px #0b1514;margin-top:20px;padding:11px}
+.tile{border-radius:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;font-size:clamp(10px,1.12vw,14px);text-align:center;font-weight:600;line-height:1.2;padding:5px;background:#273938;color:#bceada;overflow:hidden;overflow-wrap:anywhere}
+.tile svg{width:clamp(19px,2.5vw,32px);min-height:16px;max-height:47%;flex-shrink:0}
+.tile:nth-child(5n+1){background:#ffbd51;color:#392c1b}
+.tile:nth-child(5n+2){background:#97e5c7;color:#0b473c}
+.tile:nth-child(5n+3){background:#374344;color:#eff9f6}
+.tile:nth-child(5n+4){background:#e0d9fe;color:#462e6c}
+.tile i{width:56%;height:5px;border-radius:8px;background:linear-gradient(90deg,currentColor 64%,#292c372e 64%);margin-top:8px}
+.media{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0}
+.media svg{height:27px;max-height:none}.media svg:nth-child(2){width:42px;height:42px;padding:9px;border-radius:100%;color:#ffca71;background:#28362e}
+#pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+#pages button{background:#fff;border:1px solid var(--line);padding:14px 12px;min-height:74px;border-radius:14px;font-size:15px;display:flex;align-items:center;gap:11px;overflow-wrap:anywhere;color:#374e46;line-height:1.25}
+#pages button b{font-weight:650}#pages span{display:block;line-height:1.7;color:var(--quiet);font-size:12px;font-weight:400}
+#pages svg{width:23px;flex:none}
+#pages [aria-pressed=true]{background:#dff1e7;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#105c4c}
+aside>.row{margin-bottom:18px}.tabs{display:flex;gap:3px;padding:4px;background:#eef3f0;border-radius:13px;margin:16px 0}
+.tabs button{width:100%;text-align:center;border-radius:10px;padding:9px 3px;font-size:14px;color:var(--quiet)}
+.tabs [aria-selected=true]{color:var(--accent);background:#fff;box-shadow:0 1px 5px #0f3d2e20}
+ol{padding:0;list-style:none;counter-reset:steps}li{position:relative;padding-left:43px;margin:19px 0}
+li:before{position:absolute;left:0;top:1px;display:grid;place-items:center;background:#f1f5ee;color:#19654e;counter-increment:steps;content:counter(steps);width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:700}
+li p{margin-top:3px;font-size:14px;color:var(--quiet)}
+aside .sub{margin:10px 0 14px}.hint{text-align:center;font-size:13px;color:var(--quiet);margin-top:11px}
+#qrBox{text-align:center}#qr{width:min(100%,286px);height:auto;display:block;margin:5px auto}
+#check{font-size:22px;letter-spacing:2px;font-weight:750;color:var(--accent)}
+#status{margin:16px 0 0;overflow-wrap:anywhere;font-size:14px;color:var(--quiet)}
+#pairButtons{margin:14px 0}.notice{background:#fff0d9;padding:14px 18px;border-radius:14px;margin-bottom:16px;overflow-wrap:anywhere}
+#network{overflow-wrap:anywhere;font-size:13px;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+details .row{margin-top:12px;gap:12px}details button{font-size:14px}
+.sep{margin:15px 0;font-size:14px}
+footer{padding:5px 0 25px;font-size:13px;color:var(--quiet)}footer .row{border-top:1px solid var(--line);padding:16px 0}
+dialog{border:none;border-radius:20px;background:white;color:var(--ink);padding:26px;width:min(440px,93%);box-shadow:0 20px 90px #102c2230}
+dialog::backdrop{background:#001c1877}dialog p{margin:14px 0 20px}
+@media(max-width:1040px){#pages{grid-template-columns:repeat(2,1fr)}.stage{padding:18px}#layout{gap:4px;padding:8px}.tile{border-radius:9px}}
+@media(max-width:830px){main>.grid{grid-template-columns:1fr}.wrap{width:min(650px,94%)}aside{order:-1}.pill{font-size:12px}main{padding-top:20px}header .row{min-height:68px}.title{margin-bottom:14px}.card{padding:19px}.brand{font-size:18px}.brand img{width:33px}.stage .sub{margin:8px 0 14px}}
+@media(max-width:520px){.hide-sm{display:none}.btn{padding:10px 12px;font-size:13px}.tile span,.tile i{display:none}.stage h2{font-size:21px}.media{gap:4px}.media svg:nth-child(2){width:28px;height:28px;padding:6px}.stage{padding:14px}#layout{border-radius:17px;padding:6px}#pages button{font-size:13px;padding:10px 8px;gap:7px}.brand{gap:5px}.title .pill{margin-left:5px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><div class="brand"><img src="/deck/mark.svg" alt="">Mango Control Deck</div>
+<a class="btn" href="/#pages">Редактор<span class="hide-sm"> панелей</span></a></div></header>
+<main class="wrap">
+<div class="title row"><div><div class="over">ЭТОТ КОМПЬЮТЕР</div><h1 id="machine">Подключение…</h1></div><span id="online" class="pill" role="status">Поиск телефона</span></div>
+<div class="notice" id="message" role="alert" hidden></div>
+<div class="grid">
+<section aria-label="Панели на смартфоне">
+<div class="stage">
+<div class="row"><div><div class="over" id="counter">МАКЕТ ПАНЕЛИ</div><h2 id="panelTitle">Пульт</h2></div>
+<a class="btn" href="/#pages">Настроить</a></div>
+<div id="layout" aria-label="Схема расположения элементов"></div>
+<p id="description" class="sub"></p>
+<div class="row"><button id="prev" class="btn" aria-label="Предыдущая панель">←</button>
+<button class="btn gold" id="send" disabled>Открыть на телефоне</button>
+<button class="btn" id="next" aria-label="Следующая панель">→</button></div></div>
+<nav id="pages" aria-label="Выбор панели"></nav>
+<p class="small sep">Здесь показана схема. Кнопки управления доступны на подключённом смартфоне.</p>
+</section>
+<aside class="card">
+<div class="row"><h2>Подключение</h2><span class="pill" id="lan">Сеть</span></div>
+<div class="tabs" role="tablist" aria-label="Способ подключения"><button role="tab" aria-selected="true" data-mode="pair">Android</button><button role="tab" aria-selected="false" data-mode="browsers">Браузер</button><button role="tab" aria-selected="false" data-mode="usb">USB</button></div>
+<div id="guide"></div>
+<div id="qrBox" hidden>
+<p class="small" id="scan"></p>
+<img alt="Одноразовый QR-код для подключения" id="qr">
+<div id="check"></div>
+<p id="match" class="small"></p>
+<div class="row" id="pairButtons"><button id="copy">Скопировать ссылку</button><button id="cancel">Отменить</button></div>
+<div id="countdown" class="hint"></div>
+</div>
+<button id="connect" class="btn go full" disabled>Проверяю подключение…</button>
+<div id="status" role="status"></div>
+<details id="options" hidden><summary>Доступ и приватность</summary>
+<p class="sub" id="network"></p>
+<div class="row"><button id="wifiOff">Выключить Wi-Fi в Mango</button><button id="rotate">Сменить ключ Android</button><button id="browserOff">Закрыть доступ из браузера</button></div>
+<p class="sub">Смена ключа отключает все Wi-Fi-клиенты приложения. Браузеры имеют отдельные ключи. Управляйте ими в <a href="/#s/system/wifi">настройках сети</a>.</p>
+<hr style="border:0;border-top:1px solid var(--line)">
+<p class="sub" id="privacy"></p>
+<button id="external"></button></details>
+</aside>
+</div>
+</main>
+<footer class="wrap"><div class="row"><span>Mango Control Deck 1.0 · на базе PhoneBox 0.12.0 (MIT)</span><a href="/#pages">Все виджеты и шаблоны</a></div></footer>
+<dialog id="ask"><form method="dialog"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button class="btn" value="cancel">Отмена</button><button class="btn go" value="yes" id="yes">Продолжить</button></div></form></dialog>
+<script src="/deck/ui.js"></script>
+</body></html>

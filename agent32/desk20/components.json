@@ -1,0 +1,16 @@
+{
+  "version": "0.8.7",
+  "release": "https://github.com/The-Rustceeans/WinRust/releases/tag/v0.8.7",
+  "sha256": "7858468503f4f7d036b670b698b83aecca5083373497506f6702df4d9b3bee1a",
+  "files": {
+    "Task manager.exe": "7b584d1c7b3c6fa79d63d473ad5e68a988a88ebe48c648bdf39ad9778ad49893",
+    "topbar.exe": "88fbb349878fafd933c2edf200aefd7b97f2b75c8c7788efc929d623ea54cc63",
+    "oxid-settings.exe": "e31d05040ec7f17201b0724f1deaaf881c95cabff15bec56c1f72f72609d5ebb",
+    "rust-explorer.exe": "df585268cdd825ef64de4a9df233079c1849f10f1391ad4603f97bd23d7ac839",
+    "wiztree.exe": "c988e453fc003c78acfb59fc33d563b1fd105835c1fcad48fe6db44daca09018",
+    "photoview.exe": "f46ead4e164b31a87053c28175a62330fef1ad3e7b96bd4fb265ebbc9faa5ebe",
+    "rust-settings.exe": "cb3f79fefba6968e7dfdef24cf882ae9a075eb3a8a3b8a17331a31bb7698e6c7",
+    "rs-wallpaper.exe": "16e9cb79533d6744eadd459c8c303fa0ea5ee6b0afbda80f95b504346f4039f5",
+    "wintools.exe": "f2b69e77e8349cd752f5c4eaa139f5b4012c2a511d2b2eb408b640cb40600afe"
+  }
+}

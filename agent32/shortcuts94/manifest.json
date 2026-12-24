@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Mango · Быстрый доступ",
+  "version": "9.4.0",
+  "description": "Локальные инструменты Mango Web Agent. Не запрашивает доступ к страницам.",
+  "action": {"default_popup": "popup.html", "default_title": "Открыть Mango"}
+}

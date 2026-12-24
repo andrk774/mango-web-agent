@@ -1,0 +1,3290 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T18:08:22+0000",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/30df7be7-b115-437e-9af2-7bf229cedd34",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U9 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.3048
+                            },
+                            "uuid": "0d9c303d-00e4-4ee3-a9db-f47fd2b7fc3a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U9 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.3048
+                            },
+                            "uuid": "0d9c303d-00e4-4ee3-a9db-f47fd2b7fc3a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U10 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.3302
+                            },
+                            "uuid": "51331592-856a-4dbc-9e40-137344d5b310"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U10 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.3302
+                            },
+                            "uuid": "51331592-856a-4dbc-9e40-137344d5b310"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U11 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.3556
+                            },
+                            "uuid": "343a835c-154f-47b8-95bb-304dfa8cb833"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U11 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.3556
+                            },
+                            "uuid": "343a835c-154f-47b8-95bb-304dfa8cb833"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U12 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.381
+                            },
+                            "uuid": "8485e027-3f1b-47b7-8e05-b07bc5fe78c4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U12 [SMTSO25100CTJ]",
+                            "pos": {
+                                "x": 1.397,
+                                "y": 0.381
+                            },
+                            "uuid": "8485e027-3f1b-47b7-8e05-b07bc5fe78c4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J3 [AXK6S00547YG]",
+                            "pos": {
+                                "x": 0.381,
+                                "y": 1.5748
+                            },
+                            "uuid": "919042c7-ddbd-48fd-a228-e9349119cbf7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J3 [AXK6S00547YG]",
+                            "pos": {
+                                "x": 0.381,
+                                "y": 1.5748
+                            },
+                            "uuid": "919042c7-ddbd-48fd-a228-e9349119cbf7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [RPI_5_WITH_SSQ-120-01-F-D]",
+                            "pos": {
+                                "x": 1.72847,
+                                "y": 0.24892
+                            },
+                            "uuid": "b6797e98-36d9-4854-8aa9-3ccb3047b9b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [RPI_5_WITH_SSQ-120-01-F-D]",
+                            "pos": {
+                                "x": 1.72847,
+                                "y": 0.24892
+                            },
+                            "uuid": "b6797e98-36d9-4854-8aa9-3ccb3047b9b2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol J14 [XT30PW-F]",
+                            "pos": {
+                                "x": 1.49352,
+                                "y": 0.94488
+                            },
+                            "uuid": "805d1047-4572-49cd-b3a0-31711b5cf362"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J14 [XT30PW-F]",
+                            "pos": {
+                                "x": 1.49352,
+                                "y": 0.94488
+                            },
+                            "uuid": "805d1047-4572-49cd-b3a0-31711b5cf362"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J25 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 1.79324
+                            },
+                            "uuid": "f339441a-385f-4fec-aaa3-ffede4b9420b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J25 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 1.79324
+                            },
+                            "uuid": "f339441a-385f-4fec-aaa3-ffede4b9420b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J4 [AXK6S00547YG]",
+                            "pos": {
+                                "x": 0.9652,
+                                "y": 1.5748
+                            },
+                            "uuid": "4f0d8287-eed9-4f71-8f0d-70f759f0393e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J4 [AXK6S00547YG]",
+                            "pos": {
+                                "x": 0.9652,
+                                "y": 1.5748
+                            },
+                            "uuid": "4f0d8287-eed9-4f71-8f0d-70f759f0393e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol J17 [SM03B-GHS-TB(LF)(SN)]",
+                            "pos": {
+                                "x": 1.40462,
+                                "y": 1.20396
+                            },
+                            "uuid": "bd0f352c-2794-4755-9c74-176624f43434"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J15 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.54432,
+                                "y": 1.03124
+                            },
+                            "uuid": "5c484ee9-f6d6-4c14-a45f-ce1b481fb2a3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J15 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.54432,
+                                "y": 1.03124
+                            },
+                            "uuid": "5c484ee9-f6d6-4c14-a45f-ce1b481fb2a3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J53 [1814935]",
+                            "pos": {
+                                "x": 1.66624,
+                                "y": 0.88646
+                            },
+                            "uuid": "4260fd55-1526-42af-97b0-24529544a9e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J53 [1814935]",
+                            "pos": {
+                                "x": 1.66624,
+                                "y": 0.88646
+                            },
+                            "uuid": "4260fd55-1526-42af-97b0-24529544a9e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J28 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 1.9558
+                            },
+                            "uuid": "59f65248-6260-465e-a5f7-dfccc91ef1d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J28 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 1.9558
+                            },
+                            "uuid": "59f65248-6260-465e-a5f7-dfccc91ef1d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J27 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 1.75006
+                            },
+                            "uuid": "6ce24798-6072-46ad-9423-82ae910bb54a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J27 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 1.75006
+                            },
+                            "uuid": "6ce24798-6072-46ad-9423-82ae910bb54a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J22 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.53924,
+                                "y": 1.34366
+                            },
+                            "uuid": "c3608d51-0591-483e-8da5-b9c0eb941967"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J22 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.53924,
+                                "y": 1.34366
+                            },
+                            "uuid": "c3608d51-0591-483e-8da5-b9c0eb941967"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J26 [1814919]",
+                            "pos": {
+                                "x": 1.33858,
+                                "y": 1.651
+                            },
+                            "uuid": "a9405889-7054-412d-8db8-0ab33cdeeb46"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J26 [1814919]",
+                            "pos": {
+                                "x": 1.33858,
+                                "y": 1.651
+                            },
+                            "uuid": "a9405889-7054-412d-8db8-0ab33cdeeb46"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J20 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.53924,
+                                "y": 1.48844
+                            },
+                            "uuid": "b948cb4c-cd43-4e96-9442-b6210f298dbf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J20 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.53924,
+                                "y": 1.48844
+                            },
+                            "uuid": "b948cb4c-cd43-4e96-9442-b6210f298dbf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J34 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 2.13106
+                            },
+                            "uuid": "f51c098c-c93d-4e4e-90d5-e38ef685990c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J34 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 2.13106
+                            },
+                            "uuid": "f51c098c-c93d-4e4e-90d5-e38ef685990c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J32 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 1.92278
+                            },
+                            "uuid": "f2446892-35a3-4924-95e1-ba74ac1b1e8a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J32 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 1.92278
+                            },
+                            "uuid": "f2446892-35a3-4924-95e1-ba74ac1b1e8a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J18 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.80594,
+                                "y": 1.3462
+                            },
+                            "uuid": "fe9c2fe9-5aa5-4ee6-8490-7773d0bc80dd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J18 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.80594,
+                                "y": 1.3462
+                            },
+                            "uuid": "fe9c2fe9-5aa5-4ee6-8490-7773d0bc80dd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J31 [1814951]",
+                            "pos": {
+                                "x": 1.31064,
+                                "y": 1.83896
+                            },
+                            "uuid": "b056d5f8-9f51-460c-aa2b-dc8139dec92c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J31 [1814951]",
+                            "pos": {
+                                "x": 1.31064,
+                                "y": 1.83896
+                            },
+                            "uuid": "b056d5f8-9f51-460c-aa2b-dc8139dec92c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F2 [0154005.DR]",
+                            "pos": {
+                                "x": 1.54178,
+                                "y": 1.6764
+                            },
+                            "uuid": "750a888a-5eab-46f6-9b64-89cd0ee55dda"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F2 [0154005.DR]",
+                            "pos": {
+                                "x": 1.54178,
+                                "y": 1.6764
+                            },
+                            "uuid": "750a888a-5eab-46f6-9b64-89cd0ee55dda"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J40 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 2.09296
+                            },
+                            "uuid": "fab071a0-8a06-4e35-9124-b02ec4dae009"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J40 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 2.09296
+                            },
+                            "uuid": "fab071a0-8a06-4e35-9124-b02ec4dae009"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J42 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 2.31394
+                            },
+                            "uuid": "562d34f3-5179-46d3-9139-574c6ac744ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J42 [XT60PW-F]",
+                            "pos": {
+                                "x": 0.3302,
+                                "y": 2.31394
+                            },
+                            "uuid": "562d34f3-5179-46d3-9139-574c6ac744ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J54 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.80594,
+                                "y": 1.49098
+                            },
+                            "uuid": "678a2293-8076-4daa-a6b0-ae60de977c59"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J54 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.80594,
+                                "y": 1.49098
+                            },
+                            "uuid": "678a2293-8076-4daa-a6b0-ae60de977c59"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J39 [1814935]",
+                            "pos": {
+                                "x": 1.33604,
+                                "y": 2.02438
+                            },
+                            "uuid": "6f20273b-c512-46d5-9cd5-9dc6c8cece42"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J39 [1814935]",
+                            "pos": {
+                                "x": 1.33604,
+                                "y": 2.02438
+                            },
+                            "uuid": "6f20273b-c512-46d5-9cd5-9dc6c8cece42"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J23 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 2.26822
+                            },
+                            "uuid": "fb826ede-8cce-465a-8897-c68061ddfebb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J23 [1814948]",
+                            "pos": {
+                                "x": 1.03886,
+                                "y": 2.26822
+                            },
+                            "uuid": "fb826ede-8cce-465a-8897-c68061ddfebb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J12 [1778719]",
+                            "pos": {
+                                "x": 2.39776,
+                                "y": 0.88138
+                            },
+                            "uuid": "d2d038a4-723b-4029-b6a0-5b4167dd53d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J12 [1778719]",
+                            "pos": {
+                                "x": 2.39776,
+                                "y": 0.88138
+                            },
+                            "uuid": "d2d038a4-723b-4029-b6a0-5b4167dd53d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [1778719]",
+                            "pos": {
+                                "x": 2.58572,
+                                "y": 0.3556
+                            },
+                            "uuid": "eeedf475-c6a4-4660-869c-c91a3ad6f309"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [1778719]",
+                            "pos": {
+                                "x": 2.58572,
+                                "y": 0.3556
+                            },
+                            "uuid": "eeedf475-c6a4-4660-869c-c91a3ad6f309"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J44 [AMT0450003DB0000G]",
+                            "pos": {
+                                "x": 0.33274,
+                                "y": 2.64414
+                            },
+                            "uuid": "a01333cf-15b5-4356-9850-160f4237c155"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J44 [AMT0450003DB0000G]",
+                            "pos": {
+                                "x": 0.33274,
+                                "y": 2.64414
+                            },
+                            "uuid": "a01333cf-15b5-4356-9850-160f4237c155"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J45 [AMT0450003DB0000G]",
+                            "pos": {
+                                "x": 0.6223,
+                                "y": 2.64414
+                            },
+                            "uuid": "183f9f0b-396b-4360-82c6-5aa97c16c305"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J45 [AMT0450003DB0000G]",
+                            "pos": {
+                                "x": 0.6223,
+                                "y": 2.64414
+                            },
+                            "uuid": "183f9f0b-396b-4360-82c6-5aa97c16c305"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J6 [1778719]",
+                            "pos": {
+                                "x": 2.69494,
+                                "y": 0.42672
+                            },
+                            "uuid": "fba8496b-aec1-4e44-8272-0fbaa01c17cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J6 [1778719]",
+                            "pos": {
+                                "x": 2.69494,
+                                "y": 0.42672
+                            },
+                            "uuid": "fba8496b-aec1-4e44-8272-0fbaa01c17cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol J11 [M9N-G4_3100]",
+                            "pos": {
+                                "x": 2.66192,
+                                "y": 0.62738
+                            },
+                            "uuid": "9d80c242-f5b7-4b7f-b337-532a8d9cb040"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J11 [M9N-G4_3100]",
+                            "pos": {
+                                "x": 2.66192,
+                                "y": 0.62738
+                            },
+                            "uuid": "9d80c242-f5b7-4b7f-b337-532a8d9cb040"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J10 [1778719]",
+                            "pos": {
+                                "x": 2.69494,
+                                "y": 0.60452
+                            },
+                            "uuid": "46e62fbc-2061-4af6-97e1-35582b844597"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J10 [1778719]",
+                            "pos": {
+                                "x": 2.69494,
+                                "y": 0.60452
+                            },
+                            "uuid": "46e62fbc-2061-4af6-97e1-35582b844597"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J16 [1778719]",
+                            "pos": {
+                                "x": 2.55016,
+                                "y": 1.1176
+                            },
+                            "uuid": "eb729946-04e7-4279-9026-1b27eeafca36"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J16 [1778719]",
+                            "pos": {
+                                "x": 2.55016,
+                                "y": 1.1176
+                            },
+                            "uuid": "eb729946-04e7-4279-9026-1b27eeafca36"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J43 [1814948]",
+                            "pos": {
+                                "x": 2.64414,
+                                "y": 0.87376
+                            },
+                            "uuid": "6dd24ef5-1a05-4909-ab38-e454f0d919d8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J43 [1814948]",
+                            "pos": {
+                                "x": 2.64414,
+                                "y": 0.87376
+                            },
+                            "uuid": "6dd24ef5-1a05-4909-ab38-e454f0d919d8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J13 [1778719]",
+                            "pos": {
+                                "x": 2.64414,
+                                "y": 0.88646
+                            },
+                            "uuid": "d68be86b-f7bf-449a-ab3f-0261b5014743"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J13 [1778719]",
+                            "pos": {
+                                "x": 2.64414,
+                                "y": 0.88646
+                            },
+                            "uuid": "d68be86b-f7bf-449a-ab3f-0261b5014743"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J46 [1814951]",
+                            "pos": {
+                                "x": 2.61874,
+                                "y": 1.0287
+                            },
+                            "uuid": "e59a5961-10cb-4ece-bc1e-870041c3a806"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J46 [1814951]",
+                            "pos": {
+                                "x": 2.61874,
+                                "y": 1.0287
+                            },
+                            "uuid": "e59a5961-10cb-4ece-bc1e-870041c3a806"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J37 [1778719]",
+                            "pos": {
+                                "x": 1.99644,
+                                "y": 2.01676
+                            },
+                            "uuid": "9e4e14b2-fcdb-4c4c-971f-e957d571e14e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J37 [1778719]",
+                            "pos": {
+                                "x": 1.99644,
+                                "y": 2.01676
+                            },
+                            "uuid": "9e4e14b2-fcdb-4c4c-971f-e957d571e14e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J19 [1778719]",
+                            "pos": {
+                                "x": 2.55016,
+                                "y": 1.28778
+                            },
+                            "uuid": "09eaab0c-70c9-42e8-bcb1-9f186f5bfae2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J19 [1778719]",
+                            "pos": {
+                                "x": 2.55016,
+                                "y": 1.28778
+                            },
+                            "uuid": "09eaab0c-70c9-42e8-bcb1-9f186f5bfae2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J29 [1778735]",
+                            "pos": {
+                                "x": 2.22504,
+                                "y": 1.83388
+                            },
+                            "uuid": "a6a8b8ad-cbd8-45b9-97b6-b318ca525ade"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J29 [1778735]",
+                            "pos": {
+                                "x": 2.22504,
+                                "y": 1.83388
+                            },
+                            "uuid": "a6a8b8ad-cbd8-45b9-97b6-b318ca525ade"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.67818
+                            },
+                            "uuid": "2b0c607f-528c-4292-bed9-39ce16b9f2cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.67818
+                            },
+                            "uuid": "2b0c607f-528c-4292-bed9-39ce16b9f2cc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U6 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.70358
+                            },
+                            "uuid": "c40b9cb0-05a2-4eb6-bf0f-29ec8f169cf9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U6 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.70358
+                            },
+                            "uuid": "c40b9cb0-05a2-4eb6-bf0f-29ec8f169cf9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J21 [1778719]",
+                            "pos": {
+                                "x": 2.55016,
+                                "y": 1.46304
+                            },
+                            "uuid": "ac3baed5-ce36-4372-86a2-02b8116a17dc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J21 [1778719]",
+                            "pos": {
+                                "x": 2.55016,
+                                "y": 1.46304
+                            },
+                            "uuid": "ac3baed5-ce36-4372-86a2-02b8116a17dc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U7 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.72898
+                            },
+                            "uuid": "e3845191-2d74-455d-9cb9-bcff223e7641"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U7 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.72898
+                            },
+                            "uuid": "e3845191-2d74-455d-9cb9-bcff223e7641"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U8 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.75438
+                            },
+                            "uuid": "c023a552-5e3a-4bd1-84e0-032eb50d978b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U8 [SMTSOM380BTR]",
+                            "pos": {
+                                "x": 2.85242,
+                                "y": 0.75438
+                            },
+                            "uuid": "c023a552-5e3a-4bd1-84e0-032eb50d978b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J24 [1778719]",
+                            "pos": {
+                                "x": 2.5527,
+                                "y": 1.62306
+                            },
+                            "uuid": "e773fede-b8d9-404b-8aa1-6602ae5b33a0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J24 [1778719]",
+                            "pos": {
+                                "x": 2.5527,
+                                "y": 1.62306
+                            },
+                            "uuid": "e773fede-b8d9-404b-8aa1-6602ae5b33a0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J30 [1778735]",
+                            "pos": {
+                                "x": 2.47396,
+                                "y": 1.83388
+                            },
+                            "uuid": "7bd3beb5-5a85-4e2a-8b85-7231b87a853c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J30 [1778735]",
+                            "pos": {
+                                "x": 2.47396,
+                                "y": 1.83388
+                            },
+                            "uuid": "7bd3beb5-5a85-4e2a-8b85-7231b87a853c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J9 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.08102,
+                                "y": 0.60706
+                            },
+                            "uuid": "00172858-6d58-4de1-a99a-9698955b0dc1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J9 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.08102,
+                                "y": 0.60706
+                            },
+                            "uuid": "00172858-6d58-4de1-a99a-9698955b0dc1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol JP1 [SolderJumper_2_Bridged]",
+                            "pos": {
+                                "x": 2.79654,
+                                "y": 1.43002
+                            },
+                            "uuid": "3686ad6b-d3d6-4e37-91e1-c3ee705786ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol JP2 [SolderJumper_2_Open]",
+                            "pos": {
+                                "x": 2.83972,
+                                "y": 1.43002
+                            },
+                            "uuid": "ae1eaa2e-62ec-4301-a827-9c2586f48f68"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol S2 [SLW-913535-2A-SMT]",
+                            "pos": {
+                                "x": 3.28676,
+                                "y": 0.3556
+                            },
+                            "uuid": "4cd448b5-2de7-43c3-b57a-a198088f5467"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol S2 [SLW-913535-2A-SMT]",
+                            "pos": {
+                                "x": 3.28676,
+                                "y": 0.3556
+                            },
+                            "uuid": "4cd448b5-2de7-43c3-b57a-a198088f5467"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol IC1 [TSYS01]",
+                            "pos": {
+                                "x": 2.95402,
+                                "y": 1.56464
+                            },
+                            "uuid": "a5eb0fa0-c9d3-462d-be6b-ce47e60b8c38"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol IC1 [TSYS01]",
+                            "pos": {
+                                "x": 2.95402,
+                                "y": 1.56464
+                            },
+                            "uuid": "a5eb0fa0-c9d3-462d-be6b-ce47e60b8c38"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J38 [1778719]",
+                            "pos": {
+                                "x": 2.70256,
+                                "y": 2.01676
+                            },
+                            "uuid": "1dac4108-6b8b-446d-a21c-d68ad3da24f1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J38 [1778719]",
+                            "pos": {
+                                "x": 2.70256,
+                                "y": 2.01676
+                            },
+                            "uuid": "1dac4108-6b8b-446d-a21c-d68ad3da24f1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U5 [ZX-XH2.54-5PZZ]",
+                            "pos": {
+                                "x": 3.38074,
+                                "y": 0.381
+                            },
+                            "uuid": "4625ecbc-10dd-4da6-98b7-72c1375549bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol JP5 [SolderJumper_2_Open]",
+                            "pos": {
+                                "x": 2.96672,
+                                "y": 1.79324
+                            },
+                            "uuid": "d7f1fdf2-09bf-44da-987c-d6dc1750f170"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J7 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.429,
+                                "y": 0.60706
+                            },
+                            "uuid": "3a29a275-84e3-488b-bc9f-6e403d562748"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J7 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.429,
+                                "y": 0.60706
+                            },
+                            "uuid": "3a29a275-84e3-488b-bc9f-6e403d562748"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J35 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 2.91338,
+                                "y": 2.20218
+                            },
+                            "uuid": "f142a43e-b68b-41c6-bfca-08cf658e72c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J35 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 2.91338,
+                                "y": 2.20218
+                            },
+                            "uuid": "f142a43e-b68b-41c6-bfca-08cf658e72c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J41 [SM06B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 2.91338,
+                                "y": 2.3368
+                            },
+                            "uuid": "abfb4354-d8d9-4136-b67d-99272325a73a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J41 [SM06B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 2.91338,
+                                "y": 2.3368
+                            },
+                            "uuid": "abfb4354-d8d9-4136-b67d-99272325a73a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol LS1 [CMT-8530S-SMT-TR]",
+                            "pos": {
+                                "x": 3.62204,
+                                "y": 0.96266
+                            },
+                            "uuid": "115ee85d-7e92-447f-ae7d-2f3dbae9e642"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LS1 [CMT-8530S-SMT-TR]",
+                            "pos": {
+                                "x": 3.62204,
+                                "y": 0.96266
+                            },
+                            "uuid": "115ee85d-7e92-447f-ae7d-2f3dbae9e642"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J5 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.79222,
+                                "y": 0.60706
+                            },
+                            "uuid": "ede88c19-36ee-468a-896c-28974afe62e1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J5 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.79222,
+                                "y": 0.60706
+                            },
+                            "uuid": "ede88c19-36ee-468a-896c-28974afe62e1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J36 [SM05B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.21818,
+                                "y": 2.20218
+                            },
+                            "uuid": "8f2f7fa3-5377-48db-a3bd-3b0355a09502"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J36 [SM05B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 3.21818,
+                                "y": 2.20218
+                            },
+                            "uuid": "8f2f7fa3-5377-48db-a3bd-3b0355a09502"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J50 [1814935]",
+                            "pos": {
+                                "x": 3.02006,
+                                "y": 2.63144
+                            },
+                            "uuid": "8795b76e-b0e0-4a73-8d17-6abbf34d2c46"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J50 [1814935]",
+                            "pos": {
+                                "x": 3.02006,
+                                "y": 2.63144
+                            },
+                            "uuid": "8795b76e-b0e0-4a73-8d17-6abbf34d2c46"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J33 [USB4216-03-A]",
+                            "pos": {
+                                "x": 3.57378,
+                                "y": 2.11328
+                            },
+                            "uuid": "69c18e82-643d-4ead-b904-c77dbe948ecb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J33 [USB4216-03-A]",
+                            "pos": {
+                                "x": 3.57378,
+                                "y": 2.11328
+                            },
+                            "uuid": "69c18e82-643d-4ead-b904-c77dbe948ecb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J49 [1814935]",
+                            "pos": {
+                                "x": 3.92176,
+                                "y": 1.44018
+                            },
+                            "uuid": "b471c3a1-64e9-4e9f-a18a-677298a86416"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol J49 [1814935]",
+                            "pos": {
+                                "x": 3.92176,
+                                "y": 1.44018
+                            },
+                            "uuid": "b471c3a1-64e9-4e9f-a18a-677298a86416"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J8 [1814935]",
+                            "pos": {
+                                "x": 3.92176,
+                                "y": 1.6383
+                            },
+                            "uuid": "5552828e-b80e-4a2f-a680-8a6ed0b0262d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J8 [1814935]",
+                            "pos": {
+                                "x": 3.92176,
+                                "y": 1.6383
+                            },
+                            "uuid": "5552828e-b80e-4a2f-a680-8a6ed0b0262d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C13 [CL31B105KCHNNNE]",
+                            "pos": {
+                                "x": 0.69088,
+                                "y": 0.59436
+                            },
+                            "uuid": "e1720afd-a0cf-4aa5-a3bc-e383ebe697b1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C2 [1011001013R00]",
+                            "pos": {
+                                "x": 0.74676,
+                                "y": 0.59436
+                            },
+                            "uuid": "7298b377-0dde-49d5-9cb0-a0a13e234ba7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED1 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.6477,
+                                "y": 0.74168
+                            },
+                            "uuid": "5796b840-f91d-4218-a4bb-dd293adbdbc9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED1 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.6477,
+                                "y": 0.74168
+                            },
+                            "uuid": "5796b840-f91d-4218-a4bb-dd293adbdbc9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol PS1 [REC20K-4805SZ]",
+                            "pos": {
+                                "x": 0.86868,
+                                "y": 0.51816
+                            },
+                            "uuid": "97c308fd-9856-465b-a4d8-de7e9de7dda2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol PS1 [REC20K-4805SZ]",
+                            "pos": {
+                                "x": 0.86868,
+                                "y": 0.51816
+                            },
+                            "uuid": "97c308fd-9856-465b-a4d8-de7e9de7dda2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C9 [SPT1EM471F12OR]",
+                            "pos": {
+                                "x": 1.21158,
+                                "y": 0.56896
+                            },
+                            "uuid": "b669a859-a625-42b6-b7da-3dc1b0e5293d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C16 [CL31B105KCHNNNE]",
+                            "pos": {
+                                "x": 1.29794,
+                                "y": 0.56896
+                            },
+                            "uuid": "46ff14ac-a874-4faa-9deb-b9ac980981ae"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C14 [CL31B105KCHNNNE]",
+                            "pos": {
+                                "x": 0.6604,
+                                "y": 1.25476
+                            },
+                            "uuid": "ab7c0aa5-a260-44b1-bfe8-268ee12f21ee"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol PS2 [REC30K-4812SZ]",
+                            "pos": {
+                                "x": 0.81534,
+                                "y": 1.17856
+                            },
+                            "uuid": "9a1d87fa-dd36-4929-92c5-1217c3e18db9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol PS2 [REC30K-4812SZ]",
+                            "pos": {
+                                "x": 0.81534,
+                                "y": 1.17856
+                            },
+                            "uuid": "9a1d87fa-dd36-4929-92c5-1217c3e18db9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C8 [1011001013R00]",
+                            "pos": {
+                                "x": 0.71374,
+                                "y": 1.25476
+                            },
+                            "uuid": "fe2e03fd-f094-485e-b6cf-04fd6baa9916"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F3 [0154005.DR]",
+                            "pos": {
+                                "x": 1.31572,
+                                "y": 0.61976
+                            },
+                            "uuid": "f495e484-d300-4d67-a1c5-27c737a23b84"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F3 [0154005.DR]",
+                            "pos": {
+                                "x": 1.31572,
+                                "y": 0.61976
+                            },
+                            "uuid": "f495e484-d300-4d67-a1c5-27c737a23b84"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED2 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.64262,
+                                "y": 1.397
+                            },
+                            "uuid": "597d12b6-0081-4ec2-a57b-5b6b4783c40c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED2 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 0.64262,
+                                "y": 1.397
+                            },
+                            "uuid": "597d12b6-0081-4ec2-a57b-5b6b4783c40c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C10 [SPT1EM471F12OR]",
+                            "pos": {
+                                "x": 1.15062,
+                                "y": 1.22936
+                            },
+                            "uuid": "12d6ea21-49b4-41a2-8367-bf896c1e9dd9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C17 [CL31B105KCHNNNE]",
+                            "pos": {
+                                "x": 1.23698,
+                                "y": 1.22936
+                            },
+                            "uuid": "8868d3eb-d69d-40c3-8bf1-f2d8dba5c745"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F4 [0154005.DR]",
+                            "pos": {
+                                "x": 1.28016,
+                                "y": 1.28016
+                            },
+                            "uuid": "1de3a2bf-1f57-4deb-95f7-016693e1c8f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F4 [0154005.DR]",
+                            "pos": {
+                                "x": 1.28016,
+                                "y": 1.28016
+                            },
+                            "uuid": "1de3a2bf-1f57-4deb-95f7-016693e1c8f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C15 [CL31B105KCHNNNE]",
+                            "pos": {
+                                "x": 1.8542,
+                                "y": 0.65278
+                            },
+                            "uuid": "48f652c7-0018-4475-8f2a-e8d6535fc167"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED3 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.8288,
+                                "y": 0.7874
+                            },
+                            "uuid": "e4b0570a-444b-42ee-821c-9ebb7e1fe780"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED3 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.8288,
+                                "y": 0.7874
+                            },
+                            "uuid": "e4b0570a-444b-42ee-821c-9ebb7e1fe780"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C11 [1011001013R00]",
+                            "pos": {
+                                "x": 1.91516,
+                                "y": 0.65278
+                            },
+                            "uuid": "1051cc37-2f57-4a2e-8d99-de1a196f5b3d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U4 [URB4805S-6WR3_C19724400]",
+                            "pos": {
+                                "x": 2.0828,
+                                "y": 0.51816
+                            },
+                            "uuid": "2d56dcd2-e52d-4cb3-b8da-09dcd64f25c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C12 [SPT1EM471F12OR]",
+                            "pos": {
+                                "x": 2.16916,
+                                "y": 0.64008
+                            },
+                            "uuid": "39b4c6a2-c109-4c0d-a65f-0fde8bb60115"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol C18 [CL31B105KCHNNNE]",
+                            "pos": {
+                                "x": 2.21488,
+                                "y": 0.64008
+                            },
+                            "uuid": "f6237948-2e33-4cf0-8f2b-8c57cc06077b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F5 [0154001.DR]",
+                            "pos": {
+                                "x": 2.25298,
+                                "y": 0.69088
+                            },
+                            "uuid": "c9e29e6e-9158-4340-a5bf-c16f462e4e48"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol F5 [0154001.DR]",
+                            "pos": {
+                                "x": 2.25298,
+                                "y": 0.69088
+                            },
+                            "uuid": "c9e29e6e-9158-4340-a5bf-c16f462e4e48"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [MCP2515-I_SO]",
+                            "pos": {
+                                "x": 0.90932,
+                                "y": 0.8509
+                            },
+                            "uuid": "efa93c28-2686-4304-b0d8-99e80d6a6546"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [MCP2515-I_SO]",
+                            "pos": {
+                                "x": 0.90932,
+                                "y": 0.8509
+                            },
+                            "uuid": "efa93c28-2686-4304-b0d8-99e80d6a6546"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol X1 [NX3225GB-16M-STD-CRA-2]",
+                            "pos": {
+                                "x": 0.82042,
+                                "y": 1.2573
+                            },
+                            "uuid": "d5d08260-f8fe-4562-bb73-bb2411081167"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol X1 [NX3225GB-16M-STD-CRA-2]",
+                            "pos": {
+                                "x": 0.82042,
+                                "y": 1.2573
+                            },
+                            "uuid": "d5d08260-f8fe-4562-bb73-bb2411081167"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [TJA1049T_3J]",
+                            "pos": {
+                                "x": 1.53162,
+                                "y": 0.8255
+                            },
+                            "uuid": "8d85a498-82f4-4b79-bee9-22c0b7104e9e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [TJA1049T_3J]",
+                            "pos": {
+                                "x": 1.53162,
+                                "y": 0.8255
+                            },
+                            "uuid": "8d85a498-82f4-4b79-bee9-22c0b7104e9e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [PESD0603-240]",
+                            "pos": {
+                                "x": 2.01422,
+                                "y": 0.7493
+                            },
+                            "uuid": "0ae1224a-80e8-48be-b0fc-977ac9c82421"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [PESD0603-240]",
+                            "pos": {
+                                "x": 2.01422,
+                                "y": 0.7493
+                            },
+                            "uuid": "0ae1224a-80e8-48be-b0fc-977ac9c82421"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol D2 [PESD0603-240]",
+                            "pos": {
+                                "x": 2.03962,
+                                "y": 1.1684
+                            },
+                            "uuid": "333b87a6-d8f9-41ff-a9e0-91e02583a242"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D2 [PESD0603-240]",
+                            "pos": {
+                                "x": 2.03962,
+                                "y": 1.1684
+                            },
+                            "uuid": "333b87a6-d8f9-41ff-a9e0-91e02583a242"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol S1 [SLW-913535-2A-SMT]",
+                            "pos": {
+                                "x": 2.34442,
+                                "y": 0.9652
+                            },
+                            "uuid": "737bc8ac-3ace-4624-ad5f-3675685adf86"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol S1 [SLW-913535-2A-SMT]",
+                            "pos": {
+                                "x": 2.34442,
+                                "y": 0.9652
+                            },
+                            "uuid": "737bc8ac-3ace-4624-ad5f-3675685adf86"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol K1 [CPC1019N]",
+                            "pos": {
+                                "x": 0.68326,
+                                "y": 0.51054
+                            },
+                            "uuid": "e74ed3e2-7377-4b49-8fd7-ce31607592de"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol K1 [CPC1019N]",
+                            "pos": {
+                                "x": 0.68326,
+                                "y": 0.51054
+                            },
+                            "uuid": "e74ed3e2-7377-4b49-8fd7-ce31607592de"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol K2 [CPC1019N]",
+                            "pos": {
+                                "x": 0.68326,
+                                "y": 0.90932
+                            },
+                            "uuid": "b6425c5d-a6d7-434d-a565-8077c2a2fb2e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol K2 [CPC1019N]",
+                            "pos": {
+                                "x": 0.68326,
+                                "y": 0.90932
+                            },
+                            "uuid": "b6425c5d-a6d7-434d-a565-8077c2a2fb2e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED4 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.22428,
+                                "y": 0.58166
+                            },
+                            "uuid": "bdaa2953-785c-43d3-94a7-f8fb9b3edd36"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED4 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.22428,
+                                "y": 0.58166
+                            },
+                            "uuid": "bdaa2953-785c-43d3-94a7-f8fb9b3edd36"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol K3 [CPC1019N]",
+                            "pos": {
+                                "x": 0.67818,
+                                "y": 1.34112
+                            },
+                            "uuid": "55d41c09-e3ea-494f-be9d-f9fcc7da1822"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol K3 [CPC1019N]",
+                            "pos": {
+                                "x": 0.67818,
+                                "y": 1.34112
+                            },
+                            "uuid": "55d41c09-e3ea-494f-be9d-f9fcc7da1822"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED5 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.26492,
+                                "y": 0.96012
+                            },
+                            "uuid": "e0608295-5fd9-4a66-b42c-a46ef3fefbbc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED5 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.26492,
+                                "y": 0.96012
+                            },
+                            "uuid": "e0608295-5fd9-4a66-b42c-a46ef3fefbbc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol D7 [SS34_C266556]",
+                            "pos": {
+                                "x": 1.50114,
+                                "y": 0.58166
+                            },
+                            "uuid": "de382106-0d5c-4507-aeed-b964240a6d87"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F1 [0154002.DR]",
+                            "pos": {
+                                "x": 1.5494,
+                                "y": 0.5461
+                            },
+                            "uuid": "72d15879-74b5-4c2c-9941-5be58b54a66d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol F1 [0154002.DR]",
+                            "pos": {
+                                "x": 1.5494,
+                                "y": 0.5461
+                            },
+                            "uuid": "72d15879-74b5-4c2c-9941-5be58b54a66d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol Z1 [MMSZ5242B-E3-08]",
+                            "pos": {
+                                "x": 1.0541,
+                                "y": 1.30302
+                            },
+                            "uuid": "442954bb-23e0-4c1a-8bde-96abfbe50019"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys'",
+                    "items": [
+                        {
+                            "description": "Symbol Z1 [MMSZ5242B-E3-08]",
+                            "pos": {
+                                "x": 1.0541,
+                                "y": 1.30302
+                            },
+                            "uuid": "442954bb-23e0-4c1a-8bde-96abfbe50019"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol 'EEFCX1E220R' doesn't match copy in library 'EasyEDA_Lib'",
+                    "items": [
+                        {
+                            "description": "Symbol C19 [EEFCX1E220R]",
+                            "pos": {
+                                "x": 1.1049,
+                                "y": 1.26492
+                            },
+                            "uuid": "d5b44997-591d-4f03-af65-7aa551335bf7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+                    "items": [
+                        {
+                            "description": "Symbol D3 [TVS-Bi,SMBJ13CA]",
+                            "pos": {
+                                "x": 1.64338,
+                                "y": 0.4826
+                            },
+                            "uuid": "a2cc1128-792e-4719-964d-16b31bc383f5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'PCM_JLCPCB-Diodes'",
+                    "items": [
+                        {
+                            "description": "Symbol D3 [TVS-Bi,SMBJ13CA]",
+                            "pos": {
+                                "x": 1.64338,
+                                "y": 0.4826
+                            },
+                            "uuid": "a2cc1128-792e-4719-964d-16b31bc383f5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F7 [0154002.DR]",
+                            "pos": {
+                                "x": 1.4986,
+                                "y": 0.85344
+                            },
+                            "uuid": "ab92529f-6e58-4076-9022-3b7431929566"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F7 [0154002.DR]",
+                            "pos": {
+                                "x": 1.4986,
+                                "y": 0.85344
+                            },
+                            "uuid": "ab92529f-6e58-4076-9022-3b7431929566"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol D6 [SS34_C266556]",
+                            "pos": {
+                                "x": 1.50114,
+                                "y": 0.92964
+                            },
+                            "uuid": "8f18eab8-e002-425a-aeca-1da57fe76f02"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol F8 [1812L110_24DR]",
+                            "pos": {
+                                "x": 1.6764,
+                                "y": 0.85344
+                            },
+                            "uuid": "e0301ad9-764e-4540-9859-9d91dceb5e9d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F8 [1812L110_24DR]",
+                            "pos": {
+                                "x": 1.6764,
+                                "y": 0.85344
+                            },
+                            "uuid": "e0301ad9-764e-4540-9859-9d91dceb5e9d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol Q1 [SIRA99DP-T1-GE3]",
+                            "pos": {
+                                "x": 1.81102,
+                                "y": 0.54102
+                            },
+                            "uuid": "fd38ab2b-6d06-41dc-b472-ba4953c77c71"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+                    "items": [
+                        {
+                            "description": "Symbol D4 [TVS-Bi,SMBJ13CA]",
+                            "pos": {
+                                "x": 1.77546,
+                                "y": 0.79248
+                            },
+                            "uuid": "fc9a5c9d-5efd-4dd0-9969-df2e2e881b17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'PCM_JLCPCB-Diodes'",
+                    "items": [
+                        {
+                            "description": "Symbol D4 [TVS-Bi,SMBJ13CA]",
+                            "pos": {
+                                "x": 1.77546,
+                                "y": 0.79248
+                            },
+                            "uuid": "fc9a5c9d-5efd-4dd0-9969-df2e2e881b17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol D8 [ES3D_C241735]",
+                            "pos": {
+                                "x": 1.53924,
+                                "y": 1.3716
+                            },
+                            "uuid": "920cd9da-3b97-4a8f-ae22-18c080015b02"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+                    "items": [
+                        {
+                            "description": "Symbol D5 [TVS-Bi,SMBJ13CA]",
+                            "pos": {
+                                "x": 1.6383,
+                                "y": 1.28524
+                            },
+                            "uuid": "aad1de67-320f-4f20-a7e5-277ee4264e2a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'PCM_JLCPCB-Diodes'",
+                    "items": [
+                        {
+                            "description": "Symbol D5 [TVS-Bi,SMBJ13CA]",
+                            "pos": {
+                                "x": 1.6383,
+                                "y": 1.28524
+                            },
+                            "uuid": "aad1de67-320f-4f20-a7e5-277ee4264e2a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol Q2 [SIRA99DP-T1-GE3]",
+                            "pos": {
+                                "x": 1.9431,
+                                "y": 0.85344
+                            },
+                            "uuid": "24bbc373-9873-4e90-bec4-f043ca719ed6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+                    "items": [
+                        {
+                            "description": "Symbol LED6 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.5875,
+                                "y": 1.42748
+                            },
+                            "uuid": "8ab454a6-1c91-4e58-9a63-6dd25300db74"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol LED6 [APT2012LVBC_D]",
+                            "pos": {
+                                "x": 1.5875,
+                                "y": 1.42748
+                            },
+                            "uuid": "8ab454a6-1c91-4e58-9a63-6dd25300db74"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol Q3 [SIR570DP-T1-RE3]",
+                            "pos": {
+                                "x": 1.74244,
+                                "y": 1.3208
+                            },
+                            "uuid": "d45ee636-d53d-43ad-b9a4-02f6b123b305"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U13 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 0.9652,
+                                "y": 0.3556
+                            },
+                            "uuid": "292e75aa-7937-48cb-bc9d-30375e0244ff"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U13 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 0.9652,
+                                "y": 0.3556
+                            },
+                            "uuid": "292e75aa-7937-48cb-bc9d-30375e0244ff"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U14 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 1.0414,
+                                "y": 0.3556
+                            },
+                            "uuid": "77b46f25-7400-4bbe-91a6-4e2cc2faeb42"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U14 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 1.0414,
+                                "y": 0.3556
+                            },
+                            "uuid": "77b46f25-7400-4bbe-91a6-4e2cc2faeb42"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol J47 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+                            "pos": {
+                                "x": 1.15062,
+                                "y": 1.12014
+                            },
+                            "uuid": "145ef6e6-d628-4fd3-9de0-182ce392c226"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J47 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+                            "pos": {
+                                "x": 1.15062,
+                                "y": 1.12014
+                            },
+                            "uuid": "145ef6e6-d628-4fd3-9de0-182ce392c226"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J48 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.10236,
+                                "y": 1.2065
+                            },
+                            "uuid": "af9ab865-b821-4a1b-b824-6ea7820f309d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J48 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 1.10236,
+                                "y": 1.2065
+                            },
+                            "uuid": "af9ab865-b821-4a1b-b824-6ea7820f309d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U15 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 1.9558,
+                                "y": 0.3556
+                            },
+                            "uuid": "85efed28-98d8-4ad2-b992-646e520ddbbb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U15 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 1.9558,
+                                "y": 0.3556
+                            },
+                            "uuid": "85efed28-98d8-4ad2-b992-646e520ddbbb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U16 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 2.032,
+                                "y": 0.3556
+                            },
+                            "uuid": "2a1cef1a-a402-4d7a-a75b-f1688c87a144"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U16 [SMTWEM245STR]",
+                            "pos": {
+                                "x": 2.032,
+                                "y": 0.3556
+                            },
+                            "uuid": "2a1cef1a-a402-4d7a-a75b-f1688c87a144"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Samacsys'.",
+                    "items": [
+                        {
+                            "description": "Symbol J52 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 2.07772,
+                                "y": 1.2065
+                            },
+                            "uuid": "dd6e4214-61e1-41f6-aeeb-054a7a8c6341"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Samacsys_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J52 [SM04B-GHS-TB_LF__SN_]",
+                            "pos": {
+                                "x": 2.07772,
+                                "y": 1.2065
+                            },
+                            "uuid": "dd6e4214-61e1-41f6-aeeb-054a7a8c6341"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol J51 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+                            "pos": {
+                                "x": 2.12598,
+                                "y": 1.12014
+                            },
+                            "uuid": "b185fc7e-9e2f-4750-8493-d8e2b8201a5a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda_kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J51 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+                            "pos": {
+                                "x": 2.12598,
+                                "y": 1.12014
+                            },
+                            "uuid": "b185fc7e-9e2f-4750-8493-d8e2b8201a5a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        },
+        {
+            "path": "/CAN_circuit/",
+            "uuid_path": "/30df7be7-b115-437e-9af2-7bf229cedd34/760980ce-7a2e-492d-aa8b-14f8df9f3f67",
+            "violations": []
+        },
+        {
+            "path": "/Ethernet/",
+            "uuid_path": "/30df7be7-b115-437e-9af2-7bf229cedd34/4e2eb084-e4af-4488-a269-e3c3e0299f26",
+            "violations": []
+        },
+        {
+            "path": "/Power_supply/",
+            "uuid_path": "/30df7be7-b115-437e-9af2-7bf229cedd34/c60b632a-df5e-4d62-a4c6-0d8226599a53",
+            "violations": []
+        },
+        {
+            "path": "/Power_control/",
+            "uuid_path": "/30df7be7-b115-437e-9af2-7bf229cedd34/f1c37a40-014c-466d-afc2-f384ebfd408f",
+            "violations": []
+        }
+    ],
+    "source": "Quiver_PT3_Main_PCB-rounded.kicad_sch"
+}

@@ -1,0 +1,130 @@
+[
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "missing_courtyard",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3cdc6648-d3a6-4e11-be0f-70a48787ddb3",
+    "description": "Footprint Q1",
+    "pos": {
+     "x": 82.9,
+     "y": 127.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "missing_courtyard",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d9f08b73-1a8e-4713-8f1b-d1d85ac23699",
+    "description": "Footprint Q9",
+    "pos": {
+     "x": 82.9,
+     "y": 134.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "silk_overlap",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3d8cfc07-ad8c-47c7-8281-6ee65668b9b8",
+    "description": "PCB text '+12V' on F.Silkscreen",
+    "pos": {
+     "x": 117.5,
+     "y": 84.2
+    }
+   },
+   {
+    "uuid": "bc205347-9202-459a-b297-37418163a7d8",
+    "description": "PCB text 'SSR' on F.Silkscreen",
+    "pos": {
+     "x": 120.6,
+     "y": 84.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "silk_overlap",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "90ea466d-25d1-4131-b9a8-50766ebd579c",
+    "description": "PCB text 'SSR2' on F.Silkscreen",
+    "pos": {
+     "x": 123.4,
+     "y": 84.2
+    }
+   },
+   {
+    "uuid": "bc205347-9202-459a-b297-37418163a7d8",
+    "description": "PCB text 'SSR' on F.Silkscreen",
+    "pos": {
+     "x": 120.6,
+     "y": 84.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "silk_overlap",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9754e37a-5318-402b-a8e9-bbe15688e1bd",
+    "description": "PCB text 'SCL' on F.Silkscreen",
+    "pos": {
+     "x": 177.2,
+     "y": 84.0
+    }
+   },
+   {
+    "uuid": "a87962c5-31da-415f-934b-8f76422f63f3",
+    "description": "PCB text 'CANH' on F.Silkscreen",
+    "pos": {
+     "x": 174.1,
+     "y": 84.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "silk_edge_clearance",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "696e7789-e1bc-4f53-951b-9e5cb598899b",
+    "description": "Circle on Edge.Cuts",
+    "pos": {
+     "x": 176.0,
+     "y": 81.25
+    }
+   },
+   {
+    "uuid": "729a413a-80f8-4114-9713-046932b50198",
+    "description": "PCB text 'ARROW\t\nProject Quiver FC_PCB V1.1\n08/25' on F.Silkscreen",
+    "pos": {
+     "x": 182.4,
+     "y": 114.6
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,815 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T15:34:32+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "Front_PCB.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed (keepout area)",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and 2 more",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 50.0
+                    },
+                    "uuid": "8d2f92b3-114b-4ada-9c5d-3c727a540e3e"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 82.9,
+                        "y": 127.0
+                    },
+                    "uuid": "3cdc6648-d3a6-4e11-be0f-70a48787ddb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "items": [
+                {
+                    "description": "Footprint Q9",
+                    "pos": {
+                        "x": 82.9,
+                        "y": 134.6
+                    },
+                    "uuid": "d9f08b73-1a8e-4713-8f1b-d1d85ac23699"
+                }
+            ],
+            "severity": "warning",
+            "type": "missing_courtyard"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint F2",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 135.1
+                    },
+                    "uuid": "176757aa-d7d1-49a8-a37a-53152f2c2110"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint JP4",
+                    "pos": {
+                        "x": 113.744507,
+                        "y": 106.569536
+                    },
+                    "uuid": "3ed1dc5f-372d-4a8a-b533-92b1b65cd7fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 152.25,
+                        "y": 149.9
+                    },
+                    "uuid": "40d17a11-ef87-4c60-96f2-fd7f573fa062"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint LED6",
+                    "pos": {
+                        "x": 218.7,
+                        "y": 137.5
+                    },
+                    "uuid": "4753a116-7d17-4376-a897-70815bb8b0be"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 172.8,
+                        "y": 74.8
+                    },
+                    "uuid": "5d509600-3372-4336-8a41-01a87a14d4d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint IC1",
+                    "pos": {
+                        "x": 132.799674,
+                        "y": 107.37583
+                    },
+                    "uuid": "600f17a2-16d7-4cc5-843d-9f84e9fb8114"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 78.4,
+                        "y": 128.9
+                    },
+                    "uuid": "6c768a9c-3a21-4c9e-a464-38ac00b8a866"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint LED1",
+                    "pos": {
+                        "x": 225.7,
+                        "y": 140.0
+                    },
+                    "uuid": "7190505a-f822-44e5-8bf4-8acbaf1cb4f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 192.9,
+                        "y": 94.7
+                    },
+                    "uuid": "78889509-4a5e-42be-af6f-c9c9813acfa4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 176.65,
+                        "y": 89.7
+                    },
+                    "uuid": "87020f0d-3a3b-4703-ad3d-d61f9cc51a81"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D11",
+                    "pos": {
+                        "x": 95.2,
+                        "y": 116.6
+                    },
+                    "uuid": "874df6c1-78b5-4298-8950-fe87503590b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 154.55,
+                        "y": 91.75
+                    },
+                    "uuid": "89c95d36-2a20-468a-8384-e25673731670"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 120.8,
+                        "y": 87.05
+                    },
+                    "uuid": "8d94977d-450b-4e6d-adaf-39b2c63e81bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint LED2",
+                    "pos": {
+                        "x": 225.7,
+                        "y": 137.4
+                    },
+                    "uuid": "973bc14e-0915-46be-a821-e688c42a4309"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 94.9,
+                        "y": 128.8
+                    },
+                    "uuid": "9eee12e7-9c95-42c3-9e10-652dfc382e3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D10",
+                    "pos": {
+                        "x": 107.1,
+                        "y": 102.3
+                    },
+                    "uuid": "a33594fe-4b2c-430d-b447-b0e2606a3197"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 136.85,
+                        "y": 132.5
+                    },
+                    "uuid": "a49055fa-e80d-4ade-9665-72af63c8040e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint LED5",
+                    "pos": {
+                        "x": 218.7,
+                        "y": 140.0
+                    },
+                    "uuid": "a87c11b4-e762-46dd-b705-41d35a86ec94"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J11",
+                    "pos": {
+                        "x": 136.95,
+                        "y": 91.75
+                    },
+                    "uuid": "bfa292f4-c333-46f7-bf82-9e5e49cb4e20"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 117.250001,
+                        "y": 149.9
+                    },
+                    "uuid": "c10de9fb-9549-480c-a9bc-2770e251f534"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint PS1",
+                    "pos": {
+                        "x": 193.9,
+                        "y": 131.2
+                    },
+                    "uuid": "c82f8b4d-8108-46e2-9985-ecf5c8a93c55"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 106.85,
+                        "y": 132.5
+                    },
+                    "uuid": "ca148c37-b9c4-4b81-8ece-7121a659d011"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint JP7",
+                    "pos": {
+                        "x": 135.950325,
+                        "y": 111.399674
+                    },
+                    "uuid": "ca90b796-9465-4441-8830-386ccde34914"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint JP3",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 109.1
+                    },
+                    "uuid": "cb4dfaad-5893-4816-a91c-e5961b9a6f84"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 219.4,
+                        "y": 126.2
+                    },
+                    "uuid": "d9ebbbe5-0484-4b0f-8e99-0efca048f10e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint Q8",
+                    "pos": {
+                        "x": 115.3,
+                        "y": 97.1
+                    },
+                    "uuid": "ee9af010-c33c-4774-b12a-117824dcdacb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint PS2",
+                    "pos": {
+                        "x": 185.7,
+                        "y": 102.9
+                    },
+                    "uuid": "fa945072-f7ed-4bc1-b623-1ba409bd100d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D5",
+                    "pos": {
+                        "x": 175.9,
+                        "y": 132.3
+                    },
+                    "uuid": "396635c3-a4dc-4047-b482-a08f105ed225"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' not found in library 'EasyEDA_Lib'.",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 82.9,
+                        "y": 127.0
+                    },
+                    "uuid": "3cdc6648-d3a6-4e11-be0f-70a48787ddb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 108.0
+                    },
+                    "uuid": "45a01a44-9b84-4a88-9bea-7e3e0bfb71e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint Q6",
+                    "pos": {
+                        "x": 151.3,
+                        "y": 107.0
+                    },
+                    "uuid": "46286408-1895-47fe-88e7-e326805225c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint Q7",
+                    "pos": {
+                        "x": 139.0,
+                        "y": 107.0
+                    },
+                    "uuid": "4ad97466-889b-44d6-8579-b7b58f21fbb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint Q3",
+                    "pos": {
+                        "x": 188.2,
+                        "y": 107.0
+                    },
+                    "uuid": "6dcfbc25-ad1e-4b50-a34a-8a9ee6585df2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D7",
+                    "pos": {
+                        "x": 159.1,
+                        "y": 132.3
+                    },
+                    "uuid": "6f7d8470-24c8-4cda-ad13-7309221d79ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint F4",
+                    "pos": {
+                        "x": 97.7,
+                        "y": 130.6
+                    },
+                    "uuid": "703d1dc3-743f-4a5d-b5ad-66ed9b8f1e47"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D8",
+                    "pos": {
+                        "x": 150.8,
+                        "y": 132.35
+                    },
+                    "uuid": "875c9519-40e1-4da9-aed5-dd682800acef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint Q5",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 107.0
+                    },
+                    "uuid": "9209af0a-2304-4c73-b7eb-c429c88fa473"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 130.3,
+                        "y": 99.4
+                    },
+                    "uuid": "9435ec42-0258-41a8-9e3f-2dde7617703a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 125.9,
+                        "y": 108.0
+                    },
+                    "uuid": "9a939a6e-98a9-409a-9bf2-faf40efe544a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys'.",
+            "items": [
+                {
+                    "description": "Footprint Q4",
+                    "pos": {
+                        "x": 175.9,
+                        "y": 107.0
+                    },
+                    "uuid": "9f43a8bc-b59d-4af8-8504-506d952bc856"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D6",
+                    "pos": {
+                        "x": 167.5,
+                        "y": 132.3
+                    },
+                    "uuid": "b55a2e85-b073-4d5e-a5ec-ec2af6067206"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 122.5,
+                        "y": 101.5
+                    },
+                    "uuid": "bc810f90-ccb3-4f59-ab6c-fe00b36bb87e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint 'POWERPAK-SO-8_L5.9-W4.9-P1.27-LS6.2-BL' not found in library 'EasyEDA_Lib'.",
+            "items": [
+                {
+                    "description": "Footprint Q9",
+                    "pos": {
+                        "x": 82.9,
+                        "y": 134.6
+                    },
+                    "uuid": "d9f08b73-1a8e-4713-8f1b-d1d85ac23699"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 97.6,
+                        "y": 119.9
+                    },
+                    "uuid": "deaba836-a425-4658-b1b3-0a8a5d45c541"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D9",
+                    "pos": {
+                        "x": 70.2,
+                        "y": 130.8
+                    },
+                    "uuid": "e5e5aeb6-5cb2-43d9-946b-f0d8862e4fa5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'PCM_JLCPCB'.",
+            "items": [
+                {
+                    "description": "Footprint D4",
+                    "pos": {
+                        "x": 184.3,
+                        "y": 132.3
+                    },
+                    "uuid": "fec84d16-2926-48ad-9baa-601791bf3166"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "PCB text '+12V' on F.Silkscreen",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 84.2
+                    },
+                    "uuid": "3d8cfc07-ad8c-47c7-8281-6ee65668b9b8"
+                },
+                {
+                    "description": "PCB text 'SSR' on F.Silkscreen",
+                    "pos": {
+                        "x": 120.6,
+                        "y": 84.2
+                    },
+                    "uuid": "bc205347-9202-459a-b297-37418163a7d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "PCB text 'SSR2' on F.Silkscreen",
+                    "pos": {
+                        "x": 123.4,
+                        "y": 84.2
+                    },
+                    "uuid": "90ea466d-25d1-4131-b9a8-50766ebd579c"
+                },
+                {
+                    "description": "PCB text 'SSR' on F.Silkscreen",
+                    "pos": {
+                        "x": 120.6,
+                        "y": 84.2
+                    },
+                    "uuid": "bc205347-9202-459a-b297-37418163a7d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "PCB text 'SCL' on F.Silkscreen",
+                    "pos": {
+                        "x": 177.2,
+                        "y": 84.0
+                    },
+                    "uuid": "9754e37a-5318-402b-a8e9-bbe15688e1bd"
+                },
+                {
+                    "description": "PCB text 'CANH' on F.Silkscreen",
+                    "pos": {
+                        "x": 174.1,
+                        "y": 84.1
+                    },
+                    "uuid": "a87962c5-31da-415f-934b-8f76422f63f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

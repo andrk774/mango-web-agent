@@ -1,0 +1,219 @@
+.dx {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+#plugins6 .dx [hidden] {
+  display: none !important;
+}
+.dx .panel {
+  margin: 0 0 14px;
+  min-width: 0;
+}
+.dx #d-preview, .dx #d-level {
+  display: block;
+  width: min(100%, 320px);
+  border-radius: 10px;
+}
+.dx #d-level {
+  height: 24px;
+}
+#plugins6 .dxTabs {
+  gap: 5px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+#plugins6 .dxTabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 9px 13px;
+}
+#plugins6 .dxTabs button[aria-pressed='true'],
+#plugins6 .dxSelected {
+  color: var(--ink);
+  background: var(--pbg);
+  font-weight: 650;
+}
+.dxStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr));
+  gap: 9px;
+  margin: 8px 0 16px;
+}
+.dxStats div,
+.dxNote {
+  background: var(--pbg);
+  border-radius: 13px;
+  color: var(--ink);
+  padding: 14px;
+  line-height: 1.5;
+}
+.dxStats strong {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.45px;
+}
+#plugins6 .dxStats small {
+  color: inherit;
+  font-size: 12px;
+}
+.dxNote {
+  font-size: 14px;
+  margin: 10px 0;
+}
+#r-result {
+  white-space: pre-wrap;
+}
+#d-msg {
+  color: #a02e24;
+  background: #ffece4;
+  margin: 0;
+}
+.dx summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 0;
+}
+#d-desk {
+  height: 670px;
+  border: none;
+  border-radius: 16px;
+  width: 100%;
+}
+#plugins6 #d-src {
+  font: 14px/21px monospace;
+  white-space: pre;
+  max-width: 100%;
+  width: 100%;
+  resize: vertical;
+}
+.dxBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding: 6px 0;
+}
+.dxBar span {
+  width: 96px;
+}
+.dxBar progress {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--brand);
+}
+.dxTree,
+.dxBranch > div {
+  padding: 7px 0 7px 10px;
+  border-left: 2px solid var(--ink);
+  margin: 12px 0;
+}
+.dxBranch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dxBranch > div {
+  flex: 1 1 min(200px, 100%);
+  min-width: 0;
+}
+#plugins6 .dx button {
+  height: auto;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#plugins6 .dxNode button {
+  display: inline-block;
+  text-align: left;
+  margin: 4px 3px 0 0;
+  font-family: monospace;
+  font-size: 13px;
+}
+.dxNode b {
+  color: var(--ink);
+  margin-right: 5px;
+}
+.dxNode + .dxNode:before {
+  display: block;
+  content: '↓';
+  color: var(--ink);
+  margin-left: 12px;
+}
+#d-flow {
+  max-height: 475px;
+  overflow: auto;
+}
+.dx select,
+.dx input,
+.dx label,
+.dx .column > *,
+.dx .row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.dx .dxSources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dxSources label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 13px;
+}
+.dxSources label:has(:checked) {
+  background: var(--pbg);
+  color: var(--ink);
+}
+.dxStory {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  line-height: 1.5;
+}
+.dxStory a {
+  font-size: 16px;
+  font-weight: 650;
+}
+.dxStory p {
+  margin: 7px 0;
+}
+.dxStory small {
+  display: block;
+  margin-top: 5px;
+}
+#plugins6 .dx mark {
+  background: var(--pbg);
+  color: var(--ink);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+@media (max-width: 520px) {
+  #plugins6 .dxTabs button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .dxStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dxStats div {
+    padding: 10px;
+  }
+  .dxStats strong {
+    font-size: 15px;
+  }
+  #d-desk {
+    height: 760px;
+  }
+  .dx .panel {
+    padding: 14px;
+  }
+}

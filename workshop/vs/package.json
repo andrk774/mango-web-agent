@@ -1,0 +1,116 @@
+{
+  "name": "mango-workshop",
+  "displayName": "Mango 36.4 · Мастерская",
+  "publisher": "mango-local",
+  "version": "1.5.0",
+  "description": "Замечания Mango Review, локальные проверки и подсказки GGUF.",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "files": [
+    "app/**",
+    "winrust/**",
+    "extension.js",
+    "README.md",
+    "package.json",
+    "Third-party.txt"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onCommand:mango35.open",
+    "onCommand:mango35.review",
+    "onCommand:mango35.inline",
+    "onCommand:mango35.shareFile",
+    "onCommand:mango35.readFile",
+    "onCommand:mango35.saveDraft",
+    "onCommand:mango35.readDraft"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mango35.open",
+        "title": "Mango 36.4 · Открыть мастерскую"
+      },
+      {
+        "command": "mango35.review",
+        "title": "Mango 36.4 · Перенести замечания Review"
+      },
+      {
+        "command": "mango35.inline",
+        "title": "Mango 36.4 · Предложить строку локально"
+      },
+      {
+        "command": "mango35.shareFile",
+        "title": "Mango 36.4 · Передать текст через Mango ID"
+      },
+      {
+        "command": "mango35.readFile",
+        "title": "Mango 36.4 · Открыть текст из Mango ID"
+      },
+      {
+        "command": "mango35.saveDraft",
+        "title": "Mango 36.4 · Сохранить версию в базе Mango ID"
+      },
+      {
+        "command": "mango35.readDraft",
+        "title": "Mango 36.4 · Открыть версию из базы Mango ID"
+      }
+    ],
+    "configuration": {
+      "title": "Mango 36.4",
+      "properties": {
+        "mango35.python": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Абсолютный путь к Python 3.10+."
+        },
+        "mango35.model": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Абсолютный путь к локальной модели GGUF."
+        },
+        "mango35.agentPort": {
+          "type": "number",
+          "scope": "machine",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "Порт локального Web Agent, 0 отключает."
+        },
+        "mango35.localEditor": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": false,
+          "description": "Разрешить локальный сервер OpenVSCode только на собственном доверенном компьютере."
+        },
+        "mango35.deviceOnly": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": false,
+          "description": "Запретить сетевой режим Мастерской до перезапуска расширения."
+        },
+        "mango35.idPort": {
+          "type": "number",
+          "scope": "machine",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 0,
+          "description": "Порт возврата Mango ID. Укажите 38611 для самостоятельного сервера."
+        }
+      }
+    }
+  }
+}

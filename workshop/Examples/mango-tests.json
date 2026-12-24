@@ -1,0 +1,7 @@
+[
+  {
+    "file": "index.html",
+    "rule": "contains",
+    "value": "Подробнее"
+  }
+]

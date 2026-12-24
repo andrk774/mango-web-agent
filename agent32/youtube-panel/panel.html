@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mango · YouTube</title>
+<link href="panel.css" rel="stylesheet">
+<header>
+  <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="11" fill="#5845EF"/><path d="M7 23V12Q7 6 12 12L17 19L22 12Q27 6 27 12V20" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="25" r="1.6" fill="white"/></svg>
+  <strong>Mango</strong><span>Web Agent</span>
+</header>
+<main>
+  <h1><svg width="29" height="22" viewBox="0 0 29 22" aria-hidden="true"><rect width="29" height="22" rx="7" fill="#EC203C"/><path d="M12 6L20 11L12 16Z" fill="white"/></svg>YouTube</h1>
+  <form><label for="q">Поиск или ссылка на видео</label>
+    <div><input id="q" type="search" required autocomplete="off" placeholder="Что посмотреть?" maxlength="1400">
+    <button type="submit" aria-label="Найти"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M16 16L22 22"/></svg></button></div>
+    <small id="error" role="alert"></small>
+  </form>
+  <nav aria-label="Разделы YouTube">
+    <button data-path="/">Главная</button><button data-path="/feed/subscriptions">Подписки</button>
+    <button data-path="/playlist?list=LL">Мои лайки</button><button data-path="/feed/history">История</button>
+  </nav>
+  <section>
+   <h2>Проверка видео</h2>
+   <p id="status" role="status">Откройте видео в этой вкладке</p>
+   <div id="stats" hidden><div>Время<b id="elapsed"></b></div><div>Кадры<b id="frames"></b></div></div>
+   <button data-path="/watch?v=jNQXAC9IVRw" class="test">Тестовый ролик · 0:19</button>
+  </section>
+  <p class="note">Включите видео. Когда время и счётчик кадров начнут расти, здесь появится подтверждение. Проверка выполняется на устройстве.</p>
+</main>
+<script src="url.js"></script><script src="panel.js"></script>
+</html>

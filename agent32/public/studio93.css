@@ -1,0 +1,224 @@
+#plugins6 .lab93,
+.lab93 .stack93,
+.lab93 form.stack93,
+.digest93 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+.lab93 {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.lab93 [hidden] {
+  display: none !important;
+}
+.lab93 .row,
+.digest93 .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.lab93 .panel,
+.digest93 {
+  padding: clamp(14px, 2vw, 22px);
+  min-width: 0;
+}
+.lab93 .panel p,
+.lab93 h2,
+.digest93 p {
+  margin: 0;
+  line-height: 1.6;
+}
+.lab93 p,
+.digest93 small,
+.lab93 small {
+  font-size: 14px;
+  color: #535e79;
+}
+.lab93 p[role='status']:empty {
+  display: none;
+}
+.lab93 label,
+.lab93 form,
+.lab93 input,
+.lab93 select,
+.lab93 button,
+.digest93 input,
+.digest93 select,
+.lab93 .job {
+  max-width: 100%;
+  min-width: 0;
+}
+.lab93 .line93 {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  flex-direction: row !important;
+  min-height: 40px;
+  color: #293659;
+}
+.lab93 .line93 input {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #5346d9;
+}
+.lab93 input[type='color'] {
+  height: 44px;
+  padding: 4px;
+  width: 100%;
+}
+.lab93 .row > input,
+.digest93 .row > input {
+  flex: 1 1 200px;
+  width: auto;
+}
+.lab93 .row > label:not(.line93) {
+  flex: 1 1 105px;
+}
+.lab93 .fields93,
+.lab93 .tiles93 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 12px;
+}
+.lab93 #scene93,
+.lab93 video {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #141931;
+}
+.lab93 #scene93 {
+  background: #f2f4fa;
+}
+.lab93 #measure93 {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.lab93 .pulse93 {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pulse93 > div {
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: #f0f1fc;
+  color: #49526f;
+  line-height: 1.35;
+  font-size: 13px;
+}
+.pulse93 strong {
+  display: block;
+  font-size: clamp(16px, 2.4vw, 24px);
+  letter-spacing: -0.04em;
+  color: #3e36bc;
+  margin-bottom: 4px;
+}
+#plugins6 .lab93 .tile93 {
+  border-radius: 14px;
+  height: auto;
+  min-height: 58px;
+  justify-content: flex-start;
+  text-align: left;
+  background: #f5f7ff;
+  color: #242965;
+  white-space: normal;
+}
+#plugins6 .lab93 .tile93:hover {
+  background: #e6e8ff;
+}
+.lab93 summary,
+.digest93 summary {
+  cursor: pointer;
+  padding: 9px 0;
+  color: #3f3b89;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.lab93 details,
+.digest93 details,
+.lab93 .clip93 {
+  border-bottom: 1px solid #e2e6f1;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.results93 {
+  max-height: 370px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: 14px;
+}
+.results93 p {
+  padding: 8px 0;
+}
+.lab93 .track93 {
+  height: 25px;
+  background: repeating-linear-gradient(90deg, #8070ed 0 3px, #5846ce 3px 6px);
+  border-radius: 7px;
+  position: relative;
+  overflow: hidden;
+}
+.track93 i {
+  position: absolute;
+  background: #fac8a7;
+  height: 100%;
+}
+.digest93 {
+  border-radius: 14px;
+  background: #f6f7fe;
+  margin: 14px 0;
+}
+.digest93 .bars93 {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 64px;
+}
+.bars93 i {
+  border-radius: 4px 4px 0 0;
+  flex: 1;
+  max-width: 64px;
+  background: #d7dbee;
+}
+.bars93 .filled93 {
+  background: #5848d9;
+}
+@media (max-width: 520px) {
+  .lab93 .fields93 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab93 .tiles93 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab93 .tile93 {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .lab93 .job {
+    flex-wrap: wrap;
+  }
+  .pulse93 > div {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+  .lab93 .pulse93 {
+    gap: 5px;
+  }
+  .lab93 .clip93 label {
+    flex-basis: 100%;
+  }
+  .digest93 .row > select {
+    width: 100%;
+  }
+}

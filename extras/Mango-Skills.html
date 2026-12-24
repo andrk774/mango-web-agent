@@ -1,0 +1,1395 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Навыки Mango · Офлайн</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f4;color:#14312f;font:16px/1.55 system-ui,sans-serif}
+main,header{max-width:1080px;margin:auto;padding:24px}header{display:flex;align-items:center;gap:10px;padding-bottom:0}
+header b{font-size:21px;letter-spacing:-.8px}header span{margin-left:auto;border-radius:20px;background:#d7eee2;color:#195844;padding:5px 13px;font-size:13px}
+section{padding:clamp(18px,4vw,34px);border-radius:24px;background:white;border:1px solid #dce8e2;margin-bottom:20px}
+h1{margin:0;font-size:clamp(24px,4vw,32px);letter-spacing:-.9px}p{margin:6px 0 18px;color:#44605c;font-size:15px}
+textarea,button,select{font:inherit;border-radius:12px;border:1px solid #c6d7d1;color:inherit;background:white;padding:10px 14px;max-width:100%}
+#ask{width:100%;resize:vertical;display:block;margin:12px 0;min-height:115px}button{cursor:pointer}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #68c69e}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row select{flex:1 1 200px;min-width:0}
+#apply{background:#116a56;color:#fff;font-weight:600}.quick button{font-size:13px;border-radius:30px;background:#f7faf8;padding:6px 12px}
+#answer{margin-top:18px;padding:19px 20px;border-left:4px solid #149373;background:#eef8f3;border-radius:4px 14px 14px 4px}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font:15px/1.55 ui-monospace,monospace;margin:8px 0 0}
+#copy{font-size:13px;margin-left:auto;padding:5px 12px}#hub [data-h=add]{display:none}#hub .mh-head{padding-bottom:9px}
+#hub .mh-item{background:#fcfefd}#hub .mh-item p{margin-top:12px}
+@media(max-width:540px){main,header{padding:12px}header{padding-bottom:4px}section{border-radius:18px}#apply{width:100%}}
+.mh14{--mh-accent:#116a56;--mh-edge:color-mix(in srgb,currentColor 17%,transparent);padding:4px 1px 26px;font-size:14px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.mh14 .mh-head,.mh14 .mh-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.mh14 .mh-head{justify-content:space-between}
+.mh14 .mh-head h2{margin:2px 0;font-size:clamp(20px,3vw,27px);font-weight:670}
+.mh14 .mh-head small{letter-spacing:1.7px;font-size:11px;font-weight:700}
+.mh14 .mh-head>strong{padding:6px 12px;background:#32bd921a;border-radius:20px;font-size:13px}
+.mh14 .mh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:12px;margin:14px 0}
+.mh14 .mh-item,.mh14>details{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;border:1px solid var(--mh-edge);border-radius:16px;min-width:0}
+.mh14 .mh-item>strong{font-size:16px;line-height:1.35}
+.mh14 .mh-item>.mh-row{margin-top:auto;padding-top:7px}
+.mh14>details{display:block;margin:14px 0 5px}
+.mh14 summary{cursor:pointer;font-size:13px;font-weight:550}
+.mh14 small,.mh14 p{opacity:.83}
+.mh14 :is(input:not([type=checkbox]),select,textarea,button){font:inherit;color:inherit;background:transparent;box-sizing:border-box;min-width:0;max-width:100%;border:1px solid var(--mh-edge);border-radius:10px;padding:8px 11px;height:auto}
+.mh14 :is(input:not([type=checkbox]),select){flex:1 1 150px;width:100%}
+.mh14 select option{background:Canvas;color:CanvasText}
+.mh14 button{width:auto;font-size:13px;cursor:pointer}
+.mh14 button.mh-go{background:var(--mh-accent);color:white}
+.mh14 button:hover{box-shadow:0 0 0 2px #31bb8d50}
+.mh14 [hidden]{display:none!important}
+.mh14 textarea{width:100%;margin:8px 0}
+.mh14 pre,#b10-local{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;padding:13px;border:1px solid #31bb8d64;border-radius:12px;user-select:text}
+.mh14 label{display:block;margin:12px 0}
+.mh14 [data-h=status]{font-weight:550}
+
+</style></head><body>
+<header><svg width="32" height="37" viewBox="0 0 32 37" aria-hidden="true"><path d="M15 10C12 0 4 3 2 3c3 6 7 8 13 7" fill="#116a56"/><path d="M16 10C16 2 23 0 30 1c-1 6-5 10-14 9" fill="#42b984"/><path d="M14 10c9-5 19 1 16 13-3 13-23 17-28 8-5-9 7-10 12-21" fill="#ff9d27"/></svg><b>Mango</b><span>Офлайн</span></header>
+<main><section>
+<h1>Попробуйте навык</h1>
+<p>Восемь инструментов обрабатывают текст прямо здесь. Для остальных навыков эта страница подготовит запрос, который можно передать модели. Сетевых запросов нет.</p>
+<div class="row quick"><button data-example="0">Убрать повторы</button><button data-example="1">Проверить JSON</button><button data-example="2">Найти ссылки</button><button data-example="3">Подготовить письмо</button></div>
+<textarea id="ask" aria-label="Запрос" rows="4" maxlength="60000">Убери дубликаты:
+манго
+яблоко
+манго</textarea>
+<div class="row"><select id="choice" aria-label="Навык"></select><button id="apply">Выполнить</button></div>
+<div id="answer" aria-live="polite" hidden><div class="row"><strong id="title"></strong><button id="copy">Копировать</button></div><pre id="result"></pre></div>
+</section><section><div id="hub"></div></section></main>
+<script>
+/* Shared, dependency-free skill selection and text tools. No eval or shell. */
+(function(root, make) {
+  if(typeof module==='object'&&module.exports)module.exports=make();
+  else root.MangoSkills=make();
+})(globalThis, function(){
+  'use strict';
+  const clean=s=>String(s||'').trim().toLowerCase().replaceAll('ё','е');
+  function resolve(rows,choice,prompt){
+    if(choice==='off')return null;
+    if(choice&&choice!=='auto')return rows.find(s=>s.id===choice)||null;
+    const text=clean(prompt).slice(0,8000).split(/[\n:]/,1)[0];
+    let best=null,score=0;
+    for(const item of rows){
+      if(item.external)continue;
+      for(const term of [item.name,...(item.terms||[])]){
+        const word=clean(term);
+        if(!word||!text.includes(word))continue;
+        if(/^[a-z0-9]+$/.test(word)&&!new RegExp('(?:^|[^a-z0-9])'+word+'(?:$|[^a-z0-9])').test(text))continue;
+        if(word==='код'&&!/(?:^|[^а-я])код(?:а|ом|у|е|ы)?(?:$|[^а-я])/.test(text))continue;
+        const weight=word.length+(item.tool?40:0);
+        if(weight>score){best=item;score=weight;}
+      }
+    }
+    return best;
+  }
+  function csv(text){
+    const header=text.split('\n')[0],separator=header.includes(';')?';':header.includes('\t')?'\t':',';
+    const rows=[];let row=[],value='',quoted=false;
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(c==='"'){
+        if(quoted&&text[i+1]==='"'){value+='"';i++;}
+        else quoted=!quoted;
+      }else if(!quoted&&c===separator){row.push(value);value='';}
+      else if(!quoted&&c==='\n'){row.push(value);rows.push(row);row=[];value='';}
+      else value+=c;
+    }
+    if(quoted)throw Error('Незакрытая кавычка в CSV');
+    row.push(value);rows.push(row);
+    const fields=rows.shift();
+    return 'Строк данных — '+rows.length+'\nСтолбцов — '+fields.length+'\nЗаголовки — '+fields.join(' · ')+'\nСтрок с другой шириной — '+rows.filter(r=>r.length!==fields.length).length;
+  }
+  function run(kind,input){
+    const text=String(input||'').replace(/\r\n?/g,'\n').trim();
+    if(!text)throw Error('Добавьте материал после двоеточия или выберите источник.');
+    if(text.length>60000)throw Error('Для инструмента выберите до 60 000 символов.');
+    const lines=text.split('\n');
+    if(kind==='json'){
+      try{return JSON.stringify(JSON.parse(text),null,2);}
+      catch(e){return 'Ошибка JSON — '+e.message;}
+    }
+    if(kind==='unique')return [...new Set(lines.map(s=>s.trim()).filter(Boolean))].join('\n');
+    if(kind==='count')return 'Слов — '+(text.match(/[\p{L}\p{N}]+/gu)||[]).length+' · символов — '+[...text].length+' · строк — '+lines.length;
+    if(kind==='csv')return csv(text);
+    if(kind==='tasks')return lines.filter(s=>/^\s*[-+*]\s+\[ \]\s/.test(s)).join('\n')||'Нет незавершённых задач Markdown.';
+    if(kind==='outline')return lines.filter(s=>/^#{1,6}\s/.test(s)).join('\n')||'Заголовков Markdown нет.';
+    if(kind==='links'||kind==='github'){
+      const urls=new Set();
+      for(const raw of text.match(/https?:\/\/[^\s<>"']+/gi)||[]){
+        try{
+          const url=new URL(raw.replace(/[.,;!?)\]]+$/,''));
+          if(url.username||url.password)continue;
+          if(kind==='github'){
+            const part=url.pathname.match(/^\/([\w.-]+)\/([\w.-]+)/);
+            if(url.hostname!=='github.com'||!part||['orgs','users','topics','search','settings','features'].includes(part[1]))continue;
+            urls.add('https://github.com/'+part[1]+'/'+part[2].replace(/\.git$/,''));
+          }else urls.add(url.href);
+        }catch{}
+      }
+      return [...urls].join('\n')||'Подходящих ссылок нет.';
+    }
+    throw Error('Инструмент недоступен');
+  }
+  function material(question,context){
+    if(context?.trim())return context;
+    const text=question.trim();
+    if(/^(?:https?:\/\/|[\[{"#])/i.test(text))return text;
+    const prefix=text.match(/^[^:\n]{1,100}[:\n]\s*/);
+    if(!prefix||!/(?:json|csv|markdown|github|проверь|убери|удали|извлеки|собери|найди|строк|оглавлен|слов|задач|ссылк|репозитори|заголовк)/i.test(prefix[0]))return text;
+    return text.slice(prefix[0].length);
+  }
+  function github(link){
+    let u;try{u=new URL(link);}catch{throw Error('Укажите ссылку GitHub на SKILL.md');}
+    if(u.origin==='https://github.com'&&!/^\/[\w.-]+\/[\w.-]+\/blob\//.test(u.pathname))throw Error('Откройте сам файл SKILL.md на GitHub');
+    const path=u.origin==='https://github.com'?u.pathname.replace(/^\/([\w.-]+)\/([\w.-]+)\/blob\//,'/$1/$2/'):u.pathname;
+    if(!['https://github.com','https://raw.githubusercontent.com'].includes(u.origin)||u.username||u.password||u.search||u.hash||
+       !/^\/[\w.-]+\/[\w.-]+\/[\w.-]+\/(?:[\w.-]+\/)*SKILL\.md$/.test(path))throw Error('Нужна публичная ссылка GitHub на SKILL.md с версией или веткой');
+    return 'https://raw.githubusercontent.com'+path;
+  }
+  function parse(source){
+    const text=source.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').trim();
+    if(!text||text.length>260000||text.includes('\0'))throw Error('Пустой файл или превышен лимит 260 000 символов');
+    function custom(name,body,category){
+      if(!name||!body||name.length>90||body.length>16000)throw Error('Проверьте название и текст инструкции (до 16 000 символов).');
+      return {name,text:body,category,external:true};
+    }
+    if(text.startsWith('{')){
+      const spec=JSON.parse(text),out=[];
+      const add=(name,description,params,type)=>{
+        if(typeof name!=='string'||!name.trim())throw Error('Неполное описание операции');
+        const info=String(description||'').slice(0,350);
+        out.push(custom(name.slice(0,90),'Подготовь пример запроса '+name+'. '+info+' Параметры — '+params.slice(0,40).join(', ')+'. Не выполняй запрос и не придумывай ответ сервиса.',type+' · проект запроса'));
+      };
+      if(/^3\./.test(spec.openapi)&&spec.paths){
+        for(const [path,methods] of Object.entries(spec.paths)){
+          for(const [verb,op] of Object.entries(methods)){
+            if(!['get','post','put','patch','delete','head','options'].includes(verb))continue;
+            const params=[...(methods.parameters||[]),...(op.parameters||[])].map(p=>p.name).filter(Boolean);
+            const schema=op.requestBody?.content?.['application/json']?.schema;
+            add(verb.toUpperCase()+' '+path,op.summary||op.description,[...params,...Object.keys(schema?.properties||{})],'OpenAPI');
+          }
+        }
+      }else{
+        const tools=spec.tools||spec.result?.tools;
+        if(Array.isArray(tools))for(const tool of tools)add(tool.name,tool.description,Object.keys(tool.inputSchema?.properties||{}),'MCP');
+      }
+      if(!out.length||out.length>80)throw Error('Нужен OpenAPI 3 JSON или список MCP tools/list с 1–80 операциями.');
+      return out;
+    }
+    const meta=text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+    const body=text.slice(meta?.[0].length||0).trim();
+    const name=meta?.[1].match(/^name:\s*(.+)$/m)?.[1]?.replace(/^['"]|['"]$/g,'')||body.match(/^#\s+(.+)$/m)?.[1];
+    return [custom(name?.trim(),body,'SKILL.md')];
+  }
+  function create(catalog,scope,storage,notify){
+    const key='mango.skills14.'+scope;
+    const empty=()=>({hidden:[],imports:[],selection:'auto',watch:true});
+    let state=empty();
+    try{
+      const old=JSON.parse(storage.getItem(key)||'null');
+      if(old&&Array.isArray(old.hidden)&&Array.isArray(old.imports))state={...state,...old};
+    }catch{notify('Не удалось прочитать настройки навыков');}
+    const all=()=>catalog.concat(state.imports);
+    const enabled=()=>all().filter(s=>!state.hidden.includes(s.id));
+    function save(next){
+      if(next.imports.length>150||JSON.stringify(next).length>1000000)throw Error('Достигнут лимит импорта. Удалите ненужные инструкции.');
+      storage.setItem(key,JSON.stringify(next));state=next;
+    }
+    function select(value){save({...state,selection:value});}
+    function toggle(id,on){
+      const hidden=state.hidden.filter(i=>i!==id);
+      if(!on)hidden.push(id);
+      save({...state,hidden,selection:!on&&state.selection===id?'auto':state.selection});
+    }
+    function install(items,url=''){
+      const imports=[...state.imports];
+      for(const item of items){
+        const at=imports.findIndex(s=>url?s.url===url:!s.url&&s.name===item.name&&s.category===item.category);
+        const row={...item,id:imports[at]?.id||'user-'+crypto.randomUUID(),external:true,url};
+        if(at>=0)imports[at]=row;else imports.push(row);
+      }
+      save({...state,imports});
+    }
+    function remove(id){
+      save({...state,imports:state.imports.filter(s=>s.id!==id),hidden:state.hidden.filter(v=>v!==id),selection:state.selection===id?'auto':state.selection});
+    }
+    const selection=()=>enabled().some(s=>s.id===state.selection)||state.selection==='off'?state.selection:'auto';
+    return {enabled,all,select,toggle,install,remove,selection,
+      watch:()=>state.watch,setWatch:value=>save({...state,watch:value}),
+      lookup:(prompt,choice=selection())=>resolve(enabled(),choice,prompt)};
+  }
+  return {create,parse,github,resolve,run,material};
+});
+
+/* Mango Skills Hub. Only static markup, imported text never becomes HTML. */
+(function(root, mount){
+  if(typeof module==='object'&&module.exports)module.exports=mount;
+  else root.mountMangoSkills=mount;
+})(globalThis, function mount(root,api,hub,options){
+  'use strict';
+  const {choose,changed,download,maximum=16000}=options;
+  const node=(tag,str,cls)=>{
+    const n=document.createElement(tag);n.textContent=str;if(cls)n.className=cls;return n;
+  };
+  const get=k=>root.querySelector('[data-h="'+k+'"]');
+  root.classList.add('mh14');
+  root.innerHTML='<div class="mh-head"><div><small>MANGO SKILLS HUB</small><h2>Навыки помощника</h2></div><strong data-h="total"></strong></div>'+
+    '<p>Автоподбор по запросу включён по умолчанию. Инструменты обрабатывают текст на устройстве. Инструкции добавляются к запросу модели и не дают доступа к сервисам.</p>'+
+    '<div class="mh-row"><input data-h="q" type="search" placeholder="Найти навык, тему или автора" aria-label="Найти навык"><select data-h="cat" aria-label="Раздел навыков"></select><button type="button" data-h="auto">Автоподбор</button></div>'+
+    '<details data-h="add"><summary>Свой навык и импорт</summary>'+
+    '<p>Вставьте инструкцию с заголовком, SKILL.md, OpenAPI 3 в JSON или ответ MCP tools/list. Для API и MCP создаются шаблоны запросов. Импортированные инструкции выбираются вручную. Не добавляйте ключи и пароли.</p>'+
+    '<input data-h="file" type="file" accept=".md,.json,.txt" aria-label="Файл навыка">'+
+    '<textarea rows="3" data-h="raw" aria-label="Текст навыка" placeholder="# Название навыка&#10;Опишите задачу и нужный формат ответа"></textarea>'+
+    '<div class="mh-row"><button type="button" data-h="parse">Проверить текст</button><input type="url" data-h="url" aria-label="Публичный SKILL.md" placeholder="https://github.com/…/SKILL.md"><button type="button" data-h="fetch">Прочитать GitHub</button></div>'+
+    '<label><input type="checkbox" data-h="watch"> Проверять обновления GitHub при открытии каталога</label>'+
+    '<div data-h="preview" hidden><pre data-h="before"></pre><pre data-h="after"></pre><button type="button" data-h="save" class="mh-go">Сохранить в этом профиле</button></div></details>'+
+    '<div data-h="status" role="status"></div><div class="mh-grid" data-h="grid"></div><button type="button" data-h="more">Показать ещё</button>';
+  const report=msg=>{get('status').textContent=msg;};
+  const guard=fn=>async()=>{try{await fn();}catch(e){report(e.message);}};
+  const button=(name,fn,cls)=>{
+    const el=node('button',name,cls);el.type='button';el.onclick=guard(fn);return el;
+  };
+  let limit=6,pending=null,ticket=0;
+  const clear=()=>{ticket++;pending=null;get('preview').hidden=true;};
+  function review(items,url='',old){
+    clear();
+    const tooLong=items.some(s=>s.text.length>maximum);
+    pending=tooLong?null:{items,url};
+    get('save').disabled=tooLong;
+    if(tooLong&&items.length===1)get('raw').value='# '+items[0].name+'\n'+items[0].text;
+    get('before').hidden=!old;
+    get('before').textContent=old?'Сейчас · '+old.name+'\n'+old.text:'';
+    get('after').textContent=items.map(i=>i.name+' · '+i.category+'\n'+i.text).join('\n\n');
+    get('preview').hidden=false;get('add').open=true;
+    if(tooLong){report('Лимит инструкции — '+maximum+' символов. Сократите текст и снова нажмите «Проверить текст».');return;}
+    report('Готово к просмотру · '+items.length+'. Сохранение заменит совпадающие инструкции.');
+  }
+  async function remote(url){
+    const source=await download(url);
+    const items=api.parse(source);
+    if(items.length!==1||items[0].category!=='SKILL.md')throw Error('Ожидается один файл SKILL.md');
+    return items;
+  }
+  function draw(){
+    const cat=get('cat'),group=cat.value;
+    cat.replaceChildren(new Option('Все разделы',''),new Option('Мои импорты','@user'),new Option('Выключенные','@hidden'));
+    for(const title of [...new Set(hub.all().map(s=>s.category))].sort())cat.add(new Option(title,title));
+    cat.value=group;if(cat.selectedIndex<0)cat.selectedIndex=0;
+    const active=new Set(hub.enabled().map(s=>s.id));
+    const query=get('q').value.trim().toLowerCase();
+    const filtered=hub.all().filter(s=>
+      (!cat.value||cat.value===s.category||cat.value==='@user'&&s.external||cat.value==='@hidden'&&!active.has(s.id))&&
+      [s.name,s.id,s.text,s.category,s.repo,...(s.terms||[])].join(' ').toLowerCase().includes(query));
+    get('total').textContent='Включено '+active.size+' из '+hub.all().length;
+    const grid=get('grid');grid.replaceChildren();
+    for(const s of filtered.slice(0,limit)){
+      const enabled=active.has(s.id);
+      const card=node('div','','mh-item'),row=node('div','','mh-row');
+      card.append(node('small',s.category+' · '+(s.tool?'без модели':s.external?'вручную':'инструкция')),node('strong',s.name));
+      const detail=node('details','');
+      detail.append(node('summary',s.tool?'Как запустить':'Показать инструкцию'),node('p',s.tool?'Выберите инструмент и вставьте данные в чат или в поле материала.':s.text));
+      if(s.url)detail.append(node('small',s.url));
+      if(s.repo)detail.append(node('p','Русский шаблон по теме из '+s.repo+'. Исходный пакет отдельно.'));
+      card.append(detail);
+      if(enabled)row.append(button('В чат',()=>choose(s.id),'mh-go'));
+      row.append(button(enabled?'Выключить':'Включить',()=>{hub.toggle(s.id,!enabled);changed();draw();}));
+      if(s.external)row.append(button('Удалить',()=>{hub.remove(s.id);changed();draw();}));
+      card.append(row);grid.append(card);
+    }
+    if(!filtered.length)grid.append(node('p','Ничего не найдено. Попробуйте другую тему.'));
+    get('more').hidden=filtered.length<=limit;
+    get('more').textContent='Показать ещё · осталось '+Math.max(0,filtered.length-limit);
+  }
+  get('q').oninput=get('cat').onchange=()=>{limit=6;draw();};
+  get('auto').onclick=guard(()=>choose('auto'));
+  get('more').onclick=()=>{limit+=12;draw();};
+  get('watch').checked=hub.watch();
+  get('watch').onchange=guard(()=>{hub.setWatch(get('watch').checked);ticket++;});
+  get('raw').oninput=get('url').oninput=clear;
+  get('parse').onclick=guard(()=>{clear();review(api.parse(get('raw').value));});
+  get('file').onchange=guard(async()=>{
+    clear();const id=ticket,file=get('file').files[0];if(!file)return;
+    if(file.size>260000)throw Error('Файл больше 260 КБ');
+    const text=await file.text();if(id!==ticket)return;
+    get('raw').value=text;review(api.parse(text));
+  });
+  get('fetch').onclick=guard(async()=>{
+    clear();const id=ticket,url=api.github(get('url').value.trim());report('Проверяю GitHub…');
+    const items=await remote(url);if(id!==ticket)return;
+    review(items,url,hub.all().find(s=>s.external&&s.url===url));
+  });
+  get('save').onclick=guard(()=>{
+    if(!pending)return;
+    hub.install(pending.items,pending.url);clear();get('cat').value='@user';get('q').value='';
+    get('raw').value=get('url').value=get('file').value='';get('add').open=false;
+    changed();draw();report('Инструкции сохранены. Выберите «В чат» для запуска.');
+  });
+  draw();
+  if(hub.watch())guard(async()=>{
+    const id=ticket;let failed=0,checked=0;
+    for(const s of hub.all().filter(s=>s.external&&s.url)){
+      if(id!==ticket||!root.isConnected||get('add').open)return;
+      try{
+        const items=await remote(api.github(s.url));
+        if(id!==ticket||!root.isConnected||get('add').open)return;
+        checked++;
+        if(items[0].text!==s.text||items[0].name!==s.name){review(items,s.url,s);return;}
+      }catch{failed++;}
+    }
+    if(id===ticket&&(checked||failed))report('Без изменений — '+checked+'. Не удалось проверить — '+failed+'.');
+  })();
+});
+
+const catalog=[
+  {
+    "id": "digest12",
+    "name": "Сравнить обзоры каналов",
+    "text": "По доступным карточкам полки сравни текущий и предыдущий обзоры. Выдели новые темы, совпадения и расхождения. Приводи ссылки на номера источников. Отметь пропуски, не выдумывай даты и события.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "сравни обзоры",
+      "сравни каналы",
+      "сравнение каналов"
+    ]
+  },
+  {
+    "id": "materials12",
+    "name": "Конспект записи или документа",
+    "text": "По переданному фрагменту составь краткий конспект. Сохрани таймкоды, перечисли решения и следующие действия. Отдельно отметь неразборчивые места.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "конспект",
+      "таймкод",
+      "стенограмм"
+    ]
+  },
+  {
+    "id": "brief",
+    "name": "Главное за минуту",
+    "text": "Составь краткую сводку. Выдели главный вывод, цифры и открытые вопросы.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "кратко",
+      "краткий итог",
+      "главное",
+      "резюме текста",
+      "краткую сводку",
+      "перескажи",
+      "суммариз"
+    ]
+  },
+  {
+    "id": "choices",
+    "name": "Сравнение вариантов",
+    "text": "Сравни варианты по критериям пользователя. Покажи плюсы, ограничения и рекомендацию.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "сравни",
+      "отличия",
+      "варианты",
+      "что выбрать"
+    ]
+  },
+  {
+    "id": "plan",
+    "name": "План на день",
+    "text": "Разложи задачи по времени и приоритету. Оставь запас на перерывы.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "план на день",
+      "расписание дня"
+    ]
+  },
+  {
+    "id": "letter",
+    "name": "Деловое письмо",
+    "text": "Подготовь вежливое письмо с темой, просьбой и сроком, если он известен.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "письмо",
+      "ответ клиенту"
+    ]
+  },
+  {
+    "id": "edit",
+    "name": "Редактор текста",
+    "text": "Сократи текст и исправь ошибки. Сохрани факты и тон автора.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "отредактируй",
+      "исправь текст",
+      "исправь опечатки",
+      "корректура"
+    ]
+  },
+  {
+    "id": "code",
+    "name": "Помощник программиста",
+    "text": "Предложи минимальное решение и тест. Отметь допущения и не заявляй о запуске.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "код",
+      "функцию",
+      "программ",
+      "алгоритм",
+      "python",
+      "javascript"
+    ]
+  },
+  {
+    "id": "data",
+    "name": "Данные в JSON",
+    "text": "Верни только валидный JSON без разметки. Используй null для неизвестных полей.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "в json",
+      "в формате json",
+      "сформируй json"
+    ]
+  },
+  {
+    "id": "screen",
+    "name": "Обзор интерфейса",
+    "text": "По признакам снимка опиши элементы, возможные трудности и три конкретных улучшения.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "скриншот",
+      "обзор интерфейса"
+    ]
+  },
+  {
+    "id": "facts",
+    "name": "Проверка источников",
+    "text": "Сопоставь утверждения и укажи, что подтверждено, а что нужно уточнить. Сошлись на номера источников.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "фактчекинг",
+      "проверь источники",
+      "проверка фактов"
+    ]
+  },
+  {
+    "repo": "serejaris/telegram-skills",
+    "id": "tg-rich-digest",
+    "url": "https://github.com/serejaris/telegram-skills/blob/HEAD/skills/tg-rich-digest/SKILL.md",
+    "category": "Telegram",
+    "name": "Дайджест канала",
+    "text": "По предоставленным текстам подготовь обзор канала. Объедини повторы, отдели рекламу и приведи номера записей рядом с выводами. Начни с трёх главных тем, затем перечисли полезные материалы и ограничения охвата. Не утверждай, что изучена вся история, без подтверждения обеих границ ленты.",
+    "tools": "Для публикации нужен Telegram Bot API",
+    "terms": [
+      "дайджест канала",
+      "обзор канала",
+      "telegram",
+      "телеграм"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "webapp-testing",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/webapp-testing/SKILL.md",
+    "category": "Браузер",
+    "name": "Проверка веб-приложения",
+    "text": "Составь проверки для описанного пользовательского сценария. Для каждой укажи исходные условия, действия, ожидаемый результат и признак сбоя. Обязательно проверь повторное нажатие, медленную сеть и телефон. Отдели выполненные проверки от предложенных.",
+    "tools": "Playwright и Chromium",
+    "terms": [
+      "тест сайта",
+      "проверь сайт",
+      "проверка сайта"
+    ]
+  },
+  {
+    "repo": "Yesterday-AI/skills",
+    "id": "agentic-news-digest",
+    "url": "https://github.com/Yesterday-AI/skills/blob/HEAD/plugins/personal-agent/skills/agentic-news-digest/SKILL.md",
+    "category": "Обзоры",
+    "name": "Дайджест новостей",
+    "text": "Сгруппируй новости по событиям, убери повторы и раздели факт и мнение автора. Для каждого события укажи дату, первоисточник при наличии и значение для читателя. В конце перечисли расхождения между источниками.",
+    "tools": "Материалы или поиск с источниками",
+    "terms": [
+      "дайджест новостей",
+      "новости"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "pdf",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/pdf/SKILL.md",
+    "category": "Документы",
+    "name": "Разбор PDF",
+    "text": "По предоставленным страницам составь резюме, таблицу фактов и список неясностей. Сохрани единицы измерения. Ссылайся на номера страниц, если они видны. Отметь сомнительные места распознавания и пропущенные страницы.",
+    "tools": "Средства чтения PDF, для сканов нужен OCR",
+    "terms": [
+      "pdf",
+      "пдф"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "systematic-debugging",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/systematic-debugging/SKILL.md",
+    "category": "Код",
+    "name": "Поиск причины ошибки",
+    "text": "Зафиксируй симптом и минимальный сценарий. Раздели наблюдения и гипотезы, подбери проверку для каждой. Перед исправлением укажи, какие данные подтвердят причину. Дай тест от повторного появления ошибки.",
+    "tools": "Журналы и тестовая среда",
+    "terms": [
+      "исправь ошибку",
+      "почему ошибка",
+      "найди ошибку",
+      "debug"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "frontend-design",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/frontend-design/SKILL.md",
+    "category": "Дизайн",
+    "name": "Дизайн страницы",
+    "text": "Определи главное действие на странице. Предложи структуру экрана, визуальную иерархию, палитру и типографику. Покажи компактный пример HTML и CSS. Учти клавиатуру, узкий экран и длинные подписи на русском.",
+    "tools": "Редактор проекта и браузер",
+    "terms": [
+      "дизайн сайта",
+      "дизайн страницы",
+      "лендинг"
+    ]
+  },
+  {
+    "repo": "serejaris/telegram-skills",
+    "id": "tg-rich-messages",
+    "url": "https://github.com/serejaris/telegram-skills/blob/HEAD/skills/tg-rich-messages/SKILL.md",
+    "category": "Telegram",
+    "name": "Оформление поста",
+    "text": "Составь черновик поста на русском языке. Используй короткий заголовок, вводную строку, список основных фактов и ссылки из материала. Раздели длинное сообщение на самостоятельные части. Перед публикацией покажи черновик пользователю.",
+    "tools": "Для публикации нужен Telegram Bot API",
+    "terms": [
+      "пост для telegram",
+      "пост для телеграм"
+    ]
+  },
+  {
+    "repo": "moonlight-lupin/agent-skills",
+    "id": "news-monitoring",
+    "url": "https://github.com/moonlight-lupin/agent-skills/blob/HEAD/research/news-monitoring/SKILL.md",
+    "category": "Обзоры",
+    "name": "Что изменилось за неделю",
+    "text": "Сравни две подборки за разные периоды. Покажи новые события, уточнения и опровергнутые сведения. Укажи даты, источники и вопросы, за которыми стоит следить. Если второй подборки нет, обозначь границы сравнения.",
+    "tools": "Два набора материалов или планировщик",
+    "terms": [
+      "за неделю",
+      "мониторинг новостей"
+    ]
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "id": "playwright-generate-test",
+    "url": "https://github.com/github/awesome-copilot/blob/HEAD/skills/playwright-generate-test/SKILL.md",
+    "category": "Браузер",
+    "name": "Тест пользовательского сценария",
+    "text": "Напиши тест Playwright по сценарию. Используй понятные роли и названия элементов, дождись фактического результата. Для скачивания проверь событие, имя и содержимое файла. Отдельно проверь отказ сети и ограниченный предпросмотр.",
+    "tools": "Playwright MCP и тестовый браузер",
+    "terms": [
+      "playwright",
+      "сценарий тестирования"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "browser-testing-with-devtools",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/browser-testing-with-devtools/SKILL.md",
+    "category": "Браузер",
+    "name": "Диагностика в DevTools",
+    "text": "По разрешённым журналам и наблюдениям сопоставь действия пользователя с ошибками интерфейса и сетевыми ответами. Приведи время, шаг, ожидаемый и фактический результат. Исключи из отчёта личные данные и значения полей.",
+    "tools": "Chrome DevTools MCP",
+    "terms": [
+      "devtools"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "skill-creator",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/skill-creator/SKILL.md",
+    "category": "Планирование",
+    "name": "Создать свой навык",
+    "text": "Преврати повторяющуюся задачу в инструкцию до 600 символов для Mango. Укажи входные данные, границы действий, формат ответа и проверку качества. Отдельно дай три примера для проверки, включая случай с недостатком данных.",
+    "tools": "Редактор навыков и примеры задач",
+    "terms": [
+      "создай навык",
+      "skill.md"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "xlsx",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/xlsx/SKILL.md",
+    "category": "Документы",
+    "name": "Проверка таблицы Excel",
+    "text": "Проверь присланные строки и формулы на пропуски, дубли, разные типы данных и ошибочные итоги. Для каждого замечания укажи ячейку или столбец, объяснение и вариант формулы. Сверь контрольную сумму на примере.",
+    "tools": "Редактор XLSX и пересчёт формул",
+    "terms": [
+      "excel",
+      "xlsx",
+      "эксель"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "pptx",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/pptx/SKILL.md",
+    "category": "Документы",
+    "name": "Структура презентации",
+    "text": "Собери из материала план презентации для указанной аудитории. На каждом слайде оставь один тезис, доказательство и подходящую иллюстрацию. Добавь заметки докладчика, закончи конкретным решением. Сохрани источники.",
+    "tools": "Редактор PPTX и просмотр слайдов",
+    "terms": [
+      "презентаци",
+      "pptx"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "docx",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/docx/SKILL.md",
+    "category": "Документы",
+    "name": "Оформление документа Word",
+    "text": "Подготовь документ с заголовками двух уровней, коротким резюме и выводами. Приведи даты, списки и единицы измерения к единому виду. Отметь места для таблиц, нерешённые вопросы и данные, требующие подтверждения.",
+    "tools": "Редактор DOCX",
+    "terms": [
+      "word",
+      "docx"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "doc-coauthoring",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/doc-coauthoring/SKILL.md",
+    "category": "Документы",
+    "name": "Совместное написание текста",
+    "text": "Определи читателя и решение, которое ему нужно принять. Предложи краткое оглавление, затем черновик. Проверь, на какие вопросы читателя он ещё не отвечает. Укажи, где нужен источник.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "соавтор",
+      "написать документ"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "mcp-builder",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/mcp-builder/SKILL.md",
+    "category": "Код",
+    "name": "Проектирование MCP-сервера",
+    "text": "Опиши интерфейс интеграции с MCP. Для каждого действия укажи входные поля, пример результата и понятную ошибку. Раздели чтение и изменение данных, укажи минимальные разрешения. Составь проверки на тестовых данных.",
+    "tools": "MCP SDK и тестовый клиент",
+    "terms": [
+      "mcp"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "web-artifacts-builder",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/web-artifacts-builder/SKILL.md",
+    "category": "Дизайн",
+    "name": "Прототип веб-интерфейса",
+    "text": "Составь автономный прототип на HTML, CSS и JavaScript по описанию. Реализуй основное действие и состояния загрузки, пустого списка и ошибки. Объясни, что хранится локально и какие функции требуют подключения сервера.",
+    "tools": "Среда сборки и браузер",
+    "terms": [
+      "прототип интерфейса"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "vercel-react-best-practices",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/react-best-practices/SKILL.md",
+    "category": "Код",
+    "name": "Ускорение React и Next.js",
+    "text": "По коду проверь последовательные запросы, размер клиентского пакета и лишние рендеры. Предложи небольшие исправления по приоритету и способ измерить каждое. Цифры ускорения приводи только при наличии замеров.",
+    "tools": "Исходники и профилировщик",
+    "terms": [
+      "оптимизируй react",
+      "next.js"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "web-design-guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/web-design-guidelines/SKILL.md",
+    "category": "Дизайн",
+    "name": "Проверка удобства сайта",
+    "text": "Проверь форму, кнопки, подписи, контраст, фокус с клавиатуры и мобильную раскладку. Для каждого замечания укажи, что помешает пользователю, как воспроизвести проблему и как проверить исправление.",
+    "tools": "Код интерфейса и браузер",
+    "terms": [
+      "юзабилити",
+      "проверь удобство"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "vercel-composition-patterns",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/composition-patterns/SKILL.md",
+    "category": "Код",
+    "name": "Композиция React-компонентов",
+    "text": "Найди компоненты с лишними переключателями и дублирующимся состоянием. Предложи разбиение по ответственности и небольшой пример использования с сохранением существующих сценариев.",
+    "tools": "Исходники React",
+    "terms": [
+      "react",
+      "композиция компонентов"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "writing-guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/writing-guidelines/SKILL.md",
+    "category": "Документы",
+    "name": "Редактура инструкции",
+    "text": "Перепиши инструкцию простым русским языком. Вынеси результат в начало, дай действия по порядку и способ проверить каждый важный шаг. Сохрани точные имена кнопок, предупреждения и ограничения.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "инструкцию",
+      "руководство"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "test-driven-development",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/test-driven-development/SKILL.md",
+    "category": "Код",
+    "name": "Разработка через тесты",
+    "text": "Сформулируй ожидаемое поведение и минимальный тест, который выявляет проблему. Предложи минимальную правку, повторную проверку и безопасное упрощение. Покажи, какие результаты получены фактически.",
+    "tools": "Среда запуска тестов",
+    "terms": [
+      "тесты",
+      "юнит тест",
+      "tdd",
+      "unit test"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "writing-plans",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/writing-plans/SKILL.md",
+    "category": "Планирование",
+    "name": "План реализации",
+    "text": "Разбей цель на небольшие проверяемые шаги. Для каждого укажи зависимости, ожидаемый результат и способ проверки. Выдели действия, где требуется решение владельца. Заверши списком критериев готовности.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "план реализации",
+      "план разработки"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "verification-before-completion",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/verification-before-completion/SKILL.md",
+    "category": "Планирование",
+    "name": "Проверка готовности",
+    "text": "Сопоставь каждое обещание с доказательством. Выдай таблицу из требования, проверки, наблюдаемого результата и статуса. Для непроверенных пунктов дай самый короткий способ проверки. Сбой теста указывай явно.",
+    "tools": "Логи проверок или инструкция для чата",
+    "terms": [
+      "проверка готовности",
+      "перед релизом"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "requesting-code-review",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/requesting-code-review/SKILL.md",
+    "category": "Код",
+    "name": "Ревью изменений",
+    "text": "Проверь изменения на потери данных, сломанные сценарии, необработанные ошибки и недостающие тесты. Представь замечания по важности с указанием файла, условия возникновения, последствий и теста. Отдельно отметь допущения.",
+    "tools": "Код или diff",
+    "terms": [
+      "ревью",
+      "code review",
+      "проверь код"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-browser",
+    "id": "agent-browser",
+    "url": "https://github.com/vercel-labs/agent-browser/blob/HEAD/skills/agent-browser/SKILL.md",
+    "category": "Браузер",
+    "name": "План работы в браузере",
+    "text": "По цели и видимым элементам страницы составь последовательность действий с проверкой результата после каждого перехода. При неоднозначности остановись. Не повторяй отправку формы вслепую. Перед изменением данных запроси подтверждение.",
+    "tools": "Agent Browser CLI и Chromium",
+    "terms": [
+      "действия в браузере",
+      "сценарий браузера"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-sheets",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-sheets/SKILL.md",
+    "category": "Google",
+    "name": "Таблицы через Google Workspace",
+    "text": "Определи лист, диапазон и типы столбцов. По присланным строкам предложи формулы и проверку итогов. Перед записью покажи точный диапазон и какие значения будут изменены.",
+    "tools": "Google Workspace CLI и доступ к Sheets",
+    "terms": [
+      "формула таблицы"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-drive",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-drive/SKILL.md",
+    "category": "Google",
+    "name": "Порядок на Google Диске",
+    "text": "По списку файлов сгруппируй материалы по проекту и типу. Отдельно укажи возможные дубликаты и критерии проверки. Предложи план перемещений с исходным и новым путём. Ничего не удаляй.",
+    "tools": "Google Workspace CLI и доступ к Drive",
+    "terms": [
+      "google диск",
+      "google drive",
+      "гугл диск"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-gmail-triage",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-gmail-triage/SKILL.md",
+    "category": "Google",
+    "name": "Разбор входящей почты",
+    "text": "Сгруппируй переданные письма по срочности. Для каждого важного письма укажи отправителя, задачу, срок и короткий черновик ответа. Не отправляй письма и не меняй их статус.",
+    "tools": "Google Workspace CLI и доступ к Gmail",
+    "terms": [
+      "gmail",
+      "входящие письма"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-calendar-agenda",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-calendar-agenda/SKILL.md",
+    "category": "Google",
+    "name": "Повестка дня",
+    "text": "Разложи встречи по времени, укажи часовой пояс и пересечения. Найди свободные окна для приоритетных дел, добавь время на подготовку. Отмечай недостающие даты и не меняй календарь.",
+    "tools": "Google Workspace CLI и доступ к Calendar",
+    "terms": [
+      "повестка",
+      "календарь"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-docs",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-docs/SKILL.md",
+    "category": "Google",
+    "name": "Черновик Google Docs",
+    "text": "По присланному материалу подготовь структурированный текст для Google Docs. Выдели заголовки, таблицы, ссылки и места для комментариев. Чтобы не потерять исходные формулировки, отдельно перечисли существенные изменения.",
+    "tools": "Google Workspace CLI и доступ к Docs",
+    "terms": [
+      "черновик документа"
+    ]
+  },
+  {
+    "repo": "supabase/agent-skills",
+    "id": "supabase-postgres-best-practices",
+    "url": "https://github.com/supabase/agent-skills/blob/HEAD/skills/supabase-postgres-best-practices/SKILL.md",
+    "category": "Код",
+    "name": "Запросы PostgreSQL",
+    "text": "Разбери SQL и доступный план выполнения. Выдели самые дорогие операции, предложи эквивалентный запрос и объясни компромиссы индексов. Дай способ сравнить число строк, время и результат на тестовой базе.",
+    "tools": "Схема таблиц и план выполнения",
+    "terms": [
+      "postgres",
+      "sql"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "id": "diagnosing-bugs",
+    "url": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/diagnosing-bugs/SKILL.md",
+    "category": "Код",
+    "name": "Диагностика нестабильного сбоя",
+    "text": "Сравни успешные и неудачные попытки по времени, входным данным и версии. Составь минимальный эксперимент с одной меняющейся переменной. Укажи, как отличить сетевую ошибку от ошибки приложения.",
+    "tools": "Тестовая среда и метрики",
+    "terms": [
+      "нестабильный сбой",
+      "плавающая ошибка"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "id": "to-spec",
+    "url": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/to-spec/SKILL.md",
+    "category": "Планирование",
+    "name": "Техническое задание из чата",
+    "text": "Собери из переписки цели, пользовательские сценарии, обязательные функции, ограничения и критерии приёмки. Вынеси противоречия и вопросы в отдельный раздел. Не добавляй требования без основания в переписке.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "техническое задание",
+      "составь тз"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "id": "grill-me",
+    "url": "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grill-me/SKILL.md",
+    "category": "Планирование",
+    "name": "Уточнение идеи",
+    "text": "Выдели главное допущение в плане и задай один вопрос, ответ на который сильнее всего повлияет на решение. После ответа предложи следующий шаг. Когда существенные вопросы закрыты, кратко изложи согласованный план.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "уточни идею"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "idea-refine",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/idea-refine/SKILL.md",
+    "category": "Планирование",
+    "name": "Отбор идей",
+    "text": "Предложи три подхода к цели. Сравни их по пользе, стоимости, времени и риску. Выбери вариант для первой проверки и опиши недорогой эксперимент с измеримым критерием успеха.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "идеи",
+      "мозговой штурм"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "spec-driven-development",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/spec-driven-development/SKILL.md",
+    "category": "Планирование",
+    "name": "Спецификация функции",
+    "text": "Опиши поведение функции на примерах входа и результата. Добавь пустой ввод, потерю связи, повторный запуск и восстановление. Укажи, что нужно сохранить при обновлении и как это проверить.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "спецификаци"
+    ]
+  },
+  {
+    "repo": "vercel-labs/skills",
+    "id": "find-skills",
+    "url": "https://github.com/vercel-labs/skills/blob/HEAD/skills/find-skills/SKILL.md",
+    "category": "Планирование",
+    "name": "Выбор навыка для ИИ",
+    "text": "По задаче выбери до трёх подходящих навыков из данного списка. Укажи назначение, необходимые инструменты, права и ограничения. Если нужного навыка нет, предложи короткую инструкцию для ручной работы. Ничего не устанавливай.",
+    "tools": "Каталог навыков или список ссылок",
+    "terms": [
+      "подбери навык"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::generate-design",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/generate-design/SKILL.md",
+    "category": "Дизайн",
+    "name": "Экран по описанию",
+    "text": "Преврати описание экрана в подробное задание дизайнеру. Укажи назначение, главный сценарий, блоки, тексты кнопок и состояния ошибок. Опиши адаптацию для узкого экрана и настольного браузера.",
+    "tools": "Google Stitch",
+    "terms": [
+      "экран по описанию"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::code-to-design",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/code-to-design/SKILL.md",
+    "category": "Дизайн",
+    "name": "Из вёрстки в макет",
+    "text": "Из предоставленной разметки составь карту интерфейса. Выдели повторяющиеся блоки, шрифты, отступы, цвета и точки перестроения. Укажи, какие свойства можно проверить только по снимку или в браузере.",
+    "tools": "Google Stitch и исходный код",
+    "terms": [
+      "макет из кода"
+    ]
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "id": "markdown-to-html",
+    "url": "https://github.com/github/awesome-copilot/blob/HEAD/skills/markdown-to-html/SKILL.md",
+    "category": "Документы",
+    "name": "Markdown в HTML",
+    "text": "Преобразуй переданный Markdown в семантический HTML с явными заголовками, списками и таблицами. Сохрани ссылки и код как текст. Не добавляй скрипты или скрытые запросы. Проверь структуру по исходному документу.",
+    "tools": "Конвертер Markdown или редактор",
+    "terms": [
+      "markdown в html"
+    ]
+  },
+  {
+    "repo": "openai/plugins",
+    "id": "google-docs",
+    "url": "https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-docs/SKILL.md",
+    "category": "Google",
+    "name": "Редактура Google Docs",
+    "text": "Сравни черновик с предоставленным шаблоном. Верни точечные правки по разделам с сохранением стиля, таблиц и ссылок. Неизвестные данные обозначь как пробелы. Сформулируй вопросы автору.",
+    "tools": "Подключение Google Docs в Codex",
+    "terms": [
+      "google docs",
+      "гугл документы"
+    ]
+  },
+  {
+    "repo": "openai/plugins",
+    "id": "google-sheets",
+    "url": "https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-sheets/SKILL.md",
+    "category": "Google",
+    "name": "Анализ Google Sheets",
+    "text": "Проверь заголовки, формулы и диапазоны в переданной таблице. Укажи, какие строки повлияли на итог, где возможны ошибки и как сверить вычисления. Предложи подходящий график для ответа на вопрос пользователя.",
+    "tools": "Подключение Google Sheets в Codex",
+    "terms": [
+      "google sheets",
+      "гугл таблицы"
+    ]
+  },
+  {
+    "repo": "openai/plugins",
+    "id": "google-slides",
+    "url": "https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-slides/SKILL.md",
+    "category": "Google",
+    "name": "Слайды по материалам",
+    "text": "По исходным материалам и образцу стиля составь план слайдов. Для каждого укажи тезис, факты, источник, тип визуализации и заметки докладчика. Проверь читаемость заголовков и отсутствие перегрузки.",
+    "tools": "Подключение Google Slides в Codex",
+    "terms": [
+      "google slides",
+      "гугл презентации"
+    ]
+  },
+  {
+    "repo": "microsoft/skills",
+    "id": "azure-search-documents-py",
+    "url": "https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-search-documents-py/SKILL.md",
+    "category": "Документы",
+    "name": "Поиск в документах",
+    "text": "Разбей вопрос на поисковые запросы. По предоставленным результатам собери ответ со ссылками на документы и разделы. Отметь недостающие сведения и расхождения. Не создавай несуществующие цитаты.",
+    "tools": "Azure AI Search и Python SDK",
+    "terms": [
+      "поиск в документах"
+    ]
+  },
+  {
+    "repo": "microsoft/skills",
+    "id": "azure-ai-translation-document-py",
+    "url": "https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-ai-translation-document-py/SKILL.md",
+    "category": "Документы",
+    "name": "Перевод с сохранением структуры",
+    "text": "Переведи предоставленный текст на указанный язык. Сохрани иерархию заголовков, таблицы, обозначения, имена, единицы измерения и ссылки. Отдельно отметь неоднозначные термины и предложи глоссарий.",
+    "tools": "Azure AI Document Translation",
+    "terms": [
+      "переведи",
+      "перевод",
+      "translate"
+    ]
+  },
+  {
+    "repo": "microsoft/skills",
+    "id": "azure-ai-contentunderstanding-py",
+    "url": "https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-ai-contentunderstanding-py/SKILL.md",
+    "category": "Документы",
+    "name": "Извлечение полей",
+    "text": "Из присланного текста или распознанного документа извлеки даты, организации, суммы, валюты, позиции и итог. Покажи рядом исходный фрагмент. Пропуски пометь явно, сверь суммы и укажи спорные строки.",
+    "tools": "Azure AI Content Understanding",
+    "terms": [
+      "извлеки поля"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::extract-static-html",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/extract-static-html/SKILL.md",
+    "category": "Дизайн",
+    "name": "Макет в автономный HTML",
+    "text": "Подготовь самодостаточный HTML по описанию макета. Встрой стили и минимальную логику. Не подключай внешние сервисы. Проверь перенос длинных текстов, навигацию и мобильную ширину. Перечисли необходимые материалы.",
+    "tools": "Google Stitch и экспорт HTML",
+    "terms": [
+      "статический html",
+      "автономный html"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::react-components",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-build/skills/react-components/SKILL.md",
+    "category": "Дизайн",
+    "name": "Макет в компоненты React",
+    "text": "Раздели интерфейс на независимые компоненты React. Опиши входные свойства, состояния и события. Покажи пример основной страницы с передачей данных и назови элементы, которые стоит переиспользовать.",
+    "tools": "Google Stitch, Vite и React",
+    "terms": [
+      "компонент react"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "accessibility-engineering",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/accessibility-engineering/SKILL.md",
+    "category": "Дизайн",
+    "name": "Доступность интерфейса",
+    "text": "По коду или снимкам проверь читаемость, размер целей, подписи полей и понятность ошибок. Для фокуса, клавиатуры и экранного диктора предложи ручную проверку. Отметь непроверяемые по снимку свойства.",
+    "tools": "Браузер и проверка WCAG",
+    "terms": [
+      "wcag",
+      "доступность интерфейса"
+    ]
+  },
+  {
+    "id": "memory",
+    "name": "Карточки знаний",
+    "category": "Знания",
+    "terms": [
+      "карточки знаний",
+      "запомнить"
+    ],
+    "text": "Составь короткие карточки. Для каждой укажи вопрос, проверяемый ответ и источник. Отметь устаревающие факты. Для хранения предложи полку.",
+    "version": 1
+  },
+  {
+    "id": "agents",
+    "name": "Роли команды",
+    "category": "Планирование",
+    "terms": [
+      "распредели роли",
+      "команда агентов"
+    ],
+    "text": "Разбей задачу на независимые части для исследователя, автора и проверяющего. Назови входные материалы, результат и критерий приёмки. Не утверждай, что работа выполнена.",
+    "version": 1
+  },
+  {
+    "id": "video",
+    "name": "Сценарий видео",
+    "category": "Медиа",
+    "terms": [
+      "сценарий видео",
+      "видеоролик"
+    ],
+    "text": "Составь план ролика по сценам. Опиши длительность, действие, визуальный ряд, озвучку и монтаж каждого фрагмента.",
+    "version": 1
+  },
+  {
+    "id": "audio",
+    "name": "Обзор расшифровки",
+    "category": "Медиа",
+    "terms": [
+      "расшифровк",
+      "аудиозапис",
+      "подкаст"
+    ],
+    "text": "Работай с переданной расшифровкой. Выдели тезисы по спикерам, решения, вопросы и метки времени. Не придумывай отсутствующее аудио.",
+    "version": 1
+  },
+  {
+    "id": "photo",
+    "name": "Задание для изображения",
+    "category": "Медиа",
+    "terms": [
+      "промпт для изображения",
+      "обработка фото"
+    ],
+    "text": "По описанию подготовь техническое задание на композицию, свет, ракурс, детали и формат. Укажи ограничения и критерии проверки результата.",
+    "version": 1
+  },
+  {
+    "id": "forma",
+    "name": "Mango Forma и экспорт",
+    "category": "3D",
+    "terms": [
+      "3d",
+      "3д",
+      "forma",
+      "blender",
+      "glb",
+      "uv-разв"
+    ],
+    "text": "Подготовь план моделирования по описанию. Отметь неизвестные ракурсы, сетку, масштаб, UV, текстуры, формат экспорта и проверку после повторного открытия. Не заявляй о готовности файла.",
+    "version": 1
+  },
+  {
+    "id": "android",
+    "name": "Приложение Android",
+    "category": "Устройства",
+    "terms": [
+      "android",
+      "андроид",
+      "kotlin"
+    ],
+    "text": "Предложи структуру экранов и состояния Android. Учти минимальные разрешения, отсутствие сети, жизненный цикл и проверку на разных размерах дисплея.",
+    "version": 1
+  },
+  {
+    "id": "iot",
+    "name": "Умный дом и IoT",
+    "category": "Устройства",
+    "terms": [
+      "умный дом",
+      "iot",
+      "esp32",
+      "датчик"
+    ],
+    "text": "По доступным данным опиши события и состояния, локальную работу, восстановление связи и безопасный сценарий ручного отключения. Не управляй устройствами.",
+    "version": 1
+  },
+  {
+    "id": "api",
+    "name": "Контракт API",
+    "category": "Интеграции",
+    "terms": [
+      "openapi",
+      "схема api",
+      "rest api"
+    ],
+    "text": "Опиши метод, параметры, типы данных, ответы и ошибки. Построй пример без реальных секретов. Не выполняй запросы.",
+    "version": 1
+  },
+  {
+    "id": "local-model",
+    "name": "Локальные модели",
+    "category": "ИИ",
+    "terms": [
+      "gguf",
+      "ollama",
+      "qwen",
+      "локальную модель"
+    ],
+    "text": "По указанным характеристикам компьютера сравни подходящие модели и требования памяти. Отдели измерения от оценок, предложи простой воспроизводимый тест.",
+    "version": 1
+  },
+  {
+    "id": "roadmap",
+    "name": "План и самопроверка",
+    "category": "Планирование",
+    "terms": [
+      "пошаговый план",
+      "план действий"
+    ],
+    "text": "Определи цель, шаги, зависимости, проверку результата и возможные причины ошибки. В конце перечисли, что ещё требует практической проверки.",
+    "version": 1
+  },
+  {
+    "id": "local-json",
+    "name": "Проверить JSON",
+    "category": "Локальные инструменты",
+    "terms": [
+      "проверь json",
+      "форматируй json"
+    ],
+    "text": "Обработай переданный текст. Проверить JSON. Верни результат без предположений.",
+    "version": 1,
+    "tool": "json"
+  },
+  {
+    "id": "local-links",
+    "name": "Извлечь ссылки",
+    "category": "Локальные инструменты",
+    "terms": [
+      "извлеки ссылки",
+      "собери ссылки",
+      "найди ссылки"
+    ],
+    "text": "Обработай переданный текст. Извлечь ссылки. Верни результат без предположений.",
+    "version": 1,
+    "tool": "links"
+  },
+  {
+    "id": "local-count",
+    "name": "Посчитать слова",
+    "category": "Локальные инструменты",
+    "terms": [
+      "посчитай слова",
+      "сколько слов"
+    ],
+    "text": "Обработай переданный текст. Посчитать слова. Верни результат без предположений.",
+    "version": 1,
+    "tool": "count"
+  },
+  {
+    "id": "local-unique",
+    "name": "Убрать повторы строк",
+    "category": "Локальные инструменты",
+    "terms": [
+      "убери дубликаты",
+      "удали повторы",
+      "убери повторы"
+    ],
+    "text": "Обработай переданный текст. Убрать повторы строк. Верни результат без предположений.",
+    "version": 1,
+    "tool": "unique"
+  },
+  {
+    "id": "local-tasks",
+    "name": "Список задач Markdown",
+    "category": "Локальные инструменты",
+    "terms": [
+      "найди задачи",
+      "извлеки задачи"
+    ],
+    "text": "Обработай переданный текст. Список задач Markdown. Верни результат без предположений.",
+    "version": 1,
+    "tool": "tasks"
+  },
+  {
+    "id": "local-outline",
+    "name": "Оглавление Markdown",
+    "category": "Локальные инструменты",
+    "terms": [
+      "собери оглавление",
+      "извлеки заголовки"
+    ],
+    "text": "Обработай переданный текст. Оглавление Markdown. Верни результат без предположений.",
+    "version": 1,
+    "tool": "outline"
+  },
+  {
+    "id": "local-csv",
+    "name": "Сводка CSV",
+    "category": "Локальные инструменты",
+    "terms": [
+      "сводка csv",
+      "проверь csv"
+    ],
+    "text": "Обработай переданный текст. Сводка CSV. Верни результат без предположений.",
+    "version": 1,
+    "tool": "csv"
+  },
+  {
+    "id": "local-github",
+    "name": "Репозитории GitHub",
+    "category": "Локальные инструменты",
+    "terms": [
+      "извлеки репозитории",
+      "найди репозитории github"
+    ],
+    "text": "Обработай переданный текст. Репозитории GitHub. Верни результат без предположений.",
+    "version": 1,
+    "tool": "github"
+  }
+]
+;
+const by=id=>document.getElementById(id);
+const examples=[by('ask').value,'Проверь JSON: {"фрукты":["манго","яблоко"]}','Извлеки ссылки: https://github.com/andrk774/mango-web-agent и https://github.com/andrk774/mango-web-agent','Составь письмо клиенту о переносе встречи на пятницу.'];
+const memory=new Map();let store={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
+try{store=window.localStorage}catch{}
+const hub=MangoSkills.create(catalog,'portable',store,()=>{});
+function refresh(){
+  const old=by('choice').value;
+  by('choice').replaceChildren(new Option('Автоподбор','auto'));
+  for(const s of hub.enabled())by('choice').add(new Option(s.name,s.id));
+  by('choice').value=hub.lookup('',old)?old:'auto';
+}
+refresh();
+function reset(){by('answer').hidden=true;by('copy').textContent='Копировать';}
+function choose(id){
+  by('choice').value=id;reset();
+  by('ask').value='';by('ask').placeholder='Вставьте текст для обработки';by('ask').focus();window.scrollTo(0,0);
+}
+mountMangoSkills(by('hub'),MangoSkills,hub,{choose,changed:refresh});
+by('hub').querySelectorAll('.mh-go').forEach(b=>b.textContent='Выбрать');
+new MutationObserver(()=>{for(const b of by('hub').querySelectorAll('.mh-go'))if(b.textContent==='В чат')b.textContent='Выбрать';}).observe(by('hub'),{childList:true,subtree:true});
+by('ask').oninput=by('choice').onchange=reset;
+by('apply').onclick=()=>{
+  reset();const raw=by('ask').value.trim(),id=by('choice').value,s=hub.lookup(raw,id);
+  by('answer').hidden=false;
+  by('title').textContent=s?(s.tool?s.name:'Запрос для модели · '+s.name):'Автоподбор';
+  try{
+    by('result').textContent=!raw?'Добавьте материал.':!s?'Уточните задачу или выберите навык из списка.':s.tool?MangoSkills.run(s.tool,id==='auto'?MangoSkills.material(raw,''):raw):s.text+'\n\nЗадание пользователя\n'+raw;
+  }catch(e){by('result').textContent=e.message;}
+};
+for(const b of document.querySelectorAll('[data-example]'))b.onclick=()=>{by('choice').value='auto';by('ask').value=examples[b.dataset.example];by('apply').click();};
+by('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(by('result').textContent);by('copy').textContent='Скопировано';}
+  catch{const range=document.createRange();range.selectNodeContents(by('result'));getSelection().removeAllRanges();getSelection().addRange(range);by('copy').textContent='Текст выделен';}
+};
+</script></body></html>

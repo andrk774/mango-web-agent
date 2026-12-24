@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Deck · Mango</title>
+<style>
+:root{--fg:#15352f;--muted:#536e67;--active:#046f59;--base:#f2f6f3;--bd:#d7e3dc;--gold:#ffbd52}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--fg);font:15px/1.47 "Segoe UI",system-ui,sans-serif;margin:0}
+header{background:white;border-bottom:1px solid var(--bd)}
+main,.bar,footer{width:min(1120px,92%);margin:auto}
+.bar,.row,nav,.brand,.actions,.choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar,.row{justify-content:space-between}
+.bar{min-height:80px;padding:12px 0}.brand{font-size:21px;letter-spacing:-.7px;font-weight:750;color:var(--fg)}
+.actions{gap:8px}.brand svg{width:36px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,41px);letter-spacing:-1.2px;line-height:1.15;max-width:720px}h2{font-size:22px;line-height:1.23;letter-spacing:-.45px}
+h3{font-size:16px}small,.dim,.explain,li p,footer{font-size:14px;color:var(--muted)}
+a,button{cursor:pointer;font:inherit;font-weight:625;text-decoration:none;color:var(--active)}
+input,select,textarea{font:inherit;max-width:100%;border:1px solid #a9c4b9;background:white;border-radius:12px;color:var(--fg);padding:12px}
+button,.btn{border:1px solid var(--bd);background:white;border-radius:13px;padding:12px 16px;display:inline-flex;justify-content:center;gap:8px;align-items:center;line-height:1.3;min-height:45px;font-size:14px}
+button:hover,.btn:hover{filter:brightness(.95)}button:disabled{opacity:.53;cursor:default}
+.btn svg{width:17px}.go{background:var(--active);color:white;border-color:var(--active)}.gold{background:var(--gold);color:#1b302d;border:0}.danger{color:#b22837;border-color:#edc6cd}
+:focus-visible{outline:3px solid #e89c20;outline-offset:3px}
+[hidden]{display:none!important}
+main{padding:30px 0 22px}.heading{margin:0 0 24px}p{margin-top:8px}
+.kicker{text-transform:uppercase;font-weight:700;letter-spacing:1.4px;font-size:12px;color:var(--active);display:block;margin-bottom:9px}
+nav{padding:5px;border:1px solid var(--bd);background:white;gap:4px;border-radius:17px}
+nav button{border:0;gap:9px;color:var(--muted);min-height:42px}
+nav svg{width:20px;height:20px}nav [aria-pressed=true]{background:var(--fg);color:white}
+.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(348px,1fr);gap:20px;align-items:start}
+.card{background:white;padding:26px;border-radius:23px;border:1px solid var(--bd);box-shadow:0 5px 12px #0b352909}
+.card+.card{margin-top:18px}.hero{border:0;color:white;background:radial-gradient(ellipse at right top,#22574e,#0a2928 74%);padding:26px;overflow:hidden}
+.hero .dim,.hero .kicker{color:#c7ded7}
+.status{font-size:13px;display:inline-flex;gap:8px;align-items:center;color:#c9ded7}
+.status:before{display:block;content:"";height:8px;width:8px;border-radius:50%;background:#8ca5a0;box-shadow:0 0 0 4px #ffffff0c}
+.on:before{background:#79efc4}
+#diagram{width:100%;margin:13px auto;display:block;max-height:304px}
+#art{position:relative}.hero .actions{margin-top:18px}.hero .btn{color:white;background:#ffffff0d;border-color:#ffffff32}
+#pills{display:grid;gap:9px;grid-template-columns:repeat(3,1fr);margin-top:16px}
+#pills button{border-radius:14px;text-align:left;justify-content:flex-start;min-height:62px;color:var(--fg);overflow-wrap:anywhere}
+#pills span{font-size:12px;color:var(--active);background:#def3ea;border-radius:9px;padding:6px;min-width:27px}
+#pills button:disabled{opacity:.83}
+ol{list-style:none;padding:0;margin:20px 0;counter-reset:idx}li{position:relative;padding-left:43px;margin:21px 0}li p{margin-top:4px}
+li:before{counter-increment:idx;content:counter(idx);display:grid;place-items:center;position:absolute;left:0;top:0;border-radius:50%;background:#e3f3eb;color:var(--active);font-weight:700;width:30px;height:30px}
+.foot{padding-top:14px;margin-top:18px;border-top:1px solid var(--bd);font-size:13px;color:var(--muted)}footer{padding:0 0 26px;display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+#pair{text-align:center}#qr{width:min(280px,100%);display:block;margin:auto}#proof{font-size:21px;letter-spacing:2px;font-weight:750;color:var(--active)}#clock{display:block;margin:8px auto 18px}
+#alert{margin:0 0 18px;border-radius:12px;background:#fff1d7;color:#6e4614;padding:14px}#flash{color:var(--active);font-weight:550}
+.full{width:100%}#offer{margin-top:20px}#ip{margin:6px 0;width:100%}#digits{letter-spacing:.36em;font-weight:700;font-size:22px;text-align:center;margin:18px auto;width:100%}
+#consent{margin:16px 0}.choice{align-items:flex-start;flex-wrap:nowrap;gap:9px;margin:15px 0}input[type=checkbox]{width:19px;height:19px;accent-color:var(--active);flex-shrink:0}
+#stage{min-height:280px;position:relative;background:#091f1e;border-radius:16px;margin:16px 0;display:grid;place-items:center}
+#shot{max-width:100%;max-height:64vh;display:block}
+#drawing{display:inline-block;position:relative;max-width:100%}#drawing.marking{cursor:crosshair}
+#pin{width:28px;height:28px;position:absolute;border-radius:50%;background:#ffcb4466;box-shadow:0 0 0 2px #293229;border:4px solid #ffd254;transform:translate(-50%,-50%);pointer-events:none}
+#waiting{padding:20px;color:#d2ebe2}#history{max-height:240px;overflow:auto;overflow-wrap:anywhere}#history p{background:var(--base);border-radius:11px;padding:9px 14px}#chat,#requests{margin-top:17px}
+#history+textarea,select,#send,#suggest{margin-top:10px}
+dialog{max-width:min(414px,92%);border:0;border-radius:20px;padding:24px;color:var(--fg)}dialog::backdrop{background:#102b27aa}dialog .row{margin-top:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.bar,main,footer{width:min(94%,700px)}.heading{align-items:flex-start}.card{padding:22px}.grid aside{order:-1}body.live .grid aside{order:1}#pills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{padding-top:19px}header .bar{gap:7px}.brand{font-size:17px;gap:5px}.brand svg{width:29px}.bar .btn{padding:9px}.bar .actions>a:first-child{display:none}nav{width:100%}nav button{flex:1;padding:8px;gap:5px;font-size:13px}.card{padding:17px}.grid{gap:16px}#pills button{padding:8px}.heading{margin-bottom:14px}}
+</style></head>
+<body>
+<header><div class="bar">
+<a id="home" class="brand" href="/agent/"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#138365" d="M26 12C23 6 16 2 9 4q3 12 15 10ZM25 13Q25 2 42 1 38 15 25 13"/><path fill="#ffab31" d="M28 11C16 10 4 24 5 36c0 7 5 10 12 9 10-1 21-4 25-14C46 19 39 11 28 11"/><path d="M13 31Q16 22 23 20" stroke="#fff4cb" stroke-width="4" stroke-linecap="round" fill="none"/></svg>Mango Control Deck</a>
+<div class="actions"><a href="artex.html" class="btn gold">✦ Artex</a><a href="devices.html" class="btn gold" target="_blank" rel="noopener">Устройства</a><a id="back" href="/agent/" class="btn">В Mango</a><a href="Mango-Mobile-Bridge-0.9.apk" class="btn go" id="apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 17v4h18v-4"/></svg>Bridge 0.9 APK</a></div>
+</div></header>
+<main>
+<div style="margin-bottom:16px"><a class="btn go" href="service.html">Mobile Service · Диагностика телефона ↗</a></div>
+<div class="row heading"><div><span class="kicker">Локальное подключение</span><h1 id="title">Управление ПК</h1></div>
+<nav aria-label="Режим подключения">
+<button id="deckTab" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4"/></svg>Пульт ПК</button>
+<button id="screenTab" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 19h4"/></svg>Экран телефона</button>
+</nav></div>
+<div role="alert" id="alert" hidden></div>
+<div class="grid">
+<section>
+<div class="card hero">
+<div class="row"><h2 id="machine">Этот компьютер</h2><span id="online" class="status">Проверяю связь</span></div>
+<div id="art">
+<svg id="diagram" viewBox="0 0 524 248" role="img" aria-label="Пульт с медиаклавишами, часами и регуляторами звука">
+<defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a6cebc" opacity=".25"/></pattern></defs>
+<rect width="524" height="248" rx="28" fill="url(#dots)"/>
+<g transform="translate(45,22) rotate(-3 217 102)">
+<rect x="-5" y="7" width="441" height="211" rx="34" fill="#081c1b" opacity=".6"/>
+<rect width="434" height="206" rx="29" fill="#091917" stroke="#8aaea1" stroke-width="2"/>
+<rect x="13" y="13" width="215" height="113" rx="18" fill="#ffbe57"/>
+<g stroke="#392c1c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"><circle cx="120" cy="70" r="28" fill="#2c3026"/><path d="M114 60v20l15-10z" stroke="#ffe2a1"/><path d="M65 62v16l-13-8zM47 61v18m128-17v16l13-8zM193 61v18"/></g>
+<rect x="236" y="13" width="104" height="113" rx="18" fill="#8ee4c8"/><rect x="348" y="13" width="73" height="113" rx="18" fill="#314747"/>
+<g stroke="#163b34" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M270 51h9l10-9v30l-10-9h-9zM298 50q6 7 0 14M305 44q12 13 0 26M257 92h61"/><circle cx="297" cy="92" r="6" fill="#163b34"/></g>
+<g stroke="#d2eee4" fill="none" stroke-width="4" stroke-linecap="round"><rect x="378" y="44" width="13" height="34" rx="7"/><path d="M369 69a15.5 15.5 0 0 0 31 0m-15 16v10"/></g>
+<rect x="13" y="134" width="151" height="59" rx="15" fill="#ded8fc"/><circle cx="88" cy="164" r="17" fill="none" stroke="#493f70" stroke-width="4"/><path d="M88 154v11l8 4" stroke="#493f70" stroke-width="4" fill="none"/>
+<rect x="172" y="134" width="168" height="59" rx="15" fill="#36504b"/><path d="M194 163h29l10-10 14 23 18-29 9 16h43" stroke="#a2edd6" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="348" y="134" width="73" height="59" rx="15" fill="#eaf0df"/><path fill="#2f4941" d="M370 150h12v12h-12zM387 150h12v12h-12zM370 167h12v12h-12zM387 167h12v12h-12z"/>
+</g></svg>
+<div id="stage" hidden><span id="waiting">Ожидаю кадр…</span><div id="drawing" hidden><img id="shot" alt="Кадр с телефона"><i id="pin" hidden></i></div></div>
+</div>
+<p class="dim" id="caption"></p>
+<div class="actions" id="links" hidden><a id="editor" target="_blank" rel="noopener noreferrer" class="btn">Редактор панелей</a><a id="prefs" target="_blank" rel="noopener noreferrer" class="btn">Доступ и настройки</a></div></div>
+<div id="pills"></div>
+<p class="explain" id="tip"></p></section>
+<aside>
+<div class="card">
+<div id="guide">
+<h2>Как подключиться</h2>
+<ol><li><h3>Одна домашняя сеть</h3><p>Подключите телефон и компьютер к одному роутеру. Подойдёт кабель для ПК.</p></li>
+<li><h3>Один APK для двух режимов</h3><p id="appStep"></p></li>
+<li><h3>Подтвердите подключение</h3><p id="verifyStep"></p></li></ol>
+<label id="adapter" hidden>Адрес вашего ПК<input id="ip" placeholder="192.168.1.25" inputmode="decimal" list="ips"><datalist id="ips"></datalist></label>
+<button id="primary" class="go full" disabled>Подождите…</button>
+</div>
+<div id="pair" hidden><h2 id="qrTitle">Сканируйте в Bridge</h2>
+<p id="scan" class="dim"></p><img alt="QR для подключения" id="qr">
+<div id="proof"></div><small id="clock"></small></div>
+<form id="accept" hidden><h2>Подтвердите показ</h2>
+<p>Введите шесть цифр с экрана телефона. Не пересылайте их в чат.</p>
+<input autocomplete="off" type="text" id="digits" inputmode="numeric" maxlength="6" required pattern="[0-9]{6}" placeholder="000000" aria-label="Шесть цифр с телефона">
+<label class="choice" id="consent" hidden><input type="checkbox" id="grant">Разрешить запросы действий. Каждое действие нужно подтвердить на телефоне.</label>
+<button class="go full">Начать сеанс</button></form>
+<div id="active" hidden>
+<h2>Показ с Android</h2><p id="elapsed"></p><p class="dim">До ручной остановки, блокировки телефона или потери связи.</p>
+<div id="requests" hidden><h3>Действие на телефоне</h3><select class="full" id="action" aria-label="Выбор действия"></select><button id="suggest" class="btn go full">Предложить</button><button id="revoke" class="btn full">Запретить действия</button><p id="result" class="dim"></p></div>
+<div id="chat"><h3>Подсказки</h3><p id="enableChat" class="dim">Для чата и меток нажмите «Включить чат и метки» на телефоне.</p>
+<form id="talk" hidden><div id="history"></div><textarea class="full" rows="2" id="text" maxlength="240" required placeholder="Сообщение для телефона"></textarea>
+<div class="row"><button id="mark" type="button">Отметить на кадре</button><button class="go" id="send">Отправить</button></div></form></div></div>
+<p role="status" id="flash"></p><button id="stop" class="btn danger full" hidden>Отменить</button>
+<p class="foot" id="note">Без Cloud и подписки. Для пульта не нужны ни root, ни доступ к экрану телефона.</p>
+</div></aside></div>
+</main>
+<footer><span>Mango Web Agent · Mobile Bridge 0.9</span><span>Control Deck 1.1 · PhoneBox MIT</span></footer>
+<dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="row"><button value="no">Отмена</button><button class="go" value="yes">Продолжить</button></div></form></dialog>
+<script src="ui.js"></script>
+<script defer src="/agent/control-deck/artex31.js"></script></body></html>

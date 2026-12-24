@@ -1,0 +1,9 @@
+{
+  "id": "user-brief",
+  "name": "Краткий бриф",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": "Превратите три поля в готовый бриф для команды.",
+  "action": "template",
+  "template": "# {{topic}}\n\nЦель — {{goal}}\n\nРезультат — {{result}}"
+}

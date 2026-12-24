@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "version": "1.2.0",
+  "name": "Mango 36.3 · Замечание и сценарий",
+  "description": "Просмотр выделения на одной HTTPS-странице и сохранение заметки для автономной Мастерской.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Mango · Выделение в задачу",
+    "default_popup": "review.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      }
+    }
+  }
+}

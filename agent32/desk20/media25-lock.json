@@ -1,0 +1,22 @@
+{
+  "yt_dlp-2026.12.12-py3-none-any.whl": {
+    "url": "https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl",
+    "sha256": "76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974"
+  },
+  "yt_dlp_ejs-0.9.0-py3-none-any.whl": {
+    "url": "https://files.pythonhosted.org/packages/96/5b/283da7401a1450e3da44781dc95c6877ffb66769094e4cccf2a3f5443a66/yt_dlp_ejs-0.9.0-py3-none-any.whl",
+    "sha256": "26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b"
+  },
+  "libtorrent-2.1.3-cp313-cp313-win_amd64.whl": {
+    "url": "https://files.pythonhosted.org/packages/3f/9e/76a7f60686c985e25f3483766aa9e3df68d3408551f058fe96669496e85b/libtorrent-2.1.3-cp313-cp313-win_amd64.whl",
+    "sha256": "1c281deb5049370c7d5f0e0c09ebaa736644db8be003878bb2f1314ef3b33e37"
+  },
+  "imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl": {
+    "url": "https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+    "sha256": "c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7"
+  },
+  "deno-2.9.9-py3-none-win_amd64.whl": {
+    "url": "https://files.pythonhosted.org/packages/5a/aa/f8f76843188ee0d77fc1e22b1aa0951f03cf736f16438a63456b71311fd9/deno-2.9.9-py3-none-win_amd64.whl",
+    "sha256": "76e2b0446b16010c93a6e21c7f690d6111056e9f072bcb2dc21731fe1654d22b"
+  }
+}

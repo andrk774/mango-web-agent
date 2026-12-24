@@ -1,0 +1,10 @@
+--- published/BOM.md
++++ regenerated/BOM.md
+@@ -62 +62 @@
+-| 2430 | Enclosure Latch | 2 | cots | Steel | [McMaster-Carr 6082A11](https://www.mcmaster.com/6082A11/) | $10.42 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2430_latch.step) |
++| 2430 | Enclosure Latch | 2 | cots | Steel | [McMaster-Carr 6082A11](https://www.mcmaster.com/6082A11/); [Protex (EU) 21-1785SS + 01-1785SS catchplate](https://protex.com/) | $10.42 | [design](https://github.com/Arrow-air/project-quiver/blob/main/src/quiver/supporting_structure/cockpit_enclosure/steps/2430_latch.step) |
+--- published/quiver-bom.csv
++++ regenerated/quiver-bom.csv
+@@ -29 +29 @@
+-2430,Enclosure Latch,Supporting Structure,2,2,cots,Steel,,McMaster-Carr,6082A11,https://www.mcmaster.com/6082A11/,10.42,20.84,,
++2430,Enclosure Latch,Supporting Structure,2,2,cots,Steel,,McMaster-Carr,6082A11,https://www.mcmaster.com/6082A11/,10.42,20.84,,"EU builds can use the Protex latch with its separate catchplate (about €7.53 per set, Dec 2026). Julius confirmed it is the correct part on his build."
