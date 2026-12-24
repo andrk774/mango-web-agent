@@ -1,7 +1,6 @@
 """Optional local CLIP models for video analysis. No credentials, pinned files."""
 from pathlib import Path
 import argparse, hashlib, os, tempfile
-import requests
 
 ROOT=Path(__file__).resolve().parent/'vision-models'
 REV='6b7c523703ae26e39be4b03774966f8571c7f523'
@@ -17,6 +16,7 @@ def verify(path,spec):
         while part:=f.read(1024*1024):h.update(part)
     return h.hexdigest()==digest
 def fetch(name,spec):
+    import requests  # Optional video dependencies are needed only for downloads.
     target=ROOT/Path(name).name
     for version in [REV,'main']:
         try:
