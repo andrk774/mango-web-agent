@@ -1,0 +1,5 @@
+ef76648ece120ba89dd1c2d84bb9d2cce26219fb9f4fab8f724de04047257dfb  ACADEMY-RU.md
+729c6b818503e80305da76996524ba95341508b9f3240705d72e9e15a4b194d2  Mango-Academy.html
+c263a403deaa0677078f602f43ad7b28984b1b5f0e8ba2e1a37ee8ef0a98a835  Mango-Mobile-Bridge-0.12.4.apk
+df15f59045e2a48cc31dd639b352dcd4df1a4b3e35d0723d7fae09634606c0e1  Mango-Web-Agent-32-Academy-Source.zip
+2ada590682effd3504bbef8d7bf7ce4429572325b7a898867cb561ee431d89f2  Mango-Workshop-36.5-Windows-x64.zip

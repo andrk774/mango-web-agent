@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><title>Карточки · Mango Academy</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#152f2d;--green:#096551;--paper:#faf9f4;--line:#dcdfd7;--dim:#576965;--mint:#dff4e9;--gold:#ffb565;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;overflow-wrap:anywhere}
+.wrap{width:min(100% - 48px,980px);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.row,footer,.brand,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{min-height:78px;padding:12px 0}
+.brand{font-size:21px;gap:5px;font-weight:790;letter-spacing:-.8px;margin-right:auto}
+.brand span{color:var(--green);font-weight:480}
+#profile{font-size:14px;color:var(--dim);display:flex;gap:8px;align-items:center}
+#profile:before{content:'';height:8px;width:8px;background:#24986c;border-radius:100%;flex:none}
+nav{margin:22px 0;gap:5px}
+nav button{border:0;background:none;color:var(--dim);padding:10px 18px}
+nav [aria-current]{background:var(--ink);color:white}
+section:focus{outline:0}
+button,input,select,textarea,a{color:inherit;font:inherit}
+button,a.link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;border-radius:12px;font-size:15px;line-height:1.3;font-weight:600;padding:11px 17px;border:1px solid var(--line);background:white;cursor:pointer;transition:background .15s}
+button:hover,a.link:hover{background:#edf3ec}
+button:disabled{cursor:default;opacity:.58}
+:focus-visible{outline:3px solid #5080ca;outline-offset:3px}
+.primary,.primary:hover{background:var(--green);color:white;border-color:transparent}
+.primary:not(:disabled):hover{background:#044738}
+.gold,.gold:hover{background:var(--gold);border:0;color:#302716}
+h1,h2,h3,p{margin:0 0 12px}
+h1,h2,h3{line-height:1.18;letter-spacing:-.04em;text-wrap:pretty}
+h1{font-size:clamp(29px,4vw,42px)}h2{font-size:25px}h3{font-size:20px}
+small,.sub,footer{color:var(--dim);font-size:14px}
+footer,.spread{justify-content:space-between}
+footer{margin:26px 0 40px;border-top:1px solid var(--line);padding-top:17px}
+.card,.hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.3vw,34px);margin-bottom:18px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:0;background:#123f37;color:#fff;padding:40px}
+.hero p{color:#c5e3d9;max-width:540px;font-size:17px;margin:15px 0 24px}
+.art{position:absolute;width:200px;height:200px;right:50px;top:50%;transform:translateY(-50%);z-index:-1;border-radius:50%;background:#205449}
+.art:before,.art:after{content:"";position:absolute;top:30px;left:50px;border-radius:17px;width:112px;height:143px;transform:rotate(-16deg);background:#78c9ab}
+.art:after{content:"✳";display:grid;place-items:center;transform:translate(15px,0) rotate(12deg);background:#ffc17d;color:#194b41;font-size:80px;box-shadow:0 6px 0 #142d2633}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin-bottom:15px;color:var(--green)}
+.hero .eyebrow{color:#ffca86}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin:17px 0}
+.grid .card{margin:0}
+.list{display:grid;gap:10px;margin:20px 0}
+.title{margin:28px 0 10px}
+.title h2,.row>h3{margin:0}
+.pill{display:inline-block;border-radius:9px;background:var(--mint);color:#155943;font-weight:600;font-size:13px;padding:5px 10px}
+.warm{background:#ffeed7;color:#823c13}
+#notice,.feedback{padding:15px 18px;border-radius:14px;margin:12px 0 18px;background:var(--mint);white-space:pre-line}
+#notice.error,.bad{background:#ffede4;color:#833014}
+pre,.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}
+label{display:grid;gap:8px;margin:12px 0;font-weight:570}
+input:not([type=checkbox],[type=radio]),textarea,select{width:100%;min-width:0;max-width:100%;padding:12px;border:1px solid #bdcac3;border-radius:10px;background:#fcfcfa;font-weight:400}
+textarea{height:265px;resize:vertical;font:15px/1.48 ui-monospace,monospace}
+.choice{display:flex;align-items:center;gap:14px;cursor:pointer;margin:0;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fdfdfa;font-weight:500}
+.choice:has(:checked){background:var(--mint);border-color:var(--green)}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--green);margin:0}
+progress{width:100%;height:9px;accent-color:#108063;margin:12px 0 22px}
+.question{max-width:760px;margin:auto}
+.prompt{font-size:clamp(24px,3vw,31px);margin-bottom:16px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:860px){.art{right:35px;scale:.76;transform-origin:top right}.hero p,.hero h1{max-width:65%}}
+@media(max-width:670px){.wrap{width:calc(100% - 28px)}.bar{gap:5px}.brand{font-size:18px}.brand svg{width:29px}
+#profile{order:3;width:100%;font-size:13px}.art{display:none}.hero{padding:25px}.hero p,.hero h1{max-width:none}.hero p{font-size:15px}
+nav{margin:14px 0;gap:2px}nav button{font-size:14px;padding:10px 11px}.row{gap:8px}
+button,a.link{padding:10px 13px;font-size:14px}h2{font-size:22px}.card,.hero{border-radius:18px}
+}
+
+.hero button:not(.gold){color:var(--ink)}
+.hero h1{max-width:min(660px,74%)}
+@media(max-width:670px){.hero h1{max-width:none}}
+</style></head>
+<body data-mode="local">
+<header><div class="wrap bar">
+<div class="brand"><svg width="36" height="38" viewBox="0 0 42 42" aria-hidden="true"><path fill="#ff9235" d="M28 11C41 18 36 36 19 39 1 42-1 26 9 17Q18 5 28 11Z"/><path fill="#086853" d="M22 10Q28-1 41 4 34 16 22 10"/><path stroke="#ffe6af" stroke-width="3" fill="none" stroke-linecap="round" d="M10 25Q11 21 16 18"/></svg>Mango <span>Academy</span></div>
+<span id="profile">Загрузка…</span><button id="home" hidden>Мастерская</button>
+</div></header>
+<main class="wrap">
+<nav id="tabs" aria-label="Академия"></nav>
+<div id="notice" role="status" hidden></div>
+<section id="page" tabindex="-1"></section>
+<footer><span id="storage"></span><span>36.5</span></footer></main>
+<script>/* Local, deterministic grading. The model is never consulted for a score. */
+(function(root){
+'use strict';
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+const check=(v,m='Проверьте структуру карточек')=>{if(!v)throw Error(m)};
+const id=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s);
+const str=(v,n)=>typeof v==='string'&&v.trim()&&v.length<=n&&!/[\u0000-\u0008\u000b-\u000c\u000e-\u001f\u202a-\u202e\u2066-\u2069]/u.test(v);
+const keys=(obj,k)=>obj&&typeof obj==='object'&&Object.keys(obj).sort().join(' ')==k;
+const unique=list=>list.length===new Set(list).size;
+const empty=()=>({decks:[],tries:[]});
+const answer=(card,picks)=>card.correct.length ? picks.length===card.correct.length&&card.correct.every(k=>picks.includes(k)) : null;
+function validate(data){
+ check(keys(data,'decks tries')&&Array.isArray(data.decks)&&Array.isArray(data.tries));
+ check(data.decks.length<=500&&data.tries.length<=15000&&new TextEncoder().encode(JSON.stringify(data)).length<=6*1024**2,'Превышен размер библиотеки');
+ const revs=new Map(), choices=new Map(), attempts=new Set();
+ for(const d of data.decks){
+  check(keys(d,'cards id name parent root')&&id(d.id)&&!revs.has(d.id)&&id(d.root));
+  check(d.parent===''?d.root===d.id:revs.get(d.parent)===d.root,'Не найдена предыдущая версия колоды');
+  revs.set(d.id,d.root);check(str(d.name,100)&&Array.isArray(d.cards)&&d.cards.length>=1&&d.cards.length<=200,'В колоде должно быть от 1 до 200 карточек');
+  for(const c of d.cards){
+   const key=d.id+c.id;
+   check(keys(c,'correct id note options prompt')&&id(c.id)&&!choices.has(key)&&str(c.prompt,4000)&&(c.note===''||str(c.note,2000)));
+   check(Array.isArray(c.options)&&c.options.length>=2&&c.options.length<=12,'Укажите от 2 до 12 вариантов');
+   const ids=c.options.map(o=>{check(keys(o,'id label')&&str(o.label,1000)&&id(o.id));return o.id});
+   check(unique(ids)&&Array.isArray(c.correct)&&unique(c.correct)&&c.correct.every(x=>ids.includes(x)));
+   choices.set(key,ids);
+  }
+ }
+ for(const t of data.tries){
+  check(keys(t,'at card id picks rev')&&id(t.id)&&!attempts.has(t.id)&&id(t.rev)&&id(t.card));
+  check(Number.isSafeInteger(t.at)&&t.at>0&&t.at<4102444800000&&Array.isArray(t.picks)&&t.picks.length&&unique(t.picks)&&t.picks.every(x=>choices.get(t.rev+t.card)?.includes(x)));
+  attempts.add(t.id);
+ }
+ return data;
+}
+function canonical(v){
+ if(Array.isArray(v))return v.map(canonical);
+ if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));
+ return v;
+}
+function merge(a,b){
+ validate(a);validate(b);
+ const out=empty();
+ for(const field of ['decks','tries']){
+  const rows=new Map();
+  for(const row of [...a[field],...b[field]]){
+   const prev=rows.get(row.id);
+   if(prev&&prev!==row)check(JSON.stringify(canonical(prev))===JSON.stringify(canonical(row)),'Конфликт ID. Исходные данные сохранены.');
+   rows.set(row.id,row);
+  }
+  out[field]=[...rows.values()];
+ }
+ return validate(out);
+}
+function subset(data,family){
+ const decks=data.decks.filter(d=>d.root===family), ids=new Set(decks.map(d=>d.id));
+ return {decks,tries:data.tries.filter(t=>ids.has(t.rev))};
+}
+function heads(data){
+ const old=new Set(data.decks.map(d=>d.parent));
+ return data.decks.filter(d=>!old.has(d.id));
+}
+function make(name,cards,prev){
+ const rev=uid();
+ return validate({decks:[{name,id:rev,parent:'',root:rev,cards}],tries:[]}).decks.map(d=>({...d,parent:prev?.id||'',root:prev?.root||rev}))[0];
+}
+function revise(name,cards,previous){
+ const pool=previous.cards.slice();
+ const updated=cards.map(c=>{
+  const i=pool.findIndex(v=>v.prompt===c.prompt);
+  if(i<0)return c;
+  const before=pool.splice(i,1)[0],available=before.options.slice(),correct=[];
+  const options=c.options.map(o=>{
+   const j=available.findIndex(old=>old.label===o.label);
+   const item=j<0?o:available.splice(j,1)[0];
+   if(c.correct.includes(o.id))correct.push(item.id);
+   return item;
+  });
+  return {...c,id:before.id,options,correct};
+ });
+ return make(name,updated,previous);
+}
+function parse(input,name){
+ const raw=input.trim().replace(/\r\n?/g,'\n');
+ if(/^\{/.test(raw))return validate(JSON.parse(raw));
+ const chunks=raw.split(/^\s*---\s*$/m).map(x=>x.trim()).filter(Boolean);
+ check(chunks.length>0,'Введите хотя бы один вопрос');
+ const cards=chunks.map((block,i)=>{
+  let prompt=[],options=[],correct=[],note=[];
+  for(const s of block.split('\n')){
+   const m=s.match(/^\s*(?:[-*]\s+)?\[(x|X| |)\]\s+(.+)$/);
+   if(m){
+    const o={id:uid(),label:m[2].trim()};
+    options.push(o);if(m[1].trim())correct.push(o.id);
+   }else if(s.trim().startsWith('>'))note.push(s.trim().slice(1).trim());
+   else if(!options.length)prompt.push(s.replace(/^#{1,4}\s+/,''));
+   else check(!s.trim(),'Карточка '+(i+1)+'. Перед пояснением поставьте >, перед вариантами — [ ] или [x].');
+  }
+  check(prompt.join('').trim()&&options.length>1,'Вопрос '+(i+1)+'. Добавьте текст и минимум два варианта с отметками [ ] или [x].');
+  return {id:uid(),prompt:prompt.join('\n').trim(),options,correct,note:note.join('\n').trim()};
+ });
+ return {decks:[make(name,cards)],tries:[]};
+}
+function source(d){
+ return d.cards.map(c=>[c.prompt,...c.options.map(o=>(c.correct.includes(o.id)?'[x] ':'[ ] ')+o.label),...c.note.split('\n').filter(Boolean).map(s=>'> '+s)].join('\n')).join('\n\n---\n\n');
+}
+function schedule(timeline,c,days){
+ let streak=0,at=0;
+ for(const t of timeline.slice().sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))){
+  if(!c.correct.length)continue;
+  streak=answer(c,t.picks)?streak+1:0;at=t.at;
+ }
+ return at?at+days[Math.min(Math.max(0,streak-1),days.length-1)]*86400000:0;
+}
+const demoText='Что вернёт Python?\n\nlen([2, 2, 5])\n[x] 3\n[ ] 2\n[ ] 5\n> len считает все элементы, включая повторяющиеся.\n---\nКакие типы в Python изменяемы?\n[x] list\n[ ] tuple\n[x] dict\n> Элементы списка и пары словаря можно менять после создания.\n---\nКакой оператор SQL отбирает строки до группировки?\n[ ] HAVING\n[x] WHERE\n[ ] ORDER BY\n> WHERE фильтрует строки до GROUP BY. HAVING работает с группами.\n---\nЧто выведет JavaScript?\n\nconsole.log(typeof 42)\n[ ] integer\n[x] number\n[ ] string\n> Значение 42 относится к типу number.\n---\nС чего начать разбор ошибки, которая возникает не всегда?\n[x] Сохранить условия запуска и шаги воспроизведения\n[ ] Скрыть сообщение об ошибке\n[ ] Удалить проверку\n> Нужны входные данные, версия и наблюдаемый результат.';
+const api={uid,empty,answer,validate,merge,subset,heads,make,revise,parse,source,schedule,demoText,check};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MangoCards=api;
+})(globalThis);
+</script><script>'use strict';
+(()=>{
+const C=MangoCards,$=id=>document.getElementById(id),page=$('page'),tabs=$('tabs');
+const mobile=document.body.dataset.mode==='mobile',desktop=document.body.dataset.mode==='workshop';
+const stats={version:'36.5',started:Date.now(),events:[]},events=stats.events;
+const log=(code,start=Date.now())=>{events.push({at:Date.now(),code,ms:Date.now()-start});if(events.length>40)events.shift()};
+const el=(tag,cls='',...kids)=>{const n=document.createElement(tag);n.className=cls;n.append(...kids);return n};
+const box=(...v)=>el('div','card',...v),row=(...v)=>el('div','row',...v),sub=t=>el('p','sub',t);
+function note(s='',bad=false){$('notice').textContent=s;$('notice').hidden=!s;$('notice').className=bad?'error':''}
+function fail(e){note(e.message||'Ошибка. Повторите действие.',true);$('notice').scrollIntoView({block:'nearest'})}
+function button(t,fn,cls=''){
+ const b=el('button',cls,t);b.type='button';
+ b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn(b)}catch(e){log('ACTION_FAILED');fail(e)}finally{b.disabled=false}};return b;
+}
+const link=(t,url)=>{const a=el('a','link',t);a.href=url;return a};
+const input=(type,v='')=>{const a=el('input');a.type=type;a.value=v;return a};
+const tag=(t,warm=false)=>el('span','pill'+(warm?' warm':''),t);
+const date=ms=>new Date(ms).toLocaleDateString('ru',{day:'numeric',month:'short'});
+let profile='',access='',info={},data=C.empty(),ticket='',seq=0,job,worker,version=0,writing=false,syncing=false,run=null,tab=0,epoch=0,stopped=false;
+let days=[1,3,7,14],model=0,gpu=false,last='Запросов пока нет',syncState='';
+const cache='mango.academy365.guest',pending=new Map();
+function bridge(action,payload={}){
+ return new Promise((resolve,reject)=>{
+  const id=++seq;
+  pending.set(id,{resolve,reject});
+  try{MangoNative.request(id,JSON.stringify({action,...payload}))}catch(e){pending.delete(id);reject(e)}
+ });
+}
+window.nativeResult=(id,res)=>{const p=pending.get(id);if(!p)return;pending.delete(id);if(res.error)p.reject(Error(res.error));else p.resolve(res)};
+async function api(op,params={},signal){
+ const r=await fetch('/api/academy',{method:'POST',headers:{'X-Workshop':ticket,'Content-Type':'application/json'},body:JSON.stringify({profile,op,...params}),signal});
+ const v=await r.json();if(!r.ok||v.error)throw Error(v.error||'Откройте Академию из Мастерской');return v;
+}
+async function save(delta){
+ C.check(!writing&&!stopped,'Дождитесь сохранения');writing=true;
+ try{
+  let next=C.merge(data,delta);
+  if(mobile){
+   const saved=await bridge('academySave',{data:next,profile,version,days});version=saved.version;
+  }else if(desktop)next=C.validate(await api('update',{data:delta}));
+  else {
+   const write=()=>{next=C.merge(JSON.parse(localStorage.getItem(cache)||'null')||C.empty(),next);localStorage.setItem(cache,JSON.stringify(next))};
+   if(navigator.locks)await navigator.locks.request(cache,write);else write();
+  }
+  if(!stopped)data=next;
+ }finally{writing=false}
+}
+async function sync(){
+ if(!access||writing||syncing||stopped)return;
+ syncing=true;const start=Date.now();
+ try{
+  const remote=C.validate(await bridge('send',{profile,request:{op:'academy',data:C.subset(data,access)}}));
+  C.check(remote.decks.length&&remote.decks.every(d=>d.root===access));
+  if(!writing&&!stopped){
+   const next=C.merge(data,remote);
+   const changed=next.decks.length!==data.decks.length||next.tries.length!==data.tries.length;
+   if(changed)await save(remote);
+   syncState='Обмен по Wi-Fi · '+new Date().toLocaleTimeString('ru');log('SYNC_OK',start);
+   if(changed&&!run&&tab===0)library();
+  }
+ }catch(e){log('SYNC_FAILED',start);syncState='Обмен не выполнен. Проверьте сеть и разрешение на ПК. Данные остались на телефоне.'}
+ finally{syncing=false;status()}
+}
+function status(){
+ $('storage').textContent=stopped?'Сеанс закрыт':(syncState||(mobile?'Хранилище телефона':desktop?(profile?'Хранилище проекта · Mango ID':'Гостевые колоды этого проекта'):'Локально в этом браузере'));
+}
+function cancel(){
+ epoch++;
+ if(job){job.abort.abort();api('cancel',{job:job.id}).catch(()=>{});job=null;log('CANCELLED')}
+ if(worker){worker.terminate();worker=null}
+}
+function lock(){
+ page.hidden=false;stopped=true;cancel();run=null;data=C.empty();info={};profile='';tabs.replaceChildren();$('profile').textContent='Сеанс закрыт';status();note();
+ page.replaceChildren(box(el('h2','','Проверьте сеанс Mango ID'),sub('Профиль изменился или Мастерская недоступна.'),button('Обновить',()=>location.reload())));
+}
+async function refresh(){
+ if(stopped||document.hidden||writing||!desktop)return;
+ try{
+  const next=await api('info');
+  if(next.profile!==profile){lock();return}
+  info=next;
+  if(!run&&tab===0&&!writing){
+   const diff=C.validate(await api('update'));
+   if(!stopped&&!writing&&!run&&tab===0&&(diff.tries.length>data.tries.length||diff.decks.length>data.decks.length)){
+    data=C.merge(data,diff);library();
+   }
+  }
+ }catch(e){lock()}
+}
+function view(index){
+ C.check(!stopped);cancel();tab=index;note();page.replaceChildren();tabs.replaceChildren();
+ if(!run){
+  ['Колоды','Импорт','Настройки'].forEach((s,i)=>{
+   const b=button(s,()=>[library,editor,settings][i]());
+   if(i===index)b.setAttribute('aria-current','page');tabs.append(b)
+  });
+ }
+ tabs.hidden=!!run;$('home').hidden=!!run||(!desktop&&!mobile);
+ window.scrollTo(0,0);page.focus({preventScroll:true});
+}
+function timeline(deck,c){return data.tries.filter(t=>t.rev===deck.id&&t.card===c.id).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))}
+function summary(d){
+ const all=d.cards.map(c=>{const tries=timeline(d,c),last=tries.at(-1);return {c,last,ok:last?C.answer(c,last.picks):null,next:C.schedule(tries,c,days)}});
+ const due=all.filter(x=>x.next&&x.next<=Date.now()).map(x=>x.c);
+ const errors=all.filter(x=>x.ok===false).map(x=>x.c);
+ const good=all.filter(x=>x.ok===true).length;
+ const upcoming=all.map(x=>x.next).filter(t=>t>Date.now()).sort((a,b)=>a-b);
+ return {due,errors,good,seen:all.filter(x=>x.last).length,upcoming};
+}
+function library(){
+ run=null;view(0);
+ const heads=C.heads(data).reverse(),due=heads.map(d=>[d,summary(d)]).find(x=>x[1].due.length);
+ const recent=data.tries.reduce((a,t)=>!a||t.at>a.at?t:a,null);
+ const active=due?.[0]||heads.find(d=>d.id===recent?.rev)||heads[0];
+ const hero=el('div','hero',el('div','art'),el('div','eyebrow',due?'Пора повторить':'Личная библиотека'),
+ el('h1','',active?.name||'Учитесь в своём темпе'),
+ el('p','',due?'К повторению сегодня — '+due[1].due.length+'. Начните с короткого занятия.':active?'Занимайтесь с подсказками или проверьте себя в режиме экзамена.':'Создайте колоду из своих заметок или начните с пяти вопросов по программированию.'));
+ const actions=row();
+ if(active)actions.append(button(due?'Повторить →':'Тренировка →',()=>start(active,false,due?.[1].due),'gold'),button('Экзамен',()=>start(active,true)));
+ else actions.append(button('Попробовать пример →',async()=>{const doc=C.parse(C.demoText,'Основы программирования');await save(doc);library()},'gold'),button('Своя колода',()=>editor()));
+ hero.append(actions);page.append(hero);
+ if(desktop&&!profile)page.append(sub('Гостевые колоды видны всем, кто открывает этот проект на данном ПК. Для личной библиотеки и QR войдите в Mango ID через Мастерскую.'));
+ if(access)page.append(row(button('Обмен с ПК',()=>sync()),sub('Синхронизируется только выбранная на ПК колода.')));
+ page.append(el('div','row spread title',el('h2','','Мои колоды · '+heads.length),button('+ Добавить',()=>editor(),'primary')));
+ const grid=el('div','grid');page.append(grid);
+ if(!heads.length)grid.append(box(el('h3','','С чего начать'),sub('Вставьте текст, выберите файл или откройте пример. Правильные ответы проверяются на устройстве. Интернет и модель не нужны.')));
+ for(const d of heads){
+  const s=summary(d),family=C.subset(data,d.root).decks.slice().reverse(),other=heads.filter(v=>v.root===d.root);
+  const a=row(tag(d.cards.length+' карт.'),tag('Верных · '+s.good));
+  if(other.length>1)a.append(tag('Параллельная версия · '+d.id.slice(0,6),true));
+  if(access===d.root)a.append(tag('Обмен с ПК'));
+  const p=el('progress');p.max=d.cards.length;p.value=s.seen;p.setAttribute('aria-label','Пройдено');
+  const controls=row(button('Тренировка',()=>start(d,false),'primary'),button('Экзамен',()=>start(d,true)));
+  if(s.errors.length)controls.append(button('Ошибки · '+s.errors.length,()=>start(d,false,s.errors)));
+  if(s.due.length)controls.append(button('Повторить · '+s.due.length,()=>start(d,false,s.due)));
+  const panel=box(a,el('h3','title',d.name),sub('Пройдено '+s.seen+' из '+d.cards.length+(s.upcoming.length?' · повтор '+date(s.upcoming[0]):'')),p,controls);
+  const more=el('details','',el('summary','','Версии и экспорт'),row(button('Править',()=>editor(d)),button('JSON',()=>download('Mango-deck.json',JSON.stringify(C.subset(data,d.root))))));
+  for(const v of family){
+   const n=data.tries.filter(t=>t.rev===v.id).length;
+   const line=el('div','list',sub(v.name+' · '+v.id.slice(0,6)+' · попыток '+n));
+   if(v.id!==d.id)line.append(button('Восстановить как новую версию',async()=>{await save({decks:[...C.subset(data,d.root).decks,C.make(v.name,v.cards,d)],tries:[]});library()}));
+   if(n)line.append(button('Конспект ошибок',()=>mistakes(v)));
+   more.append(line)
+  }
+  panel.append(more);grid.append(panel)
+ }
+}
+function start(d,exam,cards=d.cards){
+ run={d,exam,cards,i:0,attempts:[],done:false};question();
+}
+function exitRun(){
+ if(writing)return;
+ if(run.exam&&!run.done&&run.attempts.length&&!confirm('Выйти без сохранения незавершённого экзамена?'))return;
+ library()
+}
+function labels(c,ids){return c.options.filter(o=>ids.includes(o.id)).map(o=>o.label).join(', ')}
+function feedback(c,t){
+ const ok=C.answer(c,t.picks),result=el('div','feedback'+(ok===false?' bad':''),el('strong','',ok===null?'Самопроверка · без оценки':ok?'Верно':'Нужно повторить'));
+ result.append(el('div','','Ваш ответ — '+labels(c,t.picks)));
+ if(!ok&&c.correct.length)result.append(el('div','','По ключу — '+labels(c,c.correct)));
+ if(c.note)result.append(el('p','',c.note));
+ if(desktop&&info.runtime&&info.models[model]?.cpu){
+  const out=el('div');
+  const b=button('Объяснить с Artex',async()=>{
+   if(job||run?.exam&&!run.done)return;
+   cancel();const stamp=epoch,id=C.uid(),abort=new AbortController(),started=Date.now();
+   job={id,abort};out.textContent='Локальная модель готовит разбор…';
+   const material=[c.prompt,'Выбрано — '+labels(c,t.picks),'Ключ — '+(labels(c,c.correct)||'нет'),c.note].join('\n').slice(0,4800);
+   try{
+    const r=await api('explain',{material,model,gpu,job:id},abort.signal);
+    if(epoch===stamp&&out.isConnected&&!document.hidden){
+     last=r.backend+' · '+r.seconds+' с';out.textContent=r.note+'\n'+last;log('MODEL_OK',started);
+    }
+   }catch(e){if(epoch===stamp){last='MODEL_FAILED';out.textContent='Разбор недоступен. Проверьте модель в GPU Center.';log(last,started)}}
+   finally{if(job?.id===id)job=null;if(epoch!==stamp)out.textContent='Разбор отменён'}
+  });result.append(b,out)
+ }
+ return result;
+}
+function question(){
+ const r=run,c=r.cards[r.i];view(0);
+ const meter=el('progress');meter.max=r.cards.length;meter.value=r.i+1;
+ const options=el('div','list');
+ for(const o of c.options){
+  const pick=input(c.correct.length===1?'radio':'checkbox',o.id);pick.name='pick';
+  options.append(el('label','choice',pick,o.label))
+ }
+ const answer=el('div'),action=button(r.exam?'Записать ответ':'Проверить',async()=>{
+  const picks=Array.from(options.querySelectorAll(':checked'),n=>n.value);
+  C.check(picks.length,'Выберите вариант ответа');note();
+  const t={id:C.uid(),card:c.id,rev:r.d.id,picks,at:Date.now()};
+  if(!r.exam)await save({decks:[...C.subset(data,r.d.root).decks],tries:[t]});
+  if(run!==r||stopped)return;
+  r.attempts.push(t);
+  for(const n of options.querySelectorAll('input'))n.disabled=true;
+  const next=button(r.i+1===r.cards.length?'Завершить':'Дальше →',async()=>{
+   if(r.i+1<r.cards.length){r.i++;question();return}
+   if(r.exam)await save({decks:C.subset(data,r.d.root).decks,tries:r.attempts});
+   if(run!==r||stopped)return;
+   r.done=true;results();
+  },'primary');
+  if(!r.exam)answer.append(feedback(c,t));
+  else answer.append(sub('Ответ записан. Разбор появится после завершения экзамена.'));
+  action.replaceWith(next);next.focus();
+ },'primary');
+ const exit=button('Выйти',exitRun);
+ const wrap=box(el('div','row spread',tag(r.exam?'Экзамен':'Тренировка'),sub((r.i+1)+' / '+r.cards.length),exit),meter,
+ el('h2','prompt',c.prompt),sub(c.correct.length===1?'Выберите один вариант':'Отметьте все подходящие варианты'),options,answer,action);
+ page.append(el('div','question',wrap))
+}
+function results(){
+ const r=run;view(0);
+ const review=r.cards.map((c,i)=>({c,t:r.attempts[i],ok:C.answer(c,r.attempts[i].picks)})),errors=review.filter(o=>o.ok===false);
+ const scored=review.filter(o=>o.ok!==null);
+ const actions=row(button('К колодам',library,'primary'));
+ if(errors.length)actions.append(button('Разобрать ошибки',()=>start(r.d,false,errors.map(o=>o.c))));
+ page.append(box(el('div','eyebrow','Занятие завершено'),el('h1','',scored.length?'Верно '+(scored.length-errors.length)+' из '+scored.length:'Самопроверка'),
+ sub('Без оценки · '+(review.length-scored.length)),actions));
+ for(const {c,t} of review)page.append(box(el('h3','',c.prompt),feedback(c,t)))
+}
+async function download(name,text){
+ const bytes=new TextEncoder().encode(text);
+ if(mobile){
+  let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  return bridge('export',{name,body:btoa(binary)})
+ }
+ const a=el('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function mistakes(d){
+ view(0);const list=el('div','list'),items=[];
+ const escape=t=>t.replace(/[\\*_\x60~[\]<>!#|&]/g,'\\$&').replace(/\s+/g,' ');
+ for(const c of d.cards){
+  const t=timeline(d,c).reverse().find(t=>C.answer(c,t.picks)===false);
+  if(!t)continue;
+  const check=input('checkbox');check.checked=true;
+  list.append(el('label','choice',check,c.prompt));
+  items.push({check,md:'## '+escape(c.prompt)+'\n\nОтвет — '+escape(labels(c,t.picks))+'\n\nКлюч — '+escape(labels(c,c.correct))+'\n\n'+escape(c.note)});
+ }
+ page.append(box(el('h2','','Конспект ошибок'),sub(items.length?'Отметьте вопросы для переноса в Mango Memory. Для каждого будет сохранена последняя ошибка.':'В этой версии ошибок нет.'),list,
+ row(button('Назад',library),button('Скачать Markdown',()=>{
+  const chosen=items.filter(x=>x.check.checked);C.check(chosen.length,'Выберите хотя бы один вопрос');
+  return download('Mango-Memory.md','# '+escape(d.name)+'\n\n'+chosen.map(x=>x.md).join('\n\n'))
+ },'primary'))))
+}
+let ocrLib;
+async function recognize(file,stamp){
+ const time=Date.now();C.check(file.size<=16*1024**2&&/^image\/(jpeg|png|webp)$/.test(file.type),'Выберите PNG, JPEG или WebP до 16 МиБ');
+ note('Распознавание на устройстве…');
+ try{
+  const img=await createImageBitmap(file);
+  const scale=Math.min(1,2600/Math.max(img.width,img.height));
+  const canvas=el('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);img.close();
+  const path=n=>new URL('ocr365/'+n,location.href).href;
+  if(!ocrLib)ocrLib=new Promise((resolve,reject)=>{const s=el('script');s.src=path('tesseract.min.js');s.onload=resolve;s.onerror=reject;document.head.append(s)});
+  await ocrLib;
+  const w=await Tesseract.createWorker('rus+eng',1,{workerPath:path('worker.min.js'),corePath:path('tesseract-core-lstm.wasm.js'),langPath:path('').slice(0,-1),cacheMethod:'none',workerBlobURL:false,errorHandler:()=>{}});
+  if(epoch!==stamp){w.terminate();return}
+  worker=w;
+  const r=await w.recognize(canvas);log('OCR_OK',time);
+  return r.data.text.trim()
+ }catch(e){log('OCR_FAILED',time);if(epoch===stamp)throw Error('Не удалось распознать снимок. Проверьте локальный пакет OCR и формат изображения.')}
+ finally{if(epoch===stamp&&worker){worker.terminate();worker=null}}
+}
+function editor(prev){
+ view(1);
+ const name=input('text',prev?.name||'Моя колода'),area=el('textarea'),preview=el('div'),file=input('file');
+ name.maxLength=100;file.accept='.md,.txt,.json';
+ area.value=prev?C.source(prev):'';area.placeholder='Вопрос\n[x] Верный ответ\n[ ] Другой вариант\n> Пояснение';
+ const clear=()=>preview.replaceChildren();
+ name.oninput=area.oninput=clear;
+ const controls=row(button('Пример',()=>{if(!area.value||confirm('Заменить текст в редакторе примером?')){area.value=C.demoText;clear()}}));
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  try{C.check(f.size<=6*1024**2,'Файл больше 6 МиБ');area.value=await f.text();clear()}catch(e){fail(e)}
+ };
+ const tools=box(el('h2','',prev?'Новая версия':'Добавить колоду'),sub('Разделяйте вопросы строкой --- . Перед ответами пишите [ ] или [x]. Пояснение начинайте с >. Вопросы без ключа не влияют на оценку.'),
+ el('label','','Название',name),el('label','','TXT, Markdown или резервная копия JSON',file));
+ if(mobile||desktop){
+  const image=input('file');image.accept='image/png,image/jpeg,image/webp';
+  image.onchange=async()=>{
+   const f=image.files[0];if(!f)return;
+   const stamp=epoch,before=area.value;image.disabled=true;
+   try{
+    const text=await recognize(f,stamp);
+    if(epoch!==stamp)return;
+    C.check(text,'На снимке не найден текст');
+    if(before!==area.value){note('Редактор изменился. Скопируйте распознанный текст ниже.');tools.append(el('pre','',text));return}
+    area.value+=(area.value?'\n\n---\n\n':'')+text;clear();note('Сверьте текст со снимком и отметьте варианты. Снимок не сохранён.')
+   }catch(e){if(epoch===stamp)fail(e)}
+   finally{image.disabled=false;image.value=''}
+  };
+  tools.append(el('label','','Снимок · распознавание на устройстве',image))
+ }
+ const review=button('Предпросмотр',()=>{
+  clear();note();let doc=C.parse(area.value,name.value.trim());
+  if(prev){C.check(!area.value.trim().startsWith('{'),'Для JSON откройте «Импорт» отдельно');doc={decks:[C.revise(name.value.trim(),doc.decks[0].cards,prev)],tries:[]}}
+  const payload=prev?{decks:[...C.subset(data,prev.root).decks,...doc.decks],tries:[]}:doc;
+  C.merge(data,payload);
+  const saveBtn=button('Сохранить',async()=>{
+   await save(payload);library();note('Колода сохранена. История ответов доступна в разделе «Версии и экспорт».')
+  },'primary');
+  preview.append(box(el('h2','','Предпросмотр'),sub('Версий · '+doc.decks.length+'   Попыток · '+doc.tries.length),saveBtn));
+  for(const d of C.heads(doc)){
+   const panel=box(el('h3','',d.name));
+   for(const c of d.cards)panel.append(el('details','',el('summary','',c.prompt),el('pre','',C.source({cards:[c]}))));
+   preview.append(panel)
+  }
+  preview.scrollIntoView({block:'start'})
+ },'primary');
+ controls.append(review);tools.append(el('label','','Текст колоды',area),controls);page.append(tools,preview)
+}
+function settings(){
+ view(2);
+ const intervals=input('text',days.join(', '));
+ const panel=box(el('h2','','Повторение'),sub('После ошибки отсчёт начинается с первого интервала. Каждый верный ответ увеличивает интервал до последнего в списке.'),
+ el('label','','Интервалы в днях',intervals),button('Применить',async()=>{
+  const values=intervals.value.trim().split(/[,\s]+/).map(Number);
+  C.check(validDays(values),'Укажите от 1 до 8 возрастающих интервалов от 1 до 365 дней');
+  const previous=days;days=values;
+  try{
+   if(mobile)await save(C.empty());
+   else if(desktop)await api('intervals',{days});
+   else localStorage.setItem(cache+'.days.'+profile,JSON.stringify(days));
+   note('Интервалы сохранены для этого устройства.')
+  }catch(e){days=previous;throw e}
+ },'primary'));
+ page.append(panel);
+ if(desktop){
+  const models=box(el('h2','','Локальный разбор · Artex'),sub('Свободная память · '+info.availableMiB+' МиБ. '+(info.runtime?'Движок llama.cpp доступен.':'Для разбора нужен установленный llama-cpp-python.')));
+  if(info.models.length){
+   const pick=el('select');
+   info.models.forEach((m,i)=>pick.add(new Option(m.name+' · '+m.mib+' МиБ · '+(m.cpu?'доступна':m.valid?'мало памяти':'проверьте GGUF'),i)));
+   pick.value=String(model);pick.onchange=()=>{model=Number(pick.value)};
+   const mode=input('checkbox');mode.checked=gpu;mode.onchange=()=>{gpu=mode.checked};
+   models.append(el('label','','Модель для этого сеанса',pick),el('label','choice',mode,'Автоматически выбирать CPU или GPU в GPU Center'))
+  }else models.append(sub('Нет моделей GGUF. Тренировки и экзамен работают без них.'));
+  models.append(sub('Последний запрос · '+last),link('GPU Center','/gpu.html'));
+  page.append(models);
+ }
+ const method=mobile?'В «Проектах» отсканируйте приглашение Мастерской. Открыв Академию, дождитесь обмена. Гостевые колоды переносятся через JSON.':desktop?
+ 'В Мастерской откройте Mango ID, войдите в локальный профиль и выберите колоду при создании QR. Телефон также получает доступ к проекту по выбранным правам. Для обмена только учебными материалами используйте отдельный пустой проект.':
+ 'Для распознавания снимков, обмена по QR и разбора GGUF откройте Мастерскую. Перенесите колоды через файл JSON.';
+ page.append(box(el('h2','','Устройства и резервная копия'),sub(method),sub('В JSON входят вопросы, ключи и попытки. Храните файл в личной папке CloudBox. Для восстановления откройте «Импорт».'),
+ row(button('Скачать JSON',()=>download('Mango-Academy.json',JSON.stringify(data)),'primary'),button('Восстановить',()=>editor()))),
+ box(el('h2','','Диагностика'),sub('В отчёт включены версия, счётчики, время и коды событий.'),
+ button('Скачать отчёт',()=>download('Mango-Diagnostics.json',JSON.stringify({...stats,versions:data.decks.length,attempts:data.tries.length},null,2)))))
+}
+function validDays(v){return Array.isArray(v)&&v.length&&v.length<=8&&v.every((x,i)=>Number.isInteger(x)&&x>0&&x<=365&&(!i||x>v[i-1]))}
+async function boot(){
+ let saved;
+ if(desktop){
+  ticket=location.hash.slice(1)||sessionStorage.workshop||'';
+  if(location.hash){sessionStorage.workshop=ticket;history.replaceState(null,'',location.pathname)}
+  info=await api('info');profile=info.profile;model=info.models.findIndex(m=>m.cpu);if(model<0)model=0;
+  $('home').onclick=()=>location.assign('/');
+ }
+ if(mobile){
+  const v=await bridge('academyRead');profile=v.profile;access=v.root;version=v.version;saved=v.days;data=C.validate(v.data);
+  $('home').textContent='Проекты';$('home').onclick=()=>{if(!writing)MangoNative.projects()};
+ }else{
+  data=C.validate(desktop?await api('update'):JSON.parse(localStorage.getItem(cache)||'null')||C.empty());
+  saved=desktop?info.days:JSON.parse(localStorage.getItem(cache+'.days.'+profile)||'null')
+ }
+ if(validDays(saved))days=saved;
+ $('profile').textContent=mobile?(access?'Обмен с ПК':profile==='guest'?'Гость':'На телефоне'):info.name||'Локальный режим';
+ status();library();
+ if(desktop)setInterval(refresh,4500);
+ if(mobile&&access){sync();setInterval(()=>{if(!document.hidden)sync()},15000)}
+ if(!desktop&&!mobile)window.addEventListener('storage',e=>{
+  if(e.key===cache&&e.newValue&&!writing)try{data=C.merge(data,JSON.parse(e.newValue));if(!run&&tab===0)library()}catch(e){fail(e)}
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){cancel();if(desktop)page.hidden=true}
+  else if(desktop)refresh().finally(()=>page.hidden=false);else if(mobile)sync()
+ });
+ window.addEventListener('pagehide',cancel);
+ window.addEventListener('pageshow',e=>{if(e.persisted&&desktop)location.reload()})
+}
+boot().catch(e=>{log('BOOT_FAILED');fail(e);page.append(box(el('h2','','Не удалось открыть библиотеку'),sub('Проверьте доступ к хранилищу и откройте страницу из приложения.'),button('Повторить',()=>location.reload())))})
+})();
+
+</script>
+</body></html>
