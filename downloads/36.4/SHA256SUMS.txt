@@ -1,0 +1,7 @@
+4c06d5b2bdae04050b3fc1967cf81e0492aa4e2b3bf911dfb3f19141cff7163e  Mango-Control-Deck-1.0-Source.zip
+6aa987110aea885fcb6df3571b2caa647b047f5353e2ab2591c3d2e0926915d4  Mango-Control-Deck.apk
+949d55654ff4902f422492f9f874a3eac5718efebf683d5969aed43d7e7cabe2  Mango-Forma-1.3.1-Offline.zip
+f1cf4b175c62005ca8d07b7e491dd245362e0dd8afba76137dca9b18abbe4816  Mango-Mobile-Bridge-0.12.3.apk
+82dda8577fa31245b082b37ba3bed0be5a415a2e924813b249ebb1434b8e3fdf  Mango-Web-Agent-32-Source.zip
+18a4f92d919cab7165e9922c896ca6eca25b0f8a2b0a29bb9d7c15e8a72dbee6  Mango-Workshop-36.4.vsix
+c0bbc3835a4227c59ab562a5a8e6629c6b50a0267bbf95596b26dc9787f639d8  Mango-Workshop-36.4.zip
