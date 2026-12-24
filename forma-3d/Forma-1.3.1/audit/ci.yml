@@ -1,0 +1,16 @@
+name: Check Quiver tables
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce and compare
+        run: |
+          python -m pip install PyYAML==6.0.3
+          cd audit
+          sh ci.sh .. "$GITHUB_SHA" "$RUNNER_TEMP/quality"

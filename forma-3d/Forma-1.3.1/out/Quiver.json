@@ -1,0 +1,60 @@
+{
+  "revision": "5d94e3dbd46ea7b89db17f98e9be197aa556e847",
+  "kicad": "9.0.2",
+  "counts": {
+    "Front_PCB": {
+      "ERC": {
+        "warning": 89
+      },
+      "DRC": {
+        "error": 1,
+        "warning": 51
+      },
+      "unconnected": 0
+    },
+    "QuiverAttachPCB": {
+      "ERC": {
+        "warning": 108,
+        "error": 2
+      },
+      "DRC": {
+        "warning": 21
+      },
+      "unconnected": 0
+    },
+    "Quiver_PT3_FC_PCB": {
+      "ERC": {
+        "warning": 51
+      },
+      "DRC": {
+        "error": 1,
+        "warning": 27
+      },
+      "unconnected": 0
+    },
+    "Quiver_PT3_Main_PCB-rounded": {
+      "ERC": {
+        "warning": 217
+      },
+      "DRC": {
+        "error": 3,
+        "warning": 99
+      },
+      "unconnected": 0
+    }
+  },
+  "power": [
+    "Symbol #PWR01 Pin 1 [Power input, Line]",
+    "Symbol #PWR04 Pin 1 [Power input, Line]"
+  ],
+  "connectors": {
+    "+12V": [
+      "J1"
+    ],
+    "GND": [
+      "J1"
+    ]
+  },
+  "authorConfirmation": null,
+  "notice": "No warnings waived. Review only."
+}

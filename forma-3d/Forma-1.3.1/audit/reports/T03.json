@@ -1,0 +1,52 @@
+{
+  "source": "https://github.com/Arrow-air/project-quiver/blob/5d94e3dbd46ea7b89db17f98e9be197aa556e847/docs/Operations/T-03_Endurance-Metrics-Study/Report_of_T-03_Endurance_Metrics_Study.md",
+  "origin": "developer report, no independent flights",
+  "mode": "figure eight",
+  "takeoff_kg": [
+    17.21,
+    24.98
+  ],
+  "tested_payload_kg": [
+    0,
+    4.02,
+    4.5
+  ],
+  "unperformed": [
+    "5 kg hover",
+    "7 kg hover",
+    "5 kg circle",
+    "7 kg circle"
+  ],
+  "excluded": {
+    "47": "historical hover",
+    "79": "historical hover",
+    "104": "speed trial"
+  },
+  "flights": [
+    {
+      "log": 107,
+      "mass_kg": 17.21,
+      "minutes_seconds": "20:06"
+    },
+    {
+      "log": 103,
+      "mass_kg": 20.94,
+      "minutes_seconds": "23:35"
+    },
+    {
+      "log": 105,
+      "mass_kg": 24.96,
+      "minutes_seconds": "17:21"
+    },
+    {
+      "log": 111,
+      "mass_kg": 20.48,
+      "minutes_seconds": "40:24"
+    },
+    {
+      "log": 115,
+      "mass_kg": 24.98,
+      "minutes_seconds": "31:49"
+    }
+  ]
+}

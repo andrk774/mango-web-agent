@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 236" fill="none">
+<style>
+ .stars{display:none}
+ @media(prefers-color-scheme:dark){
+   #sky stop:nth-child(1){stop-color:#7d628e}
+   #sky stop:nth-child(2){stop-color:#474786}
+   #sky stop:nth-child(3){stop-color:#212852}
+   #sun stop{stop-color:#fff1d1}
+   .stars{display:block}
+   .haze{opacity:.16}
+   .birds{display:none}
+   #b stop:nth-child(1){stop-color:#ef8859}
+   #b stop:nth-child(2){stop-color:#d34a68}
+ }
+</style>
+<defs>
+  <linearGradient id="sky" x1=".2" y1=".9" x2=".9" y2=".1"><stop stop-color="#f8e2eb"/><stop offset=".61" stop-color="#d9dfff"/><stop offset="1" stop-color="#b2bfff"/></linearGradient>
+  <linearGradient id="fade"><stop/><stop offset=".3" stop-color="white"/></linearGradient>
+  <mask id="mask"><path fill="url(#fade)" d="M0 0h880v236H0z"/></mask>
+  <linearGradient id="twilight" x2=".24" y2="1"><stop stop-color="#b9b6fd"/><stop offset="1" stop-color="#7167cb"/></linearGradient>
+  <linearGradient id="high" x1="1" y2="1"><stop stop-color="#a5a9f8"/><stop offset="1" stop-color="#6552cc"/></linearGradient>
+  <linearGradient id="low" x1=".4" y2="1"><stop stop-color="#7373d9"/><stop offset="1" stop-color="#40449e"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffadc"/><stop offset=".56" stop-color="#ffce91"/><stop offset="1" stop-color="#ffa480"/></linearGradient>
+  <linearGradient id="b" x2=".6" y2=".9"><stop stop-color="#9a7cf9"/><stop offset="1" stop-color="#4d3dc6"/></linearGradient>
+  <g id="balloon">
+    <path d="M-10 31l4 12H6l4-12M-4 32l2 11M4 32 2 43" stroke="#60509f" stroke-width="1.2"/>
+    <path d="M-7 42H7L5 50H-5Z" fill="#784a84"/><path d="M-7 42H7v3H-7z" fill="#fcc798"/>
+    <path d="M-8 35C-13 28-32 11-32-6a32 30 0 0 1 64 0c0 18-20 35-24 41Z" fill="url(#b)"/>
+    <path d="M-5 35C-8 27-21 7-21-7c0-18 12-29 21-29s21 11 21 29C21 7 8 27 5 35Z" fill="#f8ede9"/>
+    <path d="M-2 35C-2 23-8 5-8-8c0-17 5-28 8-28S8-25 8-8c0 13-6 31-6 43Z" fill="url(#b)"/>
+    <path d="M8 35C12 27 32 11 32-6c0-17-14-30-32-30C15-25 19-4 0 35Z" fill="#512caa" opacity=".16"/>
+    <path d="M-8 32H8L7 36H-7Z" fill="#5641ab"/>
+  </g>
+  <path id="cloud" d="M0 18a13 13 0 0 1 13-10c3-8 14-8 18-3 9-13 27-9 31 3 9-2 19 2 20 10Z" fill="white"/>
+  <path id="pine" d="M0 0 -5 14 -2 13 -8 23 -4 21 -11 34H11L4 21 8 23 2 13 5 14Z"/>
+</defs>
+<g mask="url(#mask)">
+ <path fill="url(#sky)" d="M0 0h880v236H0z"/>
+ <circle cx="584" cy="127" r="113" fill="#fff8ec" opacity=".17"/>
+ <circle cx="584" cy="127" r="88" fill="#ffded7" opacity=".36"/>
+ <circle cx="584" cy="127" r="68" fill="url(#sun)"/>
+ <g class="stars" fill="#fff">
+   <circle cx="347" cy="25" r="1.4"/><circle cx="479" cy="44" r="1.2"/><circle cx="737" cy="33" r="1.5"/>
+   <circle cx="801" cy="41" r="1.8"/><circle cx="284" cy="74" r="1.6"/><circle cx="516" cy="25" r="1"/>
+   <path d="m418 24 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm337 20 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+ </g>
+ <g class="haze" opacity=".63">
+  <use href="#cloud" transform="translate(181 78) scale(.83)"/>
+  <use href="#cloud" transform="translate(431 57) scale(.54)"/>
+  <use href="#cloud" transform="translate(544 101) scale(.54)"/>
+  <use href="#cloud" transform="translate(754 74) scale(.94)"/>
+  <use href="#cloud" transform="translate(722 91) scale(.4)"/>
+ </g>
+ <path class="birds" d="M476 81q7-3 13 4 3-7 10-7m-46 20q6-4 10 2 3-7 9-6m24 11q5-3 9 2 3-5 7-5M238 48q6-3 10 2 3-5 8-4" stroke="#7563bc" stroke-width="2" stroke-linecap="round"/>
+ <use href="#balloon" transform="translate(366 91) scale(.54)" opacity=".88"/>
+ <path d="m0 164 100-22 67-9 72-18 38 13 34-8 56 17 38-5 83 17 47-15 22 4 58-13 32 3 64-28 44 18 45-9 80-32v159H0Z" fill="#c5b3ec"/>
+ <path d="m0 158 127-1 74-20 74 18 37 8 43-7 112-36 25 8 23 2 77 30 61-24 59-10 61 14 107-29v125H0Z" fill="url(#twilight)"/>
+ <path d="m0 180 170-3 79-26 58-5 79 11 37 12 77 11 52-21 81-21 23-10 35 3 47-14 78-13 64-29v161H0Z" fill="url(#high)"/>
+ <path d="m0 212 111-41 49-3 116 23 88-25 45 10 100 29 142-41 62-3 94-40 73-16v131H0Z" fill="url(#low)"/>
+ <use href="#balloon" transform="translate(690 63) scale(1.13)"/>
+ <g fill="#5e5ec0">
+  <use href="#pine" transform="translate(809 104) scale(.8)"/><use href="#pine" transform="translate(821 90) scale(1.1)"/>
+  <use href="#pine" transform="translate(835 103) scale(.66)"/><use href="#pine" transform="translate(845 86) scale(.97)"/>
+  <use href="#pine" transform="translate(860 65) scale(1.52)"/><use href="#pine" transform="translate(875 84) scale(.89)"/>
+ </g>
+</g></svg>

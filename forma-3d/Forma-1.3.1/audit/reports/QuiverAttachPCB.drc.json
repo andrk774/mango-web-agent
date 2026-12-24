@@ -1,0 +1,326 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T18:08:17+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "QuiverAttachPCB.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 110.26,
+                        "y": 127.96
+                    },
+                    "uuid": "0ca2e4f3-8564-4e6a-b8c7-8be9f67ef5f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U8",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 127.96
+                    },
+                    "uuid": "23289eb0-38c9-478f-af11-68c3bc73fa45"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 115.34,
+                        "y": 127.96
+                    },
+                    "uuid": "327cadab-2f75-4c08-85c6-f37682576d79"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U18",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 138.04
+                    },
+                    "uuid": "3d55e3c0-f221-4503-868d-74a5ad587f7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U11",
+                    "pos": {
+                        "x": 105.18,
+                        "y": 135.5
+                    },
+                    "uuid": "56764d61-e35e-4a50-a422-091c082319a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U14",
+                    "pos": {
+                        "x": 107.72,
+                        "y": 138.04
+                    },
+                    "uuid": "5b3fefdf-077e-46b5-aca6-5ddf2129c496"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U17",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 135.5
+                    },
+                    "uuid": "5bdc79dc-ca52-4bde-827a-350c232b5688"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 112.8,
+                        "y": 130.5
+                    },
+                    "uuid": "607ab0c4-d9f9-430f-8086-6770fe18cd52"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 105.18,
+                        "y": 127.96
+                    },
+                    "uuid": "60ac5eb9-4a89-4c8c-b54c-f26801833238"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U16",
+                    "pos": {
+                        "x": 110.26,
+                        "y": 138.04
+                    },
+                    "uuid": "60d37f14-68f6-41b9-81cb-b71d5145615d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U12",
+                    "pos": {
+                        "x": 105.18,
+                        "y": 138.04
+                    },
+                    "uuid": "73c2f590-49e2-4eeb-9abf-3a1304f26e62"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U19",
+                    "pos": {
+                        "x": 115.34,
+                        "y": 135.5
+                    },
+                    "uuid": "82e0444a-64d7-424d-9e6a-d9e973e07b32"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U4",
+                    "pos": {
+                        "x": 107.72,
+                        "y": 127.96
+                    },
+                    "uuid": "90fbb892-e141-44d0-914e-506a238d3e55"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U13",
+                    "pos": {
+                        "x": 107.72,
+                        "y": 135.5
+                    },
+                    "uuid": "a3e356cf-9798-453d-9c34-2a39fca7cbe5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 115.34,
+                        "y": 130.5
+                    },
+                    "uuid": "b480f9e3-30fb-4904-8b4f-5acdaedfad95"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 105.18,
+                        "y": 130.5
+                    },
+                    "uuid": "b6e2cf47-4421-4a33-a7b4-95d654e89904"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 107.72,
+                        "y": 130.5
+                    },
+                    "uuid": "c119ed6e-5c72-41a6-8227-15644b90eac9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 110.26,
+                        "y": 130.5
+                    },
+                    "uuid": "def9586e-4680-40c9-8d69-0c0d167f6ef5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U20",
+                    "pos": {
+                        "x": 115.34,
+                        "y": 138.04
+                    },
+                    "uuid": "eb1e3a97-55f5-474c-8054-5ebdb0235d31"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint U15",
+                    "pos": {
+                        "x": 110.26,
+                        "y": 135.5
+                    },
+                    "uuid": "eb8fecb7-c9ad-485e-a75a-e1b8095a7f0e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 110.0,
+                        "y": 133.0
+                    },
+                    "uuid": "a771a428-8962-4c5a-b6f2-df17c2382fe7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

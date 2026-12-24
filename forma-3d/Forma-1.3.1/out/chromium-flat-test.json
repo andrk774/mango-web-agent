@@ -1,0 +1,56 @@
+{
+  "version": "1.3.1",
+  "at": "2026-12-22T18:32:07.949Z",
+  "mode": "2D",
+  "checks": [
+    {
+      "name": "Quiver",
+      "pass": true,
+      "detail": "1–3 кассеты · 33–35 деталей · связи в порядке"
+    },
+    {
+      "name": "Soft Quadrotor",
+      "pass": true,
+      "detail": "Сгиб 60° · размах 230 мм"
+    },
+    {
+      "name": "Single Propeller",
+      "pass": true,
+      "detail": "3 об/с · за 0,25 с поворот 270°"
+    },
+    {
+      "name": "Learning to Throw",
+      "pass": true,
+      "detail": "Закреплённый маятник · энергия убывает"
+    },
+    {
+      "name": "Phantom Twist",
+      "pass": true,
+      "detail": "3 об/с · за 10 мс метка проходит 10,8°"
+    }
+  ],
+  "localFile": false,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "standStateValid": true,
+  "positionsValid": true,
+  "onlineHint": false,
+  "cryptoAvailable": true,
+  "observedHttpResources": 0,
+  "matching": [
+    {
+      "known": "body.step",
+      "matched": true
+    },
+    {
+      "known": null,
+      "matched": false
+    }
+  ],
+  "tablesVerified": true,
+  "networkIsolation": "offline + abort HTTP(S)",
+  "testedBrowser": "chromium",
+  "browserVersion": "156.0.8078.79",
+  "source": "origin",
+  "networkRequests": [],
+  "errors": []
+}

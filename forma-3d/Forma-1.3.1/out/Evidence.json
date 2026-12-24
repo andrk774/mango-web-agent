@@ -1,0 +1,225 @@
+{
+  "version": "1.3.1",
+  "snapshots": [
+    {
+      "project": "Arrow-air/project-quiver",
+      "sha": "5d94e3dbd46ea7b89db17f98e9be197aa556e847",
+      "sha256": "258631ea1c10f5ab57e318f01d34b264717cb22a3c7e5e29e7beab94fa787045",
+      "files": 1198,
+      "total": 574630148,
+      "zipBytes": 345776563
+    },
+    {
+      "project": "jyjblrd/single-propeller-drone",
+      "sha": "efc9176bfc83777b870b967c1f62a686c099be2c",
+      "sha256": "35c09b2be4c127d166602820f14f13299a69ed6dbe66baabc3815dcc3d14868c",
+      "files": 13,
+      "total": 12060821,
+      "zipBytes": 10835224
+    },
+    {
+      "project": "ntnu-arl/soft-quadrotor-optimization",
+      "sha": "3b5956f4cadfe4e9303756ed8c5754bdd645169d",
+      "sha256": "49987dabbef3b0a2936ccfa7caeacf974f1939d6f9190b505147b14990e3acea",
+      "files": 141,
+      "total": 14249634,
+      "zipBytes": 11808646
+    }
+  ],
+  "firmware": [
+    {
+      "repo": "jyjblrd/ardupilot",
+      "branch": "jbird/ir-beacon-yaw",
+      "revision": "e23fe2cf41154bd51a7923524cfeb300675f0c61",
+      "defaultHead": "455b266cc2a73505eb98c56a8049fa6a4d50f9bf"
+    },
+    {
+      "repo": "jyjblrd/moteus",
+      "branch": "zero-angle-trigger-aux2-rt",
+      "revision": "0a2fd469fcf3b2752b6280bb0901c12b910760d2",
+      "defaultHead": "704a0dd9f30a3704e8915a82c1631301fdbff9bd"
+    }
+  ],
+  "cad": [
+    {
+      "fusion": "body.f3z",
+      "step": "body.step",
+      "fusionSHA256": "890dee5926bcde8fe547f20ac9fe2bbe534d512b6c7ffe366627e7fc95ace031",
+      "stepSHA256": "8131e4949efe4a2b69f6543df03d562b571f1560e58e5f776bbf1fe55a516590",
+      "fusionVersion": 12,
+      "objects": [
+        {
+          "name": "body",
+          "version": 12,
+          "sha256": "e6cb396812d445e92d31ae752e1046d85363232c932c2d2e787ebef7982c0efc"
+        },
+        {
+          "name": "prop plate",
+          "version": 3,
+          "sha256": "9a7de4b468e2cd13cace96897277160110186ab08a6d5a5f0c8d605a9b44f0f0"
+        }
+      ],
+      "innerEntriesValidated": 43,
+      "stepTimestamp": "2026-10-10T15:11:43-07:00",
+      "products": [
+        "body"
+      ],
+      "freecadValid": true,
+      "meshes": 3,
+      "boundsDifferenceMM": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "exportRevisionConfirmed": false,
+      "sourceCommit": "efc9176bfc83777b870b967c1f62a686c099be2c",
+      "basis": "README pair + hashes + STEP product labels. STEP product formation has no revision."
+    },
+    {
+      "fusion": "prop plate.f3d",
+      "step": "prop plate.step",
+      "fusionSHA256": "8395c22d2869b397e0f4ce90a5144cff669b85675db7c97caa98870394309158",
+      "stepSHA256": "b5d55db254d258b12464f8a0fdacf9643bca5d3dacc712995fa9622c68a1a343",
+      "fusionVersion": null,
+      "objects": [],
+      "innerEntriesValidated": 19,
+      "stepTimestamp": "2026-10-10T15:12:43-07:00",
+      "products": [
+        "prop plate"
+      ],
+      "freecadValid": true,
+      "meshes": 1,
+      "boundsDifferenceMM": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "exportRevisionConfirmed": false,
+      "sourceCommit": "efc9176bfc83777b870b967c1f62a686c099be2c",
+      "basis": "README pair + hashes + STEP product labels. STEP product formation has no revision."
+    },
+    {
+      "fusion": "prop_v1.f3d",
+      "step": "prop_v1.step",
+      "fusionSHA256": "e880d5fc8a6b5530dd47a33edb5b321962b74a1ea8744b5e5b7e9ba33d03c474",
+      "stepSHA256": "c78ef259d4ace71f207238dd0fceee880d2e05711b2c35d66d4d91ab2e9105c8",
+      "fusionVersion": null,
+      "objects": [],
+      "innerEntriesValidated": 25,
+      "stepTimestamp": "2026-10-10T15:09:13-07:00",
+      "products": [
+        "prop",
+        "blade 2",
+        "motor mount",
+        "blade 1"
+      ],
+      "freecadValid": true,
+      "meshes": 18,
+      "boundsDifferenceMM": [
+        0.0,
+        -0.004861,
+        -0.0
+      ],
+      "exportRevisionConfirmed": false,
+      "sourceCommit": "efc9176bfc83777b870b967c1f62a686c099be2c",
+      "basis": "README pair + hashes + STEP product labels. STEP product formation has no revision."
+    },
+    {
+      "fusion": "prop_v2.f3d",
+      "step": "prop_v2.step",
+      "fusionSHA256": "797f3dbdf59d9a472831f06abaedb1e35559953ec8f40370fc8eb2755db1ecf6",
+      "stepSHA256": "00d21ec1e84355e820fc7b30fc76f3180b0ebedd7bfbe77cfdee2be544203018",
+      "fusionVersion": null,
+      "objects": [],
+      "innerEntriesValidated": 23,
+      "stepTimestamp": "2026-10-10T15:09:04-07:00",
+      "products": [
+        "prop2",
+        "rocking blade",
+        "motor mount"
+      ],
+      "freecadValid": true,
+      "meshes": 14,
+      "boundsDifferenceMM": [
+        0.0,
+        -6e-06,
+        -0.014694
+      ],
+      "exportRevisionConfirmed": false,
+      "sourceCommit": "efc9176bfc83777b870b967c1f62a686c099be2c",
+      "basis": "README pair + hashes + STEP product labels. STEP product formation has no revision."
+    }
+  ],
+  "rightsConfirmed": false,
+  "purchasedBOM": null,
+  "phantom": {
+    "revision": "5231ca18449dd41a25685671371391b50d33b64e",
+    "archive": "db74ed204298c9886688af0f5ba7c3b5a13976be854d7863a3bfa3acab588edc",
+    "scriptsParsed": 7,
+    "independent": true
+  },
+  "learningToThrow": {
+    "source": "https://rpg.ifi.uzh.ch/learn_to_throw/",
+    "codeChecked": false,
+    "scope": "Mango pendulum only"
+  },
+  "quiver": {
+    "boards": {
+      "Front_PCB": {
+        "ERC": {
+          "warning": 89
+        },
+        "DRC": {
+          "error": 1,
+          "warning": 51
+        },
+        "unconnected": 0
+      },
+      "QuiverAttachPCB": {
+        "ERC": {
+          "warning": 108,
+          "error": 2
+        },
+        "DRC": {
+          "warning": 21
+        },
+        "unconnected": 0
+      },
+      "Quiver_PT3_FC_PCB": {
+        "ERC": {
+          "warning": 51
+        },
+        "DRC": {
+          "error": 1,
+          "warning": 27
+        },
+        "unconnected": 0
+      },
+      "Quiver_PT3_Main_PCB-rounded": {
+        "ERC": {
+          "warning": 217
+        },
+        "DRC": {
+          "error": 3,
+          "warning": 99
+        },
+        "unconnected": 0
+      }
+    },
+    "power": [
+      "Symbol #PWR01 Pin 1 [Power input, Line]",
+      "Symbol #PWR04 Pin 1 [Power input, Line]"
+    ],
+    "connectors": {
+      "+12V": [
+        "J1"
+      ],
+      "GND": [
+        "J1"
+      ]
+    },
+    "libraryRevision": 1759021515876,
+    "embeddedRevision": null,
+    "connectorConfirmedByAuthor": false
+  }
+}

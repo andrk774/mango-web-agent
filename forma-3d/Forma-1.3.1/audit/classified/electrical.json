@@ -1,0 +1,1298 @@
+[
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fe2719be-7fd8-4a85-9e64-cccc5e385689",
+    "description": "Symbol J1 Pin 12 [12, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 0.9398
+    }
+   },
+   {
+    "uuid": "845430b9-2a93-4a06-ad4e-d337a82df94d",
+    "description": "Symbol U8 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2f7b2d83-7ad5-4ffd-8ffe-6f5def9e2202",
+    "description": "Symbol J1 Pin 11 [11, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 0.9652
+    }
+   },
+   {
+    "uuid": "3482727a-ce4f-4d83-9ed4-ea9723f8128e",
+    "description": "Symbol U9 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1891cf47-e6c1-43be-9425-1de54d3f5341",
+    "description": "Symbol J1 Pin 10 [10, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 0.9906
+    }
+   },
+   {
+    "uuid": "66b37194-cd56-485d-809f-9057d0f9a160",
+    "description": "Symbol #PWR01 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 0.8636,
+     "y": 0.9906
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9c032ed6-7598-4e43-82bc-bde105252435",
+    "description": "Symbol J1 Pin 9 [9, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.016
+    }
+   },
+   {
+    "uuid": "645bee7c-9809-4898-9b26-f5314aa5c0d1",
+    "description": "Symbol U10 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ae65cf74-1eef-43e3-a490-4908b5192785",
+    "description": "Symbol J1 Pin 8 [8, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.0414
+    }
+   },
+   {
+    "uuid": "055eaf96-1ec2-4fe0-a0d9-c32edcf130bf",
+    "description": "Symbol #PWR04 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 0.8636,
+     "y": 1.0414
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "power_pin_not_driven",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "66b37194-cd56-485d-809f-9057d0f9a160",
+    "description": "Symbol #PWR01 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 0.8636,
+     "y": 0.9906
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "59da8be0-8909-41a3-ad98-12fae03fc5e1",
+    "description": "Symbol J1 Pin 7 [7, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.0668
+    }
+   },
+   {
+    "uuid": "e78ef85d-d542-4cf6-99e6-82a0c335f581",
+    "description": "Symbol U17 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9a612849-814a-4af7-b063-513072815bf8",
+    "description": "Symbol J1 Pin 6 [6, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.0922
+    }
+   },
+   {
+    "uuid": "ae65cf74-1eef-43e3-a490-4908b5192785",
+    "description": "Symbol J1 Pin 8 [8, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.0414
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "power_pin_not_driven",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "055eaf96-1ec2-4fe0-a0d9-c32edcf130bf",
+    "description": "Symbol #PWR04 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 0.8636,
+     "y": 1.0414
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9978edbd-fab2-4192-9ccd-f8252058a5af",
+    "description": "Symbol J1 Pin 5 [5, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.1176
+    }
+   },
+   {
+    "uuid": "63ac5a49-deca-43c3-815d-3b5126e631cb",
+    "description": "Symbol U15 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8a37071d-0965-479a-a0bd-d3d1ea7c0947",
+    "description": "Symbol J1 Pin 4 [4, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.143
+    }
+   },
+   {
+    "uuid": "178e6cde-5152-4b33-858c-e2814c79667f",
+    "description": "Symbol U12 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0ed993cd-7248-4c64-959a-68190e1153dd",
+    "description": "Symbol J1 Pin 3 [3, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.1684
+    }
+   },
+   {
+    "uuid": "f08ebd56-81a2-4bb1-b3ca-efa3c44a10fb",
+    "description": "Symbol U13 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "02e36522-6b75-44c5-9b21-95dfc49cab8c",
+    "description": "Symbol J1 Pin 2 [2, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.1938
+    }
+   },
+   {
+    "uuid": "8a37071d-0965-479a-a0bd-d3d1ea7c0947",
+    "description": "Symbol J1 Pin 4 [4, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.143
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "07466640-6501-4545-94f8-a22ff4574be5",
+    "description": "Symbol J1 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.2192
+    }
+   },
+   {
+    "uuid": "7df155fc-39ea-4c65-a68b-5efe90ae6142",
+    "description": "Symbol U11 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "136f48f4-5209-4b3b-9611-7cca0d51ac16",
+    "description": "Horizontal Wire, length 0.0381 mm",
+    "pos": {
+     "x": 1.55956,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9e7aff50-5282-42c3-8778-3fa3fbefdee6",
+    "description": "Horizontal Wire, length 0.0381 mm",
+    "pos": {
+     "x": 1.55956,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af15bcb9-a499-4d7e-9491-ae6fb99d8cba",
+    "description": "Symbol U1 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af15bcb9-a499-4d7e-9491-ae6fb99d8cba",
+    "description": "Symbol U1 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.58166
+    }
+   },
+   {
+    "uuid": "7df155fc-39ea-4c65-a68b-5efe90ae6142",
+    "description": "Symbol U11 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3ae20e5d-a3e1-4696-8c03-0d217e457234",
+    "description": "Horizontal Wire, length 0.0381 mm",
+    "pos": {
+     "x": 1.55956,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af5eec0a-bc3f-4dd4-990e-1c30f44bf306",
+    "description": "Symbol U3 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af5eec0a-bc3f-4dd4-990e-1c30f44bf306",
+    "description": "Symbol U3 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.64262
+    }
+   },
+   {
+    "uuid": "f08ebd56-81a2-4bb1-b3ca-efa3c44a10fb",
+    "description": "Symbol U13 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c5664a07-ba91-4625-b6a9-a2e8b3271bc7",
+    "description": "Horizontal Wire, length 0.0381 mm",
+    "pos": {
+     "x": 1.55956,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e3e71319-0eac-4e4b-92e5-f05c5a13f80d",
+    "description": "Symbol U5 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e3e71319-0eac-4e4b-92e5-f05c5a13f80d",
+    "description": "Symbol U5 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.70358
+    }
+   },
+   {
+    "uuid": "63ac5a49-deca-43c3-815d-3b5126e631cb",
+    "description": "Symbol U15 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4a98cfcc-0b08-43b1-b21d-f84a6a0b304d",
+    "description": "Symbol U7 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4a98cfcc-0b08-43b1-b21d-f84a6a0b304d",
+    "description": "Symbol U7 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.762
+    }
+   },
+   {
+    "uuid": "e78ef85d-d542-4cf6-99e6-82a0c335f581",
+    "description": "Symbol U17 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3482727a-ce4f-4d83-9ed4-ea9723f8128e",
+    "description": "Symbol U9 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9d5eaeb4-3461-4695-a5d1-9f1e8eb1ff3c",
+    "description": "Horizontal Wire, length 0.0254 mm",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3482727a-ce4f-4d83-9ed4-ea9723f8128e",
+    "description": "Symbol U9 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.59766,
+     "y": 0.82042
+    }
+   },
+   {
+    "uuid": "b1b9eb3f-9228-432e-8021-d5939e011d75",
+    "description": "Symbol U19 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2544fe6d-6108-4546-8482-a2aa2d7eae68",
+    "description": "Symbol U2 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2544fe6d-6108-4546-8482-a2aa2d7eae68",
+    "description": "Symbol U2 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.58166
+    }
+   },
+   {
+    "uuid": "178e6cde-5152-4b33-858c-e2814c79667f",
+    "description": "Symbol U12 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eeda4773-8822-4cc9-9332-077771ff42d7",
+    "description": "Horizontal Wire, length 0.0254 mm",
+    "pos": {
+     "x": 1.55194,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "56297699-475a-48d6-9f18-6e4b55728e6d",
+    "description": "Symbol U4 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9d38a8ac-801c-438c-945d-50a0683b06fe",
+    "description": "Symbol #PWR05 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "56297699-475a-48d6-9f18-6e4b55728e6d",
+    "description": "Symbol U4 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.64262
+    }
+   },
+   {
+    "uuid": "9d38a8ac-801c-438c-945d-50a0683b06fe",
+    "description": "Symbol #PWR05 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7df155fc-39ea-4c65-a68b-5efe90ae6142",
+    "description": "Symbol U11 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2f5ee608-4f98-4f00-8f70-d03d8a4c3ba3",
+    "description": "Horizontal Wire, length 0.0381 mm",
+    "pos": {
+     "x": 1.91262,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "39d2ee3f-a077-400e-8baa-62d99328b4b5",
+    "description": "Horizontal Wire, length 0.0254 mm",
+    "pos": {
+     "x": 1.55194,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ec320360-539e-4772-b619-b7f93ee7e039",
+    "description": "Symbol U6 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fea1ed7e-48da-4879-9821-727bb0de9d0f",
+    "description": "Symbol #PWR010 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ec320360-539e-4772-b619-b7f93ee7e039",
+    "description": "Symbol U6 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.70358
+    }
+   },
+   {
+    "uuid": "fea1ed7e-48da-4879-9821-727bb0de9d0f",
+    "description": "Symbol #PWR010 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f08ebd56-81a2-4bb1-b3ca-efa3c44a10fb",
+    "description": "Symbol U13 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "845430b9-2a93-4a06-ad4e-d337a82df94d",
+    "description": "Symbol U8 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "845430b9-2a93-4a06-ad4e-d337a82df94d",
+    "description": "Symbol U8 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.762
+    }
+   },
+   {
+    "uuid": "5eb0d3de-4414-4a88-80e5-88eaf17923c3",
+    "description": "Symbol U18 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4a4ddb08-eb4b-44cd-8dcd-4b5fd1b3513b",
+    "description": "Horizontal Wire, length 0.0254 mm",
+    "pos": {
+     "x": 1.55194,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "57463630-c7ad-4a33-9e47-6e139065daca",
+    "description": "Horizontal Wire, length 0.0762 mm",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "645bee7c-9809-4898-9b26-f5314aa5c0d1",
+    "description": "Symbol U10 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "645bee7c-9809-4898-9b26-f5314aa5c0d1",
+    "description": "Symbol U10 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.87452,
+     "y": 0.82042
+    }
+   },
+   {
+    "uuid": "50361ae7-e65b-4b7e-8c1d-aa431aab7a79",
+    "description": "Symbol U20 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "63ac5a49-deca-43c3-815d-3b5126e631cb",
+    "description": "Symbol U15 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2802db8c-1b6f-44f8-b098-cebc219aa2e2",
+    "description": "Horizontal Wire, length 0.0254 mm",
+    "pos": {
+     "x": 1.55194,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e78ef85d-d542-4cf6-99e6-82a0c335f581",
+    "description": "Symbol U17 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "24e96aeb-4033-4901-898e-4d786c5fe9f2",
+    "description": "Horizontal Wire, length 0.0762 mm",
+    "pos": {
+     "x": 1.95072,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2a2fab20-33f3-40d4-b46a-2626e8cfb73f",
+    "description": "Horizontal Wire, length 0.0127 mm",
+    "pos": {
+     "x": 1.56464,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b1b9eb3f-9228-432e-8021-d5939e011d75",
+    "description": "Symbol U19 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.57734,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "178e6cde-5152-4b33-858c-e2814c79667f",
+    "description": "Symbol U12 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "145a9220-f64f-4666-aa2a-c77fac93273a",
+    "description": "Symbol #PWR06 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6e6e4b1e-c69a-4290-9e07-e0894b456a8c",
+    "description": "Symbol U14 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6e6e4b1e-c69a-4290-9e07-e0894b456a8c",
+    "description": "Symbol U14 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.26492
+    }
+   },
+   {
+    "uuid": "145a9220-f64f-4666-aa2a-c77fac93273a",
+    "description": "Symbol #PWR06 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ef6e3dbc-bff5-4972-84c8-4c92512374f0",
+    "description": "Horizontal Wire, length 0.0381 mm",
+    "pos": {
+     "x": 1.92786,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2bf6e834-a370-455e-834b-28f2755bd5b7",
+    "description": "Symbol #PWR07 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2bfbe4b1-909e-4c0a-946e-ff26169095a9",
+    "description": "Symbol U16 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "pin_to_pin",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2bfbe4b1-909e-4c0a-946e-ff26169095a9",
+    "description": "Symbol U16 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.3208
+    }
+   },
+   {
+    "uuid": "2bf6e834-a370-455e-834b-28f2755bd5b7",
+    "description": "Symbol #PWR07 Pin 1 [Power input, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5eb0d3de-4414-4a88-80e5-88eaf17923c3",
+    "description": "Symbol U18 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fbfc70f2-784a-4613-8410-8d569910759e",
+    "description": "Horizontal Wire, length 0.0762 mm",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "50361ae7-e65b-4b7e-8c1d-aa431aab7a79",
+    "description": "Symbol U20 Pin 1 [1, Unspecified, Line]",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "endpoint_off_grid",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e8cc2dda-a13c-4412-86f4-8ec7d3578f32",
+    "description": "Horizontal Wire, length 0.0762 mm",
+    "pos": {
+     "x": 1.88976,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "multiple_net_names",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1aa2fe4a-7dd5-4627-8ccb-7a42687c73ea",
+    "description": "Global Label 'CAN1_P'",
+    "pos": {
+     "x": 0.7874,
+     "y": 0.9652
+    }
+   },
+   {
+    "uuid": "a8fb43ec-9456-4279-850e-0abc87abdc35",
+    "description": "Label 'CAN1_H'",
+    "pos": {
+     "x": 2.3876,
+     "y": 1.0287
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "multiple_net_names",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7e187d2e-32b2-41dd-a46c-d300606f1c9f",
+    "description": "Global Label 'CAN1_N'",
+    "pos": {
+     "x": 1.95072,
+     "y": 0.82042
+    }
+   },
+   {
+    "uuid": "b0724e91-22cb-4b86-a815-18aeeb77f54e",
+    "description": "Label 'CAN1_L'",
+    "pos": {
+     "x": 2.3876,
+     "y": 1.0541
+    }
+   }
+  ]
+ }
+]

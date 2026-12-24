@@ -1,0 +1,24 @@
+:root{color-scheme:light dark;--bg:#fff;--ink:#17203a;--muted:#626e87;--line:#e1e5f0;--tint:#f4f5fc;--accent:#5445dd;--ok:#087553}
+@media(prefers-color-scheme:dark){:root{--bg:#141626;--ink:#f0f1ff;--muted:#b6bfdb;--line:#333753;--tint:#1f2238;--accent:#b9b4ff;--ok:#6cdbc2}}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);margin:0;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+header,main{padding:16px}
+header,h1,form div{display:flex;align-items:center;gap:10px}
+header{border-bottom:1px solid var(--line);color:var(--muted)}
+strong{font-size:18px;color:var(--ink);letter-spacing:-.5px}
+h1{font-size:23px;letter-spacing:-.7px;margin:4px 0 20px}
+h2{font-size:16px;margin:0 0 8px}
+input,button{color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;font:inherit;padding:10px;min-height:43px}
+input{width:100%}
+button{cursor:pointer;font-weight:550;overflow-wrap:anywhere}
+button:hover{border-color:var(--accent);color:var(--accent)}
+form div{gap:6px;margin:7px 0}
+form button,form button:hover{background:#5646e9;color:white;border:none;display:grid;place-items:center;flex-shrink:0;width:43px}
+nav,#stats:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0;font-size:13px}
+section{padding:16px;border-radius:15px;background:var(--tint)}
+#stats b{display:block;color:var(--ink);font-size:21px;font-variant-numeric:tabular-nums}
+#status{margin:0 0 14px}
+#status[data-playing=true]{color:var(--ok)}
+.test{width:100%;color:var(--accent);font-size:13px}
+.note,#stats,label{font-size:13px;color:var(--muted)}
+#error{color:var(--accent)}

@@ -1,0 +1,250 @@
+#code7 {
+  padding: 20px;
+  gap: 14px;
+  min-width: 0;
+}
+#code7 h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+#code7 .model7 {
+  background: var(--pbg);
+  padding: 5px 11px;
+  color: var(--ink);
+  font: 600 12px/1.4 monospace;
+  border-radius: 30px;
+  overflow-wrap: anywhere;
+}
+#code7 :is(button, input, select),
+.recovery7 select,
+#periods7 input,
+#u-versions input {
+  max-width: 100%;
+  min-width: 0;
+}
+#code7 input.grow,
+.recovery7 select {
+  flex-basis: 200px;
+}
+.code7space {
+  overflow: hidden;
+  background: #141c32;
+  color: #ebf3ff;
+  border-radius: 14px;
+}
+#tabs7 {
+  padding: 0 10px;
+  gap: 4px;
+  background: #202b45;
+}
+#plugins6 #tabs7 button {
+  border: none;
+  color: #b5c1dd;
+  background: transparent;
+  border-radius: 0;
+  font: 13px monospace;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+#plugins6 #tabs7 button[aria-pressed='true'] {
+  box-shadow: inset 0 3px #a79bff;
+  color: #fff;
+  background: #141c32;
+}
+.editor7 {
+  display: flex;
+  align-items: stretch;
+  margin: 15px 0;
+}
+#plugins6 #src7,
+#lines7 {
+  font:
+    14px/23px 'DejaVu Sans Mono',
+    monospace;
+  tab-size: 4;
+  padding: 0 12px;
+  white-space: pre;
+  background: none;
+  color: #e1eaff;
+  border: none;
+  resize: none;
+  min-height: 0;
+  height: 230px;
+  box-shadow: none;
+  outline: none;
+  border-radius: 0;
+}
+#plugins6 #src7 {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  caret-color: #71e3d5;
+}
+#lines7 {
+  color: #8494b6;
+  text-align: right;
+  border-right: 1px solid #34405b;
+  overflow: hidden;
+  user-select: none;
+}
+.foot7 {
+  background: #1e2942;
+  font-size: 12px;
+  padding: 9px 14px;
+  color: #b6c6ea;
+}
+#state7 {
+  color: #88e4cf;
+  overflow-wrap: anywhere;
+}
+#preview7,
+.recovery7 {
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#diff7 pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  font: 13px/1.55 monospace;
+  margin: 6px 0;
+  padding: 12px;
+}
+#diff7 label {
+  margin-top: 12px;
+}
+#diff7 pre.old7 {
+  border-left: 3px solid #ef8e83;
+  background: #ff8c7919;
+}
+#diff7 pre.new7 {
+  border-left: 3px solid #28aa83;
+  background: #3bd2a318;
+}
+#health7 {
+  --pbg: var(--soft);
+  --ink: inherit;
+  overflow-wrap: anywhere;
+}
+#health7 table,
+#periods7 table {
+  width: 100%;
+}
+#u-versions,
+#periods7 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#periods7 .p6cols,
+#u-versions .p6cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+#plugins6 #code7 label.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 650px) {
+  #code7 {
+    padding: 12px;
+  }
+  #plugins6 #src7,
+  #lines7 {
+    font-size: 13px;
+    padding: 0 7px;
+    height: 184px;
+  }
+  #code7 .row {
+    gap: 6px;
+  }
+  #code7 button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #code7 input.grow {
+    flex-basis: 100%;
+  }
+}
+.area7 {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+#plugins6 #src7,
+#plugins6 #ghost7 {
+  width: 100%;
+  display: block;
+}
+#plugins6 #ghost7 {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  white-space: pre;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: #83ddca;
+  font:
+    14px/23px 'DejaVu Sans Mono',
+    monospace;
+  tab-size: 4;
+  border-radius: 0;
+}
+#ghost7 span {
+  color: transparent;
+}
+@media (max-width: 650px) {
+  #plugins6 #ghost7 {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  #code7 h2 {
+    flex-basis: 140px;
+  }
+  #code7 .row:first-of-type button {
+    font-size: 12px;
+  }
+  #code7 .model7 {
+    margin-left: auto;
+  }
+}
+@media (max-width: 650px) {
+  #plugins6 #ghost7,
+  #plugins6 #src7 {
+    font-size: 16px !important;
+  }
+}
+#plugins6 .recovery7 select {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 650px) {
+  #code7 #proposal7 {
+    flex: 1 0 100%;
+    margin-bottom: 4px;
+  }
+  #code7 #preview7 .row:first-child button {
+    flex: 1 0 auto;
+    min-height: 40px;
+  }
+  #code7 .foot7 span {
+    flex-basis: 100%;
+  }
+  #code7 #state7:empty {
+    display: none;
+  }
+  #code7 #prompt7 {
+    padding-inline: 9px;
+  }
+}

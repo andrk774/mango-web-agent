@@ -1,0 +1,82 @@
+[
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "items_not_allowed",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "8d2f92b3-114b-4ada-9c5d-3c727a540e3e",
+    "description": "Zone [GND] on F.Cu, B.Cu and 2 more",
+    "pos": {
+     "x": 60.0,
+     "y": 50.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "items_not_allowed",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "b621580c-c2e5-48a8-88e0-4076ef4210c7",
+    "description": "Zone [GND] on F.Cu, B.Cu and 2 more",
+    "pos": {
+     "x": 114.0,
+     "y": 69.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "items_not_allowed",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "a3388f80-c2c0-4c2a-ac54-ca69ebd5b8ae",
+    "description": "Zone [GND] on F.Cu, B.Cu and 4 more",
+    "pos": {
+     "x": 90.0,
+     "y": 16.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "items_not_allowed",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "63a11bfc-70b5-4370-afe1-0852718a1c75",
+    "description": "Zone [HV-] on B.Cu and In4.Cu",
+    "pos": {
+     "x": 258.0,
+     "y": 231.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "items_not_allowed",
+  "severity": "error",
+  "items": [
+   {
+    "uuid": "d65ae54f-b9e4-4b3a-876c-08ccd34fee59",
+    "description": "Zone [HV+] on B.Cu and In4.Cu",
+    "pos": {
+     "x": 154.0,
+     "y": 122.0
+    }
+   }
+  ]
+ }
+]

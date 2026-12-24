@@ -1,0 +1,42 @@
+<dialog id="experiment" class="wide"><h2>Эксперимент M05</h2>
+<div class="pair">
+<article><h3>Сценарии · до 20</h3>
+<div class="row"><input id="caseName" placeholder="Имя варианта" maxlength="40"><button id="remember" class="dark">Добавить</button></div>
+<div id="cases"></div><p>Открытие возвращает параметры, время и затухание. Все варианты используют одну конструкцию. CSV включает сохранённые варианты.</p>
+<h3>Кассета</h3><div class="row"><select id="slot"></select><button id="swap">Заменить</button><button id="unswap">Убрать</button></div>
+<input id="replacePart" type="file" accept=".stp,.step,.obj,.glb,.stl" hidden>
+<p id="slotInfo">Модель вписывается в 76 × 7 × 128 мм с сохранением пропорций. Несколько сеток объединяются.</p>
+</article>
+<article><h3>Две выдержки · один момент</h3><div class="row">
+<label>Первая, мс<input id="exA" type="number" min="1" max="90" value="5"></label><label>Вторая, мс<input id="exB" type="number" min="1" max="90" value="65"></label>
+</div><canvas id="optics" width="660" height="280"></canvas><div id="opticalRead"></div>
+<h3>Маятник · 8 секунд</h3><canvas id="chart" width="660" height="180"></canvas><p><b style="color:#d55011">● Нелинейная модель</b>　<b style="color:#007972">● Малый угол</b></p>
+<div class="row"><label>Затухание, 1/с<input type="number" id="damping" value=".33" min="0" max="2" step=".01"></label><button id="series">Ряд CSV</button></div>
+</article></div>
+<h3>Подбор по 16 углам · отсчёты каждые 0,5 с</h3>
+<input id="samples" placeholder="Углы через пробел, десятичная точка">
+<div class="row wrap"><button id="fromTrace">Из модели</button><button id="optimise">100 итераций</button><button id="fitSave">Снимок</button><button id="fitOpen">Продолжить</button><input id="fitFile" type="file" accept=".json" hidden></div>
+<p id="fitResult">Локальный подбор угла и затухания M05. Восстановление доступно только для MangoFit1 с состоянием генератора. Внешние CSV оптимизаторов не поддерживаются.</p><output id="experimentMsg"></output></dialog>
+<dialog id="workshop" class="wide"><h2>Инструменты сборки</h2>
+<div class="pair"><article>
+<h3>Проекция и снимок</h3><div class="row"><button id="ortho">Ортография</button><button id="scaleShot">PNG с линейкой</button></div>
+<h3>Проверка геометрии</h3>
+<div class="row"><button id="ruler">Измерить</button><button id="collision">Коллайдеры</button></div>
+<p>Выберите две точки. Для второго треугольника появятся длины рёбер и площадь.</p>
+<div class="row"><input id="volume" min="0" type="number" value="0"><button id="filterVol">Отбор по мм³</button></div>
+<p>По объёму габаритного блока. Ноль возвращает видимость, пустая выборка скрывает все детали.</p>
+<h3>Порядок разборки</h3><input id="order" placeholder="Номера через пробел"><div class="row"><button id="sequence">По связям</button><button id="applyOrder">Применить</button></div>
+<p>Дочерние детали снимаются первыми. После применения переключайте шаги на сцене.</p>
+</article><article>
+<h3>Документы проекта</h3><div class="row wrap"><button id="manifest">Паспорт JSON</button><button id="hinges">Углы CSV</button></div>
+<p>Паспорт фиксирует оси, единицы, габариты, исходные и введённые значения. Углы записываются в физике до 60 000 отсчётов.</p>
+<h3>Закупка</h3><div class="row"><button id="cost">Загрузить CSV</button><button id="exampleCSV">Образец</button></div>
+<input id="costFile" type="file" accept=".csv" hidden>
+<p id="totals">Разделитель — точка с запятой. Итоги отдельно по валютам, группам и датам. Нет пересчёта курсов.</p>
+<h3>Возврат в M05</h3><button id="toBench">Обновить стенд</button>
+<p>Из сборки M05 читаются угол консолей, их длина по X и правки кассет. Выделите ведущую консоль или кассету, затем примените. Несимметричные правки консолей будут отражены зеркально.</p>
+</article></div><output id="workshopMsg"></output></dialog>
+<dialog id="storage"><h2>Локальное восстановление</h2>
+<p>При включении браузер хранит один черновик сборки и стенда на этом устройстве. Документы Artex, платы, снимки подбора и таблицы цен вне черновика. В приватном режиме или при переносе HTML доступ может пропасть.</p>
+<label><input id="auto" type="checkbox"> Автосохранение изменений</label>
+<div class="row wrap"><button id="snapshot">Сохранить сейчас</button><button id="recover">Восстановить</button><button id="discard">Удалить черновик</button></div><p id="storeState"></p></dialog>

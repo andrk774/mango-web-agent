@@ -1,0 +1,47 @@
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view,url);
+                final Intent intent=getIntent();
+                if (!Intent.ACTION_SEND.equals(intent.getAction())
+                    || !"https://offline.mango.invalid/".equals(url)) return;
+                setIntent(new Intent());
+                new Thread(()->{
+                    try {
+                        String mime=intent.getType();
+                        byte[] bytes;
+                        String name;
+                        if ("text/plain".equals(mime)) {
+                            CharSequence text=intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+                            if(text==null||text.length()>350000) throw new IOException();
+                            bytes=text.toString().getBytes("UTF-8");
+                            name="Shared-"+System.currentTimeMillis()+".txt";
+                        } else {
+                            Uri uri=(Uri)intent.getParcelableExtra(Intent.EXTRA_STREAM);
+                            if(uri==null||!"content".equals(uri.getScheme())||
+                                (intent.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION)==0) throw new IOException();
+                            String extension;
+                            if("image/jpeg".equals(mime)) extension=".jpg";
+                            else if("image/png".equals(mime)) extension=".png";
+                            else if("image/webp".equals(mime)) extension=".webp";
+                            else if("application/pdf".equals(mime)) extension=".pdf";
+                            else throw new IOException();
+                            try(InputStream in=getContentResolver().openInputStream(uri);
+                                ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                                byte[] chunk=new byte[16384];
+                                int n;
+                                while((n=in.read(chunk))!=-1) {
+                                    if(out.size()+n>12582912) throw new IOException();
+                                    out.write(chunk,0,n);
+                                }
+                                bytes=out.toByteArray();
+                            }
+                            name="Shared-"+System.currentTimeMillis()+extension;
+                        }
+                        final String js="window.mangoReceive24('"+name+"','"+Base64.encodeToString(bytes,Base64.NO_WRAP)+"')";
+                        runOnUiThread(()->{if(!isFinishing()&&!isDestroyed()&&"https://offline.mango.invalid/".equals(web.getUrl()))
+                            web.evaluateJavascript(js,null);});
+                    } catch (Exception e) {
+                        runOnUiThread(()->tell("Не удалось принять файл. Поделитесь одним документом до 12 МиБ."));
+                    }
+                }).start();
+            }
+

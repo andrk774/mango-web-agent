@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Mobile Bridge · Mango</title>
+  <link rel="icon" href="mango.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="artex.js" defer></script>
+  <script src="help.js" defer></script>
+  <script src="phone.js" defer></script>
+</head>
+<body data-mode="start">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="qrIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4v4h-3m-4-3v3m7-7v.1M6.5 6.5h.1m11 0h.1m-11 11h.1"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  <symbol id="broadcast" viewBox="0 0 24 24"><path d="M3 10V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 14a6 6 0 0 1 6 6M3 10a10 10 0 0 1 10 10M3 19v1h1"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 11.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="mobile" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2M10 5h4"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="aiIcon" viewBox="0 0 24 24"><path d="M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9Zm9-2v6m-3-3h6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="aidIcon" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v5c0 3-2 4-6 4h-2"/><rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<header><div class="bar">
+  <a class="brand" href="/agent/" aria-label="Mango Web Agent"><img src="mango.svg" alt="">Mango</a>
+  <span class="product">Mobile Bridge</span>
+  <a id="localDeck" href="/agent/control-deck/" hidden>Control Deck</a>
+  <div class="actions">
+    <a id="apk" href="Mango-Mobile-Bridge.apk" download="Mango-Mobile-Bridge-0.5.apk"><svg><use href="#download"/></svg>Скачать APK</a>
+    <div class="status" id="indicator" hidden><i></i><span id="status"></span><time id="time"></time></div>
+    <button class="icon" id="theme" aria-label="Сменить тему"><svg><use href="#moon"/></svg></button>
+  </div>
+</div></header>
+<main>
+  <p id="message" role="alert" hidden></p>
+  <section id="start">
+    <div class="hero">
+      <div class="heroCopy">
+        <div class="eyebrow"><svg><use href="#broadcast"/></svg>MOBILE BRIDGE</div>
+        <h1>Экран телефона<br>на компьютере</h1>
+        <p>Смотрите экран Android и открывайте приложения с ПК. Каждое действие подтверждаете вы.</p>
+        <div class="connectChoice">
+          <button class="primary" id="new"><svg><use href="#qrIcon"/></svg>Создать QR-код</button>
+          <button id="newSupport"><svg><use href="#aidIcon"/></svg>Удалённая помощь</button>
+        </div>
+      </div>
+      <img class="art" src="devices.svg" alt="">
+    </div>
+    <div class="guideTitle"><h2>Как подключиться</h2><button class="plain" id="help">Инструкция <svg><use href="#next"/></svg></button></div>
+    <ol class="steps">
+      <li><div class="stepIcon"><svg><use href="#monitor"/></svg></div><h3>Откройте портал</h3><p>Войдите в один аккаунт ChatGPT на ПК и в Chrome на телефоне.</p></li>
+      <li><div class="stepIcon"><svg><use href="#qrIcon"/></svg></div><h3>Сканируйте QR-код</h3><p>Создайте код на компьютере и наведите на него камеру телефона.</p></li>
+      <li><div class="stepIcon"><svg><use href="#shield"/></svg></div><h3>Подтвердите показ</h3><p>Выберите, чем поделиться. Введите шесть цифр с телефона на ПК.</p></li>
+    </ol>
+    <footer><span><svg><use href="#eye"/></svg>По умолчанию только просмотр</span><span>Android 10+ · Версия 0.5</span></footer>
+  </section>
+  <section id="invite" class="card invitation" hidden>
+    <div><div class="eyebrow"><svg><use href="#qrIcon"/></svg>ПОДКЛЮЧЕНИЕ</div>
+      <h2>Наведите камеру телефона на код</h2>
+      <p id="inviteText">Откройте ссылку в Chrome. Выберите трансляцию или скриншот и подтвердите показ.</p>
+      <p class="note"><svg><use href="#shield"/></svg>Код действует две минуты. Не пересылайте его другим людям.</p>
+    </div>
+    <div class="qrBox"><img id="qr" alt="Одноразовый QR-код"></div>
+  </section>
+  <section id="pair" class="card compact" hidden>
+    <div class="eyebrow"><svg><use href="#mobile"/></svg>ПОДКЛЮЧЕНИЕ</div>
+    <h2>Что показать?</h2><p>Продолжайте, только если вы создали QR-код на своём компьютере.</p>
+    <a class="choice" id="launch"><span class="stepIcon"><svg><use href="#broadcast"/></svg></span><span>Трансляция экрана<small>Через приложение Mango 0.5</small></span><svg><use href="#next"/></svg></a>
+    <button class="choice" id="manual"><span class="stepIcon"><svg><use href="#picture"/></svg></span><span>Скриншот без установки<small>Одно изображение на 10 минут</small></span><svg><use href="#next"/></svg></button>
+    <p class="note">Если Play Защита блокирует установку, оставьте её включённой и выберите скриншот.</p>
+  </section>
+  <section id="manualPanel" class="card compact" hidden>
+    <div class="eyebrow"><svg><use href="#picture"/></svg>СКРИНШОТ</div>
+    <h2>Выберите снимок</h2>
+    <p>Скройте личные данные. Изображение останется на телефоне до подтверждения на ПК.</p>
+    <button class="secondary wide" id="choose">Выбрать изображение</button>
+    <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <small id="fileHint">JPEG, PNG или WebP до 15 МБ</small>
+    <img id="preview" hidden alt="Предпросмотр снимка">
+    <label><input type="checkbox" id="shareAI">Разрешить ИИ в моём Cloud видеть снимок во время сеанса</label>
+    <button id="sendPhoto" class="primary wide" disabled>Подтвердить снимок</button>
+  </section>
+  <section id="joining" class="card compact" hidden>
+    <div class="spinner"></div><h2 id="progress">Связь с приложением…</h2>
+    <p id="localHint">Разрешите Chrome обращаться к локальной сети для связи с Mango на этом телефоне.</p>
+  </section>
+  <section id="confirm" class="card compact" hidden>
+    <div class="eyebrow"><svg><use href="#shield"/></svg>ПОДТВЕРЖДЕНИЕ</div>
+    <h2>Введите код с телефона</h2><p id="rights"></p>
+    <input id="code" type="text" aria-label="Шесть цифр с телефона" autocomplete="off" inputmode="numeric" maxlength="6" placeholder="000000">
+    <label id="aiOption" hidden><input type="checkbox" id="ai">Разрешить ИИ в этой среде Cloud видеть изображение до конца сеанса</label>
+    <label id="analysisOption" hidden><input type="checkbox" id="allowAnalysis">Распознавать текст и тип экрана в моём Cloud</label>
+    <label id="actionsOption" hidden><input type="checkbox" id="allowActions"><span id="actionScope">Предлагать действия с ПК и через разрешённого ИИ. Выполнение подтверждаю на телефоне</span></label>
+    <button class="primary wide" id="accept">Начать сеанс</button>
+  </section>
+  <div id="stage">
+    <section id="relay" class="card compact" hidden>
+      <div class="signal"><svg><use href="#broadcast"/></svg></div>
+      <h2 id="phoneTitle">Введите код на ПК</h2>
+      <strong id="digits"></strong>
+      <img id="still" hidden alt="Выбранный снимок">
+      <p id="phoneHelp">Проверьте разрешения на компьютере и начните сеанс.</p>
+    </section>
+    <section id="desktop" class="screen" hidden>
+      <p id="waiting">Ждём изображение…</p>
+      <img draggable="false" id="display" hidden alt="Изображение с телефона">
+      <button class="icon" id="expandBtn" title="На весь экран" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
+    </section>
+    <div class="side">
+      <section class="card" id="tools" hidden>
+        <div class="row"><div class="stepIcon"><svg><use href="#eye"/></svg></div><div><b id="mode">Только просмотр</b><small id="result"></small></div></div>
+        <div class="row"><div class="stepIcon"><svg><use href="#clock"/></svg></div><div><b id="duration"></b><small id="durationHint"></small></div></div>
+        <div class="row"><div class="stepIcon"><svg><use href="#aiIcon"/></svg></div><div><b id="aiState"></b><button class="plain" id="revoke" hidden>Отключить ИИ</button></div></div>
+        <label id="awakeBox" hidden><input id="awake" type="checkbox">Не гасить экран во время показа</label>
+      </section>
+      <button id="stop" hidden><span id="stopLabel">Остановить сеанс</span></button>
+      <section id="supportBox" class="card" hidden>
+        <div class="eyebrow"><svg><use href="#aidIcon"/></svg>УДАЛЁННАЯ ПОМОЩЬ</div>
+        <div id="optIn">
+          <p id="aidConsent"></p>
+          <button class="secondary wide" id="acceptAid">Включить чат и метки</button>
+          <button class="plain" id="skipAid">Оставить только показ</button>
+        </div>
+        <div id="aidActive" hidden>
+          <button id="pauseShare" class="secondary wide" hidden>Приостановить передачу</button>
+          <p id="aidTip"></p>
+          <div id="hintCard" hidden>
+            <div class="pinFrame"><img id="hintImage" alt="Снимок с указателем"><i id="hintDot"></i></div>
+            <strong id="hintNote"></strong>
+            <button class="plain" id="clearHint">Убрать метку</button>
+          </div>
+          <button id="placeHint" class="secondary wide" hidden>Отметить на снимке</button>
+          <div id="history" role="log" aria-live="polite" aria-label="Чат сеанса"></div>
+          <div id="quickReply" hidden>
+            <button class="plain">Понятно</button><button class="plain">Покажите ещё раз</button>
+          </div>
+          <div class="sendText">
+            <input id="aidText" aria-label="Сообщение" maxlength="240" placeholder="Напишите сообщение" autocomplete="off">
+            <button id="sendText" class="secondary" aria-label="Отправить сообщение"><svg><use href="#next"/></svg></button>
+          </div>
+          <small>Чат хранится до конца сеанса. Не сообщайте коды и пароли.</small>
+          <button class="plain" id="leaveAid">Отключить чат и метки</button>
+        </div>
+        <p id="aidError" role="alert" hidden></p>
+      </section>
+      <section id="artex" class="card" hidden>
+        <div class="eyebrow"><svg><use href="#aiIcon"/></svg>ПОМОЩНИК</div>
+        <div id="requests">
+          <h3>Действия на телефоне</h3>
+          <div id="compose">
+            <div id="launchShortcuts" hidden aria-label="Быстрый выбор приложения">
+              <button type="button" data-app="youtube" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#e12c33"/><path fill="white" d="M10 8.5v7l6-3.5z"/></svg>YouTube</button>
+              <button type="button" data-app="telegram" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#188ecb"/><path fill="white" d="M5 11.6 18 6.5l-2.1 11-5.1-3.8 4.6-4.4-6.4 3.7z"/></svg>Telegram</button>
+            </div>
+            <select id="actionCode" aria-label="Выберите действие"><option value="">Выберите действие</option></select>
+            <div class="sendRow">
+              <button class="secondary" id="speak" title="Записать команду"><svg><use href="#mic"/></svg><span id="micLabel">Голос</span></button>
+              <button class="primary" id="suggest" disabled>Предложить</button>
+            </div>
+            <small id="voiceText" aria-live="polite"></small>
+          </div>
+          <div id="pending" hidden>
+            <b id="pendingTitle"></b>
+            <small id="pendingInfo"></small>
+            <button class="plain" id="withdraw">Отменить запрос</button>
+          </div>
+          <p id="outcome" role="status"></p>
+          <button class="plain" id="offActions">Отключить действия</button>
+        </div>
+        <div id="analysisBox">
+          <h3>Текст на экране</h3>
+          <p id="reportKind"></p>
+          <div id="report" dir="auto" tabindex="0"></div>
+          <button class="plain" id="offAnalysis">Отключить распознавание</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="closed" class="card compact" hidden>
+    <div class="stepIcon"><svg><use href="#shield"/></svg></div>
+    <h2>Сеанс завершён</h2><p>Для нового подключения потребуется новый QR-код и подтверждение на телефоне.</p>
+    <a class="secondary wide" href="./"><svg><use href="#back"/></svg>На главную</a>
+  </section>
+</main>
+<dialog id="pinEditor">
+  <div class="guideTitle"><h3>Укажите место на снимке</h3><button class="plain" id="discardHint">Отмена</button></div>
+  <p>Нажмите на снимок, чтобы поставить метку. Телефон получит подсказку без нажатия на его экран.</p>
+  <div class="pinFrame" id="editFrame" tabindex="0" role="button" aria-label="Выбрать место на снимке. Перемещение стрелками">
+    <img alt="Снимок экрана для разметки" id="editImage" draggable="false"><i id="editDot" hidden></i>
+  </div>
+  <input id="hintText" aria-label="Пояснение к метке" maxlength="240" placeholder="Что здесь сделать?" autocomplete="off">
+  <button class="primary wide" id="sendHint" disabled>Отправить подсказку</button>
+  <button class="plain" id="endFromEdit">Остановить показ</button>
+</dialog>
+<dialog id="guide">
+  <div class="guideTitle"><h2>Помощь</h2><button class="icon" id="closeHelp" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <h3>Как включить удалённую помощь?</h3><p>Нажмите «Удалённая помощь» на ПК и отсканируйте QR в своём аккаунте. После подключения включите чат и метки на телефоне. ПК может отметить место на снимке, а вы увидите его в Chrome. Для остановки используйте красную кнопку. Пароль от аккаунта и код подключения остаются у вас.</p>
+  <h3>Как долго идёт трансляция?</h3><p>Начиная с версии 0.3 — до ручной остановки, пока сохраняется связь. При блокировке телефона или потере связи показ завершится. Для скриншота и APK 0.2 лимит составляет 10 минут.</p>
+  <h3>Что нужно на телефоне?</h3><p>Для трансляции установите APK 0.5 и разрешите уведомления. Подтвердите показ в Android и держите Chrome открытым рядом с нужным приложением. Для скриншота достаточно браузера.</p>
+  <h3>Кто видит изображение?</h3><p>Кадры поступают в ваш Cloud. Для просмотра помощником нужно отдельное согласие на обоих устройствах. Его можно отозвать в любой момент.</p>
+  <h3>Как предложить действие?</h3><p>Включите запросы в приложении и на ПК. Выберите действие или нажмите «Голос» и скажите «Открой YouTube». До шести секунд звука обрабатывает Whisper в вашем Cloud. Проверьте выбор и нажмите «Предложить». Подтвердите запрос в уведомлении Mango на телефоне.</p>
+  <h3>Какие приложения доступны?</h3><p>В Bridge 0.5 есть 12 приложений для запуска, включая YouTube, Telegram и Google Фото. Приложение должно быть установлено на телефоне. Выберите его в списке на ПК и нажмите «Предложить». На самом телефоне открыть YouTube можно с главного экрана Bridge без подключения.</p>
+  <h3>Как работает распознавание?</h3><p>С вашего согласия Mango ищет русский и английский текст в меняющихся кадрах. Тип экрана определяется по словам. Результат может быть неточным.</p>
+</dialog>
+</body>
+</html>

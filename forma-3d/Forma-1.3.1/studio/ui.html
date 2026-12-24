@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src data: blob:; img-src data: blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' data: blob:; style-src 'unsafe-inline'; worker-src blob:; media-src data: blob:; font-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma 3D · Студия 1.3.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c2433;background:#f0f2f5;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;--accent:#ed5426;--line:#e5e7eb;--soft:#f4f5f7;--light:#646e80}
+body,button,input,textarea,select{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font-size:13px;color:inherit}button,.pick,select{cursor:pointer}
+button,.pick{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-weight:580;transition:background .15s,box-shadow .15s}
+button:hover,.pick:hover{background:#f3f4f8}button:disabled{opacity:.54;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f98965;outline-offset:2px}
+svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+header,.row{display:flex;align-items:center;gap:10px}header{height:66px;background:white;padding:0 23px;border-bottom:1px solid var(--line)}.spacer{flex:1}
+.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:750;letter-spacing:-1px}.brand svg{width:33px;height:35px}
+.brand b{font-weight:530;color:#969eaa}.space{height:23px;width:1px;background:var(--line);margin:0 6px}.caption,small{font-size:12px;color:var(--light)}
+#status{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:540;color:#545e70;margin-right:10px}#status:before{content:'';background:#9ba5b4;border-radius:50%;width:7px;height:7px}
+#status.online:before{background:#27a675;box-shadow:0 0 0 3px #e3f7ef}
+main{display:grid;grid-template-columns:310px minmax(0,1fr) 274px;min-height:700px;height:calc(100dvh - 66px)}
+aside{background:#fff;overflow:auto;padding:22px 20px;scrollbar-width:thin}aside:first-child{border-right:1px solid var(--line)}aside:last-child{border-left:1px solid var(--line)}
+h1,h2,h3{margin:0;letter-spacing:-.5px}h1,h2{font-size:19px;line-height:1.3;font-weight:680}h3{font-size:15px;font-weight:650}label,legend,.label{font-size:13px;font-weight:590}.top{display:flex;justify-content:space-between;align-items:center;margin:15px 0 9px}
+.tabs{display:flex;gap:3px;background:var(--soft);padding:4px;border-radius:12px;margin:18px 0}.tabs button{border:0;background:none;flex:1;color:#677185;padding:8px 4px}
+.tabs .active{color:#202634;background:white;box-shadow:0 1px 4px #14274520}
+textarea{resize:vertical;min-height:107px;height:114px;line-height:1.6;border:1px solid #dce0e6;border-radius:12px;padding:12px 13px;width:100%}
+select,input[type=number],input[type=password],input[type=text]{display:block;width:100%;padding:9px 10px;border:1px solid #dce0e6;border-radius:9px;background:white}p{margin:8px 0 0}
+section+section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.wide{width:100%}
+.primary,.dark{background:var(--accent);color:white;border:none;padding:13px;font-size:14px}.primary:hover{background:#ce4019}.dark{background:#202937}.dark:hover{background:#323f53}.action{margin-top:16px}.secondary{color:#727d8d}
+#viewport{isolation:isolate;position:relative;overflow:hidden;min-height:425px;background:radial-gradient(ellipse at 51% 40%,#fafbfe 0,#eceff3 65%,#e1e5eb)}
+#viewport canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+#viewport canvas:active{cursor:grabbing}
+.scene{position:absolute;z-index:1;left:24px;top:23px;pointer-events:none}.scene strong{display:block;line-height:1.2;letter-spacing:-.5px;font-size:19px;font-weight:670}.scene small{display:block;margin-top:6px}
+#bar{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;border-radius:15px;padding:5px;background:#ffffffed;box-shadow:0 5px 22px #36446014;border:1px solid #fff;gap:3px}
+#bar button{width:39px;height:38px;border:none;background:transparent;color:#465267}#bar button:hover{background:#eef1f6}#bar button.on{background:#ffebe5;color:#d84921}
+#metrics{position:absolute;bottom:86px;text-align:center;width:100%;color:#657084;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
+#library{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}#library button{display:flex;flex-direction:column;background:#f6f7fa;border:1px solid #f2f3f6;padding:7px 1px 8px;font-size:11px;gap:5px}
+#library button:hover{border-color:#f46b45}#library svg{width:42px;height:42px;stroke-width:1.25;stroke:#384055}
+#properties section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}#matlist{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}#matlist button{display:flex;flex-direction:column;padding:7px 1px;font-size:11px;gap:5px}
+#matlist button.active{border:1px solid var(--accent);color:#be3d18;background:#fff7f4}.orb{border-radius:50%;width:42px;height:42px;box-shadow:inset -5px -4px 12px #0004,0 3px 6px #23395925}
+#swatches{display:flex;justify-content:space-between;gap:5px;align-items:center}#swatches button,#tint{height:26px;width:26px;min-width:22px;padding:0;border-radius:50%;border:1px solid #0001}#tint{appearance:none;background:conic-gradient(#ea6661,#ffdf59,#59d791,#529ffb,#b578ef,#ea6661);border:none;overflow:hidden;cursor:pointer}
+#tint::-webkit-color-swatch{opacity:0}#swatches .chosen{outline:2px solid #283347;outline-offset:2px}
+input[type=range]{accent-color:#313c4b;margin:2px 0;width:100%;height:15px;cursor:pointer}
+output{font-size:12px;color:#566070;font-variant-numeric:tabular-nums}.plain{font-size:12px;color:#687287;border:none;background:transparent;padding:3px;line-height:1.3}
+#drop{display:flex;flex-direction:column;min-height:135px;border:1.5px dashed #c2c8d0;background:#f8f9fb;text-align:center}.pick img{max-height:135px;max-width:100%;object-fit:contain}
+#toast{position:absolute;left:50%;transform:translateX(-50%);top:70px;z-index:5;background:#192337f2;color:white;box-shadow:0 6px 26px #26303a22;border-radius:12px;padding:12px 16px;max-width:90%;width:max-content;font-size:13px}
+#progress{background:#f6f7f9;padding:11px;font-size:12px;line-height:1.7;border-radius:9px;margin-top:12px}#progress:before{content:"";display:inline-block;width:9px;height:9px;border:2px solid #fbba9d;border-right-color:#da501b;border-radius:50%;animation:spin 1.2s steps(8,end) infinite;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#progress:before{animation:none}}
+#aiExamples{display:grid;gap:7px;margin-top:12px;grid-template-columns:1fr 1fr}#aiExamples button{font-size:12px;padding-inline:5px}#aiExamples button:last-child:nth-child(odd){grid-column:1/-1}.tag{color:#af461b;font-size:10px;border-radius:5px;background:#fff0ea;padding:2px 5px;letter-spacing:.3px;font-weight:650}
+[hidden]{display:none!important}#alert{color:#a6351e;overflow-wrap:anywhere;font-size:13px}#copy{margin-top:17px}#openfile{font-size:13px}
+@media(max-width:1120px){main{grid-template-columns:272px minmax(0,1fr) 243px}aside{padding:20px 15px}.scene{left:17px}}
+@media(max-width:875px){header{padding:0 12px;gap:6px;height:56px}.caption,.space{display:none}.brand{gap:6px;font-size:18px}.brand svg{width:27px}main{height:auto;display:flex;flex-direction:column}#viewport{order:-1;height:50dvh;min-height:355px;max-height:570px}aside{overflow:visible;padding:20px;border-bottom:1px solid var(--line)}.scene{top:13px}.scene strong{font-size:16px}.scene small{font-size:11px;margin-top:3px}#bar{bottom:12px}#bar button{height:31px;width:36px}#metrics{bottom:60px;font-size:11px}#status{margin:0 3px;font-size:10px}#openfile{padding:8px}#matlist button{font-size:12px}#swatches{justify-content:flex-start;gap:14px}#library button{font-size:12px}#headexport{display:none}}
+@media(max-width:480px){#openfile span{display:none}#viewport{min-height:340px;height:47dvh}.tabs{margin:12px 0}textarea{min-height:72px;height:82px}.primary{padding:12px}#status{font-size:11px}.scene{left:12px}#metrics{bottom:57px;font-size:10px;background:#eef1f5bf;padding:2px}#bar{bottom:8px}}
+#photoParams label{font-size:12px}#photoParams .check{display:flex;align-items:center;gap:8px;margin-top:12px}
+#cutout{width:16px;height:16px;accent-color:var(--accent);margin:0}#advice{font-size:12px;line-height:1.55;color:#48546a;margin:14px 0 20px;background:#f5f7fa;border:1px solid #edf0f4;border-radius:10px;padding:10px 12px}
+#status.online:before{background:#198956}#smooth.on{border-color:#fb976e;background:#fff3ee;color:#992d0d}
+#status{white-space:nowrap}.scene{max-width:90%}.scene strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:410px){#status{font-size:10px}#metrics{font-size:10px}}
+
+#extras{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-bottom:12px}
+.angle{position:relative;min-width:0;display:flex;gap:5px;align-items:center;flex-direction:column;font-size:11px}
+.angle .pick{padding:0;width:100%;height:65px;background:#f9fafc;border-style:dashed;font-size:21px;color:#596679;overflow:hidden}
+.angle img{width:100%;height:100%;object-fit:contain}
+.angle button{position:absolute;top:1px;right:1px;padding:0 5px;color:#4a5768}
+#finish .check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:12px}
+#keepParts{margin:0;width:16px;height:16px;accent-color:var(--accent)}
+#explain{line-height:1.45}#progress{overflow-wrap:anywhere}
+
+#review{display:flex;align-items:center;gap:5px;z-index:2;position:absolute;right:18px;top:20px;border-radius:12px;padding:4px;background:#ffffffed;border:1px solid #e4e9ef;box-shadow:0 3px 14px #12284808}
+#review select,#review button{border:0;font-size:12px;padding:7px 8px;background:transparent;color:#495568}
+#review select{width:105px;cursor:pointer}#review button{border-left:1px solid #e7eaf0;border-radius:0 8px 8px 0}
+#review button.on{background:#ffebe5;color:#be4011}
+#viewport .scene{max-width:calc(100% - 242px)}
+#cancel{border-color:#e0b8a8;margin-top:8px;color:#aa3411}
+#extras{margin-top:12px}
+#vessel{border-top:1px solid #dde2ea;border-bottom:1px solid #dde2ea;padding:10px 0;margin:8px 0 12px;font-size:12px}#vessel summary{cursor:pointer;font-weight:600}#vessel label,#vessel small{display:block;line-height:1.44;margin:9px 0 4px}
+#emboss{width:100%;accent-color:var(--accent,#df562f);margin:4px 0 6px}#embossValue{font-variant-numeric:tabular-nums;font-size:12px;font-weight:650}
+#embossHelp,#recoverHelp{display:block;font-size:11px;line-height:1.45;margin-top:5px}
+#fusionHelp{display:block;line-height:1.5;margin-top:8px}
+#photoform .pick{padding:8px}
+#photoShow{width:100%;max-height:104px;object-fit:contain}
+#photoform .pick:has(img:not([hidden])) span[data-icon]{display:none}
+#photoform .pick:has(img:not([hidden])){min-height:106px;font-size:12px;gap:4px}
+@media(max-width:1200px){#review{right:10px;top:12px}#viewport .scene{left:12px;top:16px;max-width:calc(100% - 210px)}}
+@media(max-width:875px),(min-width:876px) and (max-width:970px){#review{top:auto;bottom:8px;right:9px;padding:2px}#review select{width:91px}#review select,#review button{font-size:11px;padding:6px 5px}#viewport .scene{max-width:calc(100% - 30px);top:12px}#bar{bottom:49px}#metrics{bottom:94px}#viewport{min-height:425px}}
+@media(max-width:875px){#review{top:9px;bottom:auto}#viewport .scene{max-width:calc(100% - 175px)}#bar{bottom:10px}#metrics{bottom:60px}#viewport{min-height:370px}#viewport .scene small{line-height:1.25}}
+@media(min-width:876px){
+#runControls{position:sticky;bottom:-15px;padding:12px 0 9px;z-index:3;background:linear-gradient(#ffffff00,white 12px);margin-bottom:1px}
+#runControls #make{margin-top:2px}#runControls #progress{margin-top:0}
+#runControls:has(#progress:not([hidden])) #make{display:none}
+aside:first-child{scroll-padding-bottom:84px}
+#photoParams .top,#finish .top,#fusionBox .top{margin-top:10px;margin-bottom:6px}
+#fusionHelp{font-size:11px;line-height:1.4}#extras{margin:8px 0}
+#photoParams .check,#finish .check{margin-top:9px}
+#photoform:has(img:not([hidden])) .pick{padding:6px}
+aside:has(#extras:not([hidden])) #photoShow{max-height:69px}
+aside:has(#extras:not([hidden])) #drop:has(img:not([hidden])){min-height:85px}
+}
+
+#compute{margin-top:11px;border-radius:12px;background:#f5f7fa;border:1px solid #e8ecf2;padding:10px 11px;font-size:12px;overflow-wrap:anywhere}
+#compute summary{cursor:pointer;color:#28384e;font-weight:660;line-height:1.45}
+#hardwareLine{display:block;margin-top:4px;color:#54657c;font-size:11px;line-height:1.45}
+#compute[open] #hardwareLine{margin-bottom:10px}
+#compute .top{margin:10px 0 6px}#compute .top label{font-size:12px}
+#engineDetail{margin:9px 0;line-height:1.5;color:#435167;white-space:pre-line}
+#compute .check{display:flex;align-items:center;gap:7px;margin:12px 0 4px;font-size:12px}
+#compute .check input{margin:0;accent-color:#d84810}
+#adaptiveHelp{display:block;font-size:11px;line-height:1.45}
+#hd{font-size:12px;border:1px solid #e0e4ed;padding:4px 9px;border-radius:7px;line-height:1.1;font-weight:750}
+#hd[aria-pressed="true"]{border-color:#f58957;background:#fff1e8;color:#aa3b05}
+#hdInfo{display:block;line-height:1.48;margin-top:7px}
+#compute button{font-size:12px;padding:6px 10px}
+#computeHelp{font-size:11px;color:#5e697d;line-height:1.5}
+#lastRun{padding:9px 10px;border:1px solid #d7e9df;background:#f0faf4;border-radius:9px;font-size:12px;color:#286043;margin-top:10px;overflow-wrap:anywhere}
+#lastRun.warn{color:#8a4717;background:#fff6e9;border-color:#f3dcc5}
+#uvOpen{margin-top:13px}
+#uvDialog{color:inherit;border:none;border-radius:18px;padding:22px;width:min(765px,95vw);max-height:90dvh;overflow:auto;box-shadow:0 22px 80px #13223b36}
+#uvDialog::backdrop{background:#10192b80}
+#uvDialog .row{justify-content:space-between}
+#uvBody{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(255px,1fr);gap:22px;margin-top:18px}
+#uvDialog figure{margin:0;min-width:0}
+#uvMap{width:100%;aspect-ratio:1;border-radius:12px;display:block;border:1px solid var(--line);background:repeating-conic-gradient(#eef2f6 0 25%,#fcfcfe 0 50%) 0 0/22px 22px}
+#uvCaption,#uvMessage{font-size:13px;color:#43536d;line-height:1.5;margin:9px 0}
+#uvDialog small{display:block;line-height:1.5;margin-top:6px}
+#uvDialog select{margin-top:6px}
+#uvSettings,#uvFiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#uvRun,#uvStop{margin-top:14px}
+#uvMessage.bad{color:#a6351e}
+@media(max-width:650px){#uvBody{grid-template-columns:1fr;gap:12px}#uvMap{max-width:40dvh;margin:auto}#uvDialog{padding:15px}}
+#detailOptions{background:#fff6ee;border:1px solid #f6d9c5;border-radius:11px;padding:10px 12px;margin-top:13px}
+#detailOptions .check{font-weight:650;margin:0;color:#872c0d}
+#detailOptions small,#surfaceSettings small{display:block;margin-top:6px;line-height:1.4}
+#surfaceSettings{margin-top:10px}
+#surfaceSettings .top{margin-top:0}
+#surfaceSettings .mapRow{display:flex;gap:8px;margin-top:9px}
+.mapRow button{font-size:12px;font-weight:600;padding:7px 4px;width:50%}
+#detail{accent-color:var(--accent)}
+#singleBox{margin:12px 0}#singleBox small{display:block;margin-top:7px;line-height:1.48;font-size:12px}
+#openReport{position:absolute;top:75px;right:18px;z-index:2;background:#fff;color:#a53917;border:1px solid #f1d1be;padding:8px 13px;border-radius:12px;font-size:12px;font-weight:650;box-shadow:0 3px 14px #12284808}
+#openReport:hover{background:#fff2e8}
+#viewReport{color:#172435;padding:24px 26px;width:min(835px,95vw);max-height:93dvh;background:#fff;border:0;border-radius:21px;box-shadow:0 24px 80px #12243e44}
+#viewReport::backdrop{background:#17253b93;backdrop-filter:blur(4px)}
+#viewReport .wide{flex:1}#viewReport .eyebrow{font-size:10px;font-weight:780;letter-spacing:.14em;color:#ab3911}
+#viewReport h2{font-size:25px;letter-spacing:-.04em;margin:4px 0}#viewReport p{margin:7px 0 18px;color:#59667a;font-size:13px}
+#closeReport{font-size:24px;border:0;background:#f0f3f7;line-height:1;padding:6px 11px;border-radius:20px}
+.viewModes{display:flex;gap:4px;margin-top:10px}.viewModes button{background:#f2f5f9;border:0;border-radius:9px;font-size:12px;padding:9px 12px;color:#465269}
+.viewModes button[aria-pressed=true]{color:white;background:#1d2c43}
+#viewGrid.final img{background:radial-gradient(#fff,#e2e8ef)}
+#viewGrid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#viewGrid figure{background:#f2f5f9;overflow:hidden;border-radius:12px;margin:0;padding:0;display:flex;flex-direction:column}
+#viewGrid img{width:100%;height:clamp(108px,18vh,185px);object-fit:contain;background:#808080}
+#viewGrid figure:nth-last-child(-n+2) img{background:#172435;padding:6px}
+#viewGrid figcaption{font-size:12px;font-weight:600;text-align:center;padding:8px}
+#photoAudit{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0}#photoAudit span{background:#edf6f2;color:#286446;padding:5px 10px;font-size:12px;border-radius:7px}
+#viewActions{border-top:1px solid #e5e9ef;padding-top:14px;flex-wrap:wrap}#sideStatus{font-weight:620}#sideStatus.uncertain{color:#a64c12}
+#matchText{display:block;margin:4px 0;font-size:12px}#saveReport{width:auto;padding:10px 14px}
+@media(max-width:970px){#openReport{top:10px;right:10px;padding:7px;font-size:11px}#viewport:has(#openReport:not([hidden])) .scene{max-width:calc(100% - 155px)}}
+@media(max-width:600px){#viewGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#viewGrid img{height:106px}#viewReport{padding:16px}#viewActions{display:block}#saveReport{width:100%}}
+#photoCheck{margin:9px 0 14px;padding:10px 12px;background:#edf7f3;border:1px solid #d8eee4;color:#18664d;font-size:12px;border-radius:10px}
+#photoCheck.warn{background:#fff6e9;border-color:#f4dfbe;color:#884308}
+#photoCheck small{margin-top:4px;display:block;color:inherit;white-space:pre-line}
+#prepare small,#lodNote{display:block;white-space:pre-line}#prepare .mapRow{margin-top:5px}#prepare button[aria-pressed=true]{color:#a33616;background:#fff2eb;border-color:#f4ad8f}#rig input{width:70px;margin-left:8px;border:1px solid var(--line);border-radius:7px;padding:4px}#rig small,#pixelNote small{display:block;padding-top:8px}
+/*FORMA_STUDIO_CSS*/</style>
+</head><body>
+<header><div class="brand"><svg viewBox="0 0 36 36" style="stroke:none"><path fill="#ed5426" d="M2 9 18 0l16 9-16 9z"/><path fill="#ae3519" d="M2 12l14 8v16L2 28z"/><path fill="#ff8856" d="M19 20l15-8v8l-15 8z"/><path fill="#ed5426" d="M19 30l9-5v6l-9 5z"/></svg><span>Forma <b>3D</b></span></div><span class="space"></span><span class="caption">Студия <b>1.3.1</b></span><button id="resourcesOpen" type="button" aria-label="Ресурсы" title="Ресурсы" aria-haspopup="dialog" aria-controls="resources" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Ресурсы</span></button><span class="spacer"></span><button id="history" data-icon="stack" title="Мои модели"><span>Мои модели</span></button><span id="status">Локальный редактор</span><button id="openfile" title="Открыть GLB, OBJ, STL или файл Forma" aria-label="Открыть GLB, OBJ, STL или файл Forma" data-icon="folder"><span>Открыть</span></button><input type="file" id="load" accept=".glb,.obj,.stl,.json" hidden><button id="headexport" data-icon="down">Экспорт</button></header>
+<main>
+<nav id="rail" aria-label="Рабочая область"></nav>
+<aside id="create" class="panel">
+<h1>Создание 3D</h1>
+<div class="tabs"><button id="txt" class="active" data-icon="type">Текст</button><button id="pic" data-icon="image">Картинка</button></div>
+<div id="textform"><div class="top"><label for="prompt">Описание</label><button id="idea" class="plain" data-icon="dice">Пример</button></div>
+<textarea id="prompt" maxlength="300" spellcheck="false">Оранжевый робот с голубыми глазами и короткими ногами</textarea></div>
+<div id="photoform" hidden><label class="pick" id="drop" for="photo"><span data-icon="image"></span><span id="photonote">Выбрать PNG, WebP или JPEG</span><img id="photoShow" alt="Исходное изображение" hidden></label><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden></div>
+<div id="photoCheck" hidden role="status"><b id="checkTitle"></b><small id="checkAdvice"></small></div>
+<div class="top"><label for="method">Способ построения</label></div>
+<select id="method"></select><p><small id="explain"></small></p>
+<div id="singleBox" hidden><div class="top"><label for="profile">Профиль предмета</label><button class="plain" id="demoPawn">Пример</button></div>
+<select id="profile"><option value="auto">Авто · по форме и глубине</option><option value="free">Свободная форма</option><option value="case">Футляр · плоский корпус</option><option value="round">Круглый · тело вращения</option></select>
+<small id="profileHelp">Для асимметричных предметов выберите свободную форму.</small>
+<label class="check"><input type="checkbox" id="compare" checked>Сравнить три варианта</label>
+<small id="compareHint"></small>
+<label class="check" hidden id="autoViewsLabel"><input type="checkbox" id="autoViews" checked>Проверить виды в Wonder3D</label>
+<details id="hdPanel"><summary>HD · сетка и подготовка фото</summary>
+<div class="top"><label for="faceBudget">Предел треугольников</label></div>
+<select id="faceBudget"><option value="100000">100 тыс. · лёгкая модель</option><option value="268000" selected>268 тыс. · стандарт</option><option value="480000">480 тыс. · высокая детализация</option></select>
+<small>Если граней меньше, Forma сохраняет их число. При превышении предела сетка рассчитывается заново.</small>
+<label class="check"><input id="upscale" type="checkbox">Увеличить небольшой снимок</label>
+<small>До 2× с усилением контуров, максимум 1024 пикселя по длинной стороне.</small>
+<label class="check"><input id="delight" type="checkbox">Выровнять освещение</label>
+<small>Смягчает широкие тени. Отключите для предметов с градиентной окраской.</small></details></div>
+<details id="compute" hidden>
+<summary><span id="engineLine">Автовыбор движка</span></summary>
+<span id="hardwareLine"></span>
+<div id="engineChoice"><div class="top"><label for="engine">Движок по фото</label></div>
+<select id="engine"><option value="auto">Автоматически</option><option value="trellis" disabled>TRELLIS.2 · PBR</option><option value="hunyuan" disabled>Hunyuan3D 2.1</option><option value="pixal" disabled>Pixal3D · PBR</option><option value="triposg" disabled>TripoSG · локальный модуль</option><option value="triposr">TripoSR · CPU</option></select></div>
+<div id="rig" hidden><label for="fov">Угол обзора камеры</label><input id="fov" type="number" min="10" max="90" value="35"><small>В градусах. Снимайте на одной высоте с поворотом 90°. Положение камер приблизительное.</small></div>
+<div id="pixelNote" hidden><small>Pixal3D создаёт собственную сетку и текстуры. Параметры обработки Forma относятся к резервному движку.</small></div>
+<div id="engineDetail"></div>
+<button id="rescan">Обновить данные</button>
+<label class="check" id="adaptiveLabel"><input type="checkbox" id="adaptive" checked>Ускорить TripoSR от 160³</label>
+<small id="adaptiveHelp">Для очень тонких деталей снимите флажок, чтобы просчитать весь объём.</small>
+<p id="computeHelp">Память проверяется перед запуском. Установка модулей описана в Mango-Forma/GPU_RU.md. Для текста используется Shap-E.</p>
+</details>
+<div id="param" hidden><div class="top"><label for="resolution">Детализация сетки</label></div><select id="resolution"><option value="64">64³ · эскиз</option><option value="72" selected>72³ · обычная</option><option value="96">96³ · высокая</option><option value="128">128³ · больше памяти</option></select><div class="row"><div class="wide"><div class="top"><label for="steps">Шаги</label></div><select id="steps"><option>16</option><option selected>28</option><option>48</option><option>64</option></select></div><div class="wide"><div class="top"><label for="seed">Вариант</label></div><input id="seed" type="number" min="0" max="999999" value="23"></div></div></div>
+<div id="fusionBox" hidden><div class="top"><label for="fusion">Форма по ракурсам</label></div>
+<select id="fusion"><option value="volume">ИИ · объём по снимкам</option><option value="round">Округлая · вазы, флаконы</option><option value="hull">Грани · коробки, корпуса</option><option value="neural">ИИ · цвет с разных сторон</option></select><small id="fusionHelp"></small></div>
+<button class="plain" id="demoViews" type="button" hidden>Загрузить пример · кружка</button>
+<div id="viewInput" hidden>
+<details id="videoPanel"><summary>Ракурсы из видео 360°</summary>
+<small>Снимите ровный полный оборот с неподвижной камерой. Первым кадром должен быть вид спереди.</small>
+<label for="direction">Вторая сторона в ролике</label>
+<select id="direction"><option value="right">Правая</option><option value="left">Левая</option></select>
+<button class="wide action" id="loadVideo">Выбрать видео</button>
+<input type="file" accept="video/mp4,video/webm,video/quicktime" id="turnFile" hidden>
+<small role="status" id="turnNote">До 3 минут и 512 МБ. Видео остаётся в браузере.</small></details>
+<button id="readViews" class="wide action">Загрузить ракурсы вместе</button>
+<input type="file" id="angleFiles" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<small>Используйте имена front, right, back, left или rgb_000_right и аналогичные. Исходный вид спереди сохранится, если он уже выбран.</small>
+<button id="wonder" class="wide action" hidden>Предсказать виды · Wonder3D</button>
+</div>
+<div id="extras" hidden></div><small id="virtualNote" hidden>Жёлтым отмечены расчётные виды. Замените их настоящими снимками, чтобы уточнить форму.</small>
+<details id="vessel" hidden><summary>Полость сверху · для сосудов</summary>
+<label for="wall">Толщина стенки</label>
+<select id="wall"><option value="0">Без полости</option><option value="3">Тонкая · 3 % высоты</option><option value="5">Средняя · 5 % высоты</option><option value="8">Толстая · 8 % высоты</option></select>
+<small>Для круглой посуды с открытым верхом. Нужен боковой вид. Стенки и дно строятся приблизительно по силуэту.</small></details>
+<div id="photoParams" hidden><div class="top"><label for="photoGrid">Детализация поверхности</label><button id="hd" type="button" aria-pressed="false" title="Сетка 320³ и текстура 4K">HD</button></div>
+<select id="photoGrid"><option value="96">96³ · эскиз</option><option value="160" selected>160³ · обычная</option><option value="224">224³ · высокая</option><option value="256">256³ · очень высокая</option><option value="320">320³ · HD</option></select><small id="hdInfo" hidden></small>
+<div id="recoverBox" hidden><label class="check"><input type="checkbox" id="recover" aria-describedby="recoverHelp">Уточнить обратную сторону</label>
+<small id="recoverHelp">Два прохода TripoSR. Скрытая сторона останется предположением. Для точной формы добавьте ракурсы.</small></div>
+<label class="check"><input id="cutout" type="checkbox" checked><span id="cutLabel">Убрать однотонный фон</span></label>
+<div id="openingsBox" hidden><label class="check"><input type="checkbox" id="openings">Удалить фон в отверстиях</label>
+<small>Для однотонного фона без прозрачности. Похожие по цвету части предмета тоже могут исчезнуть.</small></div></div>
+<div id="finish" hidden>
+<div class="top"><label for="finishQuality">Обработка модели</label></div>
+<select id="finishQuality"><option value="1024">Текстура 1K · стандарт</option><option value="2048">Текстура 2K · дольше</option><option value="4096">Текстура 4K · больше памяти</option><option value="8192">Текстура 8K · максимум</option><option value="0">Без UV · цвет вершин</option></select>
+<div id="detailOptions" hidden><label class="check"><input id="detail" type="checkbox" checked>Улучшить детали</label>
+<small id="detailInfo"></small>
+<div class="top"><label for="emboss">Рельеф сетки</label><output id="embossValue" for="emboss">Выкл.</output></div>
+<input id="emboss" type="range" min="0" max="100" step="1" value="0" aria-describedby="embossHelp">
+<small id="embossHelp">Меняет форму по яркости фото, в том числе для STL. Рисунок и тени могут стать выступами.</small></div>
+<label class="check"><input type="checkbox" id="refine" checked>Сгладить с сохранением граней</label>
+<label class="check" id="partsLabel"><input type="checkbox" id="keepParts">Сохранить мелкие части</label>
+</div>
+<div id="runControls"><button id="make" class="primary wide action" data-icon="spark">Создать 3D</button>
+<div id="progress" role="status" hidden></div><button id="cancel" class="wide" hidden>Остановить расчёт</button></div><p id="alert" role="alert"></p>
+<div id="lastRun" hidden role="status"></div><details hidden id="ranking"><summary id="rankTitle">Сравнение</summary><div id="rankRows"></div>
+<small>Чем выше балл, тем лучше совпадение с доступными данными. Невидимые поверхности остаются прогнозом. Оцениваются варианты до финальной обработки.</small>
+<button id="rankSave" class="wide action">Скачать оценки · JSON</button></details><p id="advice">Здесь можно открыть GLB, OBJ, STL или Forma JSON. Для создания новых моделей с ИИ запустите Start-3D.cmd.</p>
+
+<section id="samples" hidden><div class="row"><h3>Примеры генерации</h3><span class="tag">AI</span></div><div id="aiExamples"></div></section>
+</aside>
+<div id="viewport">
+<div id="stageActions">
+<button id="bookmark" data-icon="plus" title="Добавить в мои модели" aria-label="Добавить в мои модели"></button>
+<button id="studioLight" data-icon="sun" title="Сменить освещение" aria-label="Сменить освещение"></button>
+<button id="fullscreen" data-icon="expand" title="На весь экран" aria-label="На весь экран"></button>
+</div>
+<div id="compass" aria-hidden="true"></div>
+<div id="playhead" hidden><button id="pauseMotion">Пауза</button><input id="scrub" aria-label="Кадр" type="range" min="0" max="1000" value="0"><output id="time"></output></div><div class="scene"><strong id="title">Курьер 01</strong><small id="source">Процедурная модель</small></div>
+<div id="toast" role="status" hidden></div>
+<div id="review"><select id="angle" aria-label="Ракурс модели"><option value="auto">Обзор</option><option value="front">Спереди</option><option value="right">Справа</option><option value="back">Сзади</option><option value="left">Слева</option></select><button id="clay" aria-pressed="false" title="Показать форму без цветов и текстур. Экспорт сохраняет материалы.">Глина</button></div>
+<button id="openReport" aria-haspopup="dialog" hidden>6 видов и глубина</button>
+<div id="metrics"></div>
+<div id="bar"><button id="fit" title="Вернуть камеру" data-icon="fit"></button><button id="rotate" title="Вращение" data-icon="spin"></button><button id="wire" title="Каркас" data-icon="wire"></button><button id="grid" class="on" title="Сетка пола" data-icon="grid"></button><button id="snap" title="Снимок PNG" data-icon="camera"></button></div></div>
+<div id="tray"><div class="row"><h3>Объекты</h3><button class="plain" id="insert" aria-label="Импортировать модель" title="Импорт" data-icon="plus"></button></div><div id="library"></div></div>
+<aside id="properties" class="panel" hidden><div class="row"><h2>Материал</h2><div class="spacer"></div><button id="reset" aria-label="Исходный материал" title="Сбросить материал" class="plain" data-icon="reset"></button></div>
+<select style="margin-top:12px" id="part" aria-label="Область материала" hidden></select><div id="matlist"></div><div class="top"><label for="tint">Основной цвет</label><output id="hex"></output></div><div id="swatches"></div>
+<div id="sliders"></div>
+<div id="surfaceSettings" hidden>
+<div class="top"><label for="relief">Рельеф поверхности</label><output id="reliefValue" for="relief"></output></div>
+<input type="range" id="relief" min="0" max="100" step="1">
+<small>Карта нормалей меняет освещение. Для гладкой поверхности выберите 0 %.</small>
+<div class="mapRow"><button id="saveColor" type="button">Цвет PNG</button><button id="saveNormal" type="button">Нормали PNG</button></div>
+</div><button class="wide action" data-icon="image" id="map">Наложить текстуру</button><input id="skin" type="file" accept="image/png,image/webp,image/jpeg" hidden>
+<section id="pbr"><h3>Карты PBR</h3>
+<small>Цвет выбранного материала, шероховатость, металл и нормали. При увеличении текстуры используется интерполяция.</small>
+<div class="top"><label for="mapSize">Разрешение PNG</label></div>
+<select id="mapSize"><option value="1024">1K</option><option value="2048" selected>2K</option><option value="4096">4K</option><option value="8192">8K · требуется больше памяти</option></select>
+<button class="wide action" id="packMaps" data-icon="down">Скачать карты · ZIP</button><small id="mapState" role="status"></small></section></aside>
+<aside id="model" class="panel" hidden>
+<h2>Геометрия</h2><button id="cmpOpen" class="wide action" aria-haspopup="dialog">Сравнить с эталоном · GLB</button><section><h3>Детали</h3>
+<div class="top"><label for="piece">Выбор на модели или в списке</label></div><select id="piece"></select>
+<div class="mapRow"><button id="paintPiece">Материал</button><button id="isolate">Изолировать</button></div>
+<div class="top"><label for="splitMethod">Разделение</label></div>
+<select id="splitMethod"><option value="linked">По связности</option><option value="crease">По углу между гранями</option><option value="vertical">По высоте</option><option value="horizontal">Слева и справа</option></select>
+<output id="cutValue" for="sliceAt" hidden></output><input type="range" aria-label="Граница" id="sliceAt" min="1" max="99" value="50" hidden>
+<button class="action wide" id="split">Разделить деталь</button>
+<small>Разделение идёт по рёбрам сетки. Край останется открытым. Для своей окраски детали нажмите «Материал».</small></section>
+<section><h3>Оптимизация сетки</h3>
+<div class="top"><label for="density">Оставить граней</label><output id="ratio">50 %</output></div>
+<input type="range" id="density" min="5" max="95" step="5" value="50">
+<button id="simplify" class="wide action">Упростить сетку</button>
+<button id="quad" class="wide action" data-icon="down">Четырёхугольники · OBJ</button>
+<small>Совместимые пары треугольников объединяются при экспорте. Остальные сохраняются.</small></section>
+<section><h3>Размеры</h3><div class="top"><label for="size">Высота</label><output id="meters"></output></div><input id="size" type="range" min="0.001" max="6" value="2" step="0.001"><div id="zBox" hidden><div class="top"><label for="zFactor">Глубина модели</label><output id="zValue" for="zFactor">100 %</output></div>
+<input type="range" id="zFactor" min="10" max="220" step="1" value="100">
+<div class="top"><small>Только вдоль оси Z</small><button class="plain" id="resetZ">Сбросить</button></div></div><p id="dimensions" class="secondary"></p><button class="wide action" id="smooth" aria-pressed="false" hidden>Сгладить поверхность</button><div id="cleaner" hidden><button class="wide action" id="clean"></button><p><small id="cleanNote"></small></p></div></section>
+<div id="editResults"><p id="modelNote" role="status"></p><button id="undo" class="wide action" disabled>Отменить изменение</button></div>
+<button class="wide action" id="uvOpen" type="button" hidden>Автоматическая UV-развёртка</button></aside>
+<aside id="motion" class="panel" hidden><h2>Анимация</h2>
+<div class="top"><label for="bones">Тип скелета</label></div>
+<select id="bones"><option value="auto">Автоматически</option><option value="robot">Двуногий персонаж</option><option value="spine">Гибкая ось</option><option value="rigid">Цельный объект</option></select>
+<div class="top"><label for="motionClip">Движение</label></div>
+<select id="motionClip"></select>
+<div class="top"><label for="amplitude">Амплитуда</label><output id="power">100 %</output></div>
+<input type="range" id="amplitude" min="10" max="150" value="100">
+<label class="check"><input type="checkbox" id="showBones"> Показать скелет</label>
+<button id="animate" class="wide primary action">Построить скелет и запустить</button>
+<button id="stopMotion" class="wide action" disabled>Вернуться к исходной позе</button>
+<button id="saveMotion" class="wide action" data-icon="down" disabled>Модель с анимацией · GLB</button>
+<p id="motionInfo" role="status"></p>
+<small>Суставы и веса рассчитываются по пропорциям. Для персонажа нужен вид спереди, вертикальная поза, руки вдоль тела. Проверьте сгибы в движении. Возврат в другой раздел завершает просмотр.</small>
+</aside>
+<aside id="print" class="panel" hidden><h2>3D-печать</h2>
+<section id="prepare"><h3>Проверка модели</h3>
+<div class="mapRow"><button id="uvGrid" aria-pressed="false">UV-сетка</button><button id="normalMode" aria-pressed="false">Нормали</button></div>
+<div class="top"><label for="printHeight">Высота модели, мм</label></div><input id="printHeight" type="number" min="1" max="6000" step="1" value="2000"><div class="top"><label for="thickness">Минимальная стенка, мм</label></div>
+<input type="number" id="thickness" value="1" min="0.1" max="100" step="0.1">
+<button class="wide action" id="checkPrint">Проверить перед печатью</button><small role="status" id="healthReport"></small>
+<button id="probeToggle" class="wide action" aria-pressed="false" hidden>Показать замеры на модели</button><small id="probeInfo" hidden>Красные точки тоньше порога, зелёные в пределах нормы. Видны и сквозь модель.</small><button class="wide action" id="fixMesh">Исправить сетку</button>
+<small>Удаляет повторы и вырожденные грани, согласует ориентацию, заполняет небольшие плоские отверстия. Сравните результат с исходником.</small>
+<p role="status" id="repairInfo"></p><button class="wide action" id="revert" disabled>Отменить изменение</button>
+<div id="sfBox" hidden><button class="wide action" id="sfButton">Восстановить OBJ · TripoSF</button><input type="file" hidden id="sfInput" accept=".obj"><small id="sfStatus"></small></div>
+</section></aside>
+<aside id="export" class="panel" hidden><h2>Экспорт</h2><button class="wide action" id="rawGLB" hidden>Исходный GLB без правок</button><div class="top"><label for="format">Формат файла</label></div><select id="format"><option value="unity">Unity · ZIP с OBJ и MTL</option><option selected value="glb">GLB · модель и материалы</option><option value="gltf">glTF · со встроенными файлами</option><option value="3mf">3MF · печать в мм</option><option value="obj">OBJ · ZIP с MTL</option><option value="stl">STL · геометрия</option><option value="json">Forma · редактируемая сетка</option></select><button class="wide dark action" id="save" data-icon="down">Скачать модель</button><button class="wide action" id="lod">Три уровня LOD · ZIP</button>
+<small id="lodNote" role="status"></small><p><small id="formatNote">Один файл с материалами и цветом. Открывается в Blender и Forma.</small></p>
+<button id="allViews" class="wide action" data-icon="down">Шесть видов · PNG</button><small>Ортографические проекции модели, собранные в ZIP. Файлы в архиве подписаны по направлению камеры.</small><button class="wide action" id="editViews" hidden>Изменить ракурсы модели</button>
+</aside></main>
+<dialog id="resources" aria-labelledby="resTitle">
+<div class="resTop"><h2 id="resTitle">Ресурсы</h2>
+<label class="resSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="resFind" aria-label="Поиск по ресурсам" placeholder="Найти инструмент или программу" type="search" autocomplete="off"></label>
+<div id="resFilters" role="group" aria-label="Источник"><button data-filter="all">Все</button><button data-filter="local">В Forma</button><button data-filter="tripo">В Tripo</button></div>
+<button class="resX" id="resClose" aria-label="Закрыть ресурсы" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="resBody"><div id="resList"></div>
+<div class="resInfo"><div class="resImage"><img alt="" id="resPreview"><span id="resCaption"></span></div>
+<div id="resCard" aria-live="polite"></div><div id="resButtons"></div></div></div>
+<div class="resFoot"><span id="resCount" role="status"></span><span>Откроется сайт Tripo в новой вкладке</span></div>
+</dialog>
+<dialog id="archive"><div class="row"><h2>Мои модели</h2><span class="spacer"></span><button id="done">Закрыть</button></div>
+<p>Модели текущего сеанса. Для хранения после закрытия скачайте GLB.</p>
+<button id="archiveCurrent" data-icon="plus">Добавить текущую модель</button><div id="assets"></div></dialog>
+<dialog id="comparison" aria-labelledby="cmpTitle">
+<div class="row"><h2 id="cmpTitle">Сравнение моделей</h2><span class="spacer"></span><button id="cmpClose">Закрыть</button></div>
+<p>Выберите эталон для текущей модели или загрузите до 50 пар с именами cup.forma.glb и cup.tripo.glb. Сравнение выполняется на устройстве. Масштаб выравнивается по наибольшей стороне.</p>
+<div class="cmpTools"><button id="cmpOne" class="primary">Открыть эталон</button><button id="cmpBatch">Загрузить пары</button>
+<select aria-label="Поворот эталона" id="cmpRotation"><option value="0">Без поворота</option><option value="90">Эталон +90°</option><option value="180">Эталон 180°</option><option value="-90">Эталон −90°</option></select>
+<button id="cmpStop" hidden>Остановить</button><button id="cmpDownload" hidden>Отчёт JSON</button>
+<input type="file" accept=".glb" hidden id="cmpFile"><input type="file" accept=".glb" multiple hidden id="cmpFiles"></div>
+<p id="cmpStatus" role="status">Для проверки используйте две модели одного предмета с одинаковой ориентацией.</p>
+<div id="cmpGrid"></div>
+<p><b style="color:#ffa32c">■ Первая модель</b>　<b style="color:#46cbff">■ Эталон</b>　Серым показано совпадение. Светлые области указывают на расхождение нормалей.</p>
+<small>IoU измеряет совпадение силуэтов. Чем меньше угол нормалей и средняя абсолютная ошибка базового цвета от 0 до 1, тем ближе видимые поверхности. Материалы и освещение отдельно не оцениваются. Это сравнение моделей, достоверность скрытых деталей по нему установить нельзя.</small>
+</dialog>
+<dialog id="viewReport" aria-labelledby="viewsTitle">
+<div class="row"><div class="wide"><small class="eyebrow">FORMA 3D　 /　 ОДИН СНИМОК</small><h2 id="viewsTitle">Ракурсы и глубина</h2></div><button id="closeReport" aria-label="Закрыть">×</button></div>
+<div class="viewModes"><button id="resultViews" aria-pressed="true">Готовая модель</button><button id="rawViews" aria-pressed="false">Прогноз TripoSR</button></div>
+<p id="viewNote"></p>
+<div id="viewGrid"></div>
+<div id="photoAudit"><span id="maskMethod"></span><span id="profileResult"></span><span id="usedDepth"></span></div>
+<div class="row" id="viewActions"><div class="wide"><b id="sideStatus"></b><small id="matchText"></small></div>
+<button id="editPredicted" hidden>Уточнить ракурсы</button><button id="saveReport" class="primary">Скачать все виды · ZIP</button></div>
+</dialog>
+<dialog id="uvDialog" aria-labelledby="uvTitle">
+<div class="row"><h2 id="uvTitle">UV-развёртка</h2><div class="spacer"></div><button id="uvClose" aria-label="Закрыть">Закрыть</button></div>
+<div id="uvBody">
+<figure><img alt="Карта UV-островов" id="uvMap"><figcaption id="uvCaption"></figcaption></figure>
+<div><label for="uvMode">Канал UV</label><select id="uvMode"><option value="primary">Основной · перенос цвета</option><option value="secondary">Второй · сохранить исходный</option></select>
+<small>Для моделей с картами нормалей, металлическости или шероховатости выберите второй канал.</small>
+<div id="uvSettings"><div><label for="uvSize">Размер</label><select id="uvSize"><option value="1024">1K</option><option value="2048" selected>2K</option><option value="4096">4K</option></select></div>
+<div><label for="uvPad">Отступ</label><select id="uvPad"><option value="2">2 px</option><option value="4" selected>4 px</option><option value="8">8 px</option><option value="16">16 px</option></select></div></div>
+<button class="wide action primary" id="uvRun">Развернуть модель</button>
+<button class="wide action" id="uvStop" hidden>Остановить</button>
+<p role="status" id="uvMessage"></p>
+<div id="uvFiles" hidden><button id="uvSave">Скачать GLB</button><button id="uvPng">Карта PNG</button></div>
+</div></div></dialog>
+<script>/*BUNDLE*/</script></body></html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Библиотека навыков · Mango</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f7fc;color:#19223f;font:16px/1.55 system-ui,sans-serif}
+header, main{max-width:1240px;margin:auto;padding:28px 32px 0}
+.brand,.row,.actions,form{display:flex;align-items:center;gap:12px}
+.brand{font-weight:750;font-size:19px;letter-spacing:-.6px}
+.logo{display:grid;place-items:center;color:white;background:#5644eb;border-radius:12px;width:38px;height:38px;font-size:22px}
+.brand small,small{font-size:13px;font-weight:500;color:#636e8a;letter-spacing:0}
+.brand small{margin-left:auto}
+h1{margin:32px 0 10px;font-size:clamp(32px,4.4vw,54px);line-height:1.12;letter-spacing:-1.6px}
+header p{max-width:72ch;color:#525e7c;margin:0}
+form{flex-wrap:wrap;margin-bottom:14px}
+input,select,button{border:1px solid #d5daea;border-radius:12px;color:inherit;background:white;padding:13px 16px;font:inherit;max-width:100%;min-width:0}
+input{flex:1 1 300px} select{flex:0 1 220px} button{cursor:pointer;font-weight:600;font-size:14px;line-height:1.3}
+article button{border:0;background:#eeeefe;color:#4736c4;padding:11px 14px}
+button:hover{color:white;background:#5143dd} :focus-visible{outline:3px solid #6053f7;outline-offset:2px}
+.row,.actions{justify-content:space-between}.row{color:#615e83;font-size:14px}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px;padding:20px 0 42px}
+article{padding:22px;background:#fff;border:1px solid #e3e6f1;border-radius:18px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.tag{padding:4px 10px;background:#f1efff;color:#5241c5;font-weight:600;border-radius:8px;font-size:13px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.5px;margin:15px 0 0}
+article p{color:#414c69;font-size:15px;margin:12px 0 22px}
+.need{font-size:13px;color:#525c78;margin-top:auto}
+.actions{border-top:1px solid #eceef7;padding-top:16px;margin-top:15px;flex-wrap:wrap}
+a{color:#473cbf;font-size:13px;text-decoration:none}a:hover{text-decoration:underline}
+#notice:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#212949;color:white;padding:12px 20px;border-radius:12px}
+[hidden]{display:none}
+@media(max-width:580px){header,main{padding:18px 15px 0}header p{font-size:15px}.brand small{font-size:12px}select{flex:auto}article{padding:18px}h1{margin-top:22px}form{gap:8px}.row{font-size:13px}}
+@media print{form,.actions button,#notice{display:none} article{break-inside:avoid}section{display:block}body{background:white}}
+</style></head><body>
+<header><div class="brand"><span class="logo">M</span>Mango <small>16 репозиториев · 8 разделов</small></div>
+<h1>Библиотека навыков</h1>
+<p>Скопируйте русскую инструкцию в чат или сохраните её в ИИ-центре Mango. Ссылка на GitHub открывает исходный SKILL.md. Инструкции работают с предоставленными материалами. Доступ к сервисам и программам подключается отдельно.</p></header>
+<main><form onsubmit="return false"><input type="search" placeholder="Найти навык, задачу или автора" aria-label="Найти навык"><select aria-label="Раздел"><option value="">Все разделы</option><option>Google</option><option>Telegram</option><option>Браузер</option><option>Дизайн</option><option>Документы</option><option>Код</option><option>Обзоры</option><option>Планирование</option></select><button type="reset">Сбросить</button></form>
+<div class="row"><span id="counter" aria-live="polite">50 навыков</span><small>Работает без интернета</small></div>
+<section><article data-topic="Telegram" data-id="tg-rich-digest">
+    <div class="row"><span class="tag">Telegram</span><small>01</small></div>
+    <h2>Дайджест канала</h2><p>По предоставленным текстам подготовь обзор канала. Объедини повторы, отдели рекламу и приведи номера записей рядом с выводами. Начни с трёх главных тем, затем перечисли полезные материалы и ограничения охвата. Не утверждай, что изучена вся история, без подтверждения обеих границ ленты.</p>
+    <div class="need"><b>Для оригинала</b><br>Для публикации нужен Telegram Bot API</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Дайджест канала»">Скопировать</button>
+    <a href="https://github.com/serejaris/telegram-skills/blob/HEAD/skills/tg-rich-digest/SKILL.md" target="_blank" rel="noopener noreferrer" title="tg-rich-digest">serejaris/telegram-skills ↗</a></div>
+    </article>
+<article data-topic="Браузер" data-id="webapp-testing">
+    <div class="row"><span class="tag">Браузер</span><small>02</small></div>
+    <h2>Проверка веб-приложения</h2><p>Составь проверки для описанного пользовательского сценария. Для каждой укажи исходные условия, действия, ожидаемый результат и признак сбоя. Обязательно проверь повторное нажатие, медленную сеть и телефон. Отдели выполненные проверки от предложенных.</p>
+    <div class="need"><b>Для оригинала</b><br>Playwright и Chromium</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Проверка веб-приложения»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/webapp-testing/SKILL.md" target="_blank" rel="noopener noreferrer" title="webapp-testing">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Обзоры" data-id="agentic-news-digest">
+    <div class="row"><span class="tag">Обзоры</span><small>03</small></div>
+    <h2>Дайджест новостей</h2><p>Сгруппируй новости по событиям, убери повторы и раздели факт и мнение автора. Для каждого события укажи дату, первоисточник при наличии и значение для читателя. В конце перечисли расхождения между источниками.</p>
+    <div class="need"><b>Для оригинала</b><br>Материалы или поиск с источниками</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Дайджест новостей»">Скопировать</button>
+    <a href="https://github.com/Yesterday-AI/skills/blob/HEAD/plugins/personal-agent/skills/agentic-news-digest/SKILL.md" target="_blank" rel="noopener noreferrer" title="agentic-news-digest">Yesterday-AI/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="pdf">
+    <div class="row"><span class="tag">Документы</span><small>04</small></div>
+    <h2>Разбор PDF</h2><p>По предоставленным страницам составь резюме, таблицу фактов и список неясностей. Сохрани единицы измерения. Ссылайся на номера страниц, если они видны. Отметь сомнительные места распознавания и пропущенные страницы.</p>
+    <div class="need"><b>Для оригинала</b><br>Средства чтения PDF, для сканов нужен OCR</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Разбор PDF»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/pdf/SKILL.md" target="_blank" rel="noopener noreferrer" title="pdf">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="systematic-debugging">
+    <div class="row"><span class="tag">Код</span><small>05</small></div>
+    <h2>Поиск причины ошибки</h2><p>Зафиксируй симптом и минимальный сценарий. Раздели наблюдения и гипотезы, подбери проверку для каждой. Перед исправлением укажи, какие данные подтвердят причину. Дай тест от повторного появления ошибки.</p>
+    <div class="need"><b>Для оригинала</b><br>Журналы и тестовая среда</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Поиск причины ошибки»">Скопировать</button>
+    <a href="https://github.com/obra/superpowers/blob/HEAD/skills/systematic-debugging/SKILL.md" target="_blank" rel="noopener noreferrer" title="systematic-debugging">obra/superpowers ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="frontend-design">
+    <div class="row"><span class="tag">Дизайн</span><small>06</small></div>
+    <h2>Дизайн страницы</h2><p>Определи главное действие на странице. Предложи структуру экрана, визуальную иерархию, палитру и типографику. Покажи компактный пример HTML и CSS. Учти клавиатуру, узкий экран и длинные подписи на русском.</p>
+    <div class="need"><b>Для оригинала</b><br>Редактор проекта и браузер</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Дизайн страницы»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/frontend-design/SKILL.md" target="_blank" rel="noopener noreferrer" title="frontend-design">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Telegram" data-id="tg-rich-messages">
+    <div class="row"><span class="tag">Telegram</span><small>07</small></div>
+    <h2>Оформление поста</h2><p>Составь черновик поста на русском языке. Используй короткий заголовок, вводную строку, список основных фактов и ссылки из материала. Раздели длинное сообщение на самостоятельные части. Перед публикацией покажи черновик пользователю.</p>
+    <div class="need"><b>Для оригинала</b><br>Для публикации нужен Telegram Bot API</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Оформление поста»">Скопировать</button>
+    <a href="https://github.com/serejaris/telegram-skills/blob/HEAD/skills/tg-rich-messages/SKILL.md" target="_blank" rel="noopener noreferrer" title="tg-rich-messages">serejaris/telegram-skills ↗</a></div>
+    </article>
+<article data-topic="Обзоры" data-id="news-monitoring">
+    <div class="row"><span class="tag">Обзоры</span><small>08</small></div>
+    <h2>Что изменилось за неделю</h2><p>Сравни две подборки за разные периоды. Покажи новые события, уточнения и опровергнутые сведения. Укажи даты, источники и вопросы, за которыми стоит следить. Если второй подборки нет, обозначь границы сравнения.</p>
+    <div class="need"><b>Для оригинала</b><br>Два набора материалов или планировщик</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Что изменилось за неделю»">Скопировать</button>
+    <a href="https://github.com/moonlight-lupin/agent-skills/blob/HEAD/research/news-monitoring/SKILL.md" target="_blank" rel="noopener noreferrer" title="news-monitoring">moonlight-lupin/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Браузер" data-id="playwright-generate-test">
+    <div class="row"><span class="tag">Браузер</span><small>09</small></div>
+    <h2>Тест пользовательского сценария</h2><p>Напиши тест Playwright по сценарию. Используй понятные роли и названия элементов, дождись фактического результата. Для скачивания проверь событие, имя и содержимое файла. Отдельно проверь отказ сети и ограниченный предпросмотр.</p>
+    <div class="need"><b>Для оригинала</b><br>Playwright MCP и тестовый браузер</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Тест пользовательского сценария»">Скопировать</button>
+    <a href="https://github.com/github/awesome-copilot/blob/HEAD/skills/playwright-generate-test/SKILL.md" target="_blank" rel="noopener noreferrer" title="playwright-generate-test">github/awesome-copilot ↗</a></div>
+    </article>
+<article data-topic="Браузер" data-id="browser-testing-with-devtools">
+    <div class="row"><span class="tag">Браузер</span><small>10</small></div>
+    <h2>Диагностика в DevTools</h2><p>По разрешённым журналам и наблюдениям сопоставь действия пользователя с ошибками интерфейса и сетевыми ответами. Приведи время, шаг, ожидаемый и фактический результат. Исключи из отчёта личные данные и значения полей.</p>
+    <div class="need"><b>Для оригинала</b><br>Chrome DevTools MCP</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Диагностика в DevTools»">Скопировать</button>
+    <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/browser-testing-with-devtools/SKILL.md" target="_blank" rel="noopener noreferrer" title="browser-testing-with-devtools">addyosmani/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="skill-creator">
+    <div class="row"><span class="tag">Планирование</span><small>11</small></div>
+    <h2>Создать свой навык</h2><p>Преврати повторяющуюся задачу в инструкцию до 600 символов для Mango. Укажи входные данные, границы действий, формат ответа и проверку качества. Отдельно дай три примера для проверки, включая случай с недостатком данных.</p>
+    <div class="need"><b>Для оригинала</b><br>Редактор навыков и примеры задач</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Создать свой навык»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/skill-creator/SKILL.md" target="_blank" rel="noopener noreferrer" title="skill-creator">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="xlsx">
+    <div class="row"><span class="tag">Документы</span><small>12</small></div>
+    <h2>Проверка таблицы Excel</h2><p>Проверь присланные строки и формулы на пропуски, дубли, разные типы данных и ошибочные итоги. Для каждого замечания укажи ячейку или столбец, объяснение и вариант формулы. Сверь контрольную сумму на примере.</p>
+    <div class="need"><b>Для оригинала</b><br>Редактор XLSX и пересчёт формул</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Проверка таблицы Excel»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/xlsx/SKILL.md" target="_blank" rel="noopener noreferrer" title="xlsx">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="pptx">
+    <div class="row"><span class="tag">Документы</span><small>13</small></div>
+    <h2>Структура презентации</h2><p>Собери из материала план презентации для указанной аудитории. На каждом слайде оставь один тезис, доказательство и подходящую иллюстрацию. Добавь заметки докладчика, закончи конкретным решением. Сохрани источники.</p>
+    <div class="need"><b>Для оригинала</b><br>Редактор PPTX и просмотр слайдов</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Структура презентации»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/pptx/SKILL.md" target="_blank" rel="noopener noreferrer" title="pptx">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="docx">
+    <div class="row"><span class="tag">Документы</span><small>14</small></div>
+    <h2>Оформление документа Word</h2><p>Подготовь документ с заголовками двух уровней, коротким резюме и выводами. Приведи даты, списки и единицы измерения к единому виду. Отметь места для таблиц, нерешённые вопросы и данные, требующие подтверждения.</p>
+    <div class="need"><b>Для оригинала</b><br>Редактор DOCX</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Оформление документа Word»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/docx/SKILL.md" target="_blank" rel="noopener noreferrer" title="docx">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="doc-coauthoring">
+    <div class="row"><span class="tag">Документы</span><small>15</small></div>
+    <h2>Совместное написание текста</h2><p>Определи читателя и решение, которое ему нужно принять. Предложи краткое оглавление, затем черновик. Проверь, на какие вопросы читателя он ещё не отвечает. Укажи, где нужен источник.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Совместное написание текста»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/doc-coauthoring/SKILL.md" target="_blank" rel="noopener noreferrer" title="doc-coauthoring">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="mcp-builder">
+    <div class="row"><span class="tag">Код</span><small>16</small></div>
+    <h2>Проектирование MCP-сервера</h2><p>Опиши интерфейс интеграции с MCP. Для каждого действия укажи входные поля, пример результата и понятную ошибку. Раздели чтение и изменение данных, укажи минимальные разрешения. Составь проверки на тестовых данных.</p>
+    <div class="need"><b>Для оригинала</b><br>MCP SDK и тестовый клиент</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Проектирование MCP-сервера»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/mcp-builder/SKILL.md" target="_blank" rel="noopener noreferrer" title="mcp-builder">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="web-artifacts-builder">
+    <div class="row"><span class="tag">Дизайн</span><small>17</small></div>
+    <h2>Прототип веб-интерфейса</h2><p>Составь автономный прототип на HTML, CSS и JavaScript по описанию. Реализуй основное действие и состояния загрузки, пустого списка и ошибки. Объясни, что хранится локально и какие функции требуют подключения сервера.</p>
+    <div class="need"><b>Для оригинала</b><br>Среда сборки и браузер</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Прототип веб-интерфейса»">Скопировать</button>
+    <a href="https://github.com/anthropics/skills/blob/HEAD/skills/web-artifacts-builder/SKILL.md" target="_blank" rel="noopener noreferrer" title="web-artifacts-builder">anthropics/skills ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="vercel-react-best-practices">
+    <div class="row"><span class="tag">Код</span><small>18</small></div>
+    <h2>Ускорение React и Next.js</h2><p>По коду проверь последовательные запросы, размер клиентского пакета и лишние рендеры. Предложи небольшие исправления по приоритету и способ измерить каждое. Цифры ускорения приводи только при наличии замеров.</p>
+    <div class="need"><b>Для оригинала</b><br>Исходники и профилировщик</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Ускорение React и Next.js»">Скопировать</button>
+    <a href="https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/react-best-practices/SKILL.md" target="_blank" rel="noopener noreferrer" title="vercel-react-best-practices">vercel-labs/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="web-design-guidelines">
+    <div class="row"><span class="tag">Дизайн</span><small>19</small></div>
+    <h2>Проверка удобства сайта</h2><p>Проверь форму, кнопки, подписи, контраст, фокус с клавиатуры и мобильную раскладку. Для каждого замечания укажи, что помешает пользователю, как воспроизвести проблему и как проверить исправление.</p>
+    <div class="need"><b>Для оригинала</b><br>Код интерфейса и браузер</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Проверка удобства сайта»">Скопировать</button>
+    <a href="https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/web-design-guidelines/SKILL.md" target="_blank" rel="noopener noreferrer" title="web-design-guidelines">vercel-labs/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="vercel-composition-patterns">
+    <div class="row"><span class="tag">Код</span><small>20</small></div>
+    <h2>Композиция React-компонентов</h2><p>Найди компоненты с лишними переключателями и дублирующимся состоянием. Предложи разбиение по ответственности и небольшой пример использования с сохранением существующих сценариев.</p>
+    <div class="need"><b>Для оригинала</b><br>Исходники React</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Композиция React-компонентов»">Скопировать</button>
+    <a href="https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/composition-patterns/SKILL.md" target="_blank" rel="noopener noreferrer" title="vercel-composition-patterns">vercel-labs/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="writing-guidelines">
+    <div class="row"><span class="tag">Документы</span><small>21</small></div>
+    <h2>Редактура инструкции</h2><p>Перепиши инструкцию простым русским языком. Вынеси результат в начало, дай действия по порядку и способ проверить каждый важный шаг. Сохрани точные имена кнопок, предупреждения и ограничения.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Редактура инструкции»">Скопировать</button>
+    <a href="https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/writing-guidelines/SKILL.md" target="_blank" rel="noopener noreferrer" title="writing-guidelines">vercel-labs/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="test-driven-development">
+    <div class="row"><span class="tag">Код</span><small>22</small></div>
+    <h2>Разработка через тесты</h2><p>Сформулируй ожидаемое поведение и минимальный тест, который выявляет проблему. Предложи минимальную правку, повторную проверку и безопасное упрощение. Покажи, какие результаты получены фактически.</p>
+    <div class="need"><b>Для оригинала</b><br>Среда запуска тестов</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Разработка через тесты»">Скопировать</button>
+    <a href="https://github.com/obra/superpowers/blob/HEAD/skills/test-driven-development/SKILL.md" target="_blank" rel="noopener noreferrer" title="test-driven-development">obra/superpowers ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="writing-plans">
+    <div class="row"><span class="tag">Планирование</span><small>23</small></div>
+    <h2>План реализации</h2><p>Разбей цель на небольшие проверяемые шаги. Для каждого укажи зависимости, ожидаемый результат и способ проверки. Выдели действия, где требуется решение владельца. Заверши списком критериев готовности.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «План реализации»">Скопировать</button>
+    <a href="https://github.com/obra/superpowers/blob/HEAD/skills/writing-plans/SKILL.md" target="_blank" rel="noopener noreferrer" title="writing-plans">obra/superpowers ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="verification-before-completion">
+    <div class="row"><span class="tag">Планирование</span><small>24</small></div>
+    <h2>Проверка готовности</h2><p>Сопоставь каждое обещание с доказательством. Выдай таблицу из требования, проверки, наблюдаемого результата и статуса. Для непроверенных пунктов дай самый короткий способ проверки. Сбой теста указывай явно.</p>
+    <div class="need"><b>Для оригинала</b><br>Логи проверок или инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Проверка готовности»">Скопировать</button>
+    <a href="https://github.com/obra/superpowers/blob/HEAD/skills/verification-before-completion/SKILL.md" target="_blank" rel="noopener noreferrer" title="verification-before-completion">obra/superpowers ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="requesting-code-review">
+    <div class="row"><span class="tag">Код</span><small>25</small></div>
+    <h2>Ревью изменений</h2><p>Проверь изменения на потери данных, сломанные сценарии, необработанные ошибки и недостающие тесты. Представь замечания по важности с указанием файла, условия возникновения, последствий и теста. Отдельно отметь допущения.</p>
+    <div class="need"><b>Для оригинала</b><br>Код или diff</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Ревью изменений»">Скопировать</button>
+    <a href="https://github.com/obra/superpowers/blob/HEAD/skills/requesting-code-review/SKILL.md" target="_blank" rel="noopener noreferrer" title="requesting-code-review">obra/superpowers ↗</a></div>
+    </article>
+<article data-topic="Браузер" data-id="agent-browser">
+    <div class="row"><span class="tag">Браузер</span><small>26</small></div>
+    <h2>План работы в браузере</h2><p>По цели и видимым элементам страницы составь последовательность действий с проверкой результата после каждого перехода. При неоднозначности остановись. Не повторяй отправку формы вслепую. Перед изменением данных запроси подтверждение.</p>
+    <div class="need"><b>Для оригинала</b><br>Agent Browser CLI и Chromium</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «План работы в браузере»">Скопировать</button>
+    <a href="https://github.com/vercel-labs/agent-browser/blob/HEAD/skills/agent-browser/SKILL.md" target="_blank" rel="noopener noreferrer" title="agent-browser">vercel-labs/agent-browser ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="gws-sheets">
+    <div class="row"><span class="tag">Google</span><small>27</small></div>
+    <h2>Таблицы через Google Workspace</h2><p>Определи лист, диапазон и типы столбцов. По присланным строкам предложи формулы и проверку итогов. Перед записью покажи точный диапазон и какие значения будут изменены.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Workspace CLI и доступ к Sheets</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Таблицы через Google Workspace»">Скопировать</button>
+    <a href="https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-sheets/SKILL.md" target="_blank" rel="noopener noreferrer" title="gws-sheets">googleworkspace/cli ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="gws-drive">
+    <div class="row"><span class="tag">Google</span><small>28</small></div>
+    <h2>Порядок на Google Диске</h2><p>По списку файлов сгруппируй материалы по проекту и типу. Отдельно укажи возможные дубликаты и критерии проверки. Предложи план перемещений с исходным и новым путём. Ничего не удаляй.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Workspace CLI и доступ к Drive</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Порядок на Google Диске»">Скопировать</button>
+    <a href="https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-drive/SKILL.md" target="_blank" rel="noopener noreferrer" title="gws-drive">googleworkspace/cli ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="gws-gmail-triage">
+    <div class="row"><span class="tag">Google</span><small>29</small></div>
+    <h2>Разбор входящей почты</h2><p>Сгруппируй переданные письма по срочности. Для каждого важного письма укажи отправителя, задачу, срок и короткий черновик ответа. Не отправляй письма и не меняй их статус.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Workspace CLI и доступ к Gmail</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Разбор входящей почты»">Скопировать</button>
+    <a href="https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-gmail-triage/SKILL.md" target="_blank" rel="noopener noreferrer" title="gws-gmail-triage">googleworkspace/cli ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="gws-calendar-agenda">
+    <div class="row"><span class="tag">Google</span><small>30</small></div>
+    <h2>Повестка дня</h2><p>Разложи встречи по времени, укажи часовой пояс и пересечения. Найди свободные окна для приоритетных дел, добавь время на подготовку. Отмечай недостающие даты и не меняй календарь.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Workspace CLI и доступ к Calendar</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Повестка дня»">Скопировать</button>
+    <a href="https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-calendar-agenda/SKILL.md" target="_blank" rel="noopener noreferrer" title="gws-calendar-agenda">googleworkspace/cli ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="gws-docs">
+    <div class="row"><span class="tag">Google</span><small>31</small></div>
+    <h2>Черновик Google Docs</h2><p>По присланному материалу подготовь структурированный текст для Google Docs. Выдели заголовки, таблицы, ссылки и места для комментариев. Чтобы не потерять исходные формулировки, отдельно перечисли существенные изменения.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Workspace CLI и доступ к Docs</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Черновик Google Docs»">Скопировать</button>
+    <a href="https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-docs/SKILL.md" target="_blank" rel="noopener noreferrer" title="gws-docs">googleworkspace/cli ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="supabase-postgres-best-practices">
+    <div class="row"><span class="tag">Код</span><small>32</small></div>
+    <h2>Запросы PostgreSQL</h2><p>Разбери SQL и доступный план выполнения. Выдели самые дорогие операции, предложи эквивалентный запрос и объясни компромиссы индексов. Дай способ сравнить число строк, время и результат на тестовой базе.</p>
+    <div class="need"><b>Для оригинала</b><br>Схема таблиц и план выполнения</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Запросы PostgreSQL»">Скопировать</button>
+    <a href="https://github.com/supabase/agent-skills/blob/HEAD/skills/supabase-postgres-best-practices/SKILL.md" target="_blank" rel="noopener noreferrer" title="supabase-postgres-best-practices">supabase/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Код" data-id="diagnosing-bugs">
+    <div class="row"><span class="tag">Код</span><small>33</small></div>
+    <h2>Диагностика нестабильного сбоя</h2><p>Сравни успешные и неудачные попытки по времени, входным данным и версии. Составь минимальный эксперимент с одной меняющейся переменной. Укажи, как отличить сетевую ошибку от ошибки приложения.</p>
+    <div class="need"><b>Для оригинала</b><br>Тестовая среда и метрики</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Диагностика нестабильного сбоя»">Скопировать</button>
+    <a href="https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/diagnosing-bugs/SKILL.md" target="_blank" rel="noopener noreferrer" title="diagnosing-bugs">mattpocock/skills ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="to-spec">
+    <div class="row"><span class="tag">Планирование</span><small>34</small></div>
+    <h2>Техническое задание из чата</h2><p>Собери из переписки цели, пользовательские сценарии, обязательные функции, ограничения и критерии приёмки. Вынеси противоречия и вопросы в отдельный раздел. Не добавляй требования без основания в переписке.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Техническое задание из чата»">Скопировать</button>
+    <a href="https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/to-spec/SKILL.md" target="_blank" rel="noopener noreferrer" title="to-spec">mattpocock/skills ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="grill-me">
+    <div class="row"><span class="tag">Планирование</span><small>35</small></div>
+    <h2>Уточнение идеи</h2><p>Выдели главное допущение в плане и задай один вопрос, ответ на который сильнее всего повлияет на решение. После ответа предложи следующий шаг. Когда существенные вопросы закрыты, кратко изложи согласованный план.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Уточнение идеи»">Скопировать</button>
+    <a href="https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grill-me/SKILL.md" target="_blank" rel="noopener noreferrer" title="grill-me">mattpocock/skills ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="idea-refine">
+    <div class="row"><span class="tag">Планирование</span><small>36</small></div>
+    <h2>Отбор идей</h2><p>Предложи три подхода к цели. Сравни их по пользе, стоимости, времени и риску. Выбери вариант для первой проверки и опиши недорогой эксперимент с измеримым критерием успеха.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Отбор идей»">Скопировать</button>
+    <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/idea-refine/SKILL.md" target="_blank" rel="noopener noreferrer" title="idea-refine">addyosmani/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="spec-driven-development">
+    <div class="row"><span class="tag">Планирование</span><small>37</small></div>
+    <h2>Спецификация функции</h2><p>Опиши поведение функции на примерах входа и результата. Добавь пустой ввод, потерю связи, повторный запуск и восстановление. Укажи, что нужно сохранить при обновлении и как это проверить.</p>
+    <div class="need"><b>Для оригинала</b><br>Инструкция для чата</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Спецификация функции»">Скопировать</button>
+    <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/spec-driven-development/SKILL.md" target="_blank" rel="noopener noreferrer" title="spec-driven-development">addyosmani/agent-skills ↗</a></div>
+    </article>
+<article data-topic="Планирование" data-id="find-skills">
+    <div class="row"><span class="tag">Планирование</span><small>38</small></div>
+    <h2>Выбор навыка для ИИ</h2><p>По задаче выбери до трёх подходящих навыков из данного списка. Укажи назначение, необходимые инструменты, права и ограничения. Если нужного навыка нет, предложи короткую инструкцию для ручной работы. Ничего не устанавливай.</p>
+    <div class="need"><b>Для оригинала</b><br>Каталог навыков или список ссылок</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Выбор навыка для ИИ»">Скопировать</button>
+    <a href="https://github.com/vercel-labs/skills/blob/HEAD/skills/find-skills/SKILL.md" target="_blank" rel="noopener noreferrer" title="find-skills">vercel-labs/skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="stitch::generate-design">
+    <div class="row"><span class="tag">Дизайн</span><small>39</small></div>
+    <h2>Экран по описанию</h2><p>Преврати описание экрана в подробное задание дизайнеру. Укажи назначение, главный сценарий, блоки, тексты кнопок и состояния ошибок. Опиши адаптацию для узкого экрана и настольного браузера.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Stitch</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Экран по описанию»">Скопировать</button>
+    <a href="https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/generate-design/SKILL.md" target="_blank" rel="noopener noreferrer" title="stitch::generate-design">google-labs-code/stitch-skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="stitch::code-to-design">
+    <div class="row"><span class="tag">Дизайн</span><small>40</small></div>
+    <h2>Из вёрстки в макет</h2><p>Из предоставленной разметки составь карту интерфейса. Выдели повторяющиеся блоки, шрифты, отступы, цвета и точки перестроения. Укажи, какие свойства можно проверить только по снимку или в браузере.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Stitch и исходный код</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Из вёрстки в макет»">Скопировать</button>
+    <a href="https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/code-to-design/SKILL.md" target="_blank" rel="noopener noreferrer" title="stitch::code-to-design">google-labs-code/stitch-skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="markdown-to-html">
+    <div class="row"><span class="tag">Документы</span><small>41</small></div>
+    <h2>Markdown в HTML</h2><p>Преобразуй переданный Markdown в семантический HTML с явными заголовками, списками и таблицами. Сохрани ссылки и код как текст. Не добавляй скрипты или скрытые запросы. Проверь структуру по исходному документу.</p>
+    <div class="need"><b>Для оригинала</b><br>Конвертер Markdown или редактор</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Markdown в HTML»">Скопировать</button>
+    <a href="https://github.com/github/awesome-copilot/blob/HEAD/skills/markdown-to-html/SKILL.md" target="_blank" rel="noopener noreferrer" title="markdown-to-html">github/awesome-copilot ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="google-docs">
+    <div class="row"><span class="tag">Google</span><small>42</small></div>
+    <h2>Редактура Google Docs</h2><p>Сравни черновик с предоставленным шаблоном. Верни точечные правки по разделам с сохранением стиля, таблиц и ссылок. Неизвестные данные обозначь как пробелы. Сформулируй вопросы автору.</p>
+    <div class="need"><b>Для оригинала</b><br>Подключение Google Docs в Codex</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Редактура Google Docs»">Скопировать</button>
+    <a href="https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-docs/SKILL.md" target="_blank" rel="noopener noreferrer" title="google-docs">openai/plugins ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="google-sheets">
+    <div class="row"><span class="tag">Google</span><small>43</small></div>
+    <h2>Анализ Google Sheets</h2><p>Проверь заголовки, формулы и диапазоны в переданной таблице. Укажи, какие строки повлияли на итог, где возможны ошибки и как сверить вычисления. Предложи подходящий график для ответа на вопрос пользователя.</p>
+    <div class="need"><b>Для оригинала</b><br>Подключение Google Sheets в Codex</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Анализ Google Sheets»">Скопировать</button>
+    <a href="https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-sheets/SKILL.md" target="_blank" rel="noopener noreferrer" title="google-sheets">openai/plugins ↗</a></div>
+    </article>
+<article data-topic="Google" data-id="google-slides">
+    <div class="row"><span class="tag">Google</span><small>44</small></div>
+    <h2>Слайды по материалам</h2><p>По исходным материалам и образцу стиля составь план слайдов. Для каждого укажи тезис, факты, источник, тип визуализации и заметки докладчика. Проверь читаемость заголовков и отсутствие перегрузки.</p>
+    <div class="need"><b>Для оригинала</b><br>Подключение Google Slides в Codex</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Слайды по материалам»">Скопировать</button>
+    <a href="https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-slides/SKILL.md" target="_blank" rel="noopener noreferrer" title="google-slides">openai/plugins ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="azure-search-documents-py">
+    <div class="row"><span class="tag">Документы</span><small>45</small></div>
+    <h2>Поиск в документах</h2><p>Разбей вопрос на поисковые запросы. По предоставленным результатам собери ответ со ссылками на документы и разделы. Отметь недостающие сведения и расхождения. Не создавай несуществующие цитаты.</p>
+    <div class="need"><b>Для оригинала</b><br>Azure AI Search и Python SDK</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Поиск в документах»">Скопировать</button>
+    <a href="https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-search-documents-py/SKILL.md" target="_blank" rel="noopener noreferrer" title="azure-search-documents-py">microsoft/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="azure-ai-translation-document-py">
+    <div class="row"><span class="tag">Документы</span><small>46</small></div>
+    <h2>Перевод с сохранением структуры</h2><p>Переведи предоставленный текст на указанный язык. Сохрани иерархию заголовков, таблицы, обозначения, имена, единицы измерения и ссылки. Отдельно отметь неоднозначные термины и предложи глоссарий.</p>
+    <div class="need"><b>Для оригинала</b><br>Azure AI Document Translation</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Перевод с сохранением структуры»">Скопировать</button>
+    <a href="https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-ai-translation-document-py/SKILL.md" target="_blank" rel="noopener noreferrer" title="azure-ai-translation-document-py">microsoft/skills ↗</a></div>
+    </article>
+<article data-topic="Документы" data-id="azure-ai-contentunderstanding-py">
+    <div class="row"><span class="tag">Документы</span><small>47</small></div>
+    <h2>Извлечение полей</h2><p>Из присланного текста или распознанного документа извлеки даты, организации, суммы, валюты, позиции и итог. Покажи рядом исходный фрагмент. Пропуски пометь явно, сверь суммы и укажи спорные строки.</p>
+    <div class="need"><b>Для оригинала</b><br>Azure AI Content Understanding</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Извлечение полей»">Скопировать</button>
+    <a href="https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-ai-contentunderstanding-py/SKILL.md" target="_blank" rel="noopener noreferrer" title="azure-ai-contentunderstanding-py">microsoft/skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="stitch::extract-static-html">
+    <div class="row"><span class="tag">Дизайн</span><small>48</small></div>
+    <h2>Макет в автономный HTML</h2><p>Подготовь самодостаточный HTML по описанию макета. Встрой стили и минимальную логику. Не подключай внешние сервисы. Проверь перенос длинных текстов, навигацию и мобильную ширину. Перечисли необходимые материалы.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Stitch и экспорт HTML</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Макет в автономный HTML»">Скопировать</button>
+    <a href="https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/extract-static-html/SKILL.md" target="_blank" rel="noopener noreferrer" title="stitch::extract-static-html">google-labs-code/stitch-skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="stitch::react-components">
+    <div class="row"><span class="tag">Дизайн</span><small>49</small></div>
+    <h2>Макет в компоненты React</h2><p>Раздели интерфейс на независимые компоненты React. Опиши входные свойства, состояния и события. Покажи пример основной страницы с передачей данных и назови элементы, которые стоит переиспользовать.</p>
+    <div class="need"><b>Для оригинала</b><br>Google Stitch, Vite и React</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Макет в компоненты React»">Скопировать</button>
+    <a href="https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-build/skills/react-components/SKILL.md" target="_blank" rel="noopener noreferrer" title="stitch::react-components">google-labs-code/stitch-skills ↗</a></div>
+    </article>
+<article data-topic="Дизайн" data-id="accessibility-engineering">
+    <div class="row"><span class="tag">Дизайн</span><small>50</small></div>
+    <h2>Доступность интерфейса</h2><p>По коду или снимкам проверь читаемость, размер целей, подписи полей и понятность ошибок. Для фокуса, клавиатуры и экранного диктора предложи ручную проверку. Отметь непроверяемые по снимку свойства.</p>
+    <div class="need"><b>Для оригинала</b><br>Браузер и проверка WCAG</div>
+    <div class="actions"><button aria-label="Скопировать инструкцию «Доступность интерфейса»">Скопировать</button>
+    <a href="https://github.com/addyosmani/agent-skills/blob/HEAD/skills/accessibility-engineering/SKILL.md" target="_blank" rel="noopener noreferrer" title="accessibility-engineering">addyosmani/agent-skills ↗</a></div>
+    </article></section>
+<div id="notice" role="status"></div></main>
+<script>
+const q=document.querySelector('input'), cat=document.querySelector('select'), notice=document.querySelector('#notice');
+const list=[...document.querySelectorAll('article')];
+function render(){
+ let n=0;
+ const terms=q.value.toLowerCase().trim().split(/\s+/);
+ for (const a of list){
+   const key=(a.textContent+' '+a.dataset.id).toLowerCase();
+   a.hidden=!!(cat.value && a.dataset.topic!==cat.value)||!terms.every(t=>key.includes(t));
+   if(!a.hidden)n++;
+ }
+ document.querySelector('#counter').textContent=n?'Найдено '+n+' из 50':'Измените запрос или раздел';
+}
+q.oninput=cat.onchange=render;
+document.querySelector('form').onreset=()=>setTimeout(render);
+let timer;
+for (const a of list) a.querySelector('button').onclick=async()=>{
+ const p=a.querySelector('p');
+ try {await navigator.clipboard.writeText(p.textContent);notice.textContent='Инструкция скопирована';}
+ catch{const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);notice.textContent='Текст выделен. Нажмите Ctrl+C или выберите «Копировать»';}
+ clearTimeout(timer);timer=setTimeout(()=>notice.textContent='',3400);
+};
+render();
+</script></body></html>

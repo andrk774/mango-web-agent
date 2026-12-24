@@ -1,0 +1,9458 @@
+[
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "176757aa-d7d1-49a8-a37a-53152f2c2110",
+    "description": "Footprint F2",
+    "pos": {
+     "x": 95.0,
+     "y": 135.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3ed1dc5f-372d-4a8a-b533-92b1b65cd7fa",
+    "description": "Footprint JP4",
+    "pos": {
+     "x": 113.744507,
+     "y": 106.569536
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "40d17a11-ef87-4c60-96f2-fd7f573fa062",
+    "description": "Footprint J10",
+    "pos": {
+     "x": 152.25,
+     "y": 149.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4753a116-7d17-4376-a897-70815bb8b0be",
+    "description": "Footprint LED6",
+    "pos": {
+     "x": 218.7,
+     "y": 137.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5d509600-3372-4336-8a41-01a87a14d4d5",
+    "description": "Footprint J5",
+    "pos": {
+     "x": 172.8,
+     "y": 74.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "600f17a2-16d7-4cc5-843d-9f84e9fb8114",
+    "description": "Footprint IC1",
+    "pos": {
+     "x": 132.799674,
+     "y": 107.37583
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6c768a9c-3a21-4c9e-a464-38ac00b8a866",
+    "description": "Footprint J1",
+    "pos": {
+     "x": 78.4,
+     "y": 128.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7190505a-f822-44e5-8bf4-8acbaf1cb4f4",
+    "description": "Footprint LED1",
+    "pos": {
+     "x": 225.7,
+     "y": 140.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "78889509-4a5e-42be-af6f-c9c9813acfa4",
+    "description": "Footprint U3",
+    "pos": {
+     "x": 192.9,
+     "y": 94.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "87020f0d-3a3b-4703-ad3d-d61f9cc51a81",
+    "description": "Footprint J2",
+    "pos": {
+     "x": 176.65,
+     "y": 89.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "874df6c1-78b5-4298-8950-fe87503590b3",
+    "description": "Footprint D11",
+    "pos": {
+     "x": 95.2,
+     "y": 116.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "89c95d36-2a20-468a-8384-e25673731670",
+    "description": "Footprint J4",
+    "pos": {
+     "x": 154.55,
+     "y": 91.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8d94977d-450b-4e6d-adaf-39b2c63e81bd",
+    "description": "Footprint J3",
+    "pos": {
+     "x": 120.8,
+     "y": 87.05
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "973bc14e-0915-46be-a821-e688c42a4309",
+    "description": "Footprint LED2",
+    "pos": {
+     "x": 225.7,
+     "y": 137.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9eee12e7-9c95-42c3-9e10-652dfc382e3f",
+    "description": "Footprint F1",
+    "pos": {
+     "x": 94.9,
+     "y": 128.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a33594fe-4b2c-430d-b447-b0e2606a3197",
+    "description": "Footprint D10",
+    "pos": {
+     "x": 107.1,
+     "y": 102.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a49055fa-e80d-4ade-9665-72af63c8040e",
+    "description": "Footprint J7",
+    "pos": {
+     "x": 136.85,
+     "y": 132.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a87c11b4-e762-46dd-b705-41d35a86ec94",
+    "description": "Footprint LED5",
+    "pos": {
+     "x": 218.7,
+     "y": 140.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "bfa292f4-c333-46f7-bf82-9e5e49cb4e20",
+    "description": "Footprint J11",
+    "pos": {
+     "x": 136.95,
+     "y": 91.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c10de9fb-9549-480c-a9bc-2770e251f534",
+    "description": "Footprint J9",
+    "pos": {
+     "x": 117.250001,
+     "y": 149.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c82f8b4d-8108-46e2-9985-ecf5c8a93c55",
+    "description": "Footprint PS1",
+    "pos": {
+     "x": 193.9,
+     "y": 131.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ca148c37-b9c4-4b81-8ece-7121a659d011",
+    "description": "Footprint J8",
+    "pos": {
+     "x": 106.85,
+     "y": 132.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ca90b796-9465-4441-8830-386ccde34914",
+    "description": "Footprint JP7",
+    "pos": {
+     "x": 135.950325,
+     "y": 111.399674
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "cb4dfaad-5893-4816-a91c-e5961b9a6f84",
+    "description": "Footprint JP3",
+    "pos": {
+     "x": 115.3,
+     "y": 109.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d9ebbbe5-0484-4b0f-8e99-0efca048f10e",
+    "description": "Footprint U2",
+    "pos": {
+     "x": 219.4,
+     "y": 126.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ee9af010-c33c-4774-b12a-117824dcdacb",
+    "description": "Footprint Q8",
+    "pos": {
+     "x": 115.3,
+     "y": 97.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fa945072-f7ed-4bc1-b623-1ba409bd100d",
+    "description": "Footprint PS2",
+    "pos": {
+     "x": 185.7,
+     "y": 102.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "396635c3-a4dc-4047-b482-a08f105ed225",
+    "description": "Footprint D5",
+    "pos": {
+     "x": 175.9,
+     "y": 132.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3cdc6648-d3a6-4e11-be0f-70a48787ddb3",
+    "description": "Footprint Q1",
+    "pos": {
+     "x": 82.9,
+     "y": 127.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "45a01a44-9b84-4a88-9bea-7e3e0bfb71e1",
+    "description": "Footprint R15",
+    "pos": {
+     "x": 112.5,
+     "y": 108.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "46286408-1895-47fe-88e7-e326805225c7",
+    "description": "Footprint Q6",
+    "pos": {
+     "x": 151.3,
+     "y": 107.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4ad97466-889b-44d6-8579-b7b58f21fbb4",
+    "description": "Footprint Q7",
+    "pos": {
+     "x": 139.0,
+     "y": 107.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6dcfbc25-ad1e-4b50-a34a-8a9ee6585df2",
+    "description": "Footprint Q3",
+    "pos": {
+     "x": 188.2,
+     "y": 107.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6f7d8470-24c8-4cda-ad13-7309221d79ec",
+    "description": "Footprint D7",
+    "pos": {
+     "x": 159.1,
+     "y": 132.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "703d1dc3-743f-4a5d-b5ad-66ed9b8f1e47",
+    "description": "Footprint F4",
+    "pos": {
+     "x": 97.7,
+     "y": 130.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "875c9519-40e1-4da9-aed5-dd682800acef",
+    "description": "Footprint D8",
+    "pos": {
+     "x": 150.8,
+     "y": 132.35
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9209af0a-2304-4c73-b7eb-c429c88fa473",
+    "description": "Footprint Q5",
+    "pos": {
+     "x": 163.6,
+     "y": 107.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9435ec42-0258-41a8-9e3f-2dde7617703a",
+    "description": "Footprint D1",
+    "pos": {
+     "x": 130.3,
+     "y": 99.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9a939a6e-98a9-409a-9bf2-faf40efe544a",
+    "description": "Footprint R16",
+    "pos": {
+     "x": 125.9,
+     "y": 108.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9f43a8bc-b59d-4af8-8504-506d952bc856",
+    "description": "Footprint Q4",
+    "pos": {
+     "x": 175.9,
+     "y": 107.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b55a2e85-b073-4d5e-a5ec-ec2af6067206",
+    "description": "Footprint D6",
+    "pos": {
+     "x": 167.5,
+     "y": 132.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "bc810f90-ccb3-4f59-ab6c-fe00b36bb87e",
+    "description": "Footprint D2",
+    "pos": {
+     "x": 122.5,
+     "y": 101.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d9f08b73-1a8e-4713-8f1b-d1d85ac23699",
+    "description": "Footprint Q9",
+    "pos": {
+     "x": 82.9,
+     "y": 134.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "deaba836-a425-4658-b1b3-0a8a5d45c541",
+    "description": "Footprint D3",
+    "pos": {
+     "x": 97.6,
+     "y": 119.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e5e5aeb6-5cb2-43d9-946b-f0d8862e4fa5",
+    "description": "Footprint D9",
+    "pos": {
+     "x": 70.2,
+     "y": 130.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fec84d16-2926-48ad-9baa-601791bf3166",
+    "description": "Footprint D4",
+    "pos": {
+     "x": 184.3,
+     "y": 132.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1e42b708-2f3b-4cf5-a93b-80a81e92ce5f",
+    "description": "Symbol J1 [1778719]",
+    "pos": {
+     "x": 0.32766,
+     "y": 0.55626
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1e42b708-2f3b-4cf5-a93b-80a81e92ce5f",
+    "description": "Symbol J1 [1778719]",
+    "pos": {
+     "x": 0.32766,
+     "y": 0.55626
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "842d26b4-5617-4af9-a4a9-b28df005eaad",
+    "description": "Symbol PS1 [SPAN02C-12]",
+    "pos": {
+     "x": 0.24384,
+     "y": 0.76708
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "842d26b4-5617-4af9-a4a9-b28df005eaad",
+    "description": "Symbol PS1 [SPAN02C-12]",
+    "pos": {
+     "x": 0.24384,
+     "y": 0.76708
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ec9b78c4-13be-426f-a1aa-623307f2a354",
+    "description": "Symbol R15 [PWR163S-25-33R0F]",
+    "pos": {
+     "x": 0.42672,
+     "y": 0.93218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ec9b78c4-13be-426f-a1aa-623307f2a354",
+    "description": "Symbol R15 [PWR163S-25-33R0F]",
+    "pos": {
+     "x": 0.42672,
+     "y": 0.93218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "01e66f8c-d5b3-4439-bd29-e88c6f4e315b",
+    "description": "Symbol R16 [PWR163S-25-33R0F]",
+    "pos": {
+     "x": 0.48006,
+     "y": 0.93218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "01e66f8c-d5b3-4439-bd29-e88c6f4e315b",
+    "description": "Symbol R16 [PWR163S-25-33R0F]",
+    "pos": {
+     "x": 0.48006,
+     "y": 0.93218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "89c185ff-5b13-4935-8465-8098025b4328",
+    "description": "Symbol D10 [ES3D_C241735]",
+    "pos": {
+     "x": 0.37338,
+     "y": 0.99314
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "89c185ff-5b13-4935-8465-8098025b4328",
+    "description": "Symbol D10 [ES3D_C241735]",
+    "pos": {
+     "x": 0.37338,
+     "y": 0.99314
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "693f12bc-701b-4953-b786-becdf8b9f270",
+    "description": "Symbol Q1 [SIR570DP-T1-RE3]",
+    "pos": {
+     "x": 0.42672,
+     "y": 1.09474
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "693f12bc-701b-4953-b786-becdf8b9f270",
+    "description": "Symbol Q1 [SIR570DP-T1-RE3]",
+    "pos": {
+     "x": 0.42672,
+     "y": 1.09474
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e3908884-d88a-4c96-964b-c91c023e4603",
+    "description": "Symbol JP3 [SolderJumper_2_Bridged]",
+    "pos": {
+     "x": 1.1938,
+     "y": 0.34036
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5c81a9b1-e1e9-4827-a702-1c0f81572f95",
+    "description": "Symbol D1 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 0.39116,
+     "y": 1.19888
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5c81a9b1-e1e9-4827-a702-1c0f81572f95",
+    "description": "Symbol D1 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 0.39116,
+     "y": 1.19888
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7da2e8e3-7609-4e5b-b932-50efc3915bdf",
+    "description": "Symbol JP4 [SolderJumper_2_Open]",
+    "pos": {
+     "x": 1.23698,
+     "y": 0.34036
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "62e5fa10-490b-4008-b49b-2a83a0bc59d5",
+    "description": "Symbol D3 [SMCJ75CA_C310078]",
+    "pos": {
+     "x": 0.75946,
+     "y": 1.14808
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "62e5fa10-490b-4008-b49b-2a83a0bc59d5",
+    "description": "Symbol D3 [SMCJ75CA_C310078]",
+    "pos": {
+     "x": 0.75946,
+     "y": 1.14808
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "afc3c32e-16b3-4e92-af9b-3619d381192c",
+    "description": "Symbol F1 [0154002.DR]",
+    "pos": {
+     "x": 0.42672,
+     "y": 1.32334
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "afc3c32e-16b3-4e92-af9b-3619d381192c",
+    "description": "Symbol F1 [0154002.DR]",
+    "pos": {
+     "x": 0.42672,
+     "y": 1.32334
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "67fb8d28-9837-42ce-8731-d78c5257e6fe",
+    "description": "Symbol J7 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.36906
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "67fb8d28-9837-42ce-8731-d78c5257e6fe",
+    "description": "Symbol J7 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.36906
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "44573baa-ecd3-404b-a359-fe63b33a9605",
+    "description": "Symbol IC1 [TSYS01]",
+    "pos": {
+     "x": 1.35128,
+     "y": 0.47498
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "44573baa-ecd3-404b-a359-fe63b33a9605",
+    "description": "Symbol IC1 [TSYS01]",
+    "pos": {
+     "x": 1.35128,
+     "y": 0.47498
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3f43b20b-1283-4db2-828a-4f60aca1b5e1",
+    "description": "Symbol Q3 [S400N08TL]",
+    "pos": {
+     "x": 0.98298,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3f43b20b-1283-4db2-828a-4f60aca1b5e1",
+    "description": "Symbol Q3 [S400N08TL]",
+    "pos": {
+     "x": 0.98298,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a7954cc7-16c2-45e6-ae0d-4ecec4e886db",
+    "description": "Symbol JP7 [SolderJumper_2_Open]",
+    "pos": {
+     "x": 1.36398,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b095824e-c8e0-4c80-b23d-3edc59821e44",
+    "description": "Symbol J8 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.51892
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b095824e-c8e0-4c80-b23d-3edc59821e44",
+    "description": "Symbol J8 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.51892
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4f827d99-50ff-44d9-a3c7-8d144c38b8cb",
+    "description": "Symbol D4 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 0.93726,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4f827d99-50ff-44d9-a3c7-8d144c38b8cb",
+    "description": "Symbol D4 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 0.93726,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "19fcf0bd-6745-4487-a66c-77eacefcc52d",
+    "description": "Symbol U3 [CPC1019N]",
+    "pos": {
+     "x": 0.51816,
+     "y": 1.67894
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "19fcf0bd-6745-4487-a66c-77eacefcc52d",
+    "description": "Symbol U3 [CPC1019N]",
+    "pos": {
+     "x": 0.51816,
+     "y": 1.67894
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "876f443d-50ee-4b95-9334-c934e8c17dc5",
+    "description": "Symbol J9 [464379206]",
+    "pos": {
+     "x": 0.1778,
+     "y": 1.778
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "876f443d-50ee-4b95-9334-c934e8c17dc5",
+    "description": "Symbol J9 [464379206]",
+    "pos": {
+     "x": 0.1778,
+     "y": 1.778
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "aaebf5ab-b26b-4b18-8e82-352084d7a7d3",
+    "description": "Symbol Q4 [S400N08TL]",
+    "pos": {
+     "x": 1.3589,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "aaebf5ab-b26b-4b18-8e82-352084d7a7d3",
+    "description": "Symbol Q4 [S400N08TL]",
+    "pos": {
+     "x": 1.3589,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a013e7ec-1a5b-414d-8fd5-20423007ddd8",
+    "description": "Symbol D5 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.31318,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a013e7ec-1a5b-414d-8fd5-20423007ddd8",
+    "description": "Symbol D5 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.31318,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "08ca15e0-bca7-47ad-9109-4c3247b64335",
+    "description": "Symbol U2 [TSR_0.6-48120WI]",
+    "pos": {
+     "x": 0.9652,
+     "y": 1.61036
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "08ca15e0-bca7-47ad-9109-4c3247b64335",
+    "description": "Symbol U2 [TSR_0.6-48120WI]",
+    "pos": {
+     "x": 0.9652,
+     "y": 1.61036
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b8576ed6-719d-4644-aca2-8c6ca1f130e8",
+    "description": "Symbol J11 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 1.99136,
+     "y": 0.33274
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b8576ed6-719d-4644-aca2-8c6ca1f130e8",
+    "description": "Symbol J11 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 1.99136,
+     "y": 0.33274
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "719cd593-afa4-42bd-bff2-82e2bb8c5d1a",
+    "description": "Symbol J10 [464379206]",
+    "pos": {
+     "x": 0.97282,
+     "y": 1.778
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "719cd593-afa4-42bd-bff2-82e2bb8c5d1a",
+    "description": "Symbol J10 [464379206]",
+    "pos": {
+     "x": 0.97282,
+     "y": 1.778
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d3a57fb5-88ad-4e2f-93e4-c349b1d180d6",
+    "description": "Symbol Q5 [S400N08TL]",
+    "pos": {
+     "x": 1.72974,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d3a57fb5-88ad-4e2f-93e4-c349b1d180d6",
+    "description": "Symbol Q5 [S400N08TL]",
+    "pos": {
+     "x": 1.72974,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e00d148b-0608-40f7-9a09-aeb5d239f76b",
+    "description": "Symbol Q8 [CPC1019N]",
+    "pos": {
+     "x": 1.2954,
+     "y": 1.6764
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e00d148b-0608-40f7-9a09-aeb5d239f76b",
+    "description": "Symbol Q8 [CPC1019N]",
+    "pos": {
+     "x": 1.2954,
+     "y": 1.6764
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9894387f-fbdc-4ff4-8f75-d6767212e523",
+    "description": "Symbol J4 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 2.09296,
+     "y": 0.33274
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9894387f-fbdc-4ff4-8f75-d6767212e523",
+    "description": "Symbol J4 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 2.09296,
+     "y": 0.33274
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4796579b-b03c-47d5-a3a2-0f17adcc8e76",
+    "description": "Symbol D9 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.4605,
+     "y": 1.55956
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4796579b-b03c-47d5-a3a2-0f17adcc8e76",
+    "description": "Symbol D9 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.4605,
+     "y": 1.55956
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9c5a4529-a8c7-4313-8b52-af0913ddff08",
+    "description": "Symbol D6 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.68656,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9c5a4529-a8c7-4313-8b52-af0913ddff08",
+    "description": "Symbol D6 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.68656,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7089394b-913d-4904-aeb9-1ff86b4fd70c",
+    "description": "Symbol Q9 [SIR570DP-T1-RE3]",
+    "pos": {
+     "x": 1.54686,
+     "y": 1.52146
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7089394b-913d-4904-aeb9-1ff86b4fd70c",
+    "description": "Symbol Q9 [SIR570DP-T1-RE3]",
+    "pos": {
+     "x": 1.54686,
+     "y": 1.52146
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "666110ac-ece0-4c55-9454-2229ae1d4961",
+    "description": "Symbol F2 [0154005.DR]",
+    "pos": {
+     "x": 1.54686,
+     "y": 1.59512
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "666110ac-ece0-4c55-9454-2229ae1d4961",
+    "description": "Symbol F2 [0154005.DR]",
+    "pos": {
+     "x": 1.54686,
+     "y": 1.59512
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "97e2695f-1546-434f-9c4d-4868140b1a14",
+    "description": "Symbol J5 [61300211121]",
+    "pos": {
+     "x": 2.20726,
+     "y": 0.66548
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "97e2695f-1546-434f-9c4d-4868140b1a14",
+    "description": "Symbol J5 [61300211121]",
+    "pos": {
+     "x": 2.20726,
+     "y": 0.66548
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8228110c-81f1-487a-8f73-5063986a74de",
+    "description": "Symbol F4 [3425L200_60MR]",
+    "pos": {
+     "x": 1.72466,
+     "y": 1.59512
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8228110c-81f1-487a-8f73-5063986a74de",
+    "description": "Symbol F4 [3425L200_60MR]",
+    "pos": {
+     "x": 1.72466,
+     "y": 1.59512
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "99f04349-e288-4f07-b999-2f11ad2309dc",
+    "description": "Symbol D11 [ES3D_C241735]",
+    "pos": {
+     "x": 1.87452,
+     "y": 1.47066
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "99f04349-e288-4f07-b999-2f11ad2309dc",
+    "description": "Symbol D11 [ES3D_C241735]",
+    "pos": {
+     "x": 1.87452,
+     "y": 1.47066
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "43955b5c-e99f-4cae-be60-07fc0c302f8e",
+    "description": "Symbol Q6 [S400N08TL]",
+    "pos": {
+     "x": 2.09804,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "43955b5c-e99f-4cae-be60-07fc0c302f8e",
+    "description": "Symbol Q6 [S400N08TL]",
+    "pos": {
+     "x": 2.09804,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "61c1b4fb-d02c-4e25-8ee9-6de349014ba6",
+    "description": "Symbol J3 [1778735]",
+    "pos": {
+     "x": 2.4003,
+     "y": 0.34798
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "61c1b4fb-d02c-4e25-8ee9-6de349014ba6",
+    "description": "Symbol J3 [1778735]",
+    "pos": {
+     "x": 2.4003,
+     "y": 0.34798
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "19fd925c-f1c0-4eb3-8e03-0aa85ab78bc9",
+    "description": "Symbol D7 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 2.05486,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "19fd925c-f1c0-4eb3-8e03-0aa85ab78bc9",
+    "description": "Symbol D7 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 2.05486,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "01484065-6dd2-4445-85f5-c29e1394f033",
+    "description": "Symbol J2 [1778719]",
+    "pos": {
+     "x": 2.48412,
+     "y": 0.12192
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "01484065-6dd2-4445-85f5-c29e1394f033",
+    "description": "Symbol J2 [1778719]",
+    "pos": {
+     "x": 2.48412,
+     "y": 0.12192
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b4405a50-c3fc-416c-8e90-b3017b2f632b",
+    "description": "Symbol PS2 [XC6206P332MR-G]",
+    "pos": {
+     "x": 2.39268,
+     "y": 0.81026
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b4405a50-c3fc-416c-8e90-b3017b2f632b",
+    "description": "Symbol PS2 [XC6206P332MR-G]",
+    "pos": {
+     "x": 2.39268,
+     "y": 0.81026
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b2666899-9225-4d8a-a17c-2af10772aa61",
+    "description": "Symbol Q7 [S400N08TL]",
+    "pos": {
+     "x": 2.45618,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b2666899-9225-4d8a-a17c-2af10772aa61",
+    "description": "Symbol Q7 [S400N08TL]",
+    "pos": {
+     "x": 2.45618,
+     "y": 1.16332
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "45122c52-60c1-4983-a9d8-5995ab9d7dda",
+    "description": "Symbol D8 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 2.413,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "45122c52-60c1-4983-a9d8-5995ab9d7dda",
+    "description": "Symbol D8 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 2.413,
+     "y": 1.33096
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "44fb3a10-bd41-4276-9498-2a5e8fbf11df",
+    "description": "Symbol LED5 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.27584,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "44fb3a10-bd41-4276-9498-2a5e8fbf11df",
+    "description": "Symbol LED5 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.27584,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ab818e5a-f189-42c6-93c6-2b8c5375784f",
+    "description": "Symbol LED6 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.35204,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ab818e5a-f189-42c6-93c6-2b8c5375784f",
+    "description": "Symbol LED6 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.35204,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6c63bc9e-98c9-4c90-92fb-9acccb9aeff3",
+    "description": "Symbol LED1 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.55778,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6c63bc9e-98c9-4c90-92fb-9acccb9aeff3",
+    "description": "Symbol LED1 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.55778,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6ccda6d9-b23c-47e3-976d-64c7437832f7",
+    "description": "Symbol D2 [TVS-Bi,SMBJ64CA]",
+    "pos": {
+     "x": 2.76606,
+     "y": 1.20396
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6ccda6d9-b23c-47e3-976d-64c7437832f7",
+    "description": "Symbol D2 [TVS-Bi,SMBJ64CA]",
+    "pos": {
+     "x": 2.76606,
+     "y": 1.20396
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3518124d-6245-45da-9f38-e96f780f8d99",
+    "description": "Symbol LED2 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.63398,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "Front_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3518124d-6245-45da-9f38-e96f780f8d99",
+    "description": "Symbol LED2 [APT2012LZGCK]",
+    "pos": {
+     "x": 2.63398,
+     "y": 1.59766
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0ca2e4f3-8564-4e6a-b8c7-8be9f67ef5f3",
+    "description": "Footprint U6",
+    "pos": {
+     "x": 110.26,
+     "y": 127.96
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "23289eb0-38c9-478f-af11-68c3bc73fa45",
+    "description": "Footprint U8",
+    "pos": {
+     "x": 112.8,
+     "y": 127.96
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "327cadab-2f75-4c08-85c6-f37682576d79",
+    "description": "Footprint U10",
+    "pos": {
+     "x": 115.34,
+     "y": 127.96
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3d55e3c0-f221-4503-868d-74a5ad587f7b",
+    "description": "Footprint U18",
+    "pos": {
+     "x": 112.8,
+     "y": 138.04
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "56764d61-e35e-4a50-a422-091c082319a9",
+    "description": "Footprint U11",
+    "pos": {
+     "x": 105.18,
+     "y": 135.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5b3fefdf-077e-46b5-aca6-5ddf2129c496",
+    "description": "Footprint U14",
+    "pos": {
+     "x": 107.72,
+     "y": 138.04
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5bdc79dc-ca52-4bde-827a-350c232b5688",
+    "description": "Footprint U17",
+    "pos": {
+     "x": 112.8,
+     "y": 135.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "607ab0c4-d9f9-430f-8086-6770fe18cd52",
+    "description": "Footprint U7",
+    "pos": {
+     "x": 112.8,
+     "y": 130.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "60ac5eb9-4a89-4c8c-b54c-f26801833238",
+    "description": "Footprint U2",
+    "pos": {
+     "x": 105.18,
+     "y": 127.96
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "60d37f14-68f6-41b9-81cb-b71d5145615d",
+    "description": "Footprint U16",
+    "pos": {
+     "x": 110.26,
+     "y": 138.04
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "73c2f590-49e2-4eeb-9abf-3a1304f26e62",
+    "description": "Footprint U12",
+    "pos": {
+     "x": 105.18,
+     "y": 138.04
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "82e0444a-64d7-424d-9e6a-d9e973e07b32",
+    "description": "Footprint U19",
+    "pos": {
+     "x": 115.34,
+     "y": 135.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "90fbb892-e141-44d0-914e-506a238d3e55",
+    "description": "Footprint U4",
+    "pos": {
+     "x": 107.72,
+     "y": 127.96
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a3e356cf-9798-453d-9c34-2a39fca7cbe5",
+    "description": "Footprint U13",
+    "pos": {
+     "x": 107.72,
+     "y": 135.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b480f9e3-30fb-4904-8b4f-5acdaedfad95",
+    "description": "Footprint U9",
+    "pos": {
+     "x": 115.34,
+     "y": 130.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b6e2cf47-4421-4a33-a7b4-95d654e89904",
+    "description": "Footprint U1",
+    "pos": {
+     "x": 105.18,
+     "y": 130.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c119ed6e-5c72-41a6-8227-15644b90eac9",
+    "description": "Footprint U3",
+    "pos": {
+     "x": 107.72,
+     "y": 130.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "def9586e-4680-40c9-8d69-0c0d167f6ef5",
+    "description": "Footprint U5",
+    "pos": {
+     "x": 110.26,
+     "y": 130.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eb1e3a97-55f5-474c-8054-5ebdb0235d31",
+    "description": "Footprint U20",
+    "pos": {
+     "x": 115.34,
+     "y": 138.04
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eb8fecb7-c9ad-485e-a75a-e1b8095a7f0e",
+    "description": "Footprint U15",
+    "pos": {
+     "x": 110.26,
+     "y": 135.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a771a428-8962-4c5a-b6f2-df17c2382fe7",
+    "description": "Footprint J1",
+    "pos": {
+     "x": 110.0,
+     "y": 133.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "886936e9-a40d-41a5-a74e-7d9ec0c9c939",
+    "description": "Symbol J1 [2077601281]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.2192
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "886936e9-a40d-41a5-a74e-7d9ec0c9c939",
+    "description": "Symbol J1 [2077601281]",
+    "pos": {
+     "x": 0.7874,
+     "y": 1.2192
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "88083494-e4d3-474e-ac73-1d88bf23fcd2",
+    "description": "Symbol U1 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "88083494-e4d3-474e-ac73-1d88bf23fcd2",
+    "description": "Symbol U1 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8e27631a-9b96-47cd-8b62-80151ca72fbd",
+    "description": "Symbol U3 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8e27631a-9b96-47cd-8b62-80151ca72fbd",
+    "description": "Symbol U3 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2615654e-6b42-4af7-ba51-93ab4218583e",
+    "description": "Symbol U5 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2615654e-6b42-4af7-ba51-93ab4218583e",
+    "description": "Symbol U5 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "cf12411b-aa95-43bb-815c-0d95b3cb8c94",
+    "description": "Symbol U7 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "cf12411b-aa95-43bb-815c-0d95b3cb8c94",
+    "description": "Symbol U7 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e2163f4a-b07f-435d-ac88-ec6537b26162",
+    "description": "Symbol U9 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e2163f4a-b07f-435d-ac88-ec6537b26162",
+    "description": "Symbol U9 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.64846,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "742105c7-6a86-4c2e-bf40-5ab1877bcb5e",
+    "description": "Symbol U2 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "742105c7-6a86-4c2e-bf40-5ab1877bcb5e",
+    "description": "Symbol U2 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fa7bf83c-249b-4001-be1c-c49507105968",
+    "description": "Symbol U4 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fa7bf83c-249b-4001-be1c-c49507105968",
+    "description": "Symbol U4 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.64262
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1bf3d781-3452-4f5f-81e1-aae184f47e32",
+    "description": "Symbol U6 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1bf3d781-3452-4f5f-81e1-aae184f47e32",
+    "description": "Symbol U6 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0a6c28db-d4d1-4c77-a3fb-1c9f612e3146",
+    "description": "Symbol U8 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0a6c28db-d4d1-4c77-a3fb-1c9f612e3146",
+    "description": "Symbol U8 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.762
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9a9afac3-94a0-4f6f-b9ca-5d181bfa3764",
+    "description": "Symbol U10 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9a9afac3-94a0-4f6f-b9ca-5d181bfa3764",
+    "description": "Symbol U10 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.82372,
+     "y": 0.82042
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "72b661bc-c710-4771-b5e1-e981ccf3d8e9",
+    "description": "Symbol U11 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "72b661bc-c710-4771-b5e1-e981ccf3d8e9",
+    "description": "Symbol U11 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7a982de4-17b6-4337-8aa7-21625b244019",
+    "description": "Symbol U13 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7a982de4-17b6-4337-8aa7-21625b244019",
+    "description": "Symbol U13 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af213f99-050d-4b76-a882-040f44624d84",
+    "description": "Symbol U15 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af213f99-050d-4b76-a882-040f44624d84",
+    "description": "Symbol U15 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d1d356bd-0873-451b-b96a-0b0b766d15d0",
+    "description": "Symbol U17 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d1d356bd-0873-451b-b96a-0b0b766d15d0",
+    "description": "Symbol U17 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e787111c-7bf7-4501-b938-8b17567b6059",
+    "description": "Symbol U19 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e787111c-7bf7-4501-b938-8b17567b6059",
+    "description": "Symbol U19 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.62814,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6b1865d7-d0e6-476e-bf93-83f4a1cdd317",
+    "description": "Symbol U12 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6b1865d7-d0e6-476e-bf93-83f4a1cdd317",
+    "description": "Symbol U12 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.20904
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2ede7175-c9ae-4547-8316-98b671918045",
+    "description": "Symbol U14 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2ede7175-c9ae-4547-8316-98b671918045",
+    "description": "Symbol U14 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "35722c4a-5562-497d-8f6b-c0808b73e013",
+    "description": "Symbol U16 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "35722c4a-5562-497d-8f6b-c0808b73e013",
+    "description": "Symbol U16 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "071a20c9-a3d5-4db1-a1cb-7674b2698d82",
+    "description": "Symbol U18 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "071a20c9-a3d5-4db1-a1cb-7674b2698d82",
+    "description": "Symbol U18 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.37668
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "34d4934d-1106-4da7-a785-8aadee825365",
+    "description": "Symbol U20 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "QuiverAttachPCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "34d4934d-1106-4da7-a785-8aadee825365",
+    "description": "Symbol U20 [C2826546_BWCD-L4.5W2.0H2.3]",
+    "pos": {
+     "x": 1.83896,
+     "y": 1.43256
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "02605e6c-c450-4ef4-9473-21282b88479a",
+    "description": "Footprint F3",
+    "pos": {
+     "x": 118.5,
+     "y": 120.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "04908f4a-ac0d-4b83-af23-1477cc6f6dc9",
+    "description": "Footprint LED7",
+    "pos": {
+     "x": 157.4,
+     "y": 127.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0fb87827-d41b-4707-93d8-d0d2bfa41af5",
+    "description": "Footprint J1",
+    "pos": {
+     "x": 150.0,
+     "y": 117.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "27f9e6cf-487d-4684-b4d0-5cd1c81ef191",
+    "description": "Footprint LED8",
+    "pos": {
+     "x": 167.5,
+     "y": 127.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2998bc5a-312f-4f67-9967-1c105e7f6ff2",
+    "description": "Footprint LED1",
+    "pos": {
+     "x": 132.5,
+     "y": 127.65
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4e7a427d-c2c4-413f-ab03-a072b32df636",
+    "description": "Footprint LED3",
+    "pos": {
+     "x": 142.5,
+     "y": 127.65
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5ed59fcb-481b-475d-802e-c7caab68e90a",
+    "description": "Footprint FL4",
+    "pos": {
+     "x": 181.6,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "619081f1-5798-43dc-bef2-351175d17013",
+    "description": "Footprint FL2",
+    "pos": {
+     "x": 121.9,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "684bc2ab-f66e-4695-a724-757dfa90e2d1",
+    "description": "Footprint F2",
+    "pos": {
+     "x": 120.0,
+     "y": 73.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "70a105c5-2ffd-47d0-b2a0-fdde8f685c20",
+    "description": "Footprint D1",
+    "pos": {
+     "x": 178.8,
+     "y": 73.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7ab15f8d-e15b-433f-a2c0-4c169a34e33c",
+    "description": "Footprint LED6",
+    "pos": {
+     "x": 162.5,
+     "y": 127.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "89450362-1bec-44d2-8fe3-8730774fa323",
+    "description": "Footprint F1",
+    "pos": {
+     "x": 182.2,
+     "y": 80.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "99a3252e-55c5-4c13-b278-5371d0d0f176",
+    "description": "Footprint LED5",
+    "pos": {
+     "x": 152.5,
+     "y": 127.65
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "99b02353-4a9d-42c0-a7c1-05c495faf329",
+    "description": "Footprint FL3",
+    "pos": {
+     "x": 177.4,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "cc9d58be-4d68-4e16-b9c2-97748dd59120",
+    "description": "Footprint LED2",
+    "pos": {
+     "x": 137.5,
+     "y": 127.65
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "dc210227-4a4a-48af-9ec6-74e610753f3c",
+    "description": "Footprint D2",
+    "pos": {
+     "x": 167.9,
+     "y": 73.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ec4dd2bd-2119-4700-aa72-a9f79d6230ce",
+    "description": "Footprint FL1",
+    "pos": {
+     "x": 117.6,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ec987ae0-5c0f-4d53-8154-9939539968f6",
+    "description": "Footprint D3",
+    "pos": {
+     "x": 127.3,
+     "y": 73.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f1e11282-9f61-4c83-91f9-ef75c5d7c437",
+    "description": "Footprint JP1",
+    "pos": {
+     "x": 118.5,
+     "y": 116.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f2774d66-b141-4e9d-bba0-5124d1d4d342",
+    "description": "Footprint LED4",
+    "pos": {
+     "x": 147.5,
+     "y": 127.65
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "320a8d37-b76c-4691-be8e-ab9a0bce98d0",
+    "description": "Footprint FL5",
+    "pos": {
+     "x": 117.6,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8b9f635c-9a18-490f-97ea-0ce893384a3c",
+    "description": "Footprint FL6",
+    "pos": {
+     "x": 121.9,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ad42fc4b-a488-4397-ac8b-bf13e83d15b7",
+    "description": "Footprint J3",
+    "pos": {
+     "x": 176.25,
+     "y": 100.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c880e683-961b-43d0-9d6d-629b9a77994a",
+    "description": "Footprint FL8",
+    "pos": {
+     "x": 181.575,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d8b8dfad-cef0-44e1-b27c-b8c67d16bedb",
+    "description": "Footprint FL7",
+    "pos": {
+     "x": 177.375,
+     "y": 126.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e76361ff-f5fc-4661-8f4f-b099fe836a9c",
+    "description": "Footprint J2",
+    "pos": {
+     "x": 123.75,
+     "y": 100.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "88461805-6791-4ee3-860e-7bf31fe40001",
+    "description": "Symbol J2 [AXK5S00047YG]",
+    "pos": {
+     "x": 0.508,
+     "y": 1.4986
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "88461805-6791-4ee3-860e-7bf31fe40001",
+    "description": "Symbol J2 [AXK5S00047YG]",
+    "pos": {
+     "x": 0.508,
+     "y": 1.4986
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fb952769-45ba-4ec3-ae4d-d622c9c5a225",
+    "description": "Symbol J3 [AXK5S00047YG]",
+    "pos": {
+     "x": 1.27,
+     "y": 1.4986
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fb952769-45ba-4ec3-ae4d-d622c9c5a225",
+    "description": "Symbol J3 [AXK5S00047YG]",
+    "pos": {
+     "x": 1.27,
+     "y": 1.4986
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d706b97b-181b-4921-b3dc-f76ccb8e5e8b",
+    "description": "Symbol LED1 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.4826,
+     "y": 2.4384
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d706b97b-181b-4921-b3dc-f76ccb8e5e8b",
+    "description": "Symbol LED1 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.4826,
+     "y": 2.4384
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1d809ffe-c54a-4a4d-aa11-410a76de0fbc",
+    "description": "Symbol LED2 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.6477,
+     "y": 2.44094
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1d809ffe-c54a-4a4d-aa11-410a76de0fbc",
+    "description": "Symbol LED2 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.6477,
+     "y": 2.44094
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ddbcbd79-63a3-4b8a-b53f-102fbd4402c8",
+    "description": "Symbol LED3 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.81026,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ddbcbd79-63a3-4b8a-b53f-102fbd4402c8",
+    "description": "Symbol LED3 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.81026,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9162ae4f-5db9-44dd-a2f9-686487488bbe",
+    "description": "Symbol J1 [AXK5S00347YG]",
+    "pos": {
+     "x": 2.58064,
+     "y": 0.32512
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9162ae4f-5db9-44dd-a2f9-686487488bbe",
+    "description": "Symbol J1 [AXK5S00347YG]",
+    "pos": {
+     "x": 2.58064,
+     "y": 0.32512
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "60870b85-dbb3-4f04-a89e-4c5793b2773e",
+    "description": "Symbol LED4 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.97536,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "60870b85-dbb3-4f04-a89e-4c5793b2773e",
+    "description": "Symbol LED4 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.97536,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "dfbc4bd9-1f3f-4f23-9c31-41683f264a0f",
+    "description": "Symbol LED5 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.14046,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "dfbc4bd9-1f3f-4f23-9c31-41683f264a0f",
+    "description": "Symbol LED5 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.14046,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d6646ae0-32e7-453e-a48a-9ff3831f0899",
+    "description": "Symbol LED7 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.30048,
+     "y": 2.44602
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d6646ae0-32e7-453e-a48a-9ff3831f0899",
+    "description": "Symbol LED7 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.30048,
+     "y": 2.44602
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ead11aa5-9526-47b3-94d4-b2c028242014",
+    "description": "Symbol LED8 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.45796,
+     "y": 2.44602
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ead11aa5-9526-47b3-94d4-b2c028242014",
+    "description": "Symbol LED8 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.45796,
+     "y": 2.44602
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2be80d76-1e4d-421f-96c8-6958cbf19032",
+    "description": "Symbol F1 [NANOSMDC035F-2]",
+    "pos": {
+     "x": 2.85496,
+     "y": 0.35052
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2be80d76-1e4d-421f-96c8-6958cbf19032",
+    "description": "Symbol F1 [NANOSMDC035F-2]",
+    "pos": {
+     "x": 2.85496,
+     "y": 0.35052
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b378778d-a716-40f4-9312-4f5f228bdac7",
+    "description": "Symbol LED6 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.62052,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b378778d-a716-40f4-9312-4f5f228bdac7",
+    "description": "Symbol LED6 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.62052,
+     "y": 2.44348
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6394b1df-79f8-40c5-89bc-27f8aa6ceca9",
+    "description": "Symbol FL3 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.3368,
+     "y": 1.91008
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6394b1df-79f8-40c5-89bc-27f8aa6ceca9",
+    "description": "Symbol FL3 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.3368,
+     "y": 1.91008
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5090bebc-716f-4cca-b1b9-76af230dd1bc",
+    "description": "Symbol D1 [SMDJ5.0CA]",
+    "pos": {
+     "x": 2.3368,
+     "y": 2.11328
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5090bebc-716f-4cca-b1b9-76af230dd1bc",
+    "description": "Symbol D1 [SMDJ5.0CA]",
+    "pos": {
+     "x": 2.3368,
+     "y": 2.11328
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1c8095e0-826c-43c7-88b5-326a7557b34b",
+    "description": "Symbol FL4 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.73812,
+     "y": 1.91008
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1c8095e0-826c-43c7-88b5-326a7557b34b",
+    "description": "Symbol FL4 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.73812,
+     "y": 1.91008
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "088d01e6-d56f-40cc-ac62-1b9a5aacc279",
+    "description": "Symbol FL6 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.73812,
+     "y": 2.13614
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "088d01e6-d56f-40cc-ac62-1b9a5aacc279",
+    "description": "Symbol FL6 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.73812,
+     "y": 2.13614
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "decd0dd7-ac54-48e9-94d8-fba6bc14aa58",
+    "description": "Symbol F2 [NANOSMDC035F-2]",
+    "pos": {
+     "x": 2.4511,
+     "y": 2.59842
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "decd0dd7-ac54-48e9-94d8-fba6bc14aa58",
+    "description": "Symbol F2 [NANOSMDC035F-2]",
+    "pos": {
+     "x": 2.4511,
+     "y": 2.59842
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5656ed52-aebd-466d-ade1-fc6e48c732f3",
+    "description": "Symbol D3 [DFLS240L-7]",
+    "pos": {
+     "x": 2.4765,
+     "y": 2.59842
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5656ed52-aebd-466d-ade1-fc6e48c732f3",
+    "description": "Symbol D3 [DFLS240L-7]",
+    "pos": {
+     "x": 2.4765,
+     "y": 2.59842
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "30c45527-8007-4325-b5aa-ccfe61c9a537",
+    "description": "Symbol FL8 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.73812,
+     "y": 2.35458
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "30c45527-8007-4325-b5aa-ccfe61c9a537",
+    "description": "Symbol FL8 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 2.73812,
+     "y": 2.35458
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "86c4b2e9-4166-4eae-8b95-eabfaff72ec0",
+    "description": "Symbol JP1 [SolderJumper_2_Open]",
+    "pos": {
+     "x": 2.41046,
+     "y": 2.7305
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b3e5c69d-573c-40cc-bc24-2bb1b3ec94b2",
+    "description": "Symbol F3 [NANOSMDC035F-2]",
+    "pos": {
+     "x": 2.44856,
+     "y": 2.7305
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b3e5c69d-573c-40cc-bc24-2bb1b3ec94b2",
+    "description": "Symbol F3 [NANOSMDC035F-2]",
+    "pos": {
+     "x": 2.44856,
+     "y": 2.7305
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "66fc6d27-1d71-47a5-9314-6653689c94eb",
+    "description": "Symbol FL1 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.18262,
+     "y": 1.90246
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "66fc6d27-1d71-47a5-9314-6653689c94eb",
+    "description": "Symbol FL1 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.18262,
+     "y": 1.90246
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b33e5088-fdf0-4204-90c0-6c7d0fcd2bd1",
+    "description": "Symbol FL7 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.18262,
+     "y": 2.22504
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b33e5088-fdf0-4204-90c0-6c7d0fcd2bd1",
+    "description": "Symbol FL7 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.18262,
+     "y": 2.22504
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "90875840-d744-4fe4-a7b4-2d9ba0d43c13",
+    "description": "Symbol D2 [SMDJ5.0CA]",
+    "pos": {
+     "x": 3.18262,
+     "y": 2.42824
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "90875840-d744-4fe4-a7b4-2d9ba0d43c13",
+    "description": "Symbol D2 [SMDJ5.0CA]",
+    "pos": {
+     "x": 3.18262,
+     "y": 2.42824
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a92d7615-d916-49af-8163-9a734eacc770",
+    "description": "Symbol FL2 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.59156,
+     "y": 1.90246
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a92d7615-d916-49af-8163-9a734eacc770",
+    "description": "Symbol FL2 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.59156,
+     "y": 1.90246
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "43cba141-e711-4610-8320-493dc2af0789",
+    "description": "Symbol FL5 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.59156,
+     "y": 2.12852
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_FC_PCB.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "43cba141-e711-4610-8320-493dc2af0789",
+    "description": "Symbol FL5 [NFM21PC104R1E3D]",
+    "pos": {
+     "x": 3.59156,
+     "y": 2.12852
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "007bceeb-bb78-4dfc-b838-3b8a4df99d5f",
+    "description": "Footprint LED2",
+    "pos": {
+     "x": 274.15,
+     "y": 145.25
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "040fb51a-42ff-470c-9e38-c5395e561176",
+    "description": "Footprint J10",
+    "pos": {
+     "x": 139.6,
+     "y": 115.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0c7f4263-24f0-45f2-aac5-3a654e004b26",
+    "description": "Footprint S1",
+    "pos": {
+     "x": 126.7,
+     "y": 195.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0e875dc5-bab4-4b1e-9466-b4814e275bf5",
+    "description": "Footprint J20",
+    "pos": {
+     "x": 162.632753,
+     "y": 48.784404
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "101016dd-d73d-4d21-9456-14d5b3a48775",
+    "description": "Footprint J28",
+    "pos": {
+     "x": 271.4,
+     "y": 78.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1b0fc676-7682-4c08-9002-8dfbf9518101",
+    "description": "Footprint JP5",
+    "pos": {
+     "x": 215.5,
+     "y": 122.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1b200a47-eccd-456d-9ba4-893c1e3c34f2",
+    "description": "Footprint PS2",
+    "pos": {
+     "x": 288.780256,
+     "y": 166.188154
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1b7a5cfe-69ac-46ff-82dd-eb41682d01e8",
+    "description": "Footprint U13",
+    "pos": {
+     "x": 175.3,
+     "y": 117.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1d3265d3-9a2f-4f5c-9330-aef74fd9c137",
+    "description": "Footprint J9",
+    "pos": {
+     "x": 163.8,
+     "y": 80.05
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1e6ac1c3-8dde-458d-9de7-c3fd224867dc",
+    "description": "Footprint J18",
+    "pos": {
+     "x": 169.123313,
+     "y": 42.323313
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1ff66cce-94e8-4f0e-9138-2d4cb35586b1",
+    "description": "Footprint J26",
+    "pos": {
+     "x": 121.15,
+     "y": 95.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2b4f2dcc-a394-4dd5-bf2f-17be54dbb56c",
+    "description": "Footprint J24",
+    "pos": {
+     "x": 230.8,
+     "y": 57.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2c0e5bbc-bf06-4986-964c-149f6c704bf1",
+    "description": "Footprint LED4",
+    "pos": {
+     "x": 252.9,
+     "y": 113.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2da17dab-e346-4f20-84a5-e7fc4a10983d",
+    "description": "Footprint J2",
+    "pos": {
+     "x": 104.1,
+     "y": 187.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2ee3491b-6e3a-4ec1-a87e-3bfc2e172e44",
+    "description": "Footprint LS1",
+    "pos": {
+     "x": 150.2,
+     "y": 198.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2f73a103-4869-4257-9422-7511130b1fc4",
+    "description": "Footprint J12",
+    "pos": {
+     "x": 293.214897,
+     "y": 176.485103
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2f9a065a-54f4-41e5-a8d4-dd799a4cbe05",
+    "description": "Footprint U16",
+    "pos": {
+     "x": 224.7,
+     "y": 117.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2fb0fd3c-a074-46c4-ab01-d4f640883798",
+    "description": "Footprint J47",
+    "pos": {
+     "x": 214.0,
+     "y": 97.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "31b15877-831b-4acd-bb13-f107d57bd577",
+    "description": "Footprint J52",
+    "pos": {
+     "x": 228.5,
+     "y": 115.775
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3257f775-6735-4a56-b043-afcdd59cc91e",
+    "description": "Footprint J54",
+    "pos": {
+     "x": 175.823313,
+     "y": 35.723313
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "35e4bd08-0109-4042-9b7f-9a0cf403762b",
+    "description": "Footprint F4",
+    "pos": {
+     "x": 280.9,
+     "y": 137.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3859d839-60e5-417d-9d4c-7c0bf466e742",
+    "description": "Footprint U2",
+    "pos": {
+     "x": 122.6,
+     "y": 171.99
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3dad6342-6fc7-46aa-8718-ef8e0b6441af",
+    "description": "Footprint J13",
+    "pos": {
+     "x": 306.614897,
+     "y": 163.185103
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3ec364d5-d71f-4484-99b5-f094e4c99e38",
+    "description": "Footprint J15",
+    "pos": {
+     "x": 304.6,
+     "y": 184.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "40efa7de-a1cd-4b0b-ba44-58b620c6d554",
+    "description": "Footprint J45",
+    "pos": {
+     "x": 190.3625,
+     "y": 202.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "424b50f1-131a-4070-b2b7-11c13c9e59c5",
+    "description": "Footprint U1",
+    "pos": {
+     "x": 125.9,
+     "y": 184.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "448511e7-0e2a-4bd7-9981-d0de0f7f0bf5",
+    "description": "Footprint J19",
+    "pos": {
+     "x": 175.0,
+     "y": 42.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4512ecd6-7c4c-40c8-9c82-62aace52a93e",
+    "description": "Footprint J7",
+    "pos": {
+     "x": 325.25,
+     "y": 148.425
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4630499d-cffd-49f9-a74d-61bbdb5801b1",
+    "description": "Footprint J31",
+    "pos": {
+     "x": 238.2,
+     "y": 49.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "49082ae6-6970-4d03-83a5-57b22965e2cf",
+    "description": "Footprint Z1",
+    "pos": {
+     "x": 159.6,
+     "y": 96.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4fad5b41-c05b-45a5-b312-280cf9b4807c",
+    "description": "Footprint J44",
+    "pos": {
+     "x": 222.3625,
+     "y": 202.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "50b1851c-33a2-4aa8-8c79-69b46d8d2b0e",
+    "description": "Footprint J16",
+    "pos": {
+     "x": 161.9,
+     "y": 55.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "536da82a-c06d-4263-84bf-7a2b7e9b2959",
+    "description": "Footprint J23",
+    "pos": {
+     "x": 281.4,
+     "y": 202.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "567fe7a1-78bf-4bc7-a213-bedc5542e338",
+    "description": "Footprint U3",
+    "pos": {
+     "x": 184.75,
+     "y": 79.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "579d4d34-23b8-46c2-8e19-56ae851b5e39",
+    "description": "Footprint J25",
+    "pos": {
+     "x": 271.4,
+     "y": 221.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5f61265b-0952-4077-9547-7fda4be03e56",
+    "description": "Footprint F2",
+    "pos": {
+     "x": 126.2,
+     "y": 102.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "616b9fdc-c741-463a-afc3-9ec965a93722",
+    "description": "Footprint J22",
+    "pos": {
+     "x": 156.123313,
+     "y": 55.223313
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "697236bb-e601-4b6c-b837-853173bf3b74",
+    "description": "Footprint J48",
+    "pos": {
+     "x": 228.5,
+     "y": 107.125
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "72804a80-a0a2-4c2d-8526-bfe28d3ecbf3",
+    "description": "Footprint LED6",
+    "pos": {
+     "x": 146.7,
+     "y": 88.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "72bbd4ff-640e-4c66-8c1e-e16a943c389b",
+    "description": "Footprint PS1",
+    "pos": {
+     "x": 268.380256,
+     "y": 186.488154
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "73ce7c48-1730-4954-a072-3eec1661092c",
+    "description": "Footprint D3",
+    "pos": {
+     "x": 263.592893,
+     "y": 94.207107
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7550b00c-7eb1-4eba-b679-4f74a517b8bf",
+    "description": "Footprint D5",
+    "pos": {
+     "x": 147.8,
+     "y": 97.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7841f087-f6d7-469b-a7ae-d1cf2659ad75",
+    "description": "Footprint J6",
+    "pos": {
+     "x": 119.8,
+     "y": 115.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7aefbac1-822e-40d1-91a8-af3237027b8e",
+    "description": "Footprint D4",
+    "pos": {
+     "x": 274.3,
+     "y": 120.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7b9694d3-d4ad-432a-a46f-67a85904a90f",
+    "description": "Footprint J21",
+    "pos": {
+     "x": 246.6,
+     "y": 73.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7bd27da9-a243-47f4-92d3-877e7fd1a8ac",
+    "description": "Footprint F3",
+    "pos": {
+     "x": 251.1,
+     "y": 156.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7f43e794-4dad-42e0-a78f-15abae2b7c7d",
+    "description": "Footprint U6",
+    "pos": {
+     "x": 215.25,
+     "y": 79.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "81a3a218-9359-4b2f-a01c-f543001d65a7",
+    "description": "Footprint U9",
+    "pos": {
+     "x": 98.5,
+     "y": 125.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8a5fa5a6-af5f-4063-b23a-03caf0534bc2",
+    "description": "Footprint J50",
+    "pos": {
+     "x": 310.578159,
+     "y": 126.721841
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8af57f73-4614-496a-94f0-b0033e03f4cc",
+    "description": "Footprint F7",
+    "pos": {
+     "x": 260.2,
+     "y": 118.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8c297d5b-377a-4fe8-8c6c-96e0a87a074d",
+    "description": "Footprint J40",
+    "pos": {
+     "x": 147.6,
+     "y": 68.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8c9f9a97-9330-4f4f-8dcb-70c2a0601a8b",
+    "description": "Footprint J46",
+    "pos": {
+     "x": 153.6,
+     "y": 215.2
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9465a6f2-9542-4779-9e0a-cb1f38584fc1",
+    "description": "Footprint U10",
+    "pos": {
+     "x": 156.5,
+     "y": 125.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "960743c7-869d-4279-8b5c-6ed870bf8230",
+    "description": "Footprint J3",
+    "pos": {
+     "x": 173.75,
+     "y": 150.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9c0cd524-2b0a-4eb2-919b-270f0d4eff2c",
+    "description": "Footprint X1",
+    "pos": {
+     "x": 114.1,
+     "y": 175.1
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9c296372-8af1-4042-93c0-72b7c488a3b3",
+    "description": "Footprint J1",
+    "pos": {
+     "x": 127.49,
+     "y": 125.55
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9d9b3682-0019-4ef3-9021-42052006f2f6",
+    "description": "Footprint D2",
+    "pos": {
+     "x": 131.4,
+     "y": 188.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a14fcd05-9cf5-43b7-b1f9-c4bbe13b7498",
+    "description": "Footprint LED1",
+    "pos": {
+     "x": 253.0,
+     "y": 165.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a6b32f30-1d53-402d-8a76-eefcec91910e",
+    "description": "Footprint F5",
+    "pos": {
+     "x": 285.6,
+     "y": 132.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a8166ee9-a307-45bf-ba6d-ce8062189bc1",
+    "description": "Footprint LED3",
+    "pos": {
+     "x": 293.4,
+     "y": 136.8
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a87a401f-5a16-4b14-a8eb-f1b86b447492",
+    "description": "Footprint K1",
+    "pos": {
+     "x": 259.3,
+     "y": 98.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "aa3bc497-68bf-429a-a3b5-2d2c7f561845",
+    "description": "Footprint J34",
+    "pos": {
+     "x": 128.6,
+     "y": 221.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "aba9cb0c-f2ec-4e09-9115-68fe2a5588c4",
+    "description": "Footprint JP1",
+    "pos": {
+     "x": 203.4,
+     "y": 122.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "acc0c23a-4f0e-4635-8275-d3c3ff8fa94f",
+    "description": "Footprint K3",
+    "pos": {
+     "x": 155.2,
+     "y": 96.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af57ce1c-abc4-4678-8e84-a4b80549c6e0",
+    "description": "Footprint U11",
+    "pos": {
+     "x": 98.5,
+     "y": 174.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "afb03836-d286-49d3-8ad8-38acd0a7061e",
+    "description": "Footprint U8",
+    "pos": {
+     "x": 184.75,
+     "y": 49.25
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b14753b7-ab47-4a10-86bb-510922632a33",
+    "description": "Footprint F1",
+    "pos": {
+     "x": 246.3,
+     "y": 104.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ba006e32-86d4-43a8-8f00-8d7b19d7cf81",
+    "description": "Footprint J8",
+    "pos": {
+     "x": 297.678159,
+     "y": 113.821841
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ba1da372-0e90-49a3-81c2-0c3db6e186c8",
+    "description": "Footprint K2",
+    "pos": {
+     "x": 273.007107,
+     "y": 112.807107
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ba224b33-0e0c-4279-8281-8f4a168596cc",
+    "description": "Footprint U7",
+    "pos": {
+     "x": 215.25,
+     "y": 49.25
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c4080d79-3a3f-4c84-9e9a-6e90e849aabe",
+    "description": "Footprint J39",
+    "pos": {
+     "x": 220.8,
+     "y": 36.9
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c50c7644-54ea-4c1f-a24d-033945c028e9",
+    "description": "Footprint IC1",
+    "pos": {
+     "x": 200.0,
+     "y": 150.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c94d1069-256c-4eea-aec5-77c464f1ca99",
+    "description": "Footprint S2",
+    "pos": {
+     "x": 173.275,
+     "y": 76.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "cf01b6b6-854b-4029-8f73-c8ce5b657612",
+    "description": "Footprint J14",
+    "pos": {
+     "x": 298.7,
+     "y": 195.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "cfd1fb5f-a942-4515-91e2-9db245084b55",
+    "description": "Footprint J33",
+    "pos": {
+     "x": 98.5,
+     "y": 114.4
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d0978913-e920-454c-b84b-7ba4ca1b0026",
+    "description": "Footprint F8",
+    "pos": {
+     "x": 259.3,
+     "y": 128.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "dbcfe169-eb7f-49e7-8a6d-5752c8210f18",
+    "description": "Footprint U12",
+    "pos": {
+     "x": 156.5,
+     "y": 174.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e034c237-9625-4623-b753-3158b8f98f44",
+    "description": "Footprint LED5",
+    "pos": {
+     "x": 266.8,
+     "y": 127.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e1acd769-b974-4a6f-9e43-069191492f64",
+    "description": "Footprint J51",
+    "pos": {
+     "x": 186.0,
+     "y": 97.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e295c9c5-51d8-4d43-9a2e-e54afb63e22f",
+    "description": "Footprint J32",
+    "pos": {
+     "x": 118.6,
+     "y": 202.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e67389d0-baa5-4d57-9fb2-25cf9a0bb14f",
+    "description": "Footprint J27",
+    "pos": {
+     "x": 251.6,
+     "y": 67.7
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e72fd577-e97c-4eec-ad11-c123cb2e32a8",
+    "description": "Footprint U15",
+    "pos": {
+     "x": 203.3,
+     "y": 117.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e75c57de-80ee-4caa-962a-15c74dbf97ca",
+    "description": "Footprint J42",
+    "pos": {
+     "x": 128.6,
+     "y": 78.6
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e867ee7c-04bb-466b-b636-c4071a183e20",
+    "description": "Footprint J53",
+    "pos": {
+     "x": 316.478159,
+     "y": 167.178159
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eae9983e-3032-494f-a9ff-026d8292f57a",
+    "description": "Footprint J11",
+    "pos": {
+     "x": 200.0,
+     "y": 64.5
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f1b40c08-2fd0-43f8-96f7-f7311214a352",
+    "description": "Footprint D1",
+    "pos": {
+     "x": 131.1,
+     "y": 182.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f1c63092-633f-4f32-8a52-43320a043efb",
+    "description": "Footprint JP2",
+    "pos": {
+     "x": 206.0,
+     "y": 122.65
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f2615e41-1856-4e8f-947d-2374fe413e28",
+    "description": "Footprint J4",
+    "pos": {
+     "x": 226.25,
+     "y": 150.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f6e5c635-0725-484d-96d4-4a0380e55764",
+    "description": "Footprint J43",
+    "pos": {
+     "x": 247.2,
+     "y": 211.3
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fd9054d5-f7d4-4ee8-8258-8f271af5dd12",
+    "description": "Footprint U14",
+    "pos": {
+     "x": 196.7,
+     "y": 117.0
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0b941125-ec25-4d83-8946-514b5bfea06b",
+    "description": "Footprint J30",
+    "pos": {
+     "x": 130.0,
+     "y": 140.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0bf1f5ea-7727-4710-9cc5-a89564bb7337",
+    "description": "Footprint J5",
+    "pos": {
+     "x": 325.2,
+     "y": 148.425
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "159f1815-eeed-4f87-bd1e-dbe39aafc2ce",
+    "description": "Footprint J38",
+    "pos": {
+     "x": 127.3,
+     "y": 164.55
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1c0c91cd-a5a0-499a-8f45-e20549d66948",
+    "description": "Footprint J36",
+    "pos": {
+     "x": 148.152602,
+     "y": 62.897235
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "68e85eee-21e8-499b-ad88-19401671cb51",
+    "description": "Footprint J49",
+    "pos": {
+     "x": 297.678159,
+     "y": 113.821841
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6c8bd091-25b6-44e0-90b6-cc67b65baa8b",
+    "description": "Footprint J41",
+    "pos": {
+     "x": 176.42891,
+     "y": 29.459521
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a73696f4-3b07-4dcf-b067-3e1a79b214aa",
+    "description": "Footprint J29",
+    "pos": {
+     "x": 270.0,
+     "y": 140.75
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d8a2b824-ce6d-47f0-b690-65786428b156",
+    "description": "Footprint J37",
+    "pos": {
+     "x": 272.7,
+     "y": 164.55
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.drc.json",
+  "sheet": "/",
+  "rule": "lib_footprint_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e0b1415a-937f-420a-8727-1d37b6451527",
+    "description": "Footprint J35",
+    "pos": {
+     "x": 175.787348,
+     "y": 35.655293
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0d9c303d-00e4-4ee3-a9db-f47fd2b7fc3a",
+    "description": "Symbol U9 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.3048
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0d9c303d-00e4-4ee3-a9db-f47fd2b7fc3a",
+    "description": "Symbol U9 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.3048
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "51331592-856a-4dbc-9e40-137344d5b310",
+    "description": "Symbol U10 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.3302
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "51331592-856a-4dbc-9e40-137344d5b310",
+    "description": "Symbol U10 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.3302
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "343a835c-154f-47b8-95bb-304dfa8cb833",
+    "description": "Symbol U11 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "343a835c-154f-47b8-95bb-304dfa8cb833",
+    "description": "Symbol U11 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8485e027-3f1b-47b7-8e05-b07bc5fe78c4",
+    "description": "Symbol U12 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.381
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8485e027-3f1b-47b7-8e05-b07bc5fe78c4",
+    "description": "Symbol U12 [SMTSO25100CTJ]",
+    "pos": {
+     "x": 1.397,
+     "y": 0.381
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "919042c7-ddbd-48fd-a228-e9349119cbf7",
+    "description": "Symbol J3 [AXK6S00547YG]",
+    "pos": {
+     "x": 0.381,
+     "y": 1.5748
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "919042c7-ddbd-48fd-a228-e9349119cbf7",
+    "description": "Symbol J3 [AXK6S00547YG]",
+    "pos": {
+     "x": 0.381,
+     "y": 1.5748
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b6797e98-36d9-4854-8aa9-3ccb3047b9b2",
+    "description": "Symbol J1 [RPI_5_WITH_SSQ-120-01-F-D]",
+    "pos": {
+     "x": 1.72847,
+     "y": 0.24892
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b6797e98-36d9-4854-8aa9-3ccb3047b9b2",
+    "description": "Symbol J1 [RPI_5_WITH_SSQ-120-01-F-D]",
+    "pos": {
+     "x": 1.72847,
+     "y": 0.24892
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "805d1047-4572-49cd-b3a0-31711b5cf362",
+    "description": "Symbol J14 [XT30PW-F]",
+    "pos": {
+     "x": 1.49352,
+     "y": 0.94488
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "805d1047-4572-49cd-b3a0-31711b5cf362",
+    "description": "Symbol J14 [XT30PW-F]",
+    "pos": {
+     "x": 1.49352,
+     "y": 0.94488
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f339441a-385f-4fec-aaa3-ffede4b9420b",
+    "description": "Symbol J25 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.79324
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f339441a-385f-4fec-aaa3-ffede4b9420b",
+    "description": "Symbol J25 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.79324
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4f0d8287-eed9-4f71-8f0d-70f759f0393e",
+    "description": "Symbol J4 [AXK6S00547YG]",
+    "pos": {
+     "x": 0.9652,
+     "y": 1.5748
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4f0d8287-eed9-4f71-8f0d-70f759f0393e",
+    "description": "Symbol J4 [AXK6S00547YG]",
+    "pos": {
+     "x": 0.9652,
+     "y": 1.5748
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "bd0f352c-2794-4755-9c74-176624f43434",
+    "description": "Symbol J17 [SM03B-GHS-TB(LF)(SN)]",
+    "pos": {
+     "x": 1.40462,
+     "y": 1.20396
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5c484ee9-f6d6-4c14-a45f-ce1b481fb2a3",
+    "description": "Symbol J15 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.54432,
+     "y": 1.03124
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5c484ee9-f6d6-4c14-a45f-ce1b481fb2a3",
+    "description": "Symbol J15 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.54432,
+     "y": 1.03124
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4260fd55-1526-42af-97b0-24529544a9e4",
+    "description": "Symbol J53 [1814935]",
+    "pos": {
+     "x": 1.66624,
+     "y": 0.88646
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4260fd55-1526-42af-97b0-24529544a9e4",
+    "description": "Symbol J53 [1814935]",
+    "pos": {
+     "x": 1.66624,
+     "y": 0.88646
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "59f65248-6260-465e-a5f7-dfccc91ef1d6",
+    "description": "Symbol J28 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.9558
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "59f65248-6260-465e-a5f7-dfccc91ef1d6",
+    "description": "Symbol J28 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 1.9558
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6ce24798-6072-46ad-9423-82ae910bb54a",
+    "description": "Symbol J27 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 1.75006
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6ce24798-6072-46ad-9423-82ae910bb54a",
+    "description": "Symbol J27 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 1.75006
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c3608d51-0591-483e-8da5-b9c0eb941967",
+    "description": "Symbol J22 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.53924,
+     "y": 1.34366
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c3608d51-0591-483e-8da5-b9c0eb941967",
+    "description": "Symbol J22 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.53924,
+     "y": 1.34366
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a9405889-7054-412d-8db8-0ab33cdeeb46",
+    "description": "Symbol J26 [1814919]",
+    "pos": {
+     "x": 1.33858,
+     "y": 1.651
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a9405889-7054-412d-8db8-0ab33cdeeb46",
+    "description": "Symbol J26 [1814919]",
+    "pos": {
+     "x": 1.33858,
+     "y": 1.651
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b948cb4c-cd43-4e96-9442-b6210f298dbf",
+    "description": "Symbol J20 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.53924,
+     "y": 1.48844
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b948cb4c-cd43-4e96-9442-b6210f298dbf",
+    "description": "Symbol J20 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.53924,
+     "y": 1.48844
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f51c098c-c93d-4e4e-90d5-e38ef685990c",
+    "description": "Symbol J34 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 2.13106
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f51c098c-c93d-4e4e-90d5-e38ef685990c",
+    "description": "Symbol J34 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 2.13106
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f2446892-35a3-4924-95e1-ba74ac1b1e8a",
+    "description": "Symbol J32 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 1.92278
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f2446892-35a3-4924-95e1-ba74ac1b1e8a",
+    "description": "Symbol J32 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 1.92278
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fe9c2fe9-5aa5-4ee6-8490-7773d0bc80dd",
+    "description": "Symbol J18 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.80594,
+     "y": 1.3462
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fe9c2fe9-5aa5-4ee6-8490-7773d0bc80dd",
+    "description": "Symbol J18 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.80594,
+     "y": 1.3462
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b056d5f8-9f51-460c-aa2b-dc8139dec92c",
+    "description": "Symbol J31 [1814951]",
+    "pos": {
+     "x": 1.31064,
+     "y": 1.83896
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b056d5f8-9f51-460c-aa2b-dc8139dec92c",
+    "description": "Symbol J31 [1814951]",
+    "pos": {
+     "x": 1.31064,
+     "y": 1.83896
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "750a888a-5eab-46f6-9b64-89cd0ee55dda",
+    "description": "Symbol F2 [0154005.DR]",
+    "pos": {
+     "x": 1.54178,
+     "y": 1.6764
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "750a888a-5eab-46f6-9b64-89cd0ee55dda",
+    "description": "Symbol F2 [0154005.DR]",
+    "pos": {
+     "x": 1.54178,
+     "y": 1.6764
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fab071a0-8a06-4e35-9124-b02ec4dae009",
+    "description": "Symbol J40 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 2.09296
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fab071a0-8a06-4e35-9124-b02ec4dae009",
+    "description": "Symbol J40 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 2.09296
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "562d34f3-5179-46d3-9139-574c6ac744ba",
+    "description": "Symbol J42 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 2.31394
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "562d34f3-5179-46d3-9139-574c6ac744ba",
+    "description": "Symbol J42 [XT60PW-F]",
+    "pos": {
+     "x": 0.3302,
+     "y": 2.31394
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "678a2293-8076-4daa-a6b0-ae60de977c59",
+    "description": "Symbol J54 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.80594,
+     "y": 1.49098
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "678a2293-8076-4daa-a6b0-ae60de977c59",
+    "description": "Symbol J54 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.80594,
+     "y": 1.49098
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6f20273b-c512-46d5-9cd5-9dc6c8cece42",
+    "description": "Symbol J39 [1814935]",
+    "pos": {
+     "x": 1.33604,
+     "y": 2.02438
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6f20273b-c512-46d5-9cd5-9dc6c8cece42",
+    "description": "Symbol J39 [1814935]",
+    "pos": {
+     "x": 1.33604,
+     "y": 2.02438
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fb826ede-8cce-465a-8897-c68061ddfebb",
+    "description": "Symbol J23 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 2.26822
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fb826ede-8cce-465a-8897-c68061ddfebb",
+    "description": "Symbol J23 [1814948]",
+    "pos": {
+     "x": 1.03886,
+     "y": 2.26822
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d2d038a4-723b-4029-b6a0-5b4167dd53d7",
+    "description": "Symbol J12 [1778719]",
+    "pos": {
+     "x": 2.39776,
+     "y": 0.88138
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d2d038a4-723b-4029-b6a0-5b4167dd53d7",
+    "description": "Symbol J12 [1778719]",
+    "pos": {
+     "x": 2.39776,
+     "y": 0.88138
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eeedf475-c6a4-4660-869c-c91a3ad6f309",
+    "description": "Symbol J2 [1778719]",
+    "pos": {
+     "x": 2.58572,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eeedf475-c6a4-4660-869c-c91a3ad6f309",
+    "description": "Symbol J2 [1778719]",
+    "pos": {
+     "x": 2.58572,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a01333cf-15b5-4356-9850-160f4237c155",
+    "description": "Symbol J44 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.33274,
+     "y": 2.64414
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a01333cf-15b5-4356-9850-160f4237c155",
+    "description": "Symbol J44 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.33274,
+     "y": 2.64414
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "183f9f0b-396b-4360-82c6-5aa97c16c305",
+    "description": "Symbol J45 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.6223,
+     "y": 2.64414
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "183f9f0b-396b-4360-82c6-5aa97c16c305",
+    "description": "Symbol J45 [AMT0450003DB0000G]",
+    "pos": {
+     "x": 0.6223,
+     "y": 2.64414
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fba8496b-aec1-4e44-8272-0fbaa01c17cb",
+    "description": "Symbol J6 [1778719]",
+    "pos": {
+     "x": 2.69494,
+     "y": 0.42672
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fba8496b-aec1-4e44-8272-0fbaa01c17cb",
+    "description": "Symbol J6 [1778719]",
+    "pos": {
+     "x": 2.69494,
+     "y": 0.42672
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9d80c242-f5b7-4b7f-b337-532a8d9cb040",
+    "description": "Symbol J11 [M9N-G4_3100]",
+    "pos": {
+     "x": 2.66192,
+     "y": 0.62738
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9d80c242-f5b7-4b7f-b337-532a8d9cb040",
+    "description": "Symbol J11 [M9N-G4_3100]",
+    "pos": {
+     "x": 2.66192,
+     "y": 0.62738
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "46e62fbc-2061-4af6-97e1-35582b844597",
+    "description": "Symbol J10 [1778719]",
+    "pos": {
+     "x": 2.69494,
+     "y": 0.60452
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "46e62fbc-2061-4af6-97e1-35582b844597",
+    "description": "Symbol J10 [1778719]",
+    "pos": {
+     "x": 2.69494,
+     "y": 0.60452
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eb729946-04e7-4279-9026-1b27eeafca36",
+    "description": "Symbol J16 [1778719]",
+    "pos": {
+     "x": 2.55016,
+     "y": 1.1176
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "eb729946-04e7-4279-9026-1b27eeafca36",
+    "description": "Symbol J16 [1778719]",
+    "pos": {
+     "x": 2.55016,
+     "y": 1.1176
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6dd24ef5-1a05-4909-ab38-e454f0d919d8",
+    "description": "Symbol J43 [1814948]",
+    "pos": {
+     "x": 2.64414,
+     "y": 0.87376
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "6dd24ef5-1a05-4909-ab38-e454f0d919d8",
+    "description": "Symbol J43 [1814948]",
+    "pos": {
+     "x": 2.64414,
+     "y": 0.87376
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d68be86b-f7bf-449a-ab3f-0261b5014743",
+    "description": "Symbol J13 [1778719]",
+    "pos": {
+     "x": 2.64414,
+     "y": 0.88646
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d68be86b-f7bf-449a-ab3f-0261b5014743",
+    "description": "Symbol J13 [1778719]",
+    "pos": {
+     "x": 2.64414,
+     "y": 0.88646
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e59a5961-10cb-4ece-bc1e-870041c3a806",
+    "description": "Symbol J46 [1814951]",
+    "pos": {
+     "x": 2.61874,
+     "y": 1.0287
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e59a5961-10cb-4ece-bc1e-870041c3a806",
+    "description": "Symbol J46 [1814951]",
+    "pos": {
+     "x": 2.61874,
+     "y": 1.0287
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9e4e14b2-fcdb-4c4c-971f-e957d571e14e",
+    "description": "Symbol J37 [1778719]",
+    "pos": {
+     "x": 1.99644,
+     "y": 2.01676
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9e4e14b2-fcdb-4c4c-971f-e957d571e14e",
+    "description": "Symbol J37 [1778719]",
+    "pos": {
+     "x": 1.99644,
+     "y": 2.01676
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "09eaab0c-70c9-42e8-bcb1-9f186f5bfae2",
+    "description": "Symbol J19 [1778719]",
+    "pos": {
+     "x": 2.55016,
+     "y": 1.28778
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "09eaab0c-70c9-42e8-bcb1-9f186f5bfae2",
+    "description": "Symbol J19 [1778719]",
+    "pos": {
+     "x": 2.55016,
+     "y": 1.28778
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a6a8b8ad-cbd8-45b9-97b6-b318ca525ade",
+    "description": "Symbol J29 [1778735]",
+    "pos": {
+     "x": 2.22504,
+     "y": 1.83388
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a6a8b8ad-cbd8-45b9-97b6-b318ca525ade",
+    "description": "Symbol J29 [1778735]",
+    "pos": {
+     "x": 2.22504,
+     "y": 1.83388
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2b0c607f-528c-4292-bed9-39ce16b9f2cc",
+    "description": "Symbol U3 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.67818
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2b0c607f-528c-4292-bed9-39ce16b9f2cc",
+    "description": "Symbol U3 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.67818
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c40b9cb0-05a2-4eb6-bf0f-29ec8f169cf9",
+    "description": "Symbol U6 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c40b9cb0-05a2-4eb6-bf0f-29ec8f169cf9",
+    "description": "Symbol U6 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.70358
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ac3baed5-ce36-4372-86a2-02b8116a17dc",
+    "description": "Symbol J21 [1778719]",
+    "pos": {
+     "x": 2.55016,
+     "y": 1.46304
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ac3baed5-ce36-4372-86a2-02b8116a17dc",
+    "description": "Symbol J21 [1778719]",
+    "pos": {
+     "x": 2.55016,
+     "y": 1.46304
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e3845191-2d74-455d-9cb9-bcff223e7641",
+    "description": "Symbol U7 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.72898
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e3845191-2d74-455d-9cb9-bcff223e7641",
+    "description": "Symbol U7 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.72898
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c023a552-5e3a-4bd1-84e0-032eb50d978b",
+    "description": "Symbol U8 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.75438
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c023a552-5e3a-4bd1-84e0-032eb50d978b",
+    "description": "Symbol U8 [SMTSOM380BTR]",
+    "pos": {
+     "x": 2.85242,
+     "y": 0.75438
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e773fede-b8d9-404b-8aa1-6602ae5b33a0",
+    "description": "Symbol J24 [1778719]",
+    "pos": {
+     "x": 2.5527,
+     "y": 1.62306
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e773fede-b8d9-404b-8aa1-6602ae5b33a0",
+    "description": "Symbol J24 [1778719]",
+    "pos": {
+     "x": 2.5527,
+     "y": 1.62306
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7bd3beb5-5a85-4e2a-8b85-7231b87a853c",
+    "description": "Symbol J30 [1778735]",
+    "pos": {
+     "x": 2.47396,
+     "y": 1.83388
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7bd3beb5-5a85-4e2a-8b85-7231b87a853c",
+    "description": "Symbol J30 [1778735]",
+    "pos": {
+     "x": 2.47396,
+     "y": 1.83388
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "00172858-6d58-4de1-a99a-9698955b0dc1",
+    "description": "Symbol J9 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.08102,
+     "y": 0.60706
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "00172858-6d58-4de1-a99a-9698955b0dc1",
+    "description": "Symbol J9 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.08102,
+     "y": 0.60706
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3686ad6b-d3d6-4e37-91e1-c3ee705786ba",
+    "description": "Symbol JP1 [SolderJumper_2_Bridged]",
+    "pos": {
+     "x": 2.79654,
+     "y": 1.43002
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ae1eaa2e-62ec-4301-a827-9c2586f48f68",
+    "description": "Symbol JP2 [SolderJumper_2_Open]",
+    "pos": {
+     "x": 2.83972,
+     "y": 1.43002
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4cd448b5-2de7-43c3-b57a-a198088f5467",
+    "description": "Symbol S2 [SLW-913535-2A-SMT]",
+    "pos": {
+     "x": 3.28676,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4cd448b5-2de7-43c3-b57a-a198088f5467",
+    "description": "Symbol S2 [SLW-913535-2A-SMT]",
+    "pos": {
+     "x": 3.28676,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a5eb0fa0-c9d3-462d-be6b-ce47e60b8c38",
+    "description": "Symbol IC1 [TSYS01]",
+    "pos": {
+     "x": 2.95402,
+     "y": 1.56464
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a5eb0fa0-c9d3-462d-be6b-ce47e60b8c38",
+    "description": "Symbol IC1 [TSYS01]",
+    "pos": {
+     "x": 2.95402,
+     "y": 1.56464
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1dac4108-6b8b-446d-a21c-d68ad3da24f1",
+    "description": "Symbol J38 [1778719]",
+    "pos": {
+     "x": 2.70256,
+     "y": 2.01676
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1dac4108-6b8b-446d-a21c-d68ad3da24f1",
+    "description": "Symbol J38 [1778719]",
+    "pos": {
+     "x": 2.70256,
+     "y": 2.01676
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "4625ecbc-10dd-4da6-98b7-72c1375549bf",
+    "description": "Symbol U5 [ZX-XH2.54-5PZZ]",
+    "pos": {
+     "x": 3.38074,
+     "y": 0.381
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d7f1fdf2-09bf-44da-987c-d6dc1750f170",
+    "description": "Symbol JP5 [SolderJumper_2_Open]",
+    "pos": {
+     "x": 2.96672,
+     "y": 1.79324
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3a29a275-84e3-488b-bc9f-6e403d562748",
+    "description": "Symbol J7 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.429,
+     "y": 0.60706
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "3a29a275-84e3-488b-bc9f-6e403d562748",
+    "description": "Symbol J7 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.429,
+     "y": 0.60706
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f142a43e-b68b-41c6-bfca-08cf658e72c8",
+    "description": "Symbol J35 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 2.91338,
+     "y": 2.20218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f142a43e-b68b-41c6-bfca-08cf658e72c8",
+    "description": "Symbol J35 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 2.91338,
+     "y": 2.20218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "abfb4354-d8d9-4136-b67d-99272325a73a",
+    "description": "Symbol J41 [SM06B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 2.91338,
+     "y": 2.3368
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "abfb4354-d8d9-4136-b67d-99272325a73a",
+    "description": "Symbol J41 [SM06B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 2.91338,
+     "y": 2.3368
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "115ee85d-7e92-447f-ae7d-2f3dbae9e642",
+    "description": "Symbol LS1 [CMT-8530S-SMT-TR]",
+    "pos": {
+     "x": 3.62204,
+     "y": 0.96266
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "115ee85d-7e92-447f-ae7d-2f3dbae9e642",
+    "description": "Symbol LS1 [CMT-8530S-SMT-TR]",
+    "pos": {
+     "x": 3.62204,
+     "y": 0.96266
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ede88c19-36ee-468a-896c-28974afe62e1",
+    "description": "Symbol J5 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.79222,
+     "y": 0.60706
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ede88c19-36ee-468a-896c-28974afe62e1",
+    "description": "Symbol J5 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.79222,
+     "y": 0.60706
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8f2f7fa3-5377-48db-a3bd-3b0355a09502",
+    "description": "Symbol J36 [SM05B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.21818,
+     "y": 2.20218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8f2f7fa3-5377-48db-a3bd-3b0355a09502",
+    "description": "Symbol J36 [SM05B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 3.21818,
+     "y": 2.20218
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8795b76e-b0e0-4a73-8d17-6abbf34d2c46",
+    "description": "Symbol J50 [1814935]",
+    "pos": {
+     "x": 3.02006,
+     "y": 2.63144
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8795b76e-b0e0-4a73-8d17-6abbf34d2c46",
+    "description": "Symbol J50 [1814935]",
+    "pos": {
+     "x": 3.02006,
+     "y": 2.63144
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "69c18e82-643d-4ead-b904-c77dbe948ecb",
+    "description": "Symbol J33 [USB4216-03-A]",
+    "pos": {
+     "x": 3.57378,
+     "y": 2.11328
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "69c18e82-643d-4ead-b904-c77dbe948ecb",
+    "description": "Symbol J33 [USB4216-03-A]",
+    "pos": {
+     "x": 3.57378,
+     "y": 2.11328
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b471c3a1-64e9-4e9f-a18a-677298a86416",
+    "description": "Symbol J49 [1814935]",
+    "pos": {
+     "x": 3.92176,
+     "y": 1.44018
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b471c3a1-64e9-4e9f-a18a-677298a86416",
+    "description": "Symbol J49 [1814935]",
+    "pos": {
+     "x": 3.92176,
+     "y": 1.44018
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5552828e-b80e-4a2f-a680-8a6ed0b0262d",
+    "description": "Symbol J8 [1814935]",
+    "pos": {
+     "x": 3.92176,
+     "y": 1.6383
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5552828e-b80e-4a2f-a680-8a6ed0b0262d",
+    "description": "Symbol J8 [1814935]",
+    "pos": {
+     "x": 3.92176,
+     "y": 1.6383
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e1720afd-a0cf-4aa5-a3bc-e383ebe697b1",
+    "description": "Symbol C13 [CL31B105KCHNNNE]",
+    "pos": {
+     "x": 0.69088,
+     "y": 0.59436
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "7298b377-0dde-49d5-9cb0-a0a13e234ba7",
+    "description": "Symbol C2 [1011001013R00]",
+    "pos": {
+     "x": 0.74676,
+     "y": 0.59436
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5796b840-f91d-4218-a4bb-dd293adbdbc9",
+    "description": "Symbol LED1 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.6477,
+     "y": 0.74168
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "5796b840-f91d-4218-a4bb-dd293adbdbc9",
+    "description": "Symbol LED1 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.6477,
+     "y": 0.74168
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "97c308fd-9856-465b-a4d8-de7e9de7dda2",
+    "description": "Symbol PS1 [REC20K-4805SZ]",
+    "pos": {
+     "x": 0.86868,
+     "y": 0.51816
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "97c308fd-9856-465b-a4d8-de7e9de7dda2",
+    "description": "Symbol PS1 [REC20K-4805SZ]",
+    "pos": {
+     "x": 0.86868,
+     "y": 0.51816
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b669a859-a625-42b6-b7da-3dc1b0e5293d",
+    "description": "Symbol C9 [SPT1EM471F12OR]",
+    "pos": {
+     "x": 1.21158,
+     "y": 0.56896
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "46ff14ac-a874-4faa-9deb-b9ac980981ae",
+    "description": "Symbol C16 [CL31B105KCHNNNE]",
+    "pos": {
+     "x": 1.29794,
+     "y": 0.56896
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ab7c0aa5-a260-44b1-bfe8-268ee12f21ee",
+    "description": "Symbol C14 [CL31B105KCHNNNE]",
+    "pos": {
+     "x": 0.6604,
+     "y": 1.25476
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9a1d87fa-dd36-4929-92c5-1217c3e18db9",
+    "description": "Symbol PS2 [REC30K-4812SZ]",
+    "pos": {
+     "x": 0.81534,
+     "y": 1.17856
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "9a1d87fa-dd36-4929-92c5-1217c3e18db9",
+    "description": "Symbol PS2 [REC30K-4812SZ]",
+    "pos": {
+     "x": 0.81534,
+     "y": 1.17856
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fe2e03fd-f094-485e-b6cf-04fd6baa9916",
+    "description": "Symbol C8 [1011001013R00]",
+    "pos": {
+     "x": 0.71374,
+     "y": 1.25476
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f495e484-d300-4d67-a1c5-27c737a23b84",
+    "description": "Symbol F3 [0154005.DR]",
+    "pos": {
+     "x": 1.31572,
+     "y": 0.61976
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f495e484-d300-4d67-a1c5-27c737a23b84",
+    "description": "Symbol F3 [0154005.DR]",
+    "pos": {
+     "x": 1.31572,
+     "y": 0.61976
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "597d12b6-0081-4ec2-a57b-5b6b4783c40c",
+    "description": "Symbol LED2 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.64262,
+     "y": 1.397
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "597d12b6-0081-4ec2-a57b-5b6b4783c40c",
+    "description": "Symbol LED2 [APT2012LVBC_D]",
+    "pos": {
+     "x": 0.64262,
+     "y": 1.397
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "12d6ea21-49b4-41a2-8367-bf896c1e9dd9",
+    "description": "Symbol C10 [SPT1EM471F12OR]",
+    "pos": {
+     "x": 1.15062,
+     "y": 1.22936
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8868d3eb-d69d-40c3-8bf1-f2d8dba5c745",
+    "description": "Symbol C17 [CL31B105KCHNNNE]",
+    "pos": {
+     "x": 1.23698,
+     "y": 1.22936
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1de3a2bf-1f57-4deb-95f7-016693e1c8f0",
+    "description": "Symbol F4 [0154005.DR]",
+    "pos": {
+     "x": 1.28016,
+     "y": 1.28016
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1de3a2bf-1f57-4deb-95f7-016693e1c8f0",
+    "description": "Symbol F4 [0154005.DR]",
+    "pos": {
+     "x": 1.28016,
+     "y": 1.28016
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "48f652c7-0018-4475-8f2a-e8d6535fc167",
+    "description": "Symbol C15 [CL31B105KCHNNNE]",
+    "pos": {
+     "x": 1.8542,
+     "y": 0.65278
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e4b0570a-444b-42ee-821c-9ebb7e1fe780",
+    "description": "Symbol LED3 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.8288,
+     "y": 0.7874
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e4b0570a-444b-42ee-821c-9ebb7e1fe780",
+    "description": "Symbol LED3 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.8288,
+     "y": 0.7874
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "1051cc37-2f57-4a2e-8d99-de1a196f5b3d",
+    "description": "Symbol C11 [1011001013R00]",
+    "pos": {
+     "x": 1.91516,
+     "y": 0.65278
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2d56dcd2-e52d-4cb3-b8da-09dcd64f25c8",
+    "description": "Symbol U4 [URB4805S-6WR3_C19724400]",
+    "pos": {
+     "x": 2.0828,
+     "y": 0.51816
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "39b4c6a2-c109-4c0d-a65f-0fde8bb60115",
+    "description": "Symbol C12 [SPT1EM471F12OR]",
+    "pos": {
+     "x": 2.16916,
+     "y": 0.64008
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "f6237948-2e33-4cf0-8f2b-8c57cc06077b",
+    "description": "Symbol C18 [CL31B105KCHNNNE]",
+    "pos": {
+     "x": 2.21488,
+     "y": 0.64008
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c9e29e6e-9158-4340-a5bf-c16f462e4e48",
+    "description": "Symbol F5 [0154001.DR]",
+    "pos": {
+     "x": 2.25298,
+     "y": 0.69088
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "c9e29e6e-9158-4340-a5bf-c16f462e4e48",
+    "description": "Symbol F5 [0154001.DR]",
+    "pos": {
+     "x": 2.25298,
+     "y": 0.69088
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "efa93c28-2686-4304-b0d8-99e80d6a6546",
+    "description": "Symbol U2 [MCP2515-I_SO]",
+    "pos": {
+     "x": 0.90932,
+     "y": 0.8509
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "efa93c28-2686-4304-b0d8-99e80d6a6546",
+    "description": "Symbol U2 [MCP2515-I_SO]",
+    "pos": {
+     "x": 0.90932,
+     "y": 0.8509
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d5d08260-f8fe-4562-bb73-bb2411081167",
+    "description": "Symbol X1 [NX3225GB-16M-STD-CRA-2]",
+    "pos": {
+     "x": 0.82042,
+     "y": 1.2573
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d5d08260-f8fe-4562-bb73-bb2411081167",
+    "description": "Symbol X1 [NX3225GB-16M-STD-CRA-2]",
+    "pos": {
+     "x": 0.82042,
+     "y": 1.2573
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8d85a498-82f4-4b79-bee9-22c0b7104e9e",
+    "description": "Symbol U1 [TJA1049T_3J]",
+    "pos": {
+     "x": 1.53162,
+     "y": 0.8255
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8d85a498-82f4-4b79-bee9-22c0b7104e9e",
+    "description": "Symbol U1 [TJA1049T_3J]",
+    "pos": {
+     "x": 1.53162,
+     "y": 0.8255
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0ae1224a-80e8-48be-b0fc-977ac9c82421",
+    "description": "Symbol D1 [PESD0603-240]",
+    "pos": {
+     "x": 2.01422,
+     "y": 0.7493
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "0ae1224a-80e8-48be-b0fc-977ac9c82421",
+    "description": "Symbol D1 [PESD0603-240]",
+    "pos": {
+     "x": 2.01422,
+     "y": 0.7493
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "333b87a6-d8f9-41ff-a9e0-91e02583a242",
+    "description": "Symbol D2 [PESD0603-240]",
+    "pos": {
+     "x": 2.03962,
+     "y": 1.1684
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "333b87a6-d8f9-41ff-a9e0-91e02583a242",
+    "description": "Symbol D2 [PESD0603-240]",
+    "pos": {
+     "x": 2.03962,
+     "y": 1.1684
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "737bc8ac-3ace-4624-ad5f-3675685adf86",
+    "description": "Symbol S1 [SLW-913535-2A-SMT]",
+    "pos": {
+     "x": 2.34442,
+     "y": 0.9652
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "737bc8ac-3ace-4624-ad5f-3675685adf86",
+    "description": "Symbol S1 [SLW-913535-2A-SMT]",
+    "pos": {
+     "x": 2.34442,
+     "y": 0.9652
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e74ed3e2-7377-4b49-8fd7-ce31607592de",
+    "description": "Symbol K1 [CPC1019N]",
+    "pos": {
+     "x": 0.68326,
+     "y": 0.51054
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e74ed3e2-7377-4b49-8fd7-ce31607592de",
+    "description": "Symbol K1 [CPC1019N]",
+    "pos": {
+     "x": 0.68326,
+     "y": 0.51054
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b6425c5d-a6d7-434d-a565-8077c2a2fb2e",
+    "description": "Symbol K2 [CPC1019N]",
+    "pos": {
+     "x": 0.68326,
+     "y": 0.90932
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b6425c5d-a6d7-434d-a565-8077c2a2fb2e",
+    "description": "Symbol K2 [CPC1019N]",
+    "pos": {
+     "x": 0.68326,
+     "y": 0.90932
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "bdaa2953-785c-43d3-94a7-f8fb9b3edd36",
+    "description": "Symbol LED4 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.22428,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "bdaa2953-785c-43d3-94a7-f8fb9b3edd36",
+    "description": "Symbol LED4 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.22428,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "55d41c09-e3ea-494f-be9d-f9fcc7da1822",
+    "description": "Symbol K3 [CPC1019N]",
+    "pos": {
+     "x": 0.67818,
+     "y": 1.34112
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "55d41c09-e3ea-494f-be9d-f9fcc7da1822",
+    "description": "Symbol K3 [CPC1019N]",
+    "pos": {
+     "x": 0.67818,
+     "y": 1.34112
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e0608295-5fd9-4a66-b42c-a46ef3fefbbc",
+    "description": "Symbol LED5 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.26492,
+     "y": 0.96012
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e0608295-5fd9-4a66-b42c-a46ef3fefbbc",
+    "description": "Symbol LED5 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.26492,
+     "y": 0.96012
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "de382106-0d5c-4507-aeed-b964240a6d87",
+    "description": "Symbol D7 [SS34_C266556]",
+    "pos": {
+     "x": 1.50114,
+     "y": 0.58166
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "72d15879-74b5-4c2c-9941-5be58b54a66d",
+    "description": "Symbol F1 [0154002.DR]",
+    "pos": {
+     "x": 1.5494,
+     "y": 0.5461
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "72d15879-74b5-4c2c-9941-5be58b54a66d",
+    "description": "Symbol F1 [0154002.DR]",
+    "pos": {
+     "x": 1.5494,
+     "y": 0.5461
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "442954bb-23e0-4c1a-8bde-96abfbe50019",
+    "description": "Symbol Z1 [MMSZ5242B-E3-08]",
+    "pos": {
+     "x": 1.0541,
+     "y": 1.30302
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "442954bb-23e0-4c1a-8bde-96abfbe50019",
+    "description": "Symbol Z1 [MMSZ5242B-E3-08]",
+    "pos": {
+     "x": 1.0541,
+     "y": 1.30302
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_mismatch",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d5b44997-591d-4f03-af65-7aa551335bf7",
+    "description": "Symbol C19 [EEFCX1E220R]",
+    "pos": {
+     "x": 1.1049,
+     "y": 1.26492
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a2cc1128-792e-4719-964d-16b31bc383f5",
+    "description": "Symbol D3 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.64338,
+     "y": 0.4826
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "a2cc1128-792e-4719-964d-16b31bc383f5",
+    "description": "Symbol D3 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.64338,
+     "y": 0.4826
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ab92529f-6e58-4076-9022-3b7431929566",
+    "description": "Symbol F7 [0154002.DR]",
+    "pos": {
+     "x": 1.4986,
+     "y": 0.85344
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "ab92529f-6e58-4076-9022-3b7431929566",
+    "description": "Symbol F7 [0154002.DR]",
+    "pos": {
+     "x": 1.4986,
+     "y": 0.85344
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8f18eab8-e002-425a-aeca-1da57fe76f02",
+    "description": "Symbol D6 [SS34_C266556]",
+    "pos": {
+     "x": 1.50114,
+     "y": 0.92964
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e0301ad9-764e-4540-9859-9d91dceb5e9d",
+    "description": "Symbol F8 [1812L110_24DR]",
+    "pos": {
+     "x": 1.6764,
+     "y": 0.85344
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "e0301ad9-764e-4540-9859-9d91dceb5e9d",
+    "description": "Symbol F8 [1812L110_24DR]",
+    "pos": {
+     "x": 1.6764,
+     "y": 0.85344
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fd38ab2b-6d06-41dc-b472-ba4953c77c71",
+    "description": "Symbol Q1 [SIRA99DP-T1-GE3]",
+    "pos": {
+     "x": 1.81102,
+     "y": 0.54102
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fc9a5c9d-5efd-4dd0-9969-df2e2e881b17",
+    "description": "Symbol D4 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.77546,
+     "y": 0.79248
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "fc9a5c9d-5efd-4dd0-9969-df2e2e881b17",
+    "description": "Symbol D4 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.77546,
+     "y": 0.79248
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "920cd9da-3b97-4a8f-ae22-18c080015b02",
+    "description": "Symbol D8 [ES3D_C241735]",
+    "pos": {
+     "x": 1.53924,
+     "y": 1.3716
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "aad1de67-320f-4f20-a7e5-277ee4264e2a",
+    "description": "Symbol D5 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.6383,
+     "y": 1.28524
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "aad1de67-320f-4f20-a7e5-277ee4264e2a",
+    "description": "Symbol D5 [TVS-Bi,SMBJ13CA]",
+    "pos": {
+     "x": 1.6383,
+     "y": 1.28524
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "24bbc373-9873-4e90-bec4-f043ca719ed6",
+    "description": "Symbol Q2 [SIRA99DP-T1-GE3]",
+    "pos": {
+     "x": 1.9431,
+     "y": 0.85344
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8ab454a6-1c91-4e58-9a63-6dd25300db74",
+    "description": "Symbol LED6 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.5875,
+     "y": 1.42748
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "8ab454a6-1c91-4e58-9a63-6dd25300db74",
+    "description": "Symbol LED6 [APT2012LVBC_D]",
+    "pos": {
+     "x": 1.5875,
+     "y": 1.42748
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "d45ee636-d53d-43ad-b9a4-02f6b123b305",
+    "description": "Symbol Q3 [SIR570DP-T1-RE3]",
+    "pos": {
+     "x": 1.74244,
+     "y": 1.3208
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "292e75aa-7937-48cb-bc9d-30375e0244ff",
+    "description": "Symbol U13 [SMTWEM245STR]",
+    "pos": {
+     "x": 0.9652,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "292e75aa-7937-48cb-bc9d-30375e0244ff",
+    "description": "Symbol U13 [SMTWEM245STR]",
+    "pos": {
+     "x": 0.9652,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "77b46f25-7400-4bbe-91a6-4e2cc2faeb42",
+    "description": "Symbol U14 [SMTWEM245STR]",
+    "pos": {
+     "x": 1.0414,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "77b46f25-7400-4bbe-91a6-4e2cc2faeb42",
+    "description": "Symbol U14 [SMTWEM245STR]",
+    "pos": {
+     "x": 1.0414,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "145ef6e6-d628-4fd3-9de0-182ce392c226",
+    "description": "Symbol J47 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+    "pos": {
+     "x": 1.15062,
+     "y": 1.12014
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "145ef6e6-d628-4fd3-9de0-182ce392c226",
+    "description": "Symbol J47 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+    "pos": {
+     "x": 1.15062,
+     "y": 1.12014
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af9ab865-b821-4a1b-b824-6ea7820f309d",
+    "description": "Symbol J48 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.10236,
+     "y": 1.2065
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "af9ab865-b821-4a1b-b824-6ea7820f309d",
+    "description": "Symbol J48 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 1.10236,
+     "y": 1.2065
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "85efed28-98d8-4ad2-b992-646e520ddbbb",
+    "description": "Symbol U15 [SMTWEM245STR]",
+    "pos": {
+     "x": 1.9558,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "85efed28-98d8-4ad2-b992-646e520ddbbb",
+    "description": "Symbol U15 [SMTWEM245STR]",
+    "pos": {
+     "x": 1.9558,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2a1cef1a-a402-4d7a-a75b-f1688c87a144",
+    "description": "Symbol U16 [SMTWEM245STR]",
+    "pos": {
+     "x": 2.032,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "2a1cef1a-a402-4d7a-a75b-f1688c87a144",
+    "description": "Symbol U16 [SMTWEM245STR]",
+    "pos": {
+     "x": 2.032,
+     "y": 0.3556
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "dd6e4214-61e1-41f6-aeeb-054a7a8c6341",
+    "description": "Symbol J52 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 2.07772,
+     "y": 1.2065
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "dd6e4214-61e1-41f6-aeeb-054a7a8c6341",
+    "description": "Symbol J52 [SM04B-GHS-TB_LF__SN_]",
+    "pos": {
+     "x": 2.07772,
+     "y": 1.2065
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "footprint_link_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b185fc7e-9e2f-4750-8493-d8e2b8201a5a",
+    "description": "Symbol J51 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+    "pos": {
+     "x": 2.12598,
+     "y": 1.12014
+    }
+   }
+  ]
+ },
+ {
+  "board": "Quiver_PT3_Main_PCB-rounded.erc.json",
+  "sheet": "/",
+  "rule": "lib_symbol_issues",
+  "severity": "warning",
+  "items": [
+   {
+    "uuid": "b185fc7e-9e2f-4750-8493-d8e2b8201a5a",
+    "description": "Symbol J51 [GIGABLOX_NANO_SWITCH_REVA_MODULE]",
+    "pos": {
+     "x": 2.12598,
+     "y": 1.12014
+    }
+   }
+  ]
+ }
+]

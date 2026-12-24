@@ -1,0 +1,1 @@
+"""Mango Desktop."""

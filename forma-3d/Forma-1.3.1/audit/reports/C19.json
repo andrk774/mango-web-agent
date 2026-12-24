@@ -1,0 +1,30 @@
+{
+  "ref": "C19",
+  "source": "f37cd2c90354444988822530050a1bf5",
+  "revision": 1759021515876,
+  "embedded_sha": "cab750ae1960d9f7c1809eefee6cd88391127c41f997df3aae899fc55bb1e9be",
+  "embeddedNumbers": [
+    "1",
+    "2"
+  ],
+  "embeddedAt": [
+    "-5.08 0 0",
+    "5.08 0 180"
+  ],
+  "libraryPins": {
+    "2": [
+      20,
+      0,
+      10,
+      180
+    ],
+    "1": [
+      -20,
+      0,
+      10,
+      0
+    ]
+  },
+  "sameNumbers": true,
+  "embeddedVersion": null
+}

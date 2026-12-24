@@ -1,0 +1,17 @@
+﻿Категория;Обозначение;Файл;Статус;Количество в закупке
+Объект CAD;body;body.step;Имя PRODUCT в STEP;
+Файл проекта;body.f3z;body.step;Парная запись из README;
+Объект CAD;prop plate;prop plate.step;Имя PRODUCT в STEP;
+Файл проекта;prop plate.f3d;prop plate.step;Парная запись из README;
+Объект CAD;prop;prop_v1.step;Имя PRODUCT в STEP;
+Объект CAD;blade 2;prop_v1.step;Имя PRODUCT в STEP;
+Объект CAD;motor mount;prop_v1.step;Имя PRODUCT в STEP;
+Объект CAD;blade 1;prop_v1.step;Имя PRODUCT в STEP;
+Файл проекта;prop_v1.f3d;prop_v1.step;Парная запись из README;
+Объект CAD;prop2;prop_v2.step;Имя PRODUCT в STEP;
+Объект CAD;rocking blade;prop_v2.step;Имя PRODUCT в STEP;
+Объект CAD;motor mount;prop_v2.step;Имя PRODUCT в STEP;
+Файл проекта;prop_v2.f3d;prop_v2.step;Парная запись из README;
+Покупная часть для уточнения;Контроллер полёта;;Роль, без подтверждённого артикула и количества;
+Покупная часть для уточнения;Контроллер мотора;;Роль, без подтверждённого артикула и количества;
+Покупная часть для уточнения;Двигатель;;Роль, без подтверждённого артикула и количества;

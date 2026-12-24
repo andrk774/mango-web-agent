@@ -1,0 +1,262 @@
+{
+  "snapshots": [
+    {
+      "project": "Arrow-air/project-quiver",
+      "sha": "5d94e3dbd46ea7b89db17f98e9be197aa556e847",
+      "sha256": "258631ea1c10f5ab57e318f01d34b264717cb22a3c7e5e29e7beab94fa787045",
+      "files": 1198,
+      "total": 574630148,
+      "zipBytes": 345776563
+    },
+    {
+      "project": "jyjblrd/single-propeller-drone",
+      "sha": "efc9176bfc83777b870b967c1f62a686c099be2c",
+      "sha256": "35c09b2be4c127d166602820f14f13299a69ed6dbe66baabc3815dcc3d14868c",
+      "files": 13,
+      "total": 12060821,
+      "zipBytes": 10835224
+    },
+    {
+      "project": "ntnu-arl/soft-quadrotor-optimization",
+      "sha": "3b5956f4cadfe4e9303756ed8c5754bdd645169d",
+      "sha256": "49987dabbef3b0a2936ccfa7caeacf974f1939d6f9190b505147b14990e3acea",
+      "files": 141,
+      "total": 14249634,
+      "zipBytes": 11808646
+    }
+  ],
+  "mechanics": [
+    {
+      "file": "body.step",
+      "dims": [
+        147.9884550077738,
+        147.9884550077738,
+        107
+      ],
+      "parts": [
+        "324b970b52ffe167e0df664d58a5c8e48b2021017557d4c332f7fc5d93cbc084",
+        "a12250dc29a2e90b6a5bc6b9cb9b4d6598598ca40324f61e76e899773f64a21d",
+        "deb9268311478addf4ea51cfec992e452bc1ad05a230df61a708d63cdedb24eb"
+      ],
+      "sha256": "8131e4949efe4a2b69f6543df03d562b571f1560e58e5f776bbf1fe55a516590",
+      "freecad": [
+        147.9884552077738,
+        147.9884552077738,
+        107.00000010000299
+      ],
+      "mmDifference": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "freecadVersion": [
+        "1",
+        "0",
+        "0"
+      ],
+      "units": "mm",
+      "axes": "source XYZ",
+      "missingAttributes": [
+        "mass",
+        "material certainty"
+      ],
+      "isValid": true,
+      "fusion": "body.f3z",
+      "fusionSHA256": "890dee5926bcde8fe547f20ac9fe2bbe534d512b6c7ffe366627e7fc95ace031",
+      "matchedBy": "same git tree and filename stem only",
+      "exportRevisionConfirmed": false,
+      "compressionMethods": [
+        8
+      ],
+      "compatibility": {
+        "jyjblrd/ardupilot": "unknown",
+        "jyjblrd/moteus": "unknown"
+      }
+    },
+    {
+      "file": "prop plate.step",
+      "dims": [
+        46,
+        44.000000000000014,
+        3.7000000000000015
+      ],
+      "parts": [
+        "201c343de6e661d1f087dc8edbf99dd26784293cbd812ffb811dbe303adbce48"
+      ],
+      "sha256": "b5d55db254d258b12464f8a0fdacf9643bca5d3dacc712995fa9622c68a1a343",
+      "freecad": [
+        46.000000000000014,
+        44.000000000000014,
+        3.700000200000006
+      ],
+      "mmDifference": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "freecadVersion": [
+        "1",
+        "0",
+        "0"
+      ],
+      "units": "mm",
+      "axes": "source XYZ",
+      "missingAttributes": [
+        "mass",
+        "material certainty"
+      ],
+      "isValid": true,
+      "fusion": "prop plate.f3d",
+      "fusionSHA256": "8395c22d2869b397e0f4ce90a5144cff669b85675db7c97caa98870394309158",
+      "matchedBy": "same git tree and filename stem only",
+      "exportRevisionConfirmed": false,
+      "compressionMethods": [
+        0,
+        93
+      ],
+      "compatibility": {
+        "jyjblrd/ardupilot": "unknown",
+        "jyjblrd/moteus": "unknown"
+      }
+    },
+    {
+      "file": "prop_v1.step",
+      "dims": [
+        210.4,
+        27.09707275764859,
+        25
+      ],
+      "parts": [
+        "0ffdcb0e133eb134b90b212ebc3788d9fbeb294ea508d821a6df02265f793296",
+        "1b4d2791d74a0cca944da6cc92065eb3468daf744cb35096dc64ec391fe3e966",
+        "32b5e0ad2e47ded8e5b894559544e029456c8421190f17558126fc5b179ead9d",
+        "333b850ff0c1910ad838a9ab7812ab7d9f6baedde28e402fe572c5d149eee707",
+        "50dc1f36f3339fd9014ad7e6e40338668d8161f04353c310ff53fc3b59da2263",
+        "574761ab40eb2516f73d57e80bb3f809a3ce4f2f723f67cd0b8ffa202761905e",
+        "5c93ccd308afb96b963b86206a6852779f97b266790b9c3c1303c567e309fca9",
+        "6f3a610d8788ffa95e19cb677e971f4fa2fd83f44a96c5adacf018234512e3ec",
+        "840cc91802ab2b7c3edc6b88e14edb550ec4507d5b6d7ea2e15f0a75f57eda2b",
+        "8a9e23af51910cf0d93dc0a42f6bbfb87aef7b9f5ad9a92bf3cc3e1446cca11e",
+        "91b6d113d9e12c9318d1d36a23731f4267a87e4d6bed58fdfadfd28ffb5f21d6",
+        "a80035d869d52d43c2e5f213e45a61b93991d7ee8fe6918e1da54b96bba91230",
+        "acf2267dd749809db9ac1c25174a83ac214c4caeba2b273a8b484ec6137db4af",
+        "b83608b7514285913b2ea5d3a546722d628e8356c619318bb912a4d5ceddf593",
+        "bb3e55493e1ead2c72b41925078a5118a95e005b38ce264eb8808b65f16349a3",
+        "bfab34e1a1298825988792a0a4c72a8f3b907c62bcb21a1d7cc9c747b9c67a76",
+        "e101138712dbc8d3b948fe4274bc15aeed13c018707c10d502d0529107cc6b1f",
+        "fbae773318e547ca5b890a25c6a0902ff1a57762204fbc59c88f3729e5e26cc5"
+      ],
+      "sha256": "c78ef259d4ace71f207238dd0fceee880d2e05711b2c35d66d4d91ab2e9105c8",
+      "freecad": [
+        210.4,
+        27.101933798375597,
+        25.000000200000002
+      ],
+      "mmDifference": [
+        0.0,
+        -0.004861,
+        -0.0
+      ],
+      "freecadVersion": [
+        "1",
+        "0",
+        "0"
+      ],
+      "units": "mm",
+      "axes": "source XYZ",
+      "missingAttributes": [
+        "mass",
+        "material certainty"
+      ],
+      "isValid": true,
+      "fusion": "prop_v1.f3d",
+      "fusionSHA256": "e880d5fc8a6b5530dd47a33edb5b321962b74a1ea8744b5e5b7e9ba33d03c474",
+      "matchedBy": "same git tree and filename stem only",
+      "exportRevisionConfirmed": false,
+      "compressionMethods": [
+        0,
+        93
+      ],
+      "compatibility": {
+        "jyjblrd/ardupilot": "unknown",
+        "jyjblrd/moteus": "unknown"
+      }
+    },
+    {
+      "file": "prop_v2.step",
+      "dims": [
+        176.4000000000004,
+        12,
+        21.264016820654078
+      ],
+      "parts": [
+        "1441cbd5d0d7fe847fdc690223ac7734c6c53117d54aa2ad2e322ec38d132555",
+        "2d22d1783dac300a748999bf30dd749cd6efb1ee4dffac59b81ac5217e6a5342",
+        "3736010b0fae1e0507cbdf66272be3691109343b817864152ec7e6c88da4715b",
+        "3c1a751ee33c05ad496325c09b23b99747cd19cf48aba549ad5cf322a4b983a3",
+        "50a0da2c17cab1d64f391f1b936c15780f437866ace799833113be0fb6ed5a4f",
+        "656189396adb896c97118c4ccba92eb37be36cbb223d869d79b4985b260e924e",
+        "706dde9772d8f6284db379e6d23ef7f4ee31e4da162a3a5ea646e9aa34fd2534",
+        "90cec500d9796c6bd393a1c175570e638e4a11ee763883b983c067e7ee738ccf",
+        "98d7716396067375d464de9d21fa3cd1adbe14f98968ca0d2fc37aaf6f845708",
+        "99255b213f28d8d40611e4bbccd071e6297a5bd11226de632497f084950a28a7",
+        "a82e4aa9b7a527d3827a0c4a2389e93b9875a235a5439df71ef899e8eb185a3e",
+        "bbd55d345791b7fa130dc4df63d3957f9f187c65ded4dbf459100cd3bfa5d9c6",
+        "dc789a55234169b1410edb2f2e4aefffa7c4a4601e8c8d3e6566c48c11eb9bab",
+        "f128f0db93030274e5582b85ca254c68b6e8af8204c1976afe2ffc08652ac81f"
+      ],
+      "sha256": "00d21ec1e84355e820fc7b30fc76f3180b0ebedd7bfbe77cfdee2be544203018",
+      "freecad": [
+        176.4000000000004,
+        12.000005533515873,
+        21.27871039367217
+      ],
+      "mmDifference": [
+        0.0,
+        -6e-06,
+        -0.014694
+      ],
+      "freecadVersion": [
+        "1",
+        "0",
+        "0"
+      ],
+      "units": "mm",
+      "axes": "source XYZ",
+      "missingAttributes": [
+        "mass",
+        "material certainty"
+      ],
+      "isValid": true,
+      "fusion": "prop_v2.f3d",
+      "fusionSHA256": "797f3dbdf59d9a472831f06abaedb1e35559953ec8f40370fc8eb2755db1ecf6",
+      "matchedBy": "same git tree and filename stem only",
+      "exportRevisionConfirmed": false,
+      "compressionMethods": [
+        0,
+        93
+      ],
+      "compatibility": {
+        "jyjblrd/ardupilot": "unknown",
+        "jyjblrd/moteus": "unknown"
+      }
+    }
+  ],
+  "firmware": [
+    {
+      "repo": "jyjblrd/ardupilot",
+      "branch": "jbird/ir-beacon-yaw",
+      "revision": "e23fe2cf41154bd51a7923524cfeb300675f0c61",
+      "defaultHead": "455b266cc2a73505eb98c56a8049fa6a4d50f9bf"
+    },
+    {
+      "repo": "jyjblrd/moteus",
+      "branch": "zero-angle-trigger-aux2-rt",
+      "revision": "0a2fd469fcf3b2752b6280bb0901c12b910760d2",
+      "defaultHead": "704a0dd9f30a3704e8915a82c1631301fdbff9bd"
+    }
+  ],
+  "rights": "Single Propeller CAD and media license unconfirmed",
+  "purchasedParts": null,
+  "purchasedPartsNote": "No author BOM found. No quantities inferred."
+}

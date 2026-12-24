@@ -1,0 +1,75 @@
+{
+  "ref": "C19",
+  "source": "f37cd2c90354444988822530050a1bf5",
+  "revision": 1759021515876,
+  "embedded_sha": "cab750ae1960d9f7c1809eefee6cd88391127c41f997df3aae899fc55bb1e9be",
+  "embeddedNumbers": [
+    "1",
+    "2"
+  ],
+  "embeddedAt": [
+    "-5.08 0 0",
+    "5.08 0 180"
+  ],
+  "libraryPins": {
+    "2": [
+      20,
+      0,
+      10,
+      180
+    ],
+    "1": [
+      -20,
+      0,
+      10,
+      0
+    ]
+  },
+  "sameNumbers": true,
+  "embeddedVersion": null,
+  "librarySHA256": "8ef5bbe90e0188da2898210509c3b74cd7f15e31f0e45facfb26dc4572183489",
+  "symbolFileSHA256": "7a76dcd1d2303a01fbd713c24213cef191c6b313ed9865cb32abcc7948b8611b",
+  "sheetSHA256": "d2fe9e80ad3526bd6548f37ce833b0f175256a551f91d6c8bebc94844221b9d9",
+  "pinFields": [
+    "x_mm",
+    "y_mm",
+    "length_mm",
+    "angle_deg"
+  ],
+  "pinComparison": [
+    {
+      "pin": "1",
+      "embedded": [
+        -5.08,
+        0.0,
+        2.54,
+        0.0
+      ],
+      "library": [
+        -5.08,
+        0.0,
+        2.54,
+        0
+      ],
+      "equal": true
+    },
+    {
+      "pin": "2",
+      "embedded": [
+        5.08,
+        0.0,
+        2.54,
+        180.0
+      ],
+      "library": [
+        5.08,
+        0.0,
+        2.54,
+        180
+      ],
+      "equal": true
+    }
+  ],
+  "revisionMatch": null,
+  "reason": "KiCad has no embedded EasyEDA version. Match by pin number and geometry, not version."
+}

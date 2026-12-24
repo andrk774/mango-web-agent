@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Устройства · Mango 31</title>
+<style>
+:root{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#123832;background:#f1f6f3;--bd:#d6e5dd;--green:#006650;--ink:#0b342e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+header{background:white;border-bottom:1px solid var(--bd)}
+header>div,main{width:min(1120px,93%);margin:auto}
+.row,header>div,.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,header>div{justify-content:space-between}
+header>div{min-height:76px;padding:10px 0}
+header a{color:var(--green);font-weight:680;text-decoration:none}
+.brand{font-size:21px;color:var(--ink);font-weight:760;display:flex;align-items:center;gap:11px}
+.brand svg{width:32px}
+h1{font-size:clamp(29px,5vw,42px);letter-spacing:-1.4px;line-height:1.2}
+h2{font-size:22px;letter-spacing:-.4px}
+h3{font-size:17px}
+main{padding:30px 0}
+main>.row{margin:0 0 25px}
+small,.tag,p,.muted{color:#506b64;font-size:14px;overflow-wrap:anywhere}
+.tag{color:var(--green);font-size:12px;font-weight:760;text-transform:uppercase;letter-spacing:1.6px}
+button,input,textarea{font:inherit;border:1px solid #c2d7cf;border-radius:12px;padding:11px 14px;max-width:100%;background:white;color:var(--ink)}
+button,.button{font-weight:660;font-size:14px;cursor:pointer}
+button:hover,.button:hover{filter:brightness(.93)}
+button:disabled{opacity:.55;cursor:wait}
+.go,.button{background:var(--green);color:white;border-color:var(--green)}
+.danger{color:#b33043}.gold{color:#20352e;background:#ffbc53;border-color:#ffbc53}
+:focus-visible{outline:3px solid #eca740;outline-offset:4px}
+.grid{display:grid;grid-template-columns:minmax(260px, .85fr) minmax(0,1.75fr);gap:22px}
+section,article{background:white;border:1px solid var(--bd);border-radius:23px;padding:24px;min-width:0}
+aside,section,article,#cards,.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+aside section:first-child{background:var(--ink);color:white}
+aside section:first-child p{color:#c7ddd6}
+#usbList>div{padding:10px 0;border-top:1px solid var(--bd)}
+#usbList button{margin:7px 6px 0 0}
+#empty{min-height:390px;text-align:center;justify-content:center;align-items:center;padding:28px}
+#empty>p{max-width:390px}
+#empty svg{width:min(300px,96%)}
+#notice,.error{color:#a62438;font-weight:580}
+#notice{margin-bottom:15px}
+.qr{width:min(275px,100%);align-self:center}
+.proof{text-align:center;letter-spacing:1px;font-weight:650}
+#peers{font-weight:700;color:var(--green)}
+label:has(input[type=checkbox]){display:flex;align-items:center;padding:9px 13px;gap:6px;border-radius:13px;background:#eef6f2;font-weight:600}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--green)}
+article h2,.incoming{overflow-wrap:anywhere}
+article .stack{border-top:1px solid var(--bd);padding-top:15px;gap:9px}
+article .stack div:empty{display:none}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:120px;overflow:auto;background:#eff6f2;border-radius:12px;padding:10px}
+.button{display:inline-block;border-radius:12px;padding:11px 14px}
+progress{width:100%;accent-color:var(--green)}
+textarea{width:100%;resize:vertical}
+video{width:100%;max-height:42vh;border-radius:15px;background:#112825}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.brand{font-size:18px}section,article{padding:18px}aside{gap:10px}main{padding-top:20px}#empty{min-height:0}}
+</style></head>
+<body><header><div>
+<a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#138365" d="M26 12C23 6 16 2 9 4q3 12 15 10ZM25 13Q25 2 42 1 38 15 25 13"/><path fill="#ffab31" d="M28 11C16 10 4 24 5 36c0 7 5 10 12 9 10-1 21-4 25-14C46 19 39 11 28 11"/><path d="M13 31Q16 22 23 20" stroke="#fff4cb" stroke-width="4" stroke-linecap="round"/></svg>Mango Control Deck</a>
+<a href="./">← Пульт и экран телефона</a></div></header>
+<main><a class="button" href="artex.html">✦ Подключить Artex для подсказок и подтверждения шагов</a><div class="row"><div><span class="tag">Mango 31 · Домашняя сеть</span><h1>Мои устройства</h1></div><div id="peers" aria-live="polite">Нет подключений</div></div>
+<p id="notice" role="alert" hidden></p>
+<div class="grid"><aside>
+<section><h2>Mobile Service</h2><a class="button" href="service.html" target="_blank" rel="noopener">Диагностика и журнал</a></section>
+<section><h2>Подключение по Wi-Fi</h2>
+<p>В Mobile Bridge 0.9 откройте «Устройства · Файлы и Artex». Для каждого телефона нужен свой QR.</p>
+<label for="ip">Адрес компьютера</label><input id="ip" list="ips" placeholder="192.168.1.25" autocomplete="off"><datalist id="ips"></datalist>
+<button id="add" class="gold">＋ Добавить телефон</button>
+<p>Откроется временный порт HTTPS. Выберите адрес своей домашней сети. Закрытие этой вкладки отключит сеансы обмена.</p></section>
+<section><h2>Управление по USB</h2>
+<p>Подключите свой телефон кабелем. Разрешите отладку по USB для этого ПК и проверьте отпечаток в Android.</p>
+<button id="usb">Найти телефоны</button>
+<div id="usbList" aria-live="polite"></div>
+<p>Окно scrcpy закрывается отдельно. После работы отключите отладку и при необходимости отзовите доверие ПК на телефоне.</p></section>
+</aside>
+<div id="cards">
+<section id="empty">
+<svg viewBox="0 0 330 176" aria-hidden="true">
+<rect x="23" y="17" width="214" height="126" rx="14" fill="#103b35"/><rect x="31" y="25" width="198" height="104" rx="9" fill="#d4ece3"/>
+<path d="M115 143h30l5 13h-40zM93 156h74v6H93z" fill="#103b35"/>
+<path d="M41 110Q90 44 136 85T226 60V126H41Z" fill="#8fdac4"/>
+<circle cx="80" cy="57" r="21" fill="#ffb542"/>
+<rect x="239" y="23" width="77" height="142" rx="17" fill="#103b35" stroke="white" stroke-width="6"/>
+<rect x="246" y="32" width="63" height="120" rx="9" fill="#ffba50"/><path d="M265 37h25M266 144h23" stroke="#103b35" stroke-width="4" stroke-linecap="round"/>
+<path d="M122 90h159" stroke="#065a47" stroke-width="4" stroke-dasharray="7 6"/>
+<circle cx="200" cy="90" r="31" fill="#006650" stroke="#fff" stroke-width="6"/><path d="M185 95h30l-7 7m7-17h-30l7-7" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<h2>До четырёх телефонов</h2><p>Обменивайтесь файлами и текстом, показывайте окно ПК и управляйте музыкой голосом. Разрешения настраиваются отдельно для каждого устройства.</p>
+</section>
+</div></div></main>
+<template id="card"><article>
+<div class="row"><h2 class="name">Новое подключение</h2><button class="end danger">Отключить</button></div>
+<p class="address"></p>
+<div class="invite stack"><img class="qr" alt="QR для нового телефона"><div class="proof"></div><p class="time"></p></div>
+<div class="settings stack" hidden><h3>Доступ на время сеанса</h3>
+<p class="info">Сверьте отпечаток и введите шесть цифр с телефона. Отметьте разрешённые действия.</p>
+<input class="code" aria-label="Код телефона" placeholder="Шесть цифр" inputmode="numeric" maxlength="6" autocomplete="off">
+<div class="rights inline"></div><button class="allow go">Подключить</button></div>
+<div class="service stack" hidden><h3>Mobile Service</h3><p class="serviceInfo"></p><button class="exportReport">Сохранить отчёт JSON</button></div>
+<div class="files stack" hidden><h3>Файлы</h3><p>До 32 МиБ. Передача хранится в памяти до пяти минут.</p>
+<div class="inline"><label class="button">Отправить файл<input class="pick" type="file" hidden></label><button class="cancel" hidden>Отменить отправку</button></div>
+<progress hidden max="1"></progress><p class="pending"></p>
+<div class="incoming"><strong class="filename"></strong><div class="inline"><button class="save">Скачать</button><button class="drop">Отклонить</button></div></div></div>
+<div class="notes stack" hidden><h3>Буфер обмена</h3>
+<textarea rows="2" class="entry" placeholder="Вставьте текст для телефона" maxlength="8000"></textarea>
+<button class="send">Передать текст</button><div class="received"><pre></pre>
+<div class="inline"><button class="copy">Скопировать</button><button class="discard">Отклонить</button></div></div></div>
+<div class="voice stack" hidden><h3>Artex · Голосовое управление</h3><p>Запустите пульт на ПК. На телефоне запишите или введите «громче», «тише», «пауза», «следующий трек» или «открой презентацию». Для страниц нужен подключённый пульт.</p></div>
+<div class="screen stack" hidden><h3>Экран компьютера</h3>
+<p>В телефоне нажмите «Смотреть». Выберите окно или экран. Скройте личные данные. Передаётся только изображение.</p>
+<button class="share">Выбрать окно ПК</button><video muted playsinline hidden></video></div>
+<p class="error" role="alert"></p></article></template>
+<script src="devices.js"></script><script defer src="/agent/control-deck/artex31.js"></script></body></html>

@@ -1,0 +1,54 @@
+{
+  "libargon2-1": [
+    "pool/main/a/argon2/libargon2-1_0~20190702+dfsg-4+b2_amd64.deb",
+    "a54a6640be69c29c1e43b14ee464484a6f20e33fe73200c02949cfeb03228547"
+  ],
+  "libmono-corlib4.5-dll": [
+    "pool/main/m/mono/libmono-corlib4.5-dll_6.12.0.199+dfsg-6_all.deb",
+    "fcbfdadad96e8571e9fdd92085a4933490b07872ef8dd88f70299984696740a0"
+  ],
+  "libmono-microsoft-csharp4.0-cil": [
+    "pool/main/m/mono/libmono-microsoft-csharp4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "75919f293c6c0c8ce3b8fd5eacecaa5c46d3bd6f878009db0e5ac1fd12228f06"
+  ],
+  "libmono-security4.0-cil": [
+    "pool/main/m/mono/libmono-security4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "2dca9fa7ad9b89d32267a2c964606da9414f3b2a749a5fbf06e41168c15a0ca1"
+  ],
+  "libmono-system-configuration4.0-cil": [
+    "pool/main/m/mono/libmono-system-configuration4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "346e6e82c20540b155c5ddc992f891febb73884d207407ac3dfc5c5a776be9be"
+  ],
+  "libmono-system-core4.0-cil": [
+    "pool/main/m/mono/libmono-system-core4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "8ef1fae6d0a0287fe7801f5f45d6b75a57df04144e995816b9fae179b789b4a6"
+  ],
+  "libmono-system-security4.0-cil": [
+    "pool/main/m/mono/libmono-system-security4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "82c2e2c785ff838bf5eb3659d70fb5906e9fb5d322fc68b82c1445c3ad5c7c01"
+  ],
+  "libmono-system-xml4.0-cil": [
+    "pool/main/m/mono/libmono-system-xml4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "335b77c5ed2d0a3871e9a0da789b0cd9ed4ae4f60904513d10ee96bfd6b2645d"
+  ],
+  "libmono-system4.0-cil": [
+    "pool/main/m/mono/libmono-system4.0-cil_6.12.0.199+dfsg-6_all.deb",
+    "0e25eca36531e84d74ded22fbcce0688fac7b72906f619a9573e965b561c2096"
+  ],
+  "mono-mcs": [
+    "pool/main/m/mono/mono-mcs_6.12.0.199+dfsg-6_all.deb",
+    "4a27f55a9816a9725fdd759ba4db1cae91aae526a05608befe3fbc95473643ea"
+  ],
+  "mono-runtime-common": [
+    "pool/main/m/mono/mono-runtime-common_6.12.0.199+dfsg-6_amd64.deb",
+    "241afbec61550c8ab7fd2c47fe3c7ae0e53e47e1014e3750f0e4a5f9367a6eb4"
+  ],
+  "mono-runtime-sgen": [
+    "pool/main/m/mono/mono-runtime-sgen_6.12.0.199+dfsg-6_amd64.deb",
+    "4536dd1bffef20f3c32e24e707143c91ce0757e035925b5cb651cb5034d9805d"
+  ],
+  "php8.4-cli": [
+    "pool/main/p/php8.4/php8.4-cli_8.4.27-1~deb13u1_amd64.deb",
+    "111191e9eec53db65198f9a38a15dcbd498935be88e2fa83336ba142fd5ae152"
+  ]
+}

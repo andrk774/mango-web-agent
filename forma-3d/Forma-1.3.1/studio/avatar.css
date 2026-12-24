@@ -1,0 +1,71 @@
+#charLab{--av:#ffc554;inset:0;margin:0;padding:0;border:0;border-radius:0;width:100vw;height:100dvh;max-height:none;max-width:none;color:#f2f3f6;background:#141519;overflow:hidden;box-shadow:none}
+#charLab[open]{display:flex;flex-direction:column}
+#charLab .avTop,#charLab .avTop strong,#charLab .avTop>div,#charLab .avTitle,#charLab .avToolbar,#charLab .avPlay,#charLab .avTabs,#charLab .avPresets{display:flex;align-items:center;gap:8px}
+#charLab .avTop{background:#17181e;padding:12px 17px;border-bottom:1px solid #34353b;justify-content:space-between}
+#charLab .avTop strong{font-size:17px;letter-spacing:-.45px}
+#charLab .avTop em{color:#737485;font-style:normal}
+#charLab .avTop i{display:grid;place-items:center;width:29px;aspect-ratio:1;background:var(--av);color:#222329;border-radius:9px;font-weight:900}
+#charLab input,#charLab select,#charLab button{min-width:0;font:500 13px/1.42 system-ui;margin:0;color:inherit}
+#charLab select,#charLab button,#av-name{background:#292b34;border:1px solid #3b3e49;padding:8px 11px;border-radius:10px}
+#charLab button:hover{background:#383b47}#charLab #av-save,#charLab #av-play,#charLab [data-out=rig],#charLab button[aria-pressed=true]{background:var(--av);border-color:transparent;color:#251903;font-weight:650}
+#charLab #av-name{max-width:198px;width:18vw;text-align:center;background:#111218}
+#charLab .avMain{display:grid;grid-template-columns:minmax(0,1fr) 366px;min-height:0;flex:1}
+#charLab .avScene{position:relative;overflow:hidden;background:radial-gradient(ellipse at 49% 42%,#777885 0%,#494b57 45%,#292a34 90%)}
+#av-canvas{position:absolute;inset:0;touch-action:none}
+#av-canvas canvas{display:block;cursor:grab;outline:0}
+#charLab .avToolbar,#charLab .avPlay{position:absolute;background:#15161dec;box-shadow:0 5px 17px #10111750;padding:5px;left:50%;translate:-50% 0;border-radius:15px;max-width:96%;gap:4px}
+#charLab .avToolbar{top:16px;white-space:nowrap}
+#charLab .avPlay{bottom:19px;width:min(540px,96%);gap:8px;padding:7px}
+#charLab .avToolbar button,#charLab .avPlay select{font-size:12px;background:transparent;border-color:transparent;padding:7px 10px}
+#charLab .avToolbar button[aria-pressed=true]{color:#ffca65;background:#ffbe3d26}
+#charLab .avPlay select{width:auto;padding:7px 2px}
+#charLab option{color:white;background:#24242c}
+#charLab input[type=range]{width:100%;height:19px;appearance:auto;accent-color:var(--av);background:none;cursor:pointer;flex:1;min-width:0}
+#charLab #av-play{width:36px;height:36px;flex:none}
+#charLab output{font:12px/1.5 ui-monospace,monospace;color:#e9ebf3;white-space:nowrap}
+#av-stat{position:absolute;bottom:88px;left:19px;color:#d5d7e3;font-size:11px;pointer-events:none}
+#charLab .avSidebar{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#1a1b21;border-left:1px solid #34353b}
+#charLab .avTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px;border-bottom:1px solid #303139}
+#charLab .avTitle{justify-content:space-between;margin:4px 0 18px}
+#av-controls{padding:13px 20px;min-height:0;flex:1;overflow:auto}
+#charLab .avField{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #ffffff0d;font-size:13px;font-weight:500}
+#charLab .avField span{flex:none;width:124px}
+#charLab .avField output{color:#ffcf82;width:29px;text-align:right}
+#charLab .avField input[type=color],#charLab input[type=checkbox]{margin-left:auto;accent-color:var(--av);cursor:pointer}
+#charLab input[type=color]{border-radius:7px;padding:1px;border:1px solid #494c5b;width:55px;height:30px}
+#charLab input[type=checkbox]{width:18px;height:18px}
+#charLab .avPresets{margin-bottom:12px;gap:5px}
+#charLab .avPresets button{flex:1;display:block;font-size:12px;padding:8px 5px}
+#charLab .avPresets i{display:block;margin:0 auto 7px;width:30px;aspect-ratio:1;border-radius:100%}
+#charLab .avExtra{padding:12px;border:1px solid #414350;background:#22242c;border-radius:14px;margin-bottom:12px}
+#charLab p,#av-state{font-size:12px;line-height:1.6;color:#b6b9c9;margin:5px 0 13px}
+#charLab #av-state{margin:0;padding:11px 18px;border-top:1px solid #32333a;color:#ebc377}
+#charLab .avExports{display:grid;gap:8px;margin:12px 0}
+#charLab .avExports button{padding:12px;justify-content:space-between;text-align:left;display:flex}
+#av-cut svg{width:100%;height:188px;fill:unset;stroke:unset;margin-top:12px}
+@media(max-width:930px){
+ #charLab .avMain{grid-template-columns:minmax(0,1fr) 316px}
+ #charLab .avTop strong{font-size:13px}#charLab #av-name{width:14vw}
+ #charLab .avToolbar{flex-wrap:wrap;justify-content:center;width:max-content}
+ #charLab .avToolbar button{font-size:11px;padding:6px}
+ #charLab .avField span{width:105px}#av-controls{padding:12px}#charLab .avPlay{gap:4px}
+}
+@media(max-width:795px){
+ #charLab .avTop{display:grid;grid-template-columns:1fr minmax(85px,40%);padding:6px 8px;gap:5px}
+ #charLab .avTop strong{white-space:nowrap}
+ #charLab #av-name{width:100%;max-width:100%;padding:5px}
+ #charLab .avTop>div{grid-column:1/-1;gap:4px}
+ #charLab .avTop button{padding:6px 4px;font-size:11px;flex-grow:1}
+ #charLab .avMain{grid-template-columns:minmax(0,1fr);grid-template-rows:49% 51%}
+ #charLab .avToolbar{top:4px;gap:0;padding:2px}
+ #charLab .avToolbar button{font-size:10px;padding:5px 4px}
+ #charLab .avPlay{bottom:4px;padding:3px}
+ #charLab #av-play{height:30px;width:30px;padding:4px}#charLab .avPlay select{font-size:11px}
+ #charLab .avTabs{display:flex;gap:3px;padding:6px;overflow:auto;flex-shrink:0}
+ #charLab .avTabs button{flex:auto;padding:7px 4px;font-size:11px}
+ #charLab #av-state{padding:4px 10px;font-size:11px}
+ #av-stat{display:none}
+}
+@media(max-width:370px){#charLab .avTabs button{font-size:10px}#av-time{display:none}#charLab .avTop strong{font-size:12px}#charLab .avTop i{width:23px}}
+#rail #characters{color:#ffcd73}
+@media(max-width:875px){#rail{overflow-x:auto;justify-content:start}#rail button{min-width:51px}}

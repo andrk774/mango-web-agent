@@ -1,0 +1,57 @@
+{
+  "revision": "5d94e3dbd46ea7b89db17f98e9be197aa556e847",
+  "sourceFiles": {
+    "1000-airframe-structure.yaml": "2beb5853a8e0374f77164ee2dc884fc2fb435d67f93610b9f75a345ee313750a",
+    "2000-supporting-structure.yaml": "852daa6e118e732ff21838b6fb937ffa2d671d02d1e5c31acb58d326e29f9a9f",
+    "3000-equipment.yaml": "ec7c9214de254d66bbf70ec494dc0c48ea436de06080778c63701054689824b9",
+    "4000-harness.yaml": "6bbc0343ca996e1036e0e1a03f486254a6bbf3fde84ee9e5b8617c004aaf8285",
+    "consumables.yaml": "181594a669e742c834461cf2bb59cdc60276930314c3ab52665f9d288fa3f9b8",
+    "fasteners.yaml": "0a319aa7a7335af0cf70bf981e0a128e18896ee04f957093f16af91ff3919098",
+    "meta.yaml": "305964a3df2ee42b62c9a9b3a7b2cfd51551a118ed1f061f3b5562d3e1dd6cfb"
+  },
+  "categories": [
+    {
+      "category": "Airframe Structure",
+      "priced": 13,
+      "rows": 13,
+      "date": "2026-04-14"
+    },
+    {
+      "category": "Supporting Structure",
+      "priced": 3,
+      "rows": 15,
+      "date": "2026-04-14"
+    },
+    {
+      "category": "Equipment",
+      "priced": 24,
+      "rows": 26,
+      "date": "2026-04-14"
+    },
+    {
+      "category": "Harness",
+      "priced": 8,
+      "rows": 42,
+      "date": "2026-04-14"
+    },
+    {
+      "category": "Consumables and Tools",
+      "priced": 2,
+      "rows": 11,
+      "date": "2026-04-14"
+    },
+    {
+      "category": "Fasteners",
+      "priced": 0,
+      "rows": 36,
+      "date": "2026-04-14"
+    }
+  ],
+  "states": {
+    "priced": 50,
+    "missing": 91,
+    "included": 2
+  },
+  "outputsDiffer": true,
+  "test2430": "pass"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "mango-code",
+  "displayName": "Mango Code",
+  "description": "Автодополнение кода через локальный Mango Web Agent 7",
+  "version": "7.0.0",
+  "publisher": "mango-community",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.cjs",
+  "license": "MIT",
+  "categories": [
+    "Programming Languages"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mangoCode.complete",
+        "title": "Mango Code — Дополнить функцию"
+      },
+      {
+        "command": "mangoCode.fix",
+        "title": "Mango Code — Исправить выделение"
+      }
+    ],
+    "configuration": {
+      "title": "Mango Code",
+      "properties": {
+        "mangoCode.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Автодополнение на локальном сервере Mango."
+        },
+        "mangoCode.port": {
+          "type": "integer",
+          "default": 3092,
+          "minimum": 1024,
+          "maximum": 65535,
+          "scope": "machine",
+          "description": "Порт Mango на 127.0.0.1."
+        }
+      }
+    }
+  }
+}

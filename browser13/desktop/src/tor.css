@@ -1,0 +1,19 @@
+#torAccess{background:#f3edfc;color:#61358c;letter-spacing:.05px;gap:5px}
+#torAccess:hover{background:#e7daf7}
+#torAccess svg{width:16px;height:16px}
+#torCard{border:1px solid #dfd2ef;background:linear-gradient(115deg,#f9f6ff,#fff 72%);scroll-margin-top:16px}
+#torCard:focus{outline:2px solid #ae8acf;outline-offset:2px}
+#torCard .tor-heading{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#torCard .tor-heading span{background:#eae0f7;color:#5c347c;border-radius:20px;padding:4px 10px;font-size:12px}
+#torCard [role=status]{display:block;color:#5d387f;margin-top:18px}
+#torCard output{display:block;user-select:text;font-size:12px;line-height:1.55;margin:6px 0;overflow-wrap:anywhere}
+#torCard output[hidden]{display:none}
+#torCard .row{justify-content:flex-start;flex-wrap:wrap;margin:16px 0 8px}
+#torCard button.primary{background:#663490;color:white}
+#torCard button.primary:hover{background:#522974}
+#torCard small{line-height:1.5;color:#596963}
+#torCard .tor-transfer{display:flex;align-items:center;gap:12px;margin-top:8px}
+#torCard progress{flex:1;min-width:60px;accent-color:#663490;height:9px}
+#torCard small{display:block;max-width:70ch}
+#torCard small b{user-select:text}
+#torCard [data-tor=download]{font-size:13px;color:#65388a;margin-top:5px}

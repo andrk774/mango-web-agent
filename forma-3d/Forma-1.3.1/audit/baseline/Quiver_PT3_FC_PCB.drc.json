@@ -1,0 +1,439 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T15:34:34+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "Quiver_PT3_FC_PCB.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Items not allowed (keepout area)",
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and 2 more",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 69.0
+                    },
+                    "uuid": "b621580c-c2e5-48a8-88e0-4076ef4210c7"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Circle on Edge.Cuts",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 81.25
+                    },
+                    "uuid": "696e7789-e1bc-4f53-951b-9e5cb598899b"
+                },
+                {
+                    "description": "PCB text 'ARROW\t\nProject Quiver FC_PCB V1.1\n08/25' on F.Silkscreen",
+                    "pos": {
+                        "x": 182.4,
+                        "y": 114.6
+                    },
+                    "uuid": "729a413a-80f8-4114-9713-046932b50198"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint F3",
+                    "pos": {
+                        "x": 118.5,
+                        "y": 120.4
+                    },
+                    "uuid": "02605e6c-c450-4ef4-9473-21282b88479a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED7",
+                    "pos": {
+                        "x": 157.4,
+                        "y": 127.7
+                    },
+                    "uuid": "04908f4a-ac0d-4b83-af23-1477cc6f6dc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 117.0
+                    },
+                    "uuid": "0fb87827-d41b-4707-93d8-d0d2bfa41af5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED8",
+                    "pos": {
+                        "x": 167.5,
+                        "y": 127.7
+                    },
+                    "uuid": "27f9e6cf-487d-4684-b4d0-5cd1c81ef191"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED1",
+                    "pos": {
+                        "x": 132.5,
+                        "y": 127.65
+                    },
+                    "uuid": "2998bc5a-312f-4f67-9967-1c105e7f6ff2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED3",
+                    "pos": {
+                        "x": 142.5,
+                        "y": 127.65
+                    },
+                    "uuid": "4e7a427d-c2c4-413f-ab03-a072b32df636"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL4",
+                    "pos": {
+                        "x": 181.6,
+                        "y": 126.1
+                    },
+                    "uuid": "5ed59fcb-481b-475d-802e-c7caab68e90a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL2",
+                    "pos": {
+                        "x": 121.9,
+                        "y": 126.1
+                    },
+                    "uuid": "619081f1-5798-43dc-bef2-351175d17013"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint F2",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 73.4
+                    },
+                    "uuid": "684bc2ab-f66e-4695-a724-757dfa90e2d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 178.8,
+                        "y": 73.4
+                    },
+                    "uuid": "70a105c5-2ffd-47d0-b2a0-fdde8f685c20"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED6",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 127.7
+                    },
+                    "uuid": "7ab15f8d-e15b-433f-a2c0-4c169a34e33c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 182.2,
+                        "y": 80.6
+                    },
+                    "uuid": "89450362-1bec-44d2-8fe3-8730774fa323"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED5",
+                    "pos": {
+                        "x": 152.5,
+                        "y": 127.65
+                    },
+                    "uuid": "99a3252e-55c5-4c13-b278-5371d0d0f176"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL3",
+                    "pos": {
+                        "x": 177.4,
+                        "y": 126.1
+                    },
+                    "uuid": "99b02353-4a9d-42c0-a7c1-05c495faf329"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED2",
+                    "pos": {
+                        "x": 137.5,
+                        "y": 127.65
+                    },
+                    "uuid": "cc9d58be-4d68-4e16-b9c2-97748dd59120"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 167.9,
+                        "y": 73.4
+                    },
+                    "uuid": "dc210227-4a4a-48af-9ec6-74e610753f3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL1",
+                    "pos": {
+                        "x": 117.6,
+                        "y": 126.1
+                    },
+                    "uuid": "ec4dd2bd-2119-4700-aa72-a9f79d6230ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 127.3,
+                        "y": 73.4
+                    },
+                    "uuid": "ec987ae0-5c0f-4d53-8154-9939539968f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Snapeda_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint JP1",
+                    "pos": {
+                        "x": 118.5,
+                        "y": 116.1
+                    },
+                    "uuid": "f1e11282-9f61-4c83-91f9-ef75c5d7c437"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint LED4",
+                    "pos": {
+                        "x": 147.5,
+                        "y": 127.65
+                    },
+                    "uuid": "f2774d66-b141-4e9d-bba0-5124d1d4d342"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL5",
+                    "pos": {
+                        "x": 117.6,
+                        "y": 126.1
+                    },
+                    "uuid": "320a8d37-b76c-4691-be8e-ab9a0bce98d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL6",
+                    "pos": {
+                        "x": 121.9,
+                        "y": 126.1
+                    },
+                    "uuid": "8b9f635c-9a18-490f-97ea-0ce893384a3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 176.25,
+                        "y": 100.0
+                    },
+                    "uuid": "ad42fc4b-a488-4397-ac8b-bf13e83d15b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL8",
+                    "pos": {
+                        "x": 181.575,
+                        "y": 126.1
+                    },
+                    "uuid": "c880e683-961b-43d0-9d6d-629b9a77994a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint FL7",
+                    "pos": {
+                        "x": 177.375,
+                        "y": 126.1
+                    },
+                    "uuid": "d8b8dfad-cef0-44e1-b27c-b8c67d16bedb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Samacsys_kicad_sym'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 123.75,
+                        "y": 100.0
+                    },
+                    "uuid": "e76361ff-f5fc-4661-8f4f-b099fe836a9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

@@ -1,0 +1,1827 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-22T15:39:42+0000",
+    "kicad_version": "9.0.2",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/faf6ae05-859a-4da4-87ce-2d178afa08f0",
+            "violations": [
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 12 [12, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 0.9398
+                            },
+                            "uuid": "fe2719be-7fd8-4a85-9e64-cccc5e385689"
+                        },
+                        {
+                            "description": "Symbol U8 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.762
+                            },
+                            "uuid": "845430b9-2a93-4a06-ad4e-d337a82df94d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 11 [11, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 0.9652
+                            },
+                            "uuid": "2f7b2d83-7ad5-4ffd-8ffe-6f5def9e2202"
+                        },
+                        {
+                            "description": "Symbol U9 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.82042
+                            },
+                            "uuid": "3482727a-ce4f-4d83-9ed4-ea9723f8128e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 10 [10, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 0.9906
+                            },
+                            "uuid": "1891cf47-e6c1-43be-9425-1de54d3f5341"
+                        },
+                        {
+                            "description": "Symbol #PWR01 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 0.8636,
+                                "y": 0.9906
+                            },
+                            "uuid": "66b37194-cd56-485d-809f-9057d0f9a160"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 9 [9, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.016
+                            },
+                            "uuid": "9c032ed6-7598-4e43-82bc-bde105252435"
+                        },
+                        {
+                            "description": "Symbol U10 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.82042
+                            },
+                            "uuid": "645bee7c-9809-4898-9b26-f5314aa5c0d1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 8 [8, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.0414
+                            },
+                            "uuid": "ae65cf74-1eef-43e3-a490-4908b5192785"
+                        },
+                        {
+                            "description": "Symbol #PWR04 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 0.8636,
+                                "y": 1.0414
+                            },
+                            "uuid": "055eaf96-1ec2-4fe0-a0d9-c32edcf130bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR01 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 0.8636,
+                                "y": 0.9906
+                            },
+                            "uuid": "66b37194-cd56-485d-809f-9057d0f9a160"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 7 [7, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.0668
+                            },
+                            "uuid": "59da8be0-8909-41a3-ad98-12fae03fc5e1"
+                        },
+                        {
+                            "description": "Symbol U17 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.37668
+                            },
+                            "uuid": "e78ef85d-d542-4cf6-99e6-82a0c335f581"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 6 [6, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.0922
+                            },
+                            "uuid": "9a612849-814a-4af7-b063-513072815bf8"
+                        },
+                        {
+                            "description": "Symbol J1 Pin 8 [8, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.0414
+                            },
+                            "uuid": "ae65cf74-1eef-43e3-a490-4908b5192785"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR04 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 0.8636,
+                                "y": 1.0414
+                            },
+                            "uuid": "055eaf96-1ec2-4fe0-a0d9-c32edcf130bf"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 5 [5, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.1176
+                            },
+                            "uuid": "9978edbd-fab2-4192-9ccd-f8252058a5af"
+                        },
+                        {
+                            "description": "Symbol U15 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.3208
+                            },
+                            "uuid": "63ac5a49-deca-43c3-815d-3b5126e631cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 4 [4, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.143
+                            },
+                            "uuid": "8a37071d-0965-479a-a0bd-d3d1ea7c0947"
+                        },
+                        {
+                            "description": "Symbol U12 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.20904
+                            },
+                            "uuid": "178e6cde-5152-4b33-858c-e2814c79667f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 3 [3, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.1684
+                            },
+                            "uuid": "0ed993cd-7248-4c64-959a-68190e1153dd"
+                        },
+                        {
+                            "description": "Symbol U13 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.26492
+                            },
+                            "uuid": "f08ebd56-81a2-4bb1-b3ca-efa3c44a10fb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 2 [2, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.1938
+                            },
+                            "uuid": "02e36522-6b75-44c5-9b21-95dfc49cab8c"
+                        },
+                        {
+                            "description": "Symbol J1 Pin 4 [4, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.143
+                            },
+                            "uuid": "8a37071d-0965-479a-a0bd-d3d1ea7c0947"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [2077601281]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.2192
+                            },
+                            "uuid": "886936e9-a40d-41a5-a74e-7d9ec0c9c939"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Molex 2077601281'",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [2077601281]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.2192
+                            },
+                            "uuid": "886936e9-a40d-41a5-a74e-7d9ec0c9c939"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 0.7874,
+                                "y": 1.2192
+                            },
+                            "uuid": "07466640-6501-4545-94f8-a22ff4574be5"
+                        },
+                        {
+                            "description": "Symbol U11 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.20904
+                            },
+                            "uuid": "7df155fc-39ea-4c65-a68b-5efe90ae6142"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0381 mm",
+                            "pos": {
+                                "x": 1.55956,
+                                "y": 0.58166
+                            },
+                            "uuid": "136f48f4-5209-4b3b-9611-7cca0d51ac16"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0381 mm",
+                            "pos": {
+                                "x": 1.55956,
+                                "y": 0.64262
+                            },
+                            "uuid": "9e7aff50-5282-42c3-8778-3fa3fbefdee6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.58166
+                            },
+                            "uuid": "af15bcb9-a499-4d7e-9491-ae6fb99d8cba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U1 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.58166
+                            },
+                            "uuid": "af15bcb9-a499-4d7e-9491-ae6fb99d8cba"
+                        },
+                        {
+                            "description": "Symbol U11 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.20904
+                            },
+                            "uuid": "7df155fc-39ea-4c65-a68b-5efe90ae6142"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0381 mm",
+                            "pos": {
+                                "x": 1.55956,
+                                "y": 0.70358
+                            },
+                            "uuid": "3ae20e5d-a3e1-4696-8c03-0d217e457234"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U3 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.64262
+                            },
+                            "uuid": "af5eec0a-bc3f-4dd4-990e-1c30f44bf306"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U3 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.64262
+                            },
+                            "uuid": "af5eec0a-bc3f-4dd4-990e-1c30f44bf306"
+                        },
+                        {
+                            "description": "Symbol U13 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.26492
+                            },
+                            "uuid": "f08ebd56-81a2-4bb1-b3ca-efa3c44a10fb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0381 mm",
+                            "pos": {
+                                "x": 1.55956,
+                                "y": 0.762
+                            },
+                            "uuid": "c5664a07-ba91-4625-b6a9-a2e8b3271bc7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U5 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.70358
+                            },
+                            "uuid": "e3e71319-0eac-4e4b-92e5-f05c5a13f80d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U5 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.70358
+                            },
+                            "uuid": "e3e71319-0eac-4e4b-92e5-f05c5a13f80d"
+                        },
+                        {
+                            "description": "Symbol U15 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.3208
+                            },
+                            "uuid": "63ac5a49-deca-43c3-815d-3b5126e631cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.58166
+                            },
+                            "uuid": "88083494-e4d3-474e-ac73-1d88bf23fcd2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.58166
+                            },
+                            "uuid": "88083494-e4d3-474e-ac73-1d88bf23fcd2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.64262
+                            },
+                            "uuid": "8e27631a-9b96-47cd-8b62-80151ca72fbd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U3 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.64262
+                            },
+                            "uuid": "8e27631a-9b96-47cd-8b62-80151ca72fbd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U7 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.762
+                            },
+                            "uuid": "4a98cfcc-0b08-43b1-b21d-f84a6a0b304d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U7 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.762
+                            },
+                            "uuid": "4a98cfcc-0b08-43b1-b21d-f84a6a0b304d"
+                        },
+                        {
+                            "description": "Symbol U17 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.37668
+                            },
+                            "uuid": "e78ef85d-d542-4cf6-99e6-82a0c335f581"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U5 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.70358
+                            },
+                            "uuid": "2615654e-6b42-4af7-ba51-93ab4218583e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U5 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.70358
+                            },
+                            "uuid": "2615654e-6b42-4af7-ba51-93ab4218583e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U9 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.82042
+                            },
+                            "uuid": "3482727a-ce4f-4d83-9ed4-ea9723f8128e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0254 mm",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.82042
+                            },
+                            "uuid": "9d5eaeb4-3461-4695-a5d1-9f1e8eb1ff3c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U9 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.59766,
+                                "y": 0.82042
+                            },
+                            "uuid": "3482727a-ce4f-4d83-9ed4-ea9723f8128e"
+                        },
+                        {
+                            "description": "Symbol U19 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.43256
+                            },
+                            "uuid": "b1b9eb3f-9228-432e-8021-d5939e011d75"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U7 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.762
+                            },
+                            "uuid": "cf12411b-aa95-43bb-815c-0d95b3cb8c94"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U7 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.762
+                            },
+                            "uuid": "cf12411b-aa95-43bb-815c-0d95b3cb8c94"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U9 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.82042
+                            },
+                            "uuid": "e2163f4a-b07f-435d-ac88-ec6537b26162"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U9 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.64846,
+                                "y": 0.82042
+                            },
+                            "uuid": "e2163f4a-b07f-435d-ac88-ec6537b26162"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.58166
+                            },
+                            "uuid": "742105c7-6a86-4c2e-bf40-5ab1877bcb5e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.58166
+                            },
+                            "uuid": "742105c7-6a86-4c2e-bf40-5ab1877bcb5e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U4 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.64262
+                            },
+                            "uuid": "fa7bf83c-249b-4001-be1c-c49507105968"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U4 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.64262
+                            },
+                            "uuid": "fa7bf83c-249b-4001-be1c-c49507105968"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U6 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.70358
+                            },
+                            "uuid": "1bf3d781-3452-4f5f-81e1-aae184f47e32"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U6 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.70358
+                            },
+                            "uuid": "1bf3d781-3452-4f5f-81e1-aae184f47e32"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U2 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.58166
+                            },
+                            "uuid": "2544fe6d-6108-4546-8482-a2aa2d7eae68"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U2 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.58166
+                            },
+                            "uuid": "2544fe6d-6108-4546-8482-a2aa2d7eae68"
+                        },
+                        {
+                            "description": "Symbol U12 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.20904
+                            },
+                            "uuid": "178e6cde-5152-4b33-858c-e2814c79667f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0254 mm",
+                            "pos": {
+                                "x": 1.55194,
+                                "y": 1.20904
+                            },
+                            "uuid": "eeda4773-8822-4cc9-9332-077771ff42d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U8 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.762
+                            },
+                            "uuid": "0a6c28db-d4d1-4c77-a3fb-1c9f612e3146"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U8 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.762
+                            },
+                            "uuid": "0a6c28db-d4d1-4c77-a3fb-1c9f612e3146"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U4 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.64262
+                            },
+                            "uuid": "56297699-475a-48d6-9f18-6e4b55728e6d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR05 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.64262
+                            },
+                            "uuid": "9d38a8ac-801c-438c-945d-50a0683b06fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U4 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.64262
+                            },
+                            "uuid": "56297699-475a-48d6-9f18-6e4b55728e6d"
+                        },
+                        {
+                            "description": "Symbol #PWR05 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.64262
+                            },
+                            "uuid": "9d38a8ac-801c-438c-945d-50a0683b06fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U11 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.20904
+                            },
+                            "uuid": "7df155fc-39ea-4c65-a68b-5efe90ae6142"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0381 mm",
+                            "pos": {
+                                "x": 1.91262,
+                                "y": 0.58166
+                            },
+                            "uuid": "2f5ee608-4f98-4f00-8f70-d03d8a4c3ba3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U10 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.82042
+                            },
+                            "uuid": "9a9afac3-94a0-4f6f-b9ca-5d181bfa3764"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U10 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.82372,
+                                "y": 0.82042
+                            },
+                            "uuid": "9a9afac3-94a0-4f6f-b9ca-5d181bfa3764"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0254 mm",
+                            "pos": {
+                                "x": 1.55194,
+                                "y": 1.26492
+                            },
+                            "uuid": "39d2ee3f-a077-400e-8baa-62d99328b4b5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.70358
+                            },
+                            "uuid": "ec320360-539e-4772-b619-b7f93ee7e039"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR010 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.70358
+                            },
+                            "uuid": "fea1ed7e-48da-4879-9821-727bb0de9d0f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U6 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.70358
+                            },
+                            "uuid": "ec320360-539e-4772-b619-b7f93ee7e039"
+                        },
+                        {
+                            "description": "Symbol #PWR010 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.70358
+                            },
+                            "uuid": "fea1ed7e-48da-4879-9821-727bb0de9d0f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U13 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.26492
+                            },
+                            "uuid": "f08ebd56-81a2-4bb1-b3ca-efa3c44a10fb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U8 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.762
+                            },
+                            "uuid": "845430b9-2a93-4a06-ad4e-d337a82df94d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U8 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.762
+                            },
+                            "uuid": "845430b9-2a93-4a06-ad4e-d337a82df94d"
+                        },
+                        {
+                            "description": "Symbol U18 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.37668
+                            },
+                            "uuid": "5eb0d3de-4414-4a88-80e5-88eaf17923c3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U11 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.20904
+                            },
+                            "uuid": "72b661bc-c710-4771-b5e1-e981ccf3d8e9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U11 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.20904
+                            },
+                            "uuid": "72b661bc-c710-4771-b5e1-e981ccf3d8e9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0254 mm",
+                            "pos": {
+                                "x": 1.55194,
+                                "y": 1.3208
+                            },
+                            "uuid": "4a4ddb08-eb4b-44cd-8dcd-4b5fd1b3513b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0762 mm",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.82042
+                            },
+                            "uuid": "57463630-c7ad-4a33-9e47-6e139065daca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U10 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.82042
+                            },
+                            "uuid": "645bee7c-9809-4898-9b26-f5314aa5c0d1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U10 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.87452,
+                                "y": 0.82042
+                            },
+                            "uuid": "645bee7c-9809-4898-9b26-f5314aa5c0d1"
+                        },
+                        {
+                            "description": "Symbol U20 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.43256
+                            },
+                            "uuid": "50361ae7-e65b-4b7e-8c1d-aa431aab7a79"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U15 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.3208
+                            },
+                            "uuid": "63ac5a49-deca-43c3-815d-3b5126e631cb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U13 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.26492
+                            },
+                            "uuid": "7a982de4-17b6-4337-8aa7-21625b244019"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U13 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.26492
+                            },
+                            "uuid": "7a982de4-17b6-4337-8aa7-21625b244019"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0254 mm",
+                            "pos": {
+                                "x": 1.55194,
+                                "y": 1.37668
+                            },
+                            "uuid": "2802db8c-1b6f-44f8-b098-cebc219aa2e2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U17 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.37668
+                            },
+                            "uuid": "e78ef85d-d542-4cf6-99e6-82a0c335f581"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0762 mm",
+                            "pos": {
+                                "x": 1.95072,
+                                "y": 0.762
+                            },
+                            "uuid": "24e96aeb-4033-4901-898e-4d786c5fe9f2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U15 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.3208
+                            },
+                            "uuid": "af213f99-050d-4b76-a882-040f44624d84"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U15 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.3208
+                            },
+                            "uuid": "af213f99-050d-4b76-a882-040f44624d84"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0127 mm",
+                            "pos": {
+                                "x": 1.56464,
+                                "y": 1.43256
+                            },
+                            "uuid": "2a2fab20-33f3-40d4-b46a-2626e8cfb73f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U19 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.57734,
+                                "y": 1.43256
+                            },
+                            "uuid": "b1b9eb3f-9228-432e-8021-d5939e011d75"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U17 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.37668
+                            },
+                            "uuid": "d1d356bd-0873-451b-b96a-0b0b766d15d0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U17 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.37668
+                            },
+                            "uuid": "d1d356bd-0873-451b-b96a-0b0b766d15d0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U19 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.43256
+                            },
+                            "uuid": "e787111c-7bf7-4501-b938-8b17567b6059"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U19 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.62814,
+                                "y": 1.43256
+                            },
+                            "uuid": "e787111c-7bf7-4501-b938-8b17567b6059"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U12 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.20904
+                            },
+                            "uuid": "6b1865d7-d0e6-476e-bf93-83f4a1cdd317"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U12 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.20904
+                            },
+                            "uuid": "6b1865d7-d0e6-476e-bf93-83f4a1cdd317"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U14 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.26492
+                            },
+                            "uuid": "2ede7175-c9ae-4547-8316-98b671918045"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U14 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.26492
+                            },
+                            "uuid": "2ede7175-c9ae-4547-8316-98b671918045"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U12 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.20904
+                            },
+                            "uuid": "178e6cde-5152-4b33-858c-e2814c79667f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U16 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.3208
+                            },
+                            "uuid": "35722c4a-5562-497d-8f6b-c0808b73e013"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U16 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.3208
+                            },
+                            "uuid": "35722c4a-5562-497d-8f6b-c0808b73e013"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR06 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.26492
+                            },
+                            "uuid": "145a9220-f64f-4666-aa2a-c77fac93273a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U14 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.26492
+                            },
+                            "uuid": "6e6e4b1e-c69a-4290-9e07-e0894b456a8c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U14 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.26492
+                            },
+                            "uuid": "6e6e4b1e-c69a-4290-9e07-e0894b456a8c"
+                        },
+                        {
+                            "description": "Symbol #PWR06 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.26492
+                            },
+                            "uuid": "145a9220-f64f-4666-aa2a-c77fac93273a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0381 mm",
+                            "pos": {
+                                "x": 1.92786,
+                                "y": 1.20904
+                            },
+                            "uuid": "ef6e3dbc-bff5-4972-84c8-4c92512374f0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U18 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.37668
+                            },
+                            "uuid": "071a20c9-a3d5-4db1-a1cb-7674b2698d82"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U18 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.37668
+                            },
+                            "uuid": "071a20c9-a3d5-4db1-a1cb-7674b2698d82"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR07 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.3208
+                            },
+                            "uuid": "2bf6e834-a370-455e-834b-28f2755bd5b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U16 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.3208
+                            },
+                            "uuid": "2bfbe4b1-909e-4c0a-946e-ff26169095a9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U16 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.3208
+                            },
+                            "uuid": "2bfbe4b1-909e-4c0a-946e-ff26169095a9"
+                        },
+                        {
+                            "description": "Symbol #PWR07 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.3208
+                            },
+                            "uuid": "2bf6e834-a370-455e-834b-28f2755bd5b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'Snapeda'.",
+                    "items": [
+                        {
+                            "description": "Symbol U20 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.43256
+                            },
+                            "uuid": "34d4934d-1106-4da7-a785-8aadee825365"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Snapeda'",
+                    "items": [
+                        {
+                            "description": "Symbol U20 [C2826546_BWCD-L4.5W2.0H2.3]",
+                            "pos": {
+                                "x": 1.83896,
+                                "y": 1.43256
+                            },
+                            "uuid": "34d4934d-1106-4da7-a785-8aadee825365"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U18 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.37668
+                            },
+                            "uuid": "5eb0d3de-4414-4a88-80e5-88eaf17923c3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0762 mm",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.37668
+                            },
+                            "uuid": "fbfc70f2-784a-4613-8410-8d569910759e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Symbol U20 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.43256
+                            },
+                            "uuid": "50361ae7-e65b-4b7e-8c1d-aa431aab7a79"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                },
+                {
+                    "description": "Symbol pin or wire end off connection grid",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 0.0762 mm",
+                            "pos": {
+                                "x": 1.88976,
+                                "y": 1.43256
+                            },
+                            "uuid": "e8cc2dda-a13c-4412-86f4-8ec7d3578f32"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "endpoint_off_grid"
+                }
+            ]
+        }
+    ],
+    "source": "QuiverAttachPCB.kicad_sch"
+}

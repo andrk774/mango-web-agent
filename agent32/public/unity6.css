@@ -1,0 +1,220 @@
+.u6 {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#plugins6 [data-plugin='unity'] .p6badge {
+  background: #e3f6f3;
+  color: #157561;
+}
+.u6-hero {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-height: 145px;
+  padding: 23px 27px;
+  color: white;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 83% 55%, #49439c, transparent 54%), linear-gradient(118deg, #1c2148, #312d74);
+}
+.u6-hero > div {
+  width: 72%;
+  max-width: 530px;
+}
+#plugins6 .u6-hero small {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #a2efde;
+}
+#plugins6 .u6-hero h2 {
+  margin: 7px 0 4px;
+  font-size: 25px;
+  color: white;
+  letter-spacing: -0.6px;
+}
+.u6-hero p {
+  color: #dbdef8;
+  max-width: 425px;
+}
+.u6-hero svg {
+  position: absolute;
+  right: 3%;
+  width: min(31%, 235px);
+  height: 100%;
+  z-index: -1;
+}
+.u6-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.u6-block {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 21px;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.u6-block label,
+.u6-block small,
+.u6-block select,
+.u6-block input,
+.u6-block button {
+  min-width: 0;
+  max-width: 100%;
+}
+.u6-block select,
+.u6-block input[type='text'] {
+  text-overflow: ellipsis;
+}
+.u6-block h3 {
+  font-size: 17px;
+}
+#u-hint,
+.u6-block > small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.u6-block details {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.u6-block summary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.u6-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.u6-block summary + .u6-fields {
+  padding-top: 12px;
+}
+#plugins6 .u6-fields .p6cols {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+  gap: 12px;
+}
+.u6-path {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: -5px;
+}
+.u6-status {
+  background: var(--soft);
+  padding: 13px 15px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.u6-bad {
+  background: #ffeded;
+  color: #9f2934;
+}
+#u-stats:empty {
+  display: none;
+}
+#u-report {
+  margin-top: 16px;
+}
+.u6-table,
+.u6-list {
+  max-height: 300px;
+  overflow: auto;
+}
+.u6-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+#plugins6 .u6-list label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+#plugins6 .u6-list label input[type='checkbox'] {
+  width: 17px;
+  margin: 0 4px 0 0;
+}
+#plugins6 .u6-list label small {
+  margin-left: auto;
+}
+.u6-end p {
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 13px;
+}
+.u6-end .row {
+  gap: 16px;
+  font-size: 13px;
+}
+#u-build,
+#u-zip,
+#u-check {
+  min-height: 42px;
+}
+@media (max-width: 780px) {
+  .u6-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .u6-block {
+    padding: 17px;
+  }
+  .u6-hero {
+    padding: 19px;
+  }
+  .u6-hero svg {
+    right: 0;
+    width: 33%;
+    top: 0;
+  }
+  .u6-hero p {
+    font-size: 13px;
+  }
+  #plugins6 .u6-hero h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 400px) {
+  .u6-hero {
+    padding: 17px 14px;
+  }
+  .u6-hero > div {
+    width: 71%;
+  }
+  .u6-hero svg {
+    width: 30%;
+  }
+  #plugins6 .u6-hero small {
+    font-size: 9px;
+  }
+  .u6-end .row {
+    gap: 10px;
+  }
+}
+
+#u-inspect summary{cursor:pointer;font-size:15px;font-weight:650}
+#u-viewer:not([hidden]):not(:empty){display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:18px;overflow-wrap:anywhere}
+#u-inspect [hidden]{display:none!important}
+#ua-preview:not(:empty){height:clamp(255px,45vw,455px);background:radial-gradient(ellipse at 50% 25%,#364375,#11172b);border-radius:15px;overflow:auto}
+#ua-preview canvas,#ua-preview img{display:block;width:100%;height:100%;object-fit:contain}
+#ua-preview img{cursor:zoom-in}#ua-preview .uaPixel{width:auto;height:auto;max-width:none;cursor:zoom-out;image-rendering:pixelated}
+#ua-time{flex:1;min-width:85px}
+#u-viewer select,#u-viewer input,#ua-list,#u-viewer label{max-width:100%;min-width:0}
+#ua-info{font-size:14px;color:var(--ink)}

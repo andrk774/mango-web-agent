@@ -1,0 +1,6 @@
+This software includes a modified version of PhoneBox v0.12.0 by Ersin KOÇ (MIT).
+Mango changes include new local connection UI, Android ID, on-device scanner, LAN pairing links, additional layouts, branding and offline defaults.
+AndroidX WebKit and dependencies (Android Open Source Project), Kotlin standard library (JetBrains), ZXing Core 3.5.3 (ZXing authors). Distributed under Apache License 2.0, included alongside this file.
+https://developer.android.com/jetpack/androidx/releases/webkit
+https://github.com/JetBrains/kotlin
+https://github.com/zxing/zxing

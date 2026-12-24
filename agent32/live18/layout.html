@@ -1,0 +1,27 @@
+<header><div class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg></div><div class="grow"><h1>Mango Live</h1><div id="sub">Студия записи</div></div><div class="row modes"><button id="local" class="sel">В браузере</button><button id="native">OBS Portable</button></div><button id="guide" title="Справка и сочетания клавиш">?</button></header>
+<section id="localPane">
+<div class="row toolbar">
+ <button data-add="screen" class="bright">＋ Экран</button><button data-add="camera">Камера</button><button data-add="mic">Микрофон</button><button data-add="media">Файл</button>
+ <select id="add" aria-label="Другие источники"><option value="">Ещё ＋</option><option value="image">Изображение</option><option value="text">Текст</option><option value="color">Цвет</option><option value="clock">Часы</option><option value="count">Обратный отсчёт</option><option value="art">Пейзаж</option><option value="forma">Персонаж Forma</option><option value="scene">Вложенная сцена</option></select>
+ <span class="grow"></span><button id="studio" aria-pressed="false">Два окна</button><button id="setup">Настройки</button>
+</div>
+<div id="monitors">
+ <article id="nextPane" hidden><div class="tag"><i></i> Просмотр <span id="next"></span></div><div class="stage"><canvas id="preview"></canvas></div></article>
+ <article><div class="tag"><i id="dot"></i> Выход <span id="current"></span><b id="clock">00:00:00</b></div><div class="stage"><canvas id="program"></canvas></div></article>
+</div>
+<div class="row transport">
+ <button id="rec" class="rec">● Записать</button><button id="pause" hidden>Пауза</button><button id="still" title="Сохранить кадр PNG">Снимок</button><button id="full">Во весь экран</button>
+ <span class="grow"></span><select id="transition" aria-label="Переход"><option value="fade">Плавно</option><option value="cut">Сразу</option><option value="wipe">Шторка</option><option value="black">Через чёрный</option></select><button id="take" class="bright" hidden>На выход →</button>
+</div>
+<div id="notice" role="status"></div>
+<div class="grid">
+ <article><div class="head">Сцены<span class="grow"></span><button id="copy" title="Дублировать сцену">Копия</button><button id="new" title="Создать сцену">＋</button></div><div id="scenes"></div><div class="row foot"><button id="rename">Название</button><button id="delScene">Удалить</button></div></article>
+ <article><div class="head">Источники<span class="grow"></span><button id="reuse">Из другой сцены</button></div><div id="sources"></div><div id="tools" class="row foot"><button id="up" title="На слой выше">↑</button><button id="down" title="На слой ниже">↓</button><button id="props">Свойства</button><button id="remove">Удалить</button></div></article>
+ <article><div class="head">Аудиомикшер<span class="grow"></span><button id="master" title="Выключить весь звук">Звук вкл.</button></div><div id="mixer"></div></article>
+</div>
+<div class="row bar"><span id="stats"></span><span class="grow"></span><button id="replay">Буфер повтора</button><button id="saveReplay" hidden>Сохранить повтор</button><button id="project">Проект</button><button id="undo" title="Отменить правку">Отменить</button><button id="release">Отключить устройства</button></div>
+<div id="downloads" hidden><div class="head">Записи этого сеанса</div><div id="files"></div><video id="check" controls playsinline hidden></video></div>
+<input id="openFile" type="file" hidden>
+</section>
+<section id="proPane" hidden></section>
+<dialog id="box"><div class="head"><h2 id="caption"></h2><span class="grow"></span><button id="close" aria-label="Закрыть">×</button></div><div id="content"></div><div role="status" id="problem"></div></dialog>
