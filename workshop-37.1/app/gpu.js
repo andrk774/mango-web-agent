@@ -52,12 +52,13 @@ function render(){
  $('mem').hidden=!(a.total>0&&a.used!=null);$('mem').value=a.total?100*a.used/a.total:0;
  text('free',a.free!=null?'Свободно '+space(a.free):'Показатели VRAM недоступны');
  $('sensors').replaceChildren();
- for(const [label,key,unit] of [['Температура','temp','°C'],['Потребление','watts','Вт'],['Ядро','mhz','МГц'],['Память','memoryMHz','МГц']])pair($('sensors'),label,num(a[key],unit));
+ for(const [label,key,unit] of [['Температура','temp','°C'],['Потребление','watts','Вт'],['Лимит мощности','powerLimit','Вт'],['Ядро','mhz','МГц'],['Память','memoryMHz','МГц']])pair($('sensors'),label,num(a[key],unit));
  text('interval',points.length?clock(points[0].at):'Последние замеры');graph(points);
  showCores($('cores'),current.cores);
  text('cpu',num(current.cpu,'%'));text('ram',space(current.ram));text('disk',space(current.disk));
  if(current.last)text('route','Последний запуск · '+current.last.name+' · '+current.last.device+' · '+clock(current.last.at));
- if(quality===null)displayQuality(current.quality)
+ if(quality!==current.quality)displayQuality(current.quality);
+ window.dispatchEvent(new Event('mangoGPU'));
 }
 async function refresh(){
  if(busy||paused||document.hidden)return;
@@ -121,9 +122,9 @@ async function historyData(op='history',opts={}){
 click('record',()=>historyData('record',{on:!saved.on}));click('reload',()=>historyData());
 click('csv',async()=>{
  const r=await api('history');
- const fields=['name','load','used','total','free','temp','mhz','memoryMHz','watts'];
+ const fields=['name','load','used','total','free','temp','mhz','memoryMHz','watts','powerLimit'];
  const cell=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const lines=['UTC;GPU;%;VRAM MiB;Total MiB;Free MiB;C;MHz;Memory MHz;W'];
+ const lines=['UTC;GPU;%;VRAM MiB;Total MiB;Free MiB;C;MHz;Memory MHz;W;Power limit W'];
  for(const t of r.history)for(const g of t.data)lines.push([t.at,...fields.map(k=>g[k])].map(cell).join(';'));
  const a=create('a','');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv'}));
  a.download='Mango-GPU.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)

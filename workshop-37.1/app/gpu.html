@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GPU Center · Mango 37.1</title><link rel="stylesheet" href="gpu.css"><link rel="stylesheet" href="coreload.css"><script src="coreload.js" defer></script><script src="gpu.js" defer></script></head>
+<title>GPU Center · Mango 37.1</title><link rel="stylesheet" href="gpu.css"><link rel="stylesheet" href="coreload.css"><script src="coreload.js" defer></script><link rel="stylesheet" href="compute.css"><script src="gpu.js" defer></script><script src="compute-image.js" defer></script><script src="compute.js" defer></script></head>
 <body><header><div class="wrap bar">
 <a href="/" aria-label="В Мастерскую"><svg width="35" height="38" viewBox="0 0 42 42" aria-hidden="true"><path fill="#ff993e" d="M28 11C41 18 36 36 19 39 1 42-1 26 9 17Q18 5 28 11Z"/><path fill="#086853" d="M22 10Q28-1 41 4 34 16 22 10"/><path fill="none" stroke="#ffe6a7" stroke-width="3" stroke-linecap="round" d="M9 28q-1-5 6-10"/></svg>Mango</a><span class="pipe"></span><b>GPU Center</b><a class="back" href="/academy365.html">Академия</a><a href="/studio.html#win">WinRust · план</a><a class="back" href="/">← Мастерская</a></div></header>
 <main class="wrap">
@@ -12,6 +12,71 @@
 <div class="vram"><div class="eyebrow">ВИДЕОПАМЯТЬ</div><strong id="vram">—</strong><progress id="mem" max="100" value="0" hidden></progress><div id="free"></div><dl id="sensors"></dl></div></div>
 </section>
 <div class="strip"><div>Загрузка CPU <b id="cpu">—</b></div><div>Свободная ОЗУ <b id="ram">—</b></div><div>Свободно на диске <b id="disk">—</b></div><div>Обновление <b id="refresh">Каждые 4 с</b></div></div>
+<section id="computePanel" aria-labelledby="computeTitle">
+ <div class="line">
+  <h2 id="computeTitle">Автонастройка</h2>
+  <div class="presets" role="group" aria-label="Профиль производительности">
+   <button data-preset="quiet" aria-pressed="false">Экономия</button>
+   <button data-preset="balanced" aria-pressed="true">Баланс</button>
+   <button data-preset="speed" aria-pressed="false">Скорость</button>
+  </div>
+ </div>
+ <p id="profileState">Проверка локального оборудования…</p>
+ <div id="safety" role="status" hidden></div>
+ <div class="computeGrid">
+  <article>
+   <div class="capLabel">Языковая модель</div>
+   <label for="modelChoice">Qwen и другие GGUF</label>
+   <select id="modelChoice"></select>
+   <p id="llamaStatus"></p>
+   <dl id="tunedModel"></dl>
+   <button id="compareModel" disabled>Сравнить до и после</button>
+  </article>
+  <article>
+   <div class="capLabel">Визуализация</div>
+   <h3>Forma 3D</h3>
+   <p id="tunedForma"></p>
+   <h3>Генерация изображений</h3>
+   <p id="tunedImage"></p>
+   <details id="workflow">
+    <summary>Экспорт для ComfyUI</summary>
+    <label for="checkpoint">Имя локального файла модели</label>
+    <input id="checkpoint" placeholder="model.safetensors" maxlength="160" autocomplete="off">
+    <label for="positive">Описание изображения</label>
+    <textarea id="positive" maxlength="2000" rows="2" placeholder="Предметная съёмка в мягком свете"></textarea>
+    <p>Для запуска откройте JSON в локальном ComfyUI с подходящей моделью. Текст остаётся в файле на ПК.</p>
+    <button id="imageGraph" disabled>Скачать схему JSON</button>
+   </details>
+  </article>
+  <article>
+   <div class="capLabel">Тензорные вычисления</div>
+   <h3 id="adapterName">CUDA и cuBLAS</h3>
+   <p id="tensorStatus"></p>
+   <dl id="modes"></dl>
+   <button id="benchTensor" disabled>Проверить матрицы</button>
+  </article>
+ </div>
+ <div class="commitProfile line">
+  <div><button id="applyCompute" class="accent" disabled>Применить профиль</button>
+   <button id="clearCompute" hidden>Вернуть настройки</button></div>
+  <button id="refreshCompute">Проверить заново</button>
+ </div>
+ <div class="line" id="computeProgress">
+  <span id="computeMessage" role="status"></span>
+  <button id="stopCompute" hidden>Остановить</button>
+ </div>
+ <div id="computeResult" hidden>
+  <div class="line"><h3 id="runName"></h3><button id="reportCompute">Отчёт JSON</button></div>
+  <div id="computeRows"></div>
+  <p id="runNote"></p>
+ </div>
+ <details class="explain">
+  <summary>Как работают профили и тесты</summary>
+  <p>Профиль действует до остановки рабочего центра. Лимит ОЗУ задаётся ниже в разделе «Локальные модели». При изменении лимита примените профиль заново. Явный выбор слоёв и контекста сохраняется. Изображения получают настройки при экспорте схемы.</p>
+  <p>Сравнение запускает один GGUF со штатными настройками и с выбранным профилем. В обоих прогонах используются одинаковые входные токены и 12 последовательных шагов генерации, по три замера после прогрева. Показана медиана без загрузки модели.</p>
+  <p>Для матриц нужны драйвер NVIDIA и локальная cuBLAS 11–13. Тест умножает матрицы 1 024 × 1 024 с накоплением в FP32, сверяет контрольные элементы и измеряет время с синхронизацией. Запрошенный режим TF32 может использовать другой алгоритм по выбору библиотеки. Тест не подтверждает использование конкретных аппаратных инструкций.</p>
+ </details>
+</section>
 <section class="physicsCard">
 <div class="line"><h2>Физика · Forma 3D</h2><a class="accent" href="physics.html">Открыть стенд →</a></div>
 <p>Частицы и ткань в движении. Сравните один поток, несколько потоков и WebGL 2 на одинаковых сценах.</p>
@@ -31,4 +96,4 @@
 <section><div class="line"><h2>История Mango ID</h2><button id="record">Начать запись</button></div><p>Результаты тестов сохраняются в активном профиле на ПК. Запись показаний включается отдельно.</p><p id="account"></p><div id="last"></div>
 <div class="line"><button id="csv">Экспорт CSV</button><button id="reload">Обновить</button></div><p>Для просмотра на телефоне отметьте «Показывать GPU этого ПК» при создании QR-кода в Mango ID.</p></section>
 <section><div class="line"><h2>WinRust</h2><span class="pill">0.8.7 · x64</span></div><div class="win"><button id="task">Диспетчер задач</button><button id="disktool">Анализ диска</button></div><p id="win"></p><p>Компоненты запускаются отдельно по вашему выбору. Mango проверяет SHA-256 каждого файла перед запуском.</p></section>
-</div><footer>Mango 36.5 · Локальная диагностика</footer></main></body></html>
+</div><footer>Mango 37.1 · Локальная диагностика</footer></main></body></html>

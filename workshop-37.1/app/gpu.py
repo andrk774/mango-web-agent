@@ -1,5 +1,6 @@
 """Mango GPU Center. Local, read-only hardware probes. No driver installation or tuning."""
 import localai as ai
+import compute
 from coreload import CoreMonitor
 import csv,ctypes,sys,os,threading,time,sqlite3,contextlib,math,struct,subprocess,json,shutil
 from pathlib import Path
@@ -39,9 +40,9 @@ def number(x,maxval=1e8):
 def smi_csv(data):
     rows=[]
     for a in csv.reader(data.splitlines(),skipinitialspace=True):
-        if len(a)!=11 or not a[0].isdigit() or not a[1].strip():continue
-        index,name,drv,load,temp,watts,mhz,memclock,used,total,free=a
-        rows.append(dict(id='nv'+index,name=name.strip()[:110],driver=drv.strip()[:40],source='nvidia-smi',
+        if len(a) not in (11,13) or not a[0].isdigit() or not a[1].strip():continue
+        index,name,drv,load,temp,watts,mhz,memclock,used,total,free=a[:11]
+        rows.append(dict(id='nv'+index,name=name.strip()[:110],driver=drv.strip()[:40],source='nvidia-smi',pci=compute.pci(a[11]) if len(a)==13 else '',powerLimit=number(a[12]) if len(a)==13 else None,
             load=number(load,100),temp=number(temp,200),watts=number(watts),mhz=number(mhz),memoryMHz=number(memclock),used=number(used),total=number(total),free=number(free)))
     return rows[:16]
 def linux_cards(root=Path('/sys/class/drm')):
@@ -60,7 +61,7 @@ def linux_cards(root=Path('/sys/class/drm')):
         total=metric(d/'mem_info_vram_total',MIB);used=metric(d/'mem_info_vram_used',MIB)
         power=metric(hw/'power1_average',1e6)
         result.append(dict(id=card.name,name=vendor+' '+file(d/'device'),driver=(d/'driver').resolve().name if (d/'driver').exists() else '',source='Linux DRM',
-             load=metric(d/'gpu_busy_percent'),temp=metric(hw/'temp1_input',1000),watts=power if power is not None else metric(hw/'power1_input',1e6),
+             load=metric(d/'gpu_busy_percent'),temp=metric(hw/'temp1_input',1000),watts=power if power is not None else metric(hw/'power1_input',1e6),powerLimit=metric(hw/'power1_cap',1e6),
              mhz=metric(hw/'freq1_input',1e6),memoryMHz=metric(hw/'freq2_input',1e6),used=used,total=total,free=round(max(0,total-used),1) if total and used is not None else None))
     return result
 def windows_display(system):
@@ -89,8 +90,13 @@ def sample():
     for exe in search:
         if exe.is_file():
             try:
-                rows=smi_csv(execute([str(exe),'--query-gpu=index,name,driver_version,utilization.gpu,temperature.gpu,power.draw,clocks.gr,clocks.mem,memory.used,memory.total,memory.free','--format=csv,noheader,nounits']))
-                if rows:return rows,''
+                query='--query-gpu=index,name,driver_version,utilization.gpu,temperature.gpu,power.draw,clocks.gr,clocks.mem,memory.used,memory.total,memory.free'
+                for extra in (',pci.bus_id,power.limit',''):
+                    try:
+                        rows=smi_csv(execute([str(exe),query+extra,'--format=csv,noheader,nounits']))
+                    except subprocess.CalledProcessError:
+                        continue
+                    if rows:return rows,''
             except (ValueError,subprocess.SubprocessError,OSError):pass
             problem='nvidia-smi не вернул показания. '
     try:rows=windows_display(system) if WIN else linux_cards()
@@ -109,6 +115,7 @@ class Center:
         self.app=app;self.infer=infer;self.lock=threading.Lock();self.stamp=-1e9;self.data=None
         self.engine_lock=threading.Lock();self.engine=None;self.owner=None;self.lastlog=-1e9;self.quality='normal';self.diag_lock=threading.Lock();self.report={}
         self.store_error='';self.last_run=None
+        self.compute=compute.Manager(self)
         self.cores=CoreMonitor()
         self.ticks=cpu_ticks();self.cpu=None;self.cpu_stamp=-1e9
     def cpu_load(self):
@@ -135,13 +142,29 @@ class Center:
         result=ai.catalog(self.app.models,self.snapshot()['cards'],available()//MIB,memory,ctx,layers,runtime.get('detail')=='GPU + CPU')
         return dict(**result,runtime=runtime)
     def choose(self,memory):
+        profile,cap=self.compute.applied()
+        if profile:
+            rows=self.compute.overview(profile,compute.limit(memory,cap),False)['models']
+            ready=[m for m in rows if m['ready']]
+            check(ready,'Нет подходящего GGUF в текущем лимите памяти')
+            return max(ready,key=lambda m:(m['gpu'],self.app.models[m['index']].stat().st_size))['index']
         k=self.plan(memory)['selected']
         check(k is not None,'Нет подходящего GGUF в текущем лимите памяти')
         return k
-    def route(self,model,prompt,stop,seconds=80,limit=220,memory=0,ctx=2048,layers=-1,stamp=""):
+    def route(self,model,prompt,stop,seconds=80,limit=220,memory=0,ctx=None,layers=-1,stamp=""):
         cards=self.snapshot()['cards'] if layers!=0 else []
-        settings=dict(accelerated=bool(cards and self.capabilities().get('detail')=='GPU + CPU'),
-                      layers=layers,ctx=ctx,cards=cards,stamp=stamp,refresh=lambda:sample()[0])
+        profile,cap=self.compute.applied()
+        tuned=bool(profile and layers==-1)
+        if tuned:
+            cards=compute.cool(cards)
+            memory=compute.limit(memory,cap)
+        accelerated=bool(cards and self.capabilities().get('detail')=='GPU + CPU')
+        settings=dict(accelerated=accelerated,layers=layers,ctx=2048 if ctx is None else ctx,
+                      cards=cards,stamp=stamp,refresh=lambda:compute.cool(sample()[0]) if tuned else sample()[0])
+        if tuned:
+            choice=compute.tune(ai.inspect(model.absolute()),available()//MIB,cards,accelerated,profile,memory,ctx)
+            check(choice['ready'],choice['reason'])
+            settings.update(threads=choice['threads'],batch=choice['batch'],ctx=choice['ctx'])
         try:
             answer=self.infer(model,prompt,stop,seconds,limit,memory,gpu=settings)
             self.last_run=dict(name=model.name,at=now(),device=answer.get('backend','CPU'))
@@ -152,6 +175,9 @@ class Center:
     def render_mode(self):
         if self.quality!='auto':return self.quality
         cards=self.snapshot()['cards']
+        profile,_=self.compute.applied()
+        if profile and compute.visual(cards,available()//MIB,profile)['forma']=='fast':
+            return 'fast'
         busy=any((r.get('load') or 0)>=88 or (r.get('temp') or 0)>=82 or (r.get('free') is not None and r['free']<1024) for r in cards)
         return 'fast' if busy else 'auto'
     @contextlib.contextmanager
@@ -177,10 +203,13 @@ class Center:
         except (ValueError,sqlite3.Error,OSError):self.store_error='Не удалось сохранить замер. Проверьте права и место на диске.'
     def command(self,d):
         op=d.get('op')
+        if op in ('computeInfo','computeApply','computeReset','computeTensor','computeCompare','computeStatus','computeStop'):
+            return self.compute.command(d)
         if op=='cores':return dict(cores=self.cores.sample())
         if op=='sample':
             disk=shutil.disk_usage(self.app.p.root)
-            return dict(**self.snapshot(),cpu=self.cpu_load(),cores=self.cores.sample(),disk=disk.free//MIB,ram=available()//MIB,quality=self.quality,last=self.last_run,error=self.store_error)
+            snapshot=self.snapshot()
+            return dict(**snapshot,alarms={c['id']:compute.warnings(c) for c in snapshot['cards']},cpu=self.cpu_load(),cores=self.cores.sample(),disk=disk.free//MIB,ram=available()//MIB,quality=self.quality,last=self.last_run,error=self.store_error)
         if op=='setup':
             return dict(windows=WIN,tools={k:installed(k) for k in TOOLS},diagnostics=self.report,editors=__import__('drafts').available())
         if op=='diagnose':

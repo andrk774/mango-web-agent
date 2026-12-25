@@ -2,6 +2,8 @@
 
 [Mango 37.1 R2 для Windows и Android](workshop-37.1/README.md) · [Обновление Windows](workshop-37.1/dist-r2/Mango-37.1-R2.zip) · [Mango Почта 1.1 для Android](workshop-37.1/dist-r2/Mango-Mail-1.1.apk)
 
+[Автонастройка GPU Center для Qwen, Forma 3D и ComfyUI](workshop-37.1/COMPUTE-RU.md) · [Обновление для R2 и Physics](workshop-37.1/dist-compute/Mango-37.1-Compute.zip)
+
 [Стенд физики для GPU Center и Forma 3D](workshop-37.1/PHYSICS-RU.md) · [Обновление физики для 37.1 R2](workshop-37.1/dist-physics/Mango-37.1-Physics.zip)
 
 [Мастерская 36.4, Web Agent 32, Mobile Bridge, Forma 3D и Control Deck](MANGO-36.4.md)
