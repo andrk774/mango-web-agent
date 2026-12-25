@@ -27,8 +27,11 @@ function render(){
  $('monogram').textContent=(n?.label||'M')[0].toUpperCase();
  $('leave').hidden=!channel;$('instructions').hidden=!!channel;$('scan').hidden=!!channel;
  $('retry').title=channel?'Синхронизировать':'Как подключить ПК';
- for(const k of ['in','out','draft']){$(k).className=tab===k?'on':'';$(k).setAttribute('aria-pressed',String(tab===k))}
- const local=state.rows.filter(r=>(r.node||'')===selected),items=local.filter(r=>r.kind===tab);
+ for(const k of ['in','out','draft','shelf']){$(k).className=tab===k?'on':'';$(k).setAttribute('aria-pressed',String(tab===k))}
+ const library=tab==='shelf',books=(state.books||[]).filter(x=>x.node===selected);
+ $('learning').hidden=!library;
+ $('progress').textContent='Прочитано '+books.filter(x=>x.done).length+' из '+books.length+' · на устройстве';
+ const local=state.rows.filter(r=>(r.node||'')===selected),items=library?books.filter(x=>(x.title+' '+x.body).toLowerCase().includes($('bookQuery').value.trim().toLowerCase())):local.filter(r=>r.kind===tab);
  const waiting=local.filter(r=>r.kind==='out'&&!r.delivered).length;
  $('queued').textContent=waiting?'Ждут связи · '+waiting:current&&selected===current?'Очередь пуста':'Локально';
  $('summary').textContent=$(tab).textContent+' · '+items.length;
@@ -36,23 +39,76 @@ function render(){
  const add=(parent,tag,text,cls='')=>{const a=document.createElement(tag);a.textContent=text;a.className=cls;parent.append(a);return a};
  if(!items.length){
   const blank=add(rows,'section','','empty');add(blank,'div','✉','avatar');
+  if(library){add(blank,'b',books.length?'Совпадений нет':'Ваша полка пуста');add(blank,'p','Откройте письмо или черновик и нажмите «В книги».');return}
   add(blank,'b',tab==='in'?'Здесь появятся письма':tab==='draft'?'Нет черновиков':'Пока нет отправлений');
   add(blank,'p',!selected?'Можно сохранить черновик или подключить ПК по QR.':tab==='in'?'Откройте почту на компьютере и отправьте себе сообщение.':'Нажмите «Написать», чтобы начать.')
  }
  for(const r of items){
   const a=add(rows,'article','',!r.delivered&&tab==='out'?'waiting':''),h=add(a,'div','','line');
-  const who=r.sender||'Вы',status=tab==='draft'?'Черновик':tab==='out'?(r.delivered?'Доставлено':'Ждёт связи'):'Получено';
+  const who=r.sender||'Вы',status=library?(r.done?'Прочитано':'В подборке'):tab==='draft'?'Черновик':tab==='out'?(r.delivered?'Доставлено':'Ждёт связи'):'Получено';
   add(h,'div',who.trim().slice(0,1).toUpperCase(),'avatar');const meta=add(h,'div','','who');add(meta,'b',who);
   add(meta,'small',status+(r.room?' · '+r.room:''));
   if(r.at)add(h,'time',new Date(r.at).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
-  add(a,'h3',r.title);add(a,'pre',r.body);const buttons=add(a,'div','','line');
+  add(a,'h3',r.title);
+  if(!library||!routeMap(a,r.body))add(a,'pre',r.body);
+  const buttons=add(a,'div','','line');
   add(buttons,'button',tab==='in'?'Ответить':'В редактор').onclick=()=>openEditor(r);
+  buttons.classList.add('bookActions');
+  if(library){
+   add(buttons,'button',r.done?'Повторить':'Прочитано').onclick=()=>update(d=>{
+    const item=d.books.find(b=>b.id===r.id&&b.node===r.node);if(item)item.done=!item.done
+   }).catch(e=>$('error').textContent=e.message);
+   add(buttons,'button','Снять с полки','quiet').onclick=()=>{
+    if(confirm('Убрать сохранённый материал? Переписка сохранится.'))update(d=>{
+     d.books=d.books.filter(b=>b.id!==r.id||b.node!==r.node)
+    }).catch(e=>$('error').textContent=e.message)
+   };
+   continue
+  }
+  if(r.body)add(buttons,'button','В книги').onclick=()=>update(d=>{
+    const key=r.node||'';
+    d.books=d.books||[];
+    if(!d.books.some(b=>b.node===key&&b.body===r.body)){
+     d.books.unshift({node:key,id:id(),title:r.title,body:r.body,sender:r.sender,at:r.at,done:false})
+    }
+    tab='shelf';$('bookQuery').value=''
+  }).catch(e=>$('error').textContent=e.message);
   if(tab==='draft'||(tab==='out'&&r.delivered)||tab==='in'&&!state.acks.some(x=>x.id===r.id&&x.node===r.node)){
    add(buttons,'button','Удалить','quiet').onclick=()=>{
     if(confirm('Удалить только эту запись с телефона?'))update(d=>{d.rows=d.rows.filter(x=>!(x.kind===r.kind&&x.id===r.id&&x.node===r.node))}).catch(e=>$('error').textContent=e.message)
    }
   }
  }
+}
+$('bookQuery').oninput=()=>{if(state)render()};
+function routeMap(parent,body){
+ if(!body.startsWith('Mango GeoJSON\n'))return false;
+ try{
+  const data=JSON.parse(body.slice(14)),items=data.type==='FeatureCollection'?data.features:[data];
+  const paths=[],pins=[];
+  for(const item of items){
+   const g=item.geometry||item;
+   if(g.type==='Point')pins.push({point:g.coordinates,name:String(item.properties?.name||'').slice(0,36)});
+   if(g.type==='LineString')paths.push(g.coordinates);
+   if(g.type==='MultiLineString'||g.type==='Polygon')paths.push(...g.coordinates)
+  }
+  const all=paths.flat().concat(pins.map(p=>p.point));
+  if(!all.length||all.some(p=>!Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])))return false;
+  const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);
+  const w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+  const scale=Math.min(530/(w||.0001),290/(h||.0001));
+  const project=p=>[320+(p[0]-x-w/2)*scale,180-(p[1]-y-h/2)*scale];
+  const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;const c=canvas.getContext('2d');
+  c.fillStyle='#e5efe4';c.fillRect(0,0,640,360);
+  c.strokeStyle='#176756';c.lineWidth=4;
+  for(const a of paths){c.beginPath();a.forEach((p,i)=>i?c.lineTo(...project(p)):c.moveTo(...project(p)));c.stroke()}
+  c.font='bold 24px sans-serif';c.fillStyle='#94470f';
+  for(const pin of pins){
+   const [a,b]=project(pin.point);c.beginPath();c.arc(a,b,8,0,Math.PI*2);c.fill();
+   c.fillText(pin.name,Math.max(2,Math.min(460,a+12)),b-12,178)
+  }
+  parent.append(canvas);return true
+ }catch(e){return false}
 }
 function openEditor(r){
  editing=r?.node||selected;
@@ -64,7 +120,7 @@ function openEditor(r){
 function hide(){document.body.classList.remove('writing');$('compose').hidden=true}
 bind('new',()=>openEditor());
 bind('close',()=>{if(!saving&&(!$('body').value&&!$('subject').value||confirm('Закрыть редактор без сохранения?')))hide()});
-$('pc').onchange=()=>{selected=$('pc').value;tab=selected?'in':'draft';render()};
+$('pc').onchange=()=>{selected=$('pc').value;$('bookQuery').value='';tab=selected?'in':'draft';render()};
 function scanned(qr){$('qr').value=qr;$('join').click()}
 bind('scan',()=>MangoPost.scan());
 bind('join',async()=>{
@@ -76,7 +132,7 @@ bind('join',async()=>{
 });
 bind('leave',async()=>{turn++;channel=current='';render();report('Сеанс завершён');await native('leave').catch(()=>{})});
 bind('retry',()=>{if(channel)return sync();$('instructions').open=true;$('instructions').scrollIntoView({block:'nearest'})});
-for(const k of ['in','draft','out'])bind(k,()=>{tab=k;render()});
+for(const k of ['in','draft','out','shelf'])bind(k,()=>{tab=k;render()});
 for(const k of ['save','send'])bind(k,async()=>{
  if(saving)return;
  const v={id:id(),node:editing,title:$('subject').value.trim(),room:$('room').value.trim(),body:$('body').value.trim(),at:new Date().toISOString(),kind:k==='save'?'draft':'out'};

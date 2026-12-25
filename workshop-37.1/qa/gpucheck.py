@@ -3,6 +3,7 @@ import sys,os,time,shutil,secrets,tempfile,threading,struct,unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 q=Path(__file__).resolve().parents[1];sys.path.insert(0,str(q/'app'))
 import gpu,engine
 from server import Workshop,Project,dump

@@ -550,7 +550,7 @@ class Handler(BaseHTTPRequestHandler):
                 message='Вход подтверждён. Вернитесь в Мастерскую и обновите профиль.'
             except Exception:message='Вход не подтверждён. Проверьте профиль, адрес Mango ID и повторите вход.'
             return self.reply(message.encode(),'text/plain; charset=utf-8')
-        for item,t in [('torrent.html','text/html; charset=utf-8'),('torrent.js','text/javascript'),('torrent.css','text/css'),('factory.js','text/javascript'),('library371.js','text/javascript'),('library371.css','text/css')]:
+        for item,t in [('torrent.html','text/html; charset=utf-8'),('torrent.js','text/javascript'),('torrent.css','text/css'),('factory.js','text/javascript'),('library371.js','text/javascript'),('library371.css','text/css'),('offline372.css','text/css'),('maps372.js','text/javascript'),('offline372.js','text/javascript')]:
             pages['/'+item]=(item,t)
         if self.path in ('/hub37.html?mail=1','/hub37.html?courses=1'):self.path='/hub37.html'
         if self.path not in pages or self.headers.get('Host')!=self.server.host:return self.reply(b'{}',code=404)

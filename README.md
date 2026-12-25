@@ -1,5 +1,7 @@
 # Mango Web Agent 12
 
+[Mango 37.2 · Автономный центр](workshop-37.1/OFFLINE-RU.md) · [Обновление Windows](workshop-37.1/dist-372/Mango-37.2.zip) · [Mango Почта 1.2 для Android](workshop-37.1/dist-372/Mango-Mail-1.2.apk) · [Проверки](workshop-37.1/dist-372/CHECKS-RU.md)
+
 [Mango 37.1 R2 для Windows и Android](workshop-37.1/README.md) · [Обновление Windows](workshop-37.1/dist-r2/Mango-37.1-R2.zip) · [Mango Почта 1.1 для Android](workshop-37.1/dist-r2/Mango-Mail-1.1.apk)
 
 [Автонастройка GPU Center для Qwen, Forma 3D и ComfyUI](workshop-37.1/COMPUTE-RU.md) · [Обновление для R2 и Physics](workshop-37.1/dist-compute/Mango-37.1-Compute.zip)

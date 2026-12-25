@@ -2,7 +2,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Mango Почта</title><link rel="stylesheet" href="post.css"><script defer src="post.js"></script></head>
 <body><header>
-<div class="brand"><i></i>Mango <span>37.1</span><button id="scan" aria-label="Сканировать QR"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 12h12M8 7h1m6 10h1"/></svg>QR</button><button id="leave" hidden>Отключить</button></div>
+<div class="brand"><i></i>Mango <span>37.2</span><button id="scan" aria-label="Сканировать QR"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 12h12M8 7h1m6 10h1"/></svg>QR</button><button id="leave" hidden>Отключить</button></div>
 <div class="hero"><h1>Почта</h1><div id="status" role="status">На этом устройстве</div>
 <svg viewBox="0 0 151 100" aria-hidden="true"><path d="M2 62Q-3 30 25 43T36 74Q29 76 28 68T133 40" stroke="#83d7bd" fill="none" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="rotate(-13 91 56)"><rect x="53" y="39" width="82" height="49" rx="8" fill="#0d3d35"/><path d="M53 39L92 10 135 39V82H53Z" fill="#d78b37"/><rect x="63" y="23" width="63" height="50" rx="6" fill="#fffbe9"/><path d="M74 32h31m-31 8h18" stroke="#458578" stroke-linecap="round" stroke-width="3"/><path d="M53 39l41 26 41-26v36q0 7-8 7H61q-8 0-8-7Z" fill="#ffb846"/><path d="M54 79l34-25q6-4 12 0l34 25q-2 4-9 4H63q-7 0-9-4" fill="#ffda83"/></g><path fill="#b1e7c6" d="M35 9l3 9 10 3-10 3-3 9-3-9-9-3 9-3z"/></svg></div>
 </header>
@@ -11,7 +11,8 @@
 <button aria-label="Синхронизировать" title="Синхронизировать" id="retry"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></svg></button></section>
 <details id="instructions"><summary>Подключить компьютер</summary>В Mango откройте «ID и устройства». Войдите, разрешите локальную сеть и создайте QR. Нажмите QR сверху и разрешите «Почта» на ПК. Оба устройства должны быть в одной сети.
 <input id="qr" type="password" autocomplete="off" placeholder="Или вставьте код mangobridge://…"><button id="join">Подключить по коду</button></details>
-<nav><button id="in">Входящие</button><button id="out">Исходящие</button><button id="draft">Черновики</button></nav>
+<nav><button id="in">Входящие</button><button id="out">Исходящие</button><button id="draft">Черновики</button><button id="shelf">Книги</button></nav>
+<div id="learning" hidden><input type="search" id="bookQuery" placeholder="Поиск по сохранённым материалам" aria-label="Поиск по материалам"><small id="progress"></small></div>
 <div class="line"><b id="summary"></b><small id="queued"></small></div>
 <div id="rows"></div><button class="compose" id="new"><svg viewBox="0 0 24 24"><path d="M4 17 17 4q3-2 4 3L8 20l-5 1zM14 7l3 3"/></svg>Написать</button>
 <section class="sheet" hidden id="compose"><div class="line"><h2>Новое письмо</h2><button id="close">Закрыть</button></div>
@@ -22,5 +23,5 @@
 <div id="composeError" role="alert"></div>
 <div class="line formActions"><button id="save">В черновики</button><button class="primary" id="send">В исходящие</button></div>
 <p>Без связи письмо останется в очереди. Откройте почту при подключении к ПК для отправки.</p></section>
-<footer>На устройстве · Mango Почта 1.1<br>Сканер ZXing 3.5.3 · Apache 2.0</footer>
+<footer>На устройстве · Mango Почта 1.2<br>Сканер ZXing 3.5.3 · Apache 2.0</footer>
 </main></body></html>

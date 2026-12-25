@@ -278,6 +278,12 @@ window.MangoLocal=(()=>{
  }
  function closeWriter(){$('pWrite').hidden=true;$('pRead').hidden=false;draft=null;mailDirty=false;delivery()}
  $('pWrite').oninput=()=>{mailDirty=true;nonce=''};$('pDest').onchange=()=>{$('pAttachLabel').hidden=!!$('pDest').value;$('pAttach').value=''};
+ async function draftText(title,body){
+  if(mailDirty&&!confirm('Заменить несохранённый текст открытого письма?'))return;
+  await refreshData();mailDirty=false;show('inbox');compose();
+  $('pTitle').value=title.slice(0,150);$('pBody').value=body.slice(0,12000);mailDirty=true;
+  if(body.length>12000)notice('В письмо включены первые 12 000 знаков')
+ }
  click('pNew',()=>compose());click('pCancel',()=>{if(!mailDirty||confirm('Закрыть сообщение без сохранения?'))closeWriter()});
  async function write(send){
   const f=$('pAttach').files[0],params={draft:draft?.id,rev:draft?.rev,device:val('pDest'),to:val('pTo'),sender:val('pFrom'),room:val('pArea'),cat:val('pCat'),title:val('pTitle'),body:val('pBody')};
@@ -351,8 +357,15 @@ window.MangoLocal=(()=>{
  }
  function courses(){
   if(!selectedCourse()){closeMedia();course=data.courses[0]?.id||''}
-  const c=selectedCourse();fill('cPick',data.courses.map(v=>[v.id,v.name]),course);$('cAdd').disabled=!c;
-  $('cList').replaceChildren(...(c?.lessons||[]).map(l=>card(l.name,point(l.position,l.kind==='pdf')+' · '+(l.size/1048576).toFixed(1)+' МиБ',()=>openMedia(l),l.id===lesson)));
+  const c=selectedCourse();
+  const sources=data.courses.filter(v=>v.id!==course).flatMap(v=>v.lessons.map(l=>[v.id+'/'+l.id,v.name+' · '+l.name]));
+  fill('cReuse',sources,$('cReuse').value);$('cCopy').disabled=!c||!sources.length;
+  const done=c?.lessons.filter(l=>l.done).length||0;
+  $('cMeter').max=c?.lessons.length||1;$('cMeter').value=done;
+  put('cFinished','Завершено '+done+' из '+(c?.lessons.length||0));
+  put('cDone',currentLesson()?.done?'Возобновить':'Завершить урок');
+  fill('cPick',data.courses.map(v=>[v.id,v.name]),course);$('cAdd').disabled=!c;
+  $('cList').replaceChildren(...(c?.lessons||[]).map(l=>card((l.done?'✓ ':'')+l.name,(l.blob?'Общий файл · ':'')+point(l.position,l.kind==='pdf')+' · '+(l.size/1048576).toFixed(1)+' МиБ',()=>openMedia(l),l.id===lesson)));
   if(!c?.lessons.length)$('cList').append(empty(c?'Загрузите первый урок':'Создайте первый курс','Используйте свои материалы. Сеть не требуется.'));
   if(!currentLesson())$('cPlayer').replaceChildren(empty('Ваше место для занятий','Добавьте видео или PDF. Главы, заметки и карточки будут связаны с местом в уроке.'));
   const cards=data.cards.filter(x=>x.course===course),due=cards.filter(x=>x.due<=Date.now()/1000);
@@ -407,6 +420,13 @@ window.MangoLocal=(()=>{
    if(stamp===session)$('cActions').hidden=false
   }catch(e){if(stamp===session){closeMedia();put('cPlayer','Материал недоступен или защищён паролем. Проверьте формат.');throw e}}
  }
+ safeClick('cCopy',async()=>{
+  const [source,original]=val('cReuse').split('/');
+  await op('reference',{source,original,course});await refreshData();courses();notice('Добавлено без копирования файла')
+ });
+ safeClick('cDone',async()=>{
+  await op('completion',{course,lesson,done:!currentLesson().done});await refreshData();courses()
+ });
  $('cPick').onchange=guard(async()=>{await storePosition();closeMedia();course=val('cPick');$('cTest').replaceChildren();courses()});
  safeClick('cNew',async()=>{const name=prompt('Название курса');if(name){const v=await op('course',{name});await storePosition();closeMedia();course=v.id;$('cTest').replaceChildren();await refreshData();courses()}});
  click('cAdd',()=>$('cFile').click());click('cAbort',()=>{abort=true});
@@ -423,6 +443,7 @@ window.MangoLocal=(()=>{
    }
    if(abort){notice('Копирование отменено');return}
    const v=await op('mediaFinish',{id});id=null;await refreshData();courses();
+   if(v.reused)notice(v.cleanup===false?'Урок сохранён. Не удалось убрать временный файл.':'Материал уже есть в библиотеке. Место на диске сохранено.',v.cleanup===false);
    if(course===target&&section37==='lessons')await openMedia(selectedCourse().lessons.find(x=>x.id===v.id))
   }finally{if(id)await op('mediaCancel',{id}).catch(()=>{});uploading=false;$('cUpload').hidden=true;$('cPick').disabled=$('cNew').disabled=$('cAdd').disabled=false}
  });
@@ -476,5 +497,5 @@ window.MangoLocal=(()=>{
   path.setAttribute('d',icons[btn.dataset.page]||'M3 7h7l2 2h9v11H3ZM3 7V4h7l2 3h8');svg.append(path);btn.prepend(svg)
  }
  setInterval(delivery,2400);
- return {navigate,result,lockProfile}
+ return {navigate,result,lockProfile,draftText}
 })();

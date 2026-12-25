@@ -254,6 +254,20 @@ def command(h,d):
     elif op=='course':
         check(len(db['courses'])<100)
         c=dict(id=uid(),name=text(d['name'],120),lessons=[]);db['courses'].insert(0,c);result=dict(id=c['id']);event='Курс · '+c['name']
+    elif op=='reference':
+        old=require(require(db['courses'],d['source'])['lessons'],d['original'])
+        course=require(db['courses'],d['course'])
+        key=old.get('blob',old['id'])
+        file=guarded(root,key+'.media')
+        check(len(course['lessons'])<200 and file.is_file() and file.stat().st_size==old['size'],'Проверьте доступность урока')
+        item=dict(old,id=uid(),course=course['id'],blob=key,marks=[],position=int(old['kind']=='pdf'),done=False)
+        course['lessons'].append(item)
+        result=dict(id=item['id']);event='Добавлен материал из курса · '+item['name']
+    elif op=='completion':
+        lesson=require(require(db['courses'],d['course'])['lessons'],d['lesson'])
+        check(type(d['done'])==bool)
+        lesson['done']=d['done']
+        event=('Завершён урок · ' if d['done'] else 'Возобновлён урок · ')+lesson['name']
     elif op in ('chapter','position','card','review','linkNote'):
         c=require(db['courses'],d['course']);lesson=require(c['lessons'],d['lesson'])
         pos=d['position'];check(type(pos)==int and (1 if lesson['kind']=='pdf' else 0)<=pos<=1000000)
@@ -300,14 +314,22 @@ def media(h,d):
         check(shutil.disk_usage(root).free>n+16*M,'Недостаточно места')
         k=uid();p=guarded(root,k+'.part');p.touch(exist_ok=False)
         uploads[k]=dict(id=k,course=c['id'],name=name,size=n,kind=kind,marks=[],position=int(kind=='pdf'))
+        # Compare during the existing chunk stream rather than re-reading gigabytes under the sync lock.
+        matches={}
+        for group in db['courses']:
+            for item in group['lessons']:
+                if item['size']==n and item['kind']==kind:
+                    blob=item.get('blob',item['id'])
+                    matches[blob]=item.get('digest')
+        uploads[k]['pending']=(hashlib.sha256(),matches)
         return dict(id=k)
     if op=='mediaOpen':
         db=storage(root);lesson=require(require(db['courses'],d['course'])['lessons'],d['id'])
-        p=guarded(root,lesson['id']+'.media');check(p.is_file() and p.stat().st_size==lesson['size'],'Материал недоступен или изменён')
+        blob=lesson.get('blob',lesson['id']);p=guarded(root,blob+'.media');check(p.is_file() and p.stat().st_size==lesson['size'],'Материал недоступен или изменён')
         if lesson['kind']=='pdf':return p.read_bytes()
         token=secrets.token_urlsafe(32)
         h.localTickets={k:v for k,v in list(h.localTickets.items())[-15:] if v[0]>time.monotonic()}
-        h.localTickets[token]=(time.monotonic()+8*3600,lesson['id'],TYPES[lesson['kind']])
+        h.localTickets[token]=(time.monotonic()+8*3600,blob,TYPES[lesson['kind']])
         return dict(url='/study-media/'+token)
     k=d['id'];check(k in uploads,'Загрузка закрыта')
     lesson=uploads[k];p=guarded(root,k+'.part')
@@ -317,12 +339,45 @@ def media(h,d):
         chunk=base64.b64decode(d['data'],validate=True)
         check(0<len(chunk)<=M and p.stat().st_size==d['offset'] and d['offset']+len(chunk)<=lesson['size'],'Неверный блок')
         with p.open('ab') as f:f.write(chunk)
+        hasher,matches=lesson['pending']
+        hasher.update(chunk)
+        for blob in list(matches):
+            try:
+                other=guarded(root,blob+'.media')
+                info=other.stat()
+                stamp=info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns
+                prev=matches[blob]
+                if isinstance(prev,tuple):
+                    check(prev[1]==stamp)
+                    prev=prev[0]
+                with other.open('rb') as f:
+                    f.seek(d['offset'])
+                    check(info.st_size==lesson['size'] and f.read(len(chunk))==chunk)
+                matches[blob]=(prev,stamp)
+            except (ValueError,OSError):
+                matches.pop(blob)
         return dict(offset=d['offset']+len(chunk))
     check(op=='mediaFinish' and p.stat().st_size==lesson['size'])
     with p.open('rb') as f:head=f.read(1024)
     check({'pdf':b'%PDF-' in head,'mp4':head[4:8]==b'ftyp','m4v':head[4:8]==b'ftyp','webm':head.startswith(b'\x1aE\xdf\xa3'),'ogv':head.startswith(b'OggS')}[lesson['kind']],'Формат не совпадает с расширением')
     db=storage(root);lessons=require(db['courses'],lesson['course'])['lessons']
-    check(len(lessons)<200);lessons.append(lesson)
+    check(len(lessons)<200)
+    hasher,matches=lesson['pending']
+    record={key:value for key,value in lesson.items() if key!='pending'}
+    record['digest']=hasher.hexdigest()
+    lessons.append(record)
+    for blob,(digest,stamp) in matches.items():
+        try:
+            info=guarded(root,blob+'.media').stat()
+        except (ValueError,OSError):
+            continue
+        if (digest is None or digest==record['digest']) and stamp==(info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns):
+            record['blob']=blob
+            commit(root,db,'Повторное использование · '+lesson['name'])
+            del uploads[k]
+            try:p.unlink(missing_ok=True)
+            except OSError:return dict(id=k,reused=True,cleanup=False)
+            return dict(id=k,reused=True)
     dest=guarded(root,k+'.media');check(not dest.exists());p.rename(dest)
     try:commit(root,db,'Урок · '+lesson['name'])
     except Exception:dest.rename(p);raise

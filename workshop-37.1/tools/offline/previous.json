@@ -1,0 +1,18 @@
+{
+  "app/hub37.py": "657e154c10b219cb9c138aac6d277c4509fa249a5c96c766f3653af94d6bbc9c",
+  "app/hub37.js": "57c5010e4304a20efba901c6444d1b5003f22609d3099c9e09f89adcf33ae45d",
+  "app/library371.py": "eaea4efd5503ef2548559cf011b8629be120bd1a45451c09813d31a6678a538b",
+  "app/library371.js": "830c957268a6e9bbc0f88482a85cf7d7495a42e2e5bbe797f6a7981f8faf326c",
+  "qa/gpucheck.py": "456e9b8e11d178ba9e37b4e202f2137986ab568dedc3bb76183dbca426cd4132",
+  "qa/post.py": "4b74ab24daec1d318c6a6e0c6f3746b980d91fbdb830dfb4c720f3d5aa67debd",
+  "Source/mango-mail/assets/post.js": "5a24f3e76968872490ab6276b9067ed3921db421d579dc83288a936cee4d62c9",
+  "Source/mango-mail/assets/post.css": "a5e0c65a6a83e492db97a3e99bf0eba73303615ae3f01d93d0870cd34cde44aa",
+  "Source/mango-mail/assets/index.html": "bb1dbcd3cf89b1c2e21501a218953613c10f6557c2418cd940d7bf1e4db45ebc",
+  "Source/mango-mail/AndroidManifest.xml": "adb061bcb928afe121d2afc0239b544480c0478e0ea76ba64ead4d2e766048c6",
+  "Source/mango-mail/MailCore.java": "cee22fd1eebc154fcac8312ac7db6a310dd5a3b10747bb861ef8e62ccd6cf357",
+  "Source/mango-mail/Post.java": "82a7cacecc8e26711034bbf68dfd4377fbe2007b346c0fc42e6f158e7f8b7295",
+  "Source/mango-mail/Scan.java": "5a9f0f471bb223c3dd3bf7c7a72da3c14cad5f5ea9a11cd5df7ea1cbdbc1382d",
+  "Source/mango-mail/WorkshopWire.java": "12b9197a1f4ae6b918f67b40a3530b0e5003c3b08d6f215ce11fb7df272e015d",
+  "Source/mango-mail/assets/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "Source/mango-mail/res/drawable/icon.xml": "6c46da204aeff171fda81b9714fa9417573ec4d0731abe4b4d3a3fafa113fdf7"
+}

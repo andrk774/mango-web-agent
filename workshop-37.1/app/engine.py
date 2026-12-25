@@ -90,7 +90,7 @@ def _run_model(model,prompt,stop,seconds,limit,memory,gpu):
     params=dict(ctx=ctx,layers=plan['layers'],rss=rss,seconds=math.ceil(seconds),
                 tokenLimit=limit,blocks=meta['blocks'],stamp=meta['stamp'],
                 threads=cfg.get('threads',min(8,max(1,(os.cpu_count() or 4)-1))),
-                batch=cfg.get('batch',256),batchThreads=cfg.get('threads'),benchmark=bool(cfg.get('benchmark')))
+                batch=cfg.get('batch',256),batchThreads=cfg.get('threads'),rank=bool(cfg.get('rank')),benchmark=bool(cfg.get('benchmark')))
     _current=dict(name=m.name,route=plan['route'],cap=rss,used=None)
     args=[sys.executable,'-I','-B',str(Path(__file__).resolve()),str(m),json.dumps(params)]
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='3',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
@@ -131,9 +131,23 @@ def inference():
     import llama_cpp
     if layers and not getattr(llama_cpp,"llama_supports_gpu_offload",lambda:False)():
         return dict(error='Установленный движок поддерживает только CPU')
-    llm=llama_cpp.Llama(model_path=str(model_path),n_gpu_layers=layers,n_ctx=ctx,
+    llm=llama_cpp.Llama(embedding=params.get('rank',False),model_path=str(model_path),n_gpu_layers=layers,n_ctx=ctx,
                         n_threads=params['threads'],n_threads_batch=params['batchThreads'],n_batch=min(ctx,params['batch']),
                         n_ubatch=min(params['batch'],128),seed=35,use_mmap=True,use_mlock=False,verbose=False)
+    if params.get('rank'):
+        # Rank inside the isolated worker. Only the cosine scores cross the process boundary.
+        values=json.loads(prompt)
+        check(type(values) is list and 2<=len(values)<=13)
+        def vector(s):
+            raw=llm.embed(text(s,600),normalize=False,truncate=True)
+            if isinstance(raw[0],list):
+                raw=[sum(d)/len(raw) for d in zip(*raw)]
+            norm=math.sqrt(sum(x*x for x in raw))
+            check(norm>0 and math.isfinite(norm))
+            return [x/norm for x in raw]
+        q=vector(values[0])
+        scores=[round(sum(a*b for a,b in zip(q,vector(v))),6) for v in values[1:]]
+        return dict(scores=scores,backend='CPU')
     if params.get('benchmark'):
         # Equal-length, deterministic workloads. Exclude loading, tokenization and warm-up.
         import statistics

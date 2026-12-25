@@ -27,6 +27,7 @@ class Hub:
         self.events=load(self.root,'events.json',[])
     def close(self):
         self.closed=True
+        if hasattr(self,"shelf"):self.shelf.close()
         library371.close(self)
         if self.speed:self.speed.close()
         for stop in self.stops.values():stop.set()
@@ -234,14 +235,18 @@ def command(app,d):
             h=app.hub37=Hub(app,current)
         check(op=='init' or (d.get('user')==current[:12] and d.get('epoch')==h.epoch),'Сеанс изменился. Перезагрузите страницу.')
         if op in ('init','state'):out=h.state()
-        elif op not in ('audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
+        elif op not in ('offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
         else:out=None
     if out is not None:
         out['gpu']=app.gpu.snapshot();out['cpu']=app.gpu.cpu_load()
     else:
         with h.lock:
             with h.sync.guard:check(h.valid())
-            if op=='audit':out=assist37.inspect(app.p,d)
+            if op=='offline':
+                import offline372
+                if not hasattr(h,'shelf'):h.shelf=offline372.Shelf(h)
+                out=h.shelf.command(d['request'])
+            elif op=='audit':out=assist37.inspect(app.p,d)
             elif op=='office':out=office37.command(h.root,d['request'])
             elif 'backup' in op.lower():out=work37.backup(app.p,h.root,d)
             else:out=work37.putmain(app.p,h.root,d)

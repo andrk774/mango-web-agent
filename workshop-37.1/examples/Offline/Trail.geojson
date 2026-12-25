@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"Старт"},"geometry":{"type":"Point","coordinates":[37.59,55.74]}},
+{"type":"Feature","properties":{"name":"Привал"},"geometry":{"type":"Point","coordinates":[37.61,55.756]}},
+{"type":"Feature","properties":{"name":"Финиш"},"geometry":{"type":"Point","coordinates":[37.643,55.749]}},
+{"type":"Feature","properties":{"name":"Учебный маршрут"},"geometry":{"type":"LineString","coordinates":[[37.59,55.74],[37.592,55.746],[37.6,55.747],[37.61,55.756],[37.63,55.746],[37.643,55.749]]}}]}

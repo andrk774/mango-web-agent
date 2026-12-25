@@ -12,7 +12,7 @@ const info=(s,t)=>{const n=node('div','','item');n.append(node('span',s),node('s
 function show(page){
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==page);
  for(const b of $('tabs').children)b.classList.toggle('current',b.dataset.page===page);
- section37=page;window.MangoLocal?.navigate(page);window.scrollTo(0,0);if(page==='speed'&&state37&&!$('ip').value)loadAddresses().catch(e=>notice(e.message,true));if(['assist','team'].includes(page)&&state37)refreshMemory().catch(e=>notice(e.message,true))
+ section37=page;window.MangoOffline?.navigate(page);window.MangoLocal?.navigate(page);window.scrollTo(0,0);if(page==='speed'&&state37&&!$('ip').value)loadAddresses().catch(e=>notice(e.message,true));if(['assist','team'].includes(page)&&state37)refreshMemory().catch(e=>notice(e.message,true))
 }
 function cards(){
  const s=state37,d=s.disk,r=s.ram,g=s.gpu.cards[0],job=s.jobs[0];
@@ -49,6 +49,7 @@ function speedStatus(v){
  if(v.result)$('network').textContent='Приём '+v.result.down.toFixed(1)+' · отдача '+v.result.up.toFixed(1)+' Мбит/с'
 }
 function render(s){
+ if(!state37&&section37==='offline')setTimeout(()=>window.MangoOffline?.navigate(section37),0);
  state37=s;lastTick=Date.now();$('profile').textContent=s.user==='guest'?'Гостевой профиль':'Mango ID · '+s.user;
  $('connection').textContent=s.lan?'Разрешена локальная сеть':'Только этот ПК';
  $('fresh').textContent=(s.lan?'Домашняя сеть':'Локальный режим')+'  ·  обновлено в '+new Date(s.now).toLocaleTimeString('ru');

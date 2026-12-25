@@ -19,3 +19,6 @@ footer{font-size:11px;text-align:center;margin-top:26px}.compose,.primary{backgr
 input,textarea{display:block;width:100%;background:#f6f9f6;border:1px solid #d5e1db;padding:12px;margin:6px 0 14px;color:#153932;font-size:16px;font-weight:400;resize:vertical}label{display:block;font-size:13px;color:#42635a;font-weight:600}
 #address{margin:16px 0;border-radius:12px;background:#e9f5ef;padding:13px;color:#21574a;font-size:14px;font-weight:600}.formActions button{flex:1;padding-inline:6px}.sheet p{margin:16px 4px}
 [role=alert]:not(:empty){background:#ffefeb;color:#8a3117;font-size:14px;border-radius:14px;padding:12px;margin:8px 0}
+.bookActions{flex-wrap:wrap;gap:5px;justify-content:flex-start}.bookActions button{padding:8px 9px;font-size:13px}
+#learning small{display:block;padding:8px}#rows canvas{display:block;width:100%;margin:14px 0;border-radius:14px}
+nav button{flex:auto}nav{flex-wrap:wrap}

@@ -1,9 +1,9 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mango 37.1 · Рабочий центр</title><link rel="stylesheet" href="hub37.css">
+<title>Mango 37.2 · Рабочий центр</title><link rel="stylesheet" href="hub37.css">
 <script defer src="common367.js"></script><script defer src="qrcode.js"></script><script defer src="skills14.js"></script><script defer src="hub37.js"></script><script defer src="office37.js"></script>
-<script defer src="factory.js"></script><link rel="stylesheet" href="library371.css"><script defer src="library371.js"></script></head><body>
-<aside><div class="brand"><i></i>Mango <em>37.1</em></div>
-<nav id="tabs"><button data-page="home" class="current">Обзор</button><button data-page="library">База знаний</button><button data-page="inbox">Входящие</button><button data-page="lessons">Курсы</button><button data-page="office">Документы</button><button data-page="team">Команда ИИ</button><button data-page="factory">Фабрика агентов</button><button data-page="assist">Память и проверка</button><button data-page="code">Рабочие ветки</button><button data-page="speed">Тест сети</button></nav>
+<script defer src="factory.js"></script><link rel="stylesheet" href="library371.css"><script defer src="library371.js"></script><link rel="stylesheet" href="offline372.css"><script defer src="maps372.js"></script><script defer src="offline372.js"></script></head><body>
+<aside><div class="brand"><i></i>Mango <em>37.2</em></div>
+<nav id="tabs"><button data-page="home" class="current">Обзор</button><button data-page="offline">Автономный центр</button><button data-page="library">База знаний</button><button data-page="inbox">Входящие</button><button data-page="lessons">Курсы</button><button data-page="office">Документы</button><button data-page="team">Команда ИИ</button><button data-page="factory">Фабрика агентов</button><button data-page="assist">Память и проверка</button><button data-page="code">Рабочие ветки</button><button data-page="speed">Тест сети</button></nav>
 <nav class="more"><a href="torrent.html">Mango Torrent</a><a href="lab367.html">Модели GGUF</a><a href="artex.html">Artex · Голос и экран</a><a href="deck367.html">ID и устройства</a><a href="service369.html">Mobile Service</a><a href="gpu.html">GPU Center</a><a href="physics.html">Физика · Forma 3D</a><a href="/">Мастерская</a></nav>
 <div class="bottom"><span id="profile">На этом ПК</span><small id="connection">Подключение…</small></div></aside>
 <main><div id="alert" role="status"></div>
@@ -21,6 +21,37 @@
 <article><h2>Копия исходников</h2><p id="backupLabel">До 1 500 доступных текстовых файлов проекта, всего до 24 МиБ. Отдельная копия для каждого профиля.</p>
 <div class="row"><button id="createBackup">Создать копию</button><button id="checkBackup">Проверить</button><button id="getBackup">Скачать ZIP</button></div><p id="backInfo"></p></article></div>
 <article><h2>Последние события</h2><div id="events"></div></article>
+</section>
+<section id="offline" hidden>
+<header class="o-banner">
+ <div><span class="cap">MANGO &nbsp; / &nbsp; 37.2</span><h1>Автономный центр</h1><p>Книги, карты и файлы на этом компьютере</p></div>
+ <svg viewBox="0 0 250 130" fill="none" aria-hidden="true"><g stroke="#6fac97"><path d="M5 95Q42 90 65 28T144 42T244 20M0 108Q51 99 72 38T150 52T248 30M8 118Q58 104 80 48T159 61T250 41M35 124Q71 107 89 58T168 72T250 52M65 123Q82 109 98 68T177 84T246 65M83 124Q91 112 105 78T185 95T244 79"/></g><circle cx="150" cy="63" r="47" fill="#12483f" stroke="#acd6bd"/><circle cx="150" cy="63" r="36" stroke="#8bcbae" stroke-width="4" stroke-dasharray="1 6"/><path d="m172 31-15 40-29 24 13-39z" fill="#c9efcf"/><path d="m172 31-15 40-16-15z" fill="#ffb444"/><circle cx="150" cy="63" r="4" fill="#103b30"/></svg>
+</header>
+<div class="o-nav" id="oTabs">
+<button data-filter="all" aria-pressed="true">Файлы</button><button data-filter="copies">Копии</button><button data-filter="versions">Версии</button><button data-filter="books">Библиотека</button><button data-filter="atlas">Карты</button><button data-filter="packages">Пакеты</button><button data-filter="journal">Журнал</button>
+</div>
+<div id="oNumbers">
+ <div><small>Проверено</small><strong id="oCount">—</strong></div>
+ <div><small>Лишних копий</small><strong id="oCopies">—</strong></div>
+ <div><small>Объём копий</small><strong id="oSize">—</strong></div>
+ <div><small>Свободно в профиле</small><strong id="oFree">—</strong></div>
+</div>
+<article id="oTools">
+<div class="row"><input id="oTerm" type="search" placeholder="Поиск по библиотеке и курсам" aria-label="Поиск по библиотеке"><button id="oFind" class="primary">Найти</button><button id="oAdd">+ Файл</button><input id="oImport" type="file" hidden multiple></div>
+<div class="line"><small id="oStatus" role="status"></small><div class="row"><button class="plain" id="oScan">Проверить папки</button><button class="plain" id="oWatch">Наблюдать</button><button class="plain" id="oStop" hidden>Остановить</button></div></div>
+<details><summary>Папки и отчёты</summary>
+<p id="oPaths"></p>
+<p>Перетащите папку на Start-Library.cmd для проверки. Крупные ZIM и карты читаются прямо с диска. Наблюдение проверяет изменения каждые 30 секунд до выхода из профиля.</p>
+<div class="row"><button id="oFolder">Открыть библиотеку</button><button id="oXlsx">Excel</button><button id="oCsv">CSV</button><button id="oProtected">Защищённые</button></div></details>
+</article>
+<article id="oResults" hidden><div class="line"><h2>Результаты поиска</h2><button id="oClose">Закрыть</button></div>
+<div class="row" id="oVector"><select id="oModel" aria-label="Локальная GGUF"></select><button id="oRank">По смыслу · GGUF</button><button id="oCancel" hidden>Остановить</button></div>
+<small id="oRankInfo"></small><div id="oMatches"></div><button id="oAsk">Задать вопрос локальной модели</button></article>
+<article id="oViewer" hidden><div class="line"><h2 id="oTitle"></h2><button id="oHide">Закрыть</button></div><div id="oContent"></div></article>
+<article id="oPacks" hidden><h2>Пакеты данных</h2><p>Установите .mango-pack из списка ниже или соберите переносной пакет из отмеченных файлов до 11 МиБ. Каждая версия хранится отдельно.</p>
+<div id="oInstalled"></div><div class="row"><button id="oBuild">Собрать пакет</button><button data-go="lessons">Курсы</button><a href="gpu.html">GPU Center</a><a href="academy365.html">Академия</a></div></article>
+<article id="oLog" hidden><h2>Карантин</h2><p>Файлы остаются на том же диске. Автоматической очистки нет.</p><div id="oVault"></div><h2>История изменений</h2><div id="oEvents"></div></article>
+<article id="oBrowser"><div class="line"><h2 id="oHeading">Файлы</h2><small id="oSelected"></small></div><p id="oHint"></p><div id="oRows"></div><div class="row" id="oPager"></div></article>
 </section>
 <section class="local" id="library" hidden>
 <div class="l-head"><div><span class="cap">ПРОЕКТ &nbsp; / &nbsp; MARKDOWN</span><h1>База знаний</h1></div>
@@ -74,12 +105,14 @@
 <input id="cFile" type="file" hidden accept=".mp4,.webm,.m4v,.ogv,.pdf">
 <p>Видео до 4 ГиБ и PDF до 64 МиБ. Локальная копия сохраняется в профиле.</p>
 <div id="cUpload" hidden><progress id="cProgress" max="100"></progress><button id="cAbort">Отменить</button></div>
+<div><small id="cFinished"></small><progress id="cMeter" max="1" value="0"></progress></div>
+<details><summary>Из других курсов</summary><select id="cReuse" aria-label="Урок из другого курса"></select><button id="cCopy">Добавить без копирования</button></details>
 <div id="cList" class="l-scroll"></div></article>
 <article><h2>Повторение</h2><p id="cDue"></p><div class="row"><button id="cReview">Повторить</button><button id="cDeck">Создать колоду</button></div><div id="cTest"></div></article>
 </div><div>
 <article><div class="line"><h2 id="cTitle">Выберите урок</h2><small id="cAt"></small></div>
 <div id="cPlayer"></div><div id="cActions" hidden>
-<div class="row"><button id="cMark" class="primary">+ Глава</button><button id="cNote">+ Заметка</button><button id="cFlash">+ Карточка</button></div>
+<div class="row"><button id="cDone"></button><button id="cMark" class="primary">+ Глава</button><button id="cNote">+ Заметка</button><button id="cFlash">+ Карточка</button></div>
 <div id="cForm"></div><h3>Главы и заметки</h3><div id="cChapters"></div>
 </div></article></div></div>
 </section>
