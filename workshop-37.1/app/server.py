@@ -515,7 +515,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length',str(len(b)))
         css="; style-src 'self' 'unsafe-inline'" if self.path in ('/artex.html','/hub37.html') else ''
         if self.path=='/hub37.html':css+="; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
-        self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src data:; frame-ancestors 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
+        ancestors = "'self'" if self.path == '/physics.html' else "'none'"
+        self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src data:; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','no-referrer')
@@ -529,6 +530,9 @@ class Handler(BaseHTTPRequestHandler):
             pages['/'+f]=(f,mime)
         for f,mime in [('ai368.css','text/css'),('ai368.js','text/javascript'),('center.css', 'text/css'),('common367.js', 'text/javascript'),('lab367.js', 'text/javascript'),('deck367.js', 'text/javascript'),('gallery367.js', 'text/javascript'),('lab367.html', 'text/html; charset=utf-8'),('deck367.html', 'text/html; charset=utf-8'),('gallery367.html', 'text/html; charset=utf-8'),('studio.html','text/html; charset=utf-8'),('studio.js','text/javascript'),('studio.css','text/css'),('academy365.html', 'text/html; charset=utf-8'), ('academy365.css', 'text/css'), ('cards-core.js', 'text/javascript'), ('academy365.js', 'text/javascript'), ('ocr365/eng.traineddata.gz', 'application/gzip'), ('ocr365/rus.traineddata.gz', 'application/gzip'), ('ocr365/tesseract-core-lstm.wasm.js', 'text/javascript'), ('ocr365/tesseract.min.js', 'text/javascript'), ('ocr365/worker.min.js', 'text/javascript')]:pages['/'+f]=(f,mime)
         for f in ('service369.html','service369.js','service369.css','usbsha.js'):
+            pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
+        for f in ('physics.html', 'physics.css', 'physics.js', 'physics-kernel.js', 'physics-worker.js',
+                  'physics-webgl.js', 'physics-view.js', 'coreload.js', 'coreload.css'):
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
         for f in ['pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','mjs':'text/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]])

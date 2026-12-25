@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Физика · Forma 3D · Mango 37.1</title>
+  <link rel="stylesheet" href="physics.css">
+  <link rel="stylesheet" href="coreload.css">
+  <script defer src="coreload.js"></script>
+  <script type="module" src="physics.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap line">
+    <div class="brand"><i></i>Mango <span>Forma 3D</span></div>
+    <a id="back" href="gpu.html">← GPU Center</a>
+    <button id="close" hidden>Закрыть</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="line top">
+    <h1>Стенд физики</h1>
+    <div class="tabs" role="group" aria-label="Сцена">
+      <button id="cloth" aria-pressed="true">Ткань</button>
+      <button id="particles" aria-pressed="false">Частицы</button>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div class="layout">
+    <section class="stage">
+      <div class="scene">
+        <canvas id="scene" tabindex="0" aria-label="Трёхмерная сцена. Вращайте мышью или стрелками влево и вправо."></canvas>
+        <span class="flag" id="live">Расчёт</span>
+        <span class="hint">Потяните для поворота</span>
+      </div>
+      <div class="stats">
+        <div>Частота<b id="fps">—</b></div>
+        <div>Шаг физики<b id="ms">—</b></div>
+        <div>Детализация<b id="size">—</b></div>
+      </div>
+    </section>
+    <section class="controls">
+      <h2>Параметры</h2>
+      <label>Вычисления
+        <select id="engine"><option value="cpu">CPU · рабочие потоки</option><option value="gl" id="gl">WebGL 2</option></select>
+      </label>
+      <label>Потоки CPU<select id="threads"></select></label>
+      <label>Детализация
+        <select id="level">
+          <option value="auto">Автоматически</option><option value="0">Низкая</option>
+          <option value="1">Средняя</option><option value="2">Высокая</option><option value="3">Максимальная</option>
+        </select>
+      </label>
+      <label><span class="line">Ветер <output id="force" for="wind">4 / 8</output></span>
+        <input type="range" id="wind" min="0" max="8" value="4">
+      </label>
+      <div class="actions"><button class="primary" id="pause">Пауза</button><button id="reset">Сначала</button></div>
+      <div class="actions"><button id="save">Скачать STL</button><button id="send" hidden>В Forma</button></div>
+      <small id="tip">Снимок геометрии можно открыть в Forma 3D.</small>
+    </section>
+  </div>
+  <section class="bench">
+    <div class="line">
+      <div><h2>Сравнение CPU и WebGL 2</h2><p>Две фиксированные сцены · 120 шагов на секунду симуляции</p></div>
+      <div class="actions"><button id="csv" hidden>Скачать CSV</button><button id="run" class="primary">Запустить тест</button></div>
+    </div>
+    <p id="renderer"></p>
+    <p id="progress" role="status"></p>
+    <div id="results"></div>
+    <details><summary>Как проходит тест</summary>
+      <p>Ткань 41 × 26 и 8 192 частицы. У каждого способа расчёта свои два шага прогрева и четыре серии по шесть шагов. Показана медиана времени шага по сериям. Меньше — быстрее.</p>
+      <p>Время включает пересылку данных между потоками и чтение из WebGL, рисование в него не входит. Проверяются координаты и скорости относительно последовательного расчёта. При отклонении больше 0,002 время не учитывается. Смена детализации во время теста отключена.</p>
+    </details>
+  </section>
+  <section>
+    <div class="line"><h2>Загрузка CPU</h2><small>Логические процессоры · вся система</small></div>
+    <div class="cores" id="cores">Собираю показания…</div>
+  </section>
+</main>
+</body>
+</html>

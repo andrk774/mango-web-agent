@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GPU Center · Mango 36.5</title><link rel="stylesheet" href="gpu.css"><script src="gpu.js" defer></script></head>
+<title>GPU Center · Mango 37.1</title><link rel="stylesheet" href="gpu.css"><link rel="stylesheet" href="coreload.css"><script src="coreload.js" defer></script><script src="gpu.js" defer></script></head>
 <body><header><div class="wrap bar">
 <a href="/" aria-label="В Мастерскую"><svg width="35" height="38" viewBox="0 0 42 42" aria-hidden="true"><path fill="#ff993e" d="M28 11C41 18 36 36 19 39 1 42-1 26 9 17Q18 5 28 11Z"/><path fill="#086853" d="M22 10Q28-1 41 4 34 16 22 10"/><path fill="none" stroke="#ffe6a7" stroke-width="3" stroke-linecap="round" d="M9 28q-1-5 6-10"/></svg>Mango</a><span class="pipe"></span><b>GPU Center</b><a class="back" href="/academy365.html">Академия</a><a href="/studio.html#win">WinRust · план</a><a class="back" href="/">← Мастерская</a></div></header>
 <main class="wrap">
@@ -12,6 +12,11 @@
 <div class="vram"><div class="eyebrow">ВИДЕОПАМЯТЬ</div><strong id="vram">—</strong><progress id="mem" max="100" value="0" hidden></progress><div id="free"></div><dl id="sensors"></dl></div></div>
 </section>
 <div class="strip"><div>Загрузка CPU <b id="cpu">—</b></div><div>Свободная ОЗУ <b id="ram">—</b></div><div>Свободно на диске <b id="disk">—</b></div><div>Обновление <b id="refresh">Каждые 4 с</b></div></div>
+<section class="physicsCard">
+<div class="line"><h2>Физика · Forma 3D</h2><a class="accent" href="physics.html">Открыть стенд →</a></div>
+<p>Частицы и ткань в движении. Сравните один поток, несколько потоков и WebGL 2 на одинаковых сценах.</p>
+<details open><summary>Загрузка логических процессоров</summary><div class="cores" id="cores"></div></details>
+</section>
 <div class="panels">
 <section><div class="line"><h2>Графические интерфейсы</h2><button id="diagnose">Проверить</button></div>
 <dl id="checks"></dl><p>Каждый системный тест запускается в отдельном процессе. При проверке Vulkan перечисляются устройства.</p></section>

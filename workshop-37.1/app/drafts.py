@@ -30,6 +30,8 @@ def page(name,quality='normal'):
     body=prefix+'\nfunction startEditor(mangoLocal){\n'+script+'\n}\n'
     signature=base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
     policy=("default-src 'none'; connect-src 'self' data: blob:; img-src data: blob:; script-src 'sha256-"+signature+"' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; media-src data: blob:; font-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+    if name=='Forma':
+        policy+="; frame-src 'self'"
     before=re.sub('<meta http-equiv="Content-Security-Policy" content="[^"]+">','',before,count=1)
     return (before+'<script>'+body+'</script>'+after).encode(),policy
 
@@ -52,6 +54,8 @@ class Drafts:
             check(sync.profile.authorize()['id']==owner,'Профиль изменился')
             check(data['app']==app)
             self.clients[token]=(owner,app,time.monotonic()+3600)
+            if app=='Forma' and data['action']=='cores':
+                return sync.app.gpu.command(dict(op='cores'))
             v=sync.vault(owner)
             key=PAGES[app][2]
             if data['action']=='read':

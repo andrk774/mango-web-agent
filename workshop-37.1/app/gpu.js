@@ -54,6 +54,7 @@ function render(){
  $('sensors').replaceChildren();
  for(const [label,key,unit] of [['Температура','temp','°C'],['Потребление','watts','Вт'],['Ядро','mhz','МГц'],['Память','memoryMHz','МГц']])pair($('sensors'),label,num(a[key],unit));
  text('interval',points.length?clock(points[0].at):'Последние замеры');graph(points);
+ showCores($('cores'),current.cores);
  text('cpu',num(current.cpu,'%'));text('ram',space(current.ram));text('disk',space(current.disk));
  if(current.last)text('route','Последний запуск · '+current.last.name+' · '+current.last.device+' · '+clock(current.last.at));
  if(quality===null)displayQuality(current.quality)

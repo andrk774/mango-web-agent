@@ -3,3 +3,19 @@ section{min-width:0;background:white;border:1px solid #dce4df;border-radius:20px
 @media(max-width:780px){.panels{grid-template-columns:1fr}.wrap{padding:0 16px}.strip{display:grid;gap:4px}.strip div{display:flex;justify-content:space-between}.bar{gap:7px}.back{font-size:12px}.split{display:block}.vram{padding:18px 0 0;margin-top:16px;border-left:0;border-top:1px solid #ffffff29}.hero,section{padding:19px}.hero strong,#usage{font-size:27px}#plot{height:90px}.bar a:first-child{font-size:17px}.bar svg{width:26px}.intro{margin:17px 0 12px}.tools{max-width:100%}h1{font-size:26px}h2{font-size:18px}.line{gap:9px}.panels{gap:12px}button{padding:9px 11px}.bar b{font-size:13px}.hero .line{font-size:12px}}
 
 .accent:not(:disabled):hover,button[aria-pressed=true]:not(:disabled):hover{background:#0c5143;color:white}button:disabled{color:#285348}.strip{flex-wrap:wrap;row-gap:6px;column-gap:14px}
+.physicsCard{margin-bottom:18px}.physicsCard a{font-size:14px;border-radius:10px;padding:10px 16px}.physicsCard summary{cursor:pointer;font-weight:600;margin-top:14px}
+.bar a[href*="studio"]{font-size:14px;color:#146353;font-weight:600}
+@media(max-width:780px){
+ .bar{height:auto;min-height:64px;flex-wrap:wrap;padding-block:10px;gap:6px 12px}
+ .bar a[href*="studio"],.bar .back{font-size:12px;margin-left:0}
+ .bar b{margin-right:auto}
+ .bar a,.bar b{white-space:nowrap}
+ .bench>div,.line>*{min-width:0}
+}
+@media(max-width:500px){
+ .bar{display:grid;grid-template-columns:auto auto 1fr;justify-items:start;gap:4px 10px}
+ .bar .pipe{display:none}
+ .bar a:first-child{grid-column:1/2}
+ .bar b{grid-column:2/-1}
+ .bar a[href*="studio"],.bar .back{white-space:normal}
+}

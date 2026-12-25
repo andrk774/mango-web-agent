@@ -1,5 +1,6 @@
 """Mango GPU Center. Local, read-only hardware probes. No driver installation or tuning."""
 import localai as ai
+from coreload import CoreMonitor
 import csv,ctypes,sys,os,threading,time,sqlite3,contextlib,math,struct,subprocess,json,shutil
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -108,6 +109,7 @@ class Center:
         self.app=app;self.infer=infer;self.lock=threading.Lock();self.stamp=-1e9;self.data=None
         self.engine_lock=threading.Lock();self.engine=None;self.owner=None;self.lastlog=-1e9;self.quality='normal';self.diag_lock=threading.Lock();self.report={}
         self.store_error='';self.last_run=None
+        self.cores=CoreMonitor()
         self.ticks=cpu_ticks();self.cpu=None;self.cpu_stamp=-1e9
     def cpu_load(self):
         with self.lock:
@@ -175,9 +177,10 @@ class Center:
         except (ValueError,sqlite3.Error,OSError):self.store_error='Не удалось сохранить замер. Проверьте права и место на диске.'
     def command(self,d):
         op=d.get('op')
+        if op=='cores':return dict(cores=self.cores.sample())
         if op=='sample':
             disk=shutil.disk_usage(self.app.p.root)
-            return dict(**self.snapshot(),cpu=self.cpu_load(),disk=disk.free//MIB,ram=available()//MIB,quality=self.quality,last=self.last_run,error=self.store_error)
+            return dict(**self.snapshot(),cpu=self.cpu_load(),cores=self.cores.sample(),disk=disk.free//MIB,ram=available()//MIB,quality=self.quality,last=self.last_run,error=self.store_error)
         if op=='setup':
             return dict(windows=WIN,tools={k:installed(k) for k in TOOLS},diagnostics=self.report,editors=__import__('drafts').available())
         if op=='diagnose':
