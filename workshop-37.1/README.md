@@ -6,6 +6,254 @@
 
 Обновление включает предыдущие функции GPU Center и стенд физики. Папка workshop-37.1 сохранена для существующих установок и ссылок. Старые пакеты ниже предназначены для предыдущих версий.
 
+## Галерея Mango 37.2
+
+[![Обзор рабочего центра Mango 37.2 с показателями компьютера и меню разделов](docs/screenshots/mango-37.2/01-overview.jpg)](docs/screenshots/mango-37.2/01-overview.jpg)
+
+В галерее **41 снимок** с учебными данными. Разверните нужную группу и нажмите на изображение, чтобы открыть его в полном размере.
+
+<details>
+<summary><strong>Рабочий центр</strong> · Заметки, курсы, документы, ИИ-агенты и Git</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/02-offline-center.jpg"><img src="docs/screenshots/mango-37.2/02-offline-center.jpg" alt="Файлы, книги, карты и отчёты по выбранной папке."></a><br>
+      <strong>Автономный центр</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/03-knowledge-base.jpg"><img src="docs/screenshots/mango-37.2/03-knowledge-base.jpg" alt="Редактор Markdown, связи между заметками и журнал проекта."></a><br>
+      <strong>База знаний</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/04-inbox.jpg"><img src="docs/screenshots/mango-37.2/04-inbox.jpg" alt="Папки, черновик письма и выбор способа доставки."></a><br>
+      <strong>Входящие</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/05-courses.jpg"><img src="docs/screenshots/mango-37.2/05-courses.jpg" alt="Локальный PDF в окне урока с отметкой прохождения."></a><br>
+      <strong>Курсы</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/06-documents.jpg"><img src="docs/screenshots/mango-37.2/06-documents.jpg" alt="Открытие файла, редактор и передача текста команде."></a><br>
+      <strong>Документы</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/07-ai-team.jpg"><img src="docs/screenshots/mango-37.2/07-ai-team.jpg" alt="Выбор навыка, задание и материалы для работы."></a><br>
+      <strong>Команда ИИ</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/08-agent-factory.jpg"><img src="docs/screenshots/mango-37.2/08-agent-factory.jpg" alt="Редактор команды и последовательности ролей."></a><br>
+      <strong>Фабрика агентов</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/09-project-memory.jpg"><img src="docs/screenshots/mango-37.2/09-project-memory.jpg" alt="Заметки профиля и локальные проверки проекта."></a><br>
+      <strong>Память и проверка</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/10-worktrees.jpg"><img src="docs/screenshots/mango-37.2/10-worktrees.jpg" alt="Отдельная рабочая папка и редактор файла в тестовой ветке Git."></a><br>
+      <strong>Рабочие ветки</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/11-speed-test.jpg"><img src="docs/screenshots/mango-37.2/11-speed-test.jpg" alt="Подготовка к измерению между ПК и телефоном в одной сети."></a><br>
+      <strong>Тест сети</strong>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Автономный центр</strong> · Копии, версии, книги, карты и пакеты</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/12-duplicates.jpg"><img src="docs/screenshots/mango-37.2/12-duplicates.jpg" alt="Два одинаковых учебных файла. Видно, какой останется на месте и какой можно отправить в карантин."></a><br>
+      <strong>Копии</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/13-versions.jpg"><img src="docs/screenshots/mango-37.2/13-versions.jpg" alt="Одно имя и разное содержимое. Такие файлы требуют ручного сравнения."></a><br>
+      <strong>Версии</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/14-library.jpg"><img src="docs/screenshots/mango-37.2/14-library.jpg" alt="Локальные документы и справочник для чтения без интернета."></a><br>
+      <strong>Библиотека</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/15-zim-reader.jpg"><img src="docs/screenshots/mango-37.2/15-zim-reader.jpg" alt="Статья из учебного справочника, поставляемого с обновлением."></a><br>
+      <strong>Справочник ZIM</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/16-maps.jpg"><img src="docs/screenshots/mango-37.2/16-maps.jpg" alt="Условный учебный маршрут из файла Trail.geojson."></a><br>
+      <strong>Карты</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/17-search.jpg"><img src="docs/screenshots/mango-37.2/17-search.jpg" alt="Поиск по материалам подключённой папки."></a><br>
+      <strong>Поиск</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/18-packages.jpg"><img src="docs/screenshots/mango-37.2/18-packages.jpg" alt="Сборка и установка переносимых подборок материалов."></a><br>
+      <strong>Пакеты</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/19-activity-log.jpg"><img src="docs/screenshots/mango-37.2/19-activity-log.jpg" alt="Записи о локальных действиях с файлами."></a><br>
+      <strong>Журнал</strong>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Инструменты</strong> · Torrent, модели, устройства, GPU Center и физика</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/20-torrent.jpg"><img src="docs/screenshots/mango-37.2/20-torrent.jpg" alt="Очередь загрузок в режиме «Только на устройстве»."></a><br>
+      <strong>Mango Torrent</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/21-gguf-models.jpg"><img src="docs/screenshots/mango-37.2/21-gguf-models.jpg" alt="Интерфейс выбора локальных моделей и управления памятью."></a><br>
+      <strong>Модели GGUF</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/22-artex.jpg"><img src="docs/screenshots/mango-37.2/22-artex.jpg" alt="Подсказки, примеры голосовых команд и помощь на экране."></a><br>
+      <strong>Artex · Голос и экран</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/23-devices.jpg"><img src="docs/screenshots/mango-37.2/23-devices.jpg" alt="Начальный экран привязки компьютера к локальному профилю."></a><br>
+      <strong>ID и устройства</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/24-mango-id.jpg"><img src="docs/screenshots/mango-37.2/24-mango-id.jpg" alt="Вид после входа в отдельный учебный профиль без подключения телефона."></a><br>
+      <strong>Локальный Mango ID</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/25-mobile-service.jpg"><img src="docs/screenshots/mango-37.2/25-mobile-service.jpg" alt="Проверка драйверов и диагностика Android. Телефон не подключён."></a><br>
+      <strong>Mobile Service</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/26-gpu-center.jpg"><img src="docs/screenshots/mango-37.2/26-gpu-center.jpg" alt="Показания рабочей среды. Здесь доступен процессор, физическая видеокарта не обнаружена."></a><br>
+      <strong>GPU Center</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/27-compute.jpg"><img src="docs/screenshots/mango-37.2/27-compute.jpg" alt="Параметры ускорения и выбор режима для локальных задач."></a><br>
+      <strong>Вычисления</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/28-cloth.jpg"><img src="docs/screenshots/mango-37.2/28-cloth.jpg" alt="Стенд Forma 3D с моделью ткани и настройками симуляции."></a><br>
+      <strong>Физика · Ткань</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/29-particles.jpg"><img src="docs/screenshots/mango-37.2/29-particles.jpg" alt="Второй режим стенда с движущимися частицами."></a><br>
+      <strong>Физика · Частицы</strong>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>Мастерская</strong> · Studio, Artex UI, Академия, Forma 3D и Review</summary>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/30-workshop.jpg"><img src="docs/screenshots/mango-37.2/30-workshop.jpg" alt="Задачи, критерии и проверка изменений в демонстрационном проекте."></a><br>
+      <strong>Мастерская</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/31-studio.jpg"><img src="docs/screenshots/mango-37.2/31-studio.jpg" alt="Настройки проекта сайта и предпросмотр."></a><br>
+      <strong>Studio</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/32-artex-ui.jpg"><img src="docs/screenshots/mango-37.2/32-artex-ui.jpg" alt="Примеры форм, жестов и взаимодействия с интерфейсом."></a><br>
+      <strong>Artex UI</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/33-academy.jpg"><img src="docs/screenshots/mango-37.2/33-academy.jpg" alt="Создание учебных колод и повторение материала."></a><br>
+      <strong>Академия</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/34-forma-3d.jpg"><img src="docs/screenshots/mango-37.2/34-forma-3d.jpg" alt="Редактор 3D-объектов из базового комплекта Mango 37."></a><br>
+      <strong>Forma 3D</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/35-review.jpg"><img src="docs/screenshots/mango-37.2/35-review.jpg" alt="Замечания к макету и сравнение версий из базового комплекта Mango 37."></a><br>
+      <strong>Mango Review</strong>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><strong>На телефоне</strong> · Рабочий центр и Mango Почта 1.2</summary>
+
+Первые два снимка показывают рабочий центр в браузере при ширине окна 412 пикселей. Ещё четыре показывают веб-интерфейс Android-приложения «Mango Почта» с учебными письмами.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/36-mobile-overview.jpg"><img src="docs/screenshots/mango-37.2/36-mobile-overview.jpg" alt="Рабочий центр в узком окне браузера шириной 412 пикселей."></a><br>
+      <strong>Обзор на телефоне</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/37-mobile-offline.jpg"><img src="docs/screenshots/mango-37.2/37-mobile-offline.jpg" alt="Файлы и навигация на узком экране."></a><br>
+      <strong>Автономный центр на телефоне</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/38-mail-inbox.jpg"><img src="docs/screenshots/mango-37.2/38-mail-inbox.jpg" alt="Предпросмотр интерфейса APK 1.2 с учебным письмом."></a><br>
+      <strong>Почта · Входящие</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/39-mail-outbox.jpg"><img src="docs/screenshots/mango-37.2/39-mail-outbox.jpg" alt="Локальная очередь отправки до появления связи."></a><br>
+      <strong>Почта · Исходящие</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/40-mail-drafts.jpg"><img src="docs/screenshots/mango-37.2/40-mail-drafts.jpg" alt="Сохранённое на устройстве письмо."></a><br>
+      <strong>Почта · Черновики</strong>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/mango-37.2/41-mail-books.jpg"><img src="docs/screenshots/mango-37.2/41-mail-books.jpg" alt="Материалы для чтения и отметка о прохождении."></a><br>
+      <strong>Почта · Книги</strong>
+    </td>
+  </tr>
+</table>
+
+</details>
+
 ## Базовая версия Mango 37.1 R2
 
 Рабочий центр для Windows x64 и «Mango Почта» для Android 10 и новее. Заметки, письма, календарь, курсы и локальный Mango ID работают без внешнего сервера и подписки. Для обмена с телефоном достаточно общей домашней сети.
