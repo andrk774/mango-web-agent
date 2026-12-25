@@ -1,0 +1,72 @@
+'use strict';
+(async function(){
+ const app='APP_NAME', ticket=location.hash.slice(1), forma=app==='Forma';
+ history.replaceState(null,'',location.pathname);
+ const badge=document.createElement('output');
+ badge.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:5px;z-index:2147483647;max-width:80vw;color:#fff;background:#193d43;border:1px solid #89cbb2;border-radius:15px;padding:7px 12px;font:12px system-ui;pointer-events:none;opacity:.84;white-space:normal';
+ const status=s=>{badge.textContent='Mango ID · '+s};
+ const mount=()=>{if(!badge.isConnected)document.body.append(badge)};
+ badge.id='mangoDraft';status('Загружаю черновик');mount();
+ const name='IDB_NAME@'+crypto.randomUUID(),store=forma?'local':'draft';
+ const keys=forma?['data','date','auto']:['mango34-local'];
+ async function call(action,body){
+  const r=await fetch('/api/draft',{method:'POST',headers:{'X-Draft':ticket,'Content-Type':'application/json'},body:JSON.stringify({action,app,...body})});
+  const v=await r.json();if(!r.ok)throw Error(v.error||'Нет доступа к базе');return v
+ }
+ try{
+  const initial=await call('read');
+  const db=await new Promise((ok,fail)=>{
+   const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore(store);
+   r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)
+  });
+  async function tx(mode,f){
+   return new Promise((ok,fail)=>{
+    const t=db.transaction(store,mode),req=f(t.objectStore(store));
+    t.oncomplete=()=>ok(req.map(r=>r.result));t.onabort=()=>fail(t.error)
+   })
+  }
+  async function snapshot(){
+   const values=await tx('readonly',s=>keys.map(k=>s.get(k)));
+   if(!forma)return values[0]??null;
+   const obj=Object.fromEntries(keys.map((k,i)=>[k,values[i]]).filter(([,v])=>v!==undefined));
+   const avatar=localStorage.getItem(name+'.avatar');if(avatar!==null)obj.avatar=avatar;
+   return Object.keys(obj).length?obj:null
+  }
+  const seed=initial.value;
+  if(seed){
+   await tx('readwrite',s=>forma?keys.filter(k=>k in seed).map(k=>s.put(seed[k],k)):[s.put(seed,keys[0])]);
+   if(forma&&typeof seed.avatar==='string')localStorage.setItem(name+'.avatar',seed.avatar)
+  }
+  let base=initial.rev,previous=JSON.stringify(await snapshot()),busy=false,pending,alert=false,dirty=false;
+  startEditor(name);mount();
+  const done=()=>status('Версия '+base+' · сохранено');
+  done();
+  async function tick(){
+   mount();if(busy)return;busy=true;
+   try{
+    const value=await snapshot(),raw=JSON.stringify(value);
+    if(!pending&&raw!==previous){
+     dirty=true;
+     if(new TextEncoder().encode(raw).length>2*1024*1024)throw Error('Больше 2 МиБ. Сохраните проект в файл.');
+     pending={value,base,nonce:crypto.randomUUID().replaceAll('-','')}
+    }
+    if(pending){
+     const r=await call('write',pending);
+     previous=JSON.stringify(pending.value);pending=null;dirty=previous!==raw;
+     if(r.conflict){status('Две версии · сверить в Мастерской');alert=true;return}
+     base=r.rev;alert=false;done()
+    }else{
+     const r=await call('read',{since:base});
+     if(r.rev!==base){if(!alert)status('Есть новая версия · откройте заново из Мастерской')}
+     else if(!alert)done()
+    }
+   }catch(e){status(e.message||'Не удалось сохранить')}finally{busy=false}
+  }
+  setInterval(tick,1800);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)tick()});
+  addEventListener('beforeunload',e=>{if(dirty||pending){e.preventDefault();e.returnValue=''}});
+  addEventListener('pagehide',e=>{if(!e.persisted&&!dirty&&!pending){
+   db.close();indexedDB.deleteDatabase(name);localStorage.removeItem(name+'.avatar')
+  }})
+ }catch(e){status(e.message||'Черновик недоступен')}
+})();

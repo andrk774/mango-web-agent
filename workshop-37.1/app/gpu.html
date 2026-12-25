@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU Center · Mango 36.5</title><link rel="stylesheet" href="gpu.css"><script src="gpu.js" defer></script></head>
+<body><header><div class="wrap bar">
+<a href="/" aria-label="В Мастерскую"><svg width="35" height="38" viewBox="0 0 42 42" aria-hidden="true"><path fill="#ff993e" d="M28 11C41 18 36 36 19 39 1 42-1 26 9 17Q18 5 28 11Z"/><path fill="#086853" d="M22 10Q28-1 41 4 34 16 22 10"/><path fill="none" stroke="#ffe6a7" stroke-width="3" stroke-linecap="round" d="M9 28q-1-5 6-10"/></svg>Mango</a><span class="pipe"></span><b>GPU Center</b><a class="back" href="/academy365.html">Академия</a><a href="/studio.html#win">WinRust · план</a><a class="back" href="/">← Мастерская</a></div></header>
+<main class="wrap">
+<div class="line intro"><h1>Видеокарта</h1><div class="line tools"><select id="card" aria-label="Адаптер" hidden></select><button id="pause">Пауза</button></div></div>
+<div id="error" role="alert" hidden></div>
+<section class="hero">
+<div class="line"><span id="source">Проверка оборудования…</span><span id="stamp"></span></div>
+<h2 id="name">Поиск адаптеров</h2><div id="note"></div>
+<div class="split"><div><div class="eyebrow">ЗАГРУЗКА GPU</div><strong id="usage">—</strong><canvas id="plot" aria-label="График загрузки GPU"></canvas><div class="line axis"><span id="interval">Последние замеры</span><span>Сейчас</span></div></div>
+<div class="vram"><div class="eyebrow">ВИДЕОПАМЯТЬ</div><strong id="vram">—</strong><progress id="mem" max="100" value="0" hidden></progress><div id="free"></div><dl id="sensors"></dl></div></div>
+</section>
+<div class="strip"><div>Загрузка CPU <b id="cpu">—</b></div><div>Свободная ОЗУ <b id="ram">—</b></div><div>Свободно на диске <b id="disk">—</b></div><div>Обновление <b id="refresh">Каждые 4 с</b></div></div>
+<div class="panels">
+<section><div class="line"><h2>Графические интерфейсы</h2><button id="diagnose">Проверить</button></div>
+<dl id="checks"></dl><p>Каждый системный тест запускается в отдельном процессе. При проверке Vulkan перечисляются устройства.</p></section>
+<section><div class="line"><h2>Тест рендера</h2><button id="bench" class="accent">Запустить</button></div>
+<div class="bench"><canvas width="512" height="288" id="preview" aria-label="Тестовая поверхность WebGL 2"></canvas><div><b id="rate">WebGL 2</b><div id="result">Тест фрагментного шейдера</div></div></div>
+<p id="renderer"></p><p id="score">512 × 288 пикселей, до 48 проходов. Сравнивайте результаты в одном браузере.</p></section>
+<section><div class="line"><h2>Локальные модели</h2><select id="budget" aria-label="Ограничение памяти для GGUF"><option value="0" selected>Авто</option><option value="1024">1 ГиБ</option><option value="2048">2 ГиБ</option><option value="4096">4 ГиБ</option><option value="8192">8 ГиБ</option><option value="16384">16 ГиБ</option><option value="20480">20 ГиБ</option><option value="24576">24 ГиБ</option><option value="32768">32 ГиБ</option><option value="49152">48 ГиБ</option><option value="65536">64 ГиБ</option><option value="98304">96 ГиБ</option><option value="131072">128 ГиБ</option></select></div>
+<div id="models"></div><p id="plan"></p><p id="route"></p></section>
+<section><div class="line"><h2>Forma 3D</h2><button id="forma">Открыть Forma</button></div>
+<div class="modes"><button data-mode="normal">Обычный</button><button data-mode="auto">Авто</button><button data-mode="fast">Быстрый</button></div><p id="quality"></p>
+<p>Режим применяется к следующим вкладкам Forma из Мастерской до остановки процесса. Размеры экспортируемых файлов задаются в редакторе.</p></section>
+<section><div class="line"><h2>История Mango ID</h2><button id="record">Начать запись</button></div><p>Результаты тестов сохраняются в активном профиле на ПК. Запись показаний включается отдельно.</p><p id="account"></p><div id="last"></div>
+<div class="line"><button id="csv">Экспорт CSV</button><button id="reload">Обновить</button></div><p>Для просмотра на телефоне отметьте «Показывать GPU этого ПК» при создании QR-кода в Mango ID.</p></section>
+<section><div class="line"><h2>WinRust</h2><span class="pill">0.8.7 · x64</span></div><div class="win"><button id="task">Диспетчер задач</button><button id="disktool">Анализ диска</button></div><p id="win"></p><p>Компоненты запускаются отдельно по вашему выбору. Mango проверяет SHA-256 каждого файла перед запуском.</p></section>
+</div><footer>Mango 36.5 · Локальная диагностика</footer></main></body></html>

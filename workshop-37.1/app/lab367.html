@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Задачи · Mango</title><link rel="stylesheet" href="center.css"><link rel="stylesheet" href="ai368.css"></head>
+<body><header><nav id="nav"><div class="brand"><i></i>Mango</div><a href="lab367.html" aria-current="page">Задачи</a><a href="deck367.html">Устройства</a><a href="service369.html">Mobile Service</a><a href="gallery367.html">Artex UI</a><a href="artex.html">Artex</a><a href="/">Мастерская</a><a href="hub37.html">Mango 37</a></nav></header><main>
+<div class="hero"><div><span class="cap">Mango 37 · На устройстве</span><h1>Локальные модели</h1><p>Чат, документы и сравнение ответов. Тексты и файлы остаются на этом компьютере.</p></div><svg viewBox="0 0 242 134" fill="none" aria-hidden="true"><circle cx="132" cy="68" r="65" fill="#226659"/>
+<path d="M6 82Q69 15 139 69T235 44" stroke="#9ae0cb" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="rotate(-12 103 73)"><rect x="55" y="17" width="84" height="105" rx="13" fill="#cbeede"/><rect x="64" y="7" width="84" height="105" rx="13" fill="#f7fbef"/><path d="M79 52h52M79 65h36M79 78h44" stroke="#639285" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="29" r="9" fill="#ffb556"/></g>
+<g transform="rotate(14 165 78)"><rect x="135" y="30" width="60" height="95" rx="12" fill="#ffb451"/><rect x="143" y="38" width="44" height="70" rx="7" fill="#164c44"/><path d="M154 71l9 9 14-18" stroke="#b1ecd9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="116" r="3" fill="#163e36"/></g><path d="M208 7l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z" fill="#ffe2a7"/></svg></div>
+<section id="ai" class="box stack">
+<div class="split"><div class="row"><h2>Модели на ПК</h2><span id="engine" class="tag">Проверка движка…</span></div><button id="rescan" title="Найти новые файлы в GPU-Models">↻ Обновить список</button></div>
+<div class="gauges">
+<div><div class="split"><strong>ОЗУ</strong><small id="aRam">—</small></div><progress id="memoryGauge" max="100" aria-label="Занято ОЗУ"></progress></div>
+<div><div class="split"><strong>VRAM</strong><small id="aGpu">—</small></div><progress id="gpuGauge" max="100" aria-label="Занято видеопамяти"></progress></div>
+<div><div class="split"><strong>CPU</strong><small id="aCpu">—</small></div><progress id="cpuGauge" max="100" aria-label="Загрузка процессора"></progress></div>
+</div>
+<small id="aDevice"></small><div id="activeRun" class="activity" hidden></div>
+<div class="controlGrid"><label>Лимит ОЗУ<select id="budget"></select></label>
+<label>Контекст<select id="ctx"><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option><option>16384</option></select></label>
+<label>Вычисления<select id="device"><option value="-1">Авто · CPU + GPU</option><option value="0">Только CPU</option><option value="1">Слои GPU вручную</option></select></label>
+<label id="layersLabel" hidden>Слоёв на GPU<input type="number" min="1" max="256" id="layers" value="8"></label>
+<label>Лимит ответа<select id="tokens"><option>128</option><option selected>260</option><option>512</option><option>1024</option></select></label></div>
+<div id="decision" class="decision" role="status">Сканируем GPU-Models…</div>
+<details id="qwenExample"><summary>Поместится ли Qwen3.8-27B на этом ПК?</summary>
+<p class="muted">Оценка для UD-DW-Q4_K_S по размерам 65 блоков GGUF. Файл занимает 15,62 ГБ. Для обновления показаний нажмите «Обновить список».</p>
+<div class="decision" id="qwenPlan"></div><small>Без загрузки весов. Прогноз учитывает текущий контекст и свободную память. Реальная нагрузка зависит от версии движка, драйвера и других программ.</small>
+</details>
+<details id="catalog"><summary>Библиотека GGUF · <span id="modelCount">0</span></summary>
+<p class="muted">Положите свой доверенный GGUF в GPU-Models и обновите список. В Windows файл также можно перетащить на Add-Model.cmd. Для проверки поместите рядом файл с расширением .gguf.sha256 или укажите эталон вручную.</p>
+<div class="row"><input type="search" id="filter" placeholder="Поиск по названию или архитектуре" aria-label="Найти модель"></div>
+<div class="stack" id="entries"></div></details>
+<small id="hashStatus" role="status" hidden></small><button hidden id="cancelHash">Остановить проверку</button>
+</section>
+<section id="versus" class="box stack" hidden><div class="split"><h2>Сравнение ответов</h2><div class="row"><button id="exportCompare">Сохранить .txt</button><button id="closeCompare">Закрыть</button></div></div>
+<strong id="trial"></strong><div id="answers"></div><small>Модели получают одинаковый текст по очереди. Память освобождается между запусками. Пик процесса не включает видеопамять.</small></section>
+<div class="grid">
+<section class="box stack"><div class="split"><h2>Новое задание</h2><span class="tag" id="account">На этом ПК</span></div>
+<div class="tabs" id="kinds"><button data-key="chat" aria-pressed="true">Чат</button><button data-key="doc">Документ</button><button data-key="code">Код</button></div>
+<label>Обработка<select id="model"><option value="-1">Встроенный анализ · без модели</option></select></label>
+<label><input type="checkbox" id="compare">Сравнить ответы</label>
+<div class="stack" id="compareOptions" hidden><div class="pairing"><label>Второй ответ<select id="rival"></select></label><label>Третий ответ<select id="third"></select></label></div><small>Для сравнения выберите два или три разных варианта обработки.</small></div>
+<label id="styleLabel">Ответ модели<select id="style"><option value="short">Кратко</option><option value="facts">Только факты из текста</option><option value="guide">Пошагово с примером</option></select></label>
+<small id="hint"></small>
+<label><span id="questionLabel">Вопрос</span><textarea id="question" rows="2" maxlength="1600" placeholder="Как передать файл через QR?"></textarea></label>
+<div class="split"><label for="body" id="bodyLabel">Контекст</label><button id="pick">+ Файл UTF-8</button><input type="file" hidden id="upload"></div>
+<textarea id="body" rows="6" maxlength="100000" placeholder="Вставьте текст или выберите файл"></textarea>
+<div class="split"><small id="counter"></small><button id="empty">Очистить поля</button></div>
+<label id="saveLabel" hidden><input type="checkbox" id="save">Сохранять ответы в истории этого Mango ID</label>
+<div class="row"><button class="primary grow" id="submit">Добавить в очередь</button><button id="example">Пример</button></div>
+<small>Исходные тексты хранятся во вкладке. История включает до 30 ответов и может содержать цитаты. <a href="deck367.html">Войти в Mango ID</a></small>
+</section>
+<div class="stack">
+<section class="box stack"><div class="split"><h2>Память</h2><span class="tag on">На устройстве</span></div><div class="split"><span id="ram">Измеряем…</span><small id="rss"></small></div><small id="peak">Модель выгружается после ответа. Перед следующим запуском память проверяется заново.</small></section>
+<section class="box stack"><div class="split"><h2>Очередь</h2><span class="tag" id="count">0</span></div><div class="stack" id="jobs" aria-live="polite"></div></section>
+<section class="box stack"><div class="split"><h2>История</h2><button id="refresh">Обновить</button></div><div class="stack" id="past"></div></section>
+</div></div>
+</main><div id="alert" role="alert"></div><script src="common367.js"></script><script src="ai368.js"></script><script src="lab367.js"></script></body></html>

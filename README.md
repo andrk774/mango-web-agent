@@ -1,5 +1,7 @@
 # Mango Web Agent 12
 
+[Mango 37.1 R2 для Windows и Android](workshop-37.1/README.md) · [Обновление Windows](workshop-37.1/dist-r2/Mango-37.1-R2.zip) · [Mango Почта 1.1 для Android](workshop-37.1/dist-r2/Mango-Mail-1.1.apk)
+
 [Мастерская 36.4, Web Agent 32, Mobile Bridge, Forma 3D и Control Deck](MANGO-36.4.md)
 
 Предварительная версия `12.0.0-preview.2` объединяет браузер, ИИ-помощника и личную базу знаний. Веб-интерфейс доступен по пути `/agent/` после запуска приложения.

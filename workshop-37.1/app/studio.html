@@ -1,0 +1,85 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Студия · Mango 36.6</title><link rel="stylesheet" href="studio.css"></head>
+<body data-mode="workshop">
+<header><div class="wrap line"><div class="brand"><i></i>Mango <span>Studio</span></div><small id="who">36.6</small><button id="back" hidden>Проекты</button></div></header>
+<main class="wrap"><nav aria-label="Разделы">
+<button data-tab="design">Бриф</button><button data-tab="career">Карьера</button><button data-tab="win">WinRust</button><button data-tab="forma">Forma 3D</button>
+</nav><div id="notice" role="status"></div>
+<section id="design">
+<div class="line"><h1>Проект сайта</h1><button id="new">＋ Новый</button><button id="import">Открыть JSON</button></div>
+<div class="grid"><article>
+<label>История версий<select id="history"></select></label><div id="diff"></div>
+<label>Название<input id="name" maxlength="120" placeholder="Северная мастерская"></label>
+<label>Цель первого визита<textarea id="goal" rows="2" maxlength="500" placeholder="Записаться на консультацию"></textarea></label>
+<label>Формат<select id="kind"><option>Визитка</option><option selected>Лендинг</option><option>Многостраничный сайт</option><option>Магазин</option></select></label>
+<div class="two"><label>Бюджет от<input type="number" id="cost" min="0" max="1000000000" value="7000"></label>
+<label>Валюта<select id="unit"><option>RUB</option><option>BYN</option><option>USD</option><option>EUR</option></select></label></div>
+<small>Пример для планирования. Укажите свою сумму. Курсы валют не загружаются.</small>
+<div id="features"></div>
+<label>Уточнения<textarea id="notes" maxlength="3000" rows="3"></textarea></label>
+<div class="line"><button class="primary" id="save">Сохранить версию</button><button id="sync" hidden>Обмен с ПК</button></div><small id="share"></small>
+</article><div>
+<article><div class="line"><strong>Макет</strong><button id="size" aria-pressed="false">Мобильный вид</button></div>
+<div id="mock"><div id="mockTop"></div><h2 id="mockTitle"></h2><p id="mockGoal"></p><b id="cta"></b><div id="blocks"></div></div>
+<h3 id="price"></h3></article>
+<article><strong>Приёмка</strong><div id="tasks"></div>
+<div class="line"><button id="txt">Скачать ТЗ</button><button id="json">Версия JSON</button><button hidden id="task">В задачи</button></div>
+<small>JSON содержит выбранную версию без истории. Импорт создаёт отдельный проект. Чтобы вернуть прежний вариант, выберите его и сохраните новую версию.</small></article>
+</div></div></section>
+<section id="career" hidden>
+<div class="line"><h1>Подготовка к отклику</h1><button id="academy">12 карточек HH</button></div>
+<div class="grid"><article>
+<label>Компания и должность<input id="job" maxlength="200"></label>
+<label>Требования через запятую<textarea id="skills" maxlength="4000" rows="3" placeholder="Git, Java, C++, SQL"></textarea></label>
+<label>Текст резюме<textarea rows="6" maxlength="80000" id="cv" autocomplete="off"></textarea></label>
+<small>Сравнение по словам. Резюме остаётся в этой вкладке до очистки или закрытия. Отклики автоматически не отправляются.</small>
+<div class="line"><button class="primary" id="compare">Сравнить</button><button id="clear">Очистить резюме</button></div>
+<div id="report"></div></article>
+<div><article><strong>Мои вакансии</strong><label>Дата следующего шага<input id="due" type="date" max="9999-12-31"></label>
+<div class="line"><button id="track">Добавить</button><button id="joblist">Экспорт JSON</button></div>
+<small>В профиле останутся название, дата, статус и пробелы в навыках. Данные не передаются по QR.</small></article><div id="jobs"></div></div></div></section>
+<section id="win" hidden><div class="line"><h1>План для Windows</h1><button id="profileIn">Открыть план</button><button class="primary" id="profileOut">Сохранить план</button></div>
+<article><div class="line"><label>Система<select id="os"><option>11</option><option>10</option></select></label>
+<label>Раздел<select id="cat"><option value="">Все разделы</option></select></label>
+<label>Поиск<input type="search" id="find" placeholder="Проводник"></label>
+<label class="tick"><input type="checkbox" id="chosen">Выбранные</label></div>
+<h3 id="counts"></h3>
+<p>Справочник Bloatynosy Origin. Отметки формируют локальный план. WinPlan.py в Мастерской поддерживает только № 36, 39 и 68. Перед применением проверьте план командой <code>python WinPlan.py preview Mango-Win.json</code>.</p>
+<details><summary>Лицензия MIT и авторы</summary><pre id="license"></pre></details></article><div id="rules"></div>
+</section>
+<section id="forma" hidden><h1>Мастерская 3D</h1><article><details id="models366" open><summary>Локальные движки · 3D</summary>
+<label for="engine366">Задача и модель</label>
+<select id="engine366">
+<option value="blender">Blender · UV и 6 ракурсов</option>
+<option value="shape20">Hunyuan3D 2.0 · геометрия</option>
+<option value="shape">Hunyuan3D 2.1 · геометрия</option>
+<option value="paint">Hunyuan3D 2.1 · PBR</option>
+<option value="trellis">TRELLIS · окружение</option>
+<option value="triposr">TripoSR · одно фото</option>
+<option value="sf3d">Stable Fast 3D · UV</option>
+<option value="instantmesh">InstantMesh · 6 видов</option>
+</select>
+<p id="help366"></p>
+<div id="blend366"><label class="check"><input type="checkbox" id="uv366" checked> UV для сеток без развёртки</label>
+<label class="check"><input type="checkbox" id="views366" checked> Шесть видов 320 × 320</label>
+<label for="limit366">Цель упрощения</label><select id="limit366"><option value="0">Исходная сетка</option><option>10000</option><option>50000</option><option>100000</option></select></div>
+<small>Шаблон команд для локального Python. Замените пути и выберите новую папку результата. Используйте только доверенные файлы.</small>
+<pre id="cmd366"></pre>
+<button type="button" id="save366">Сохранить команды TXT</button>
+<button type="button" id="open366">Импорт GLB / OBJ</button></details>
+</article><div class="grid">
+<article><strong>Проверка видеопамяти</strong>
+<div id="cards"></div><div class="line"><button hidden id="gpu">Обновить GPU</button><button hidden id="baseline">Запомнить драйвер</button></div>
+<label>Свободно на одной NVIDIA, МиБ<input type="number" min="0" max="1000000" id="vram" placeholder="Например, 12288"></label>
+<div id="est"></div><small>Ориентиры разработчика в ГБ. Здесь для запаса считаем по 1024 МиБ. Оценка не подтверждает совместимость CUDA.</small></article>
+<article><strong>Из изображения в модель</strong>
+<p>Hunyuan3D 2.1</p><ol><li>Подготовьте доверенные исходники Tencent, среду и веса на ПК. Проверьте лицензию для своего региона.</li>
+<li>Запустите <code>FormaLocal.py check</code> с путями из инструкции. Файлы сверяются локально.</li>
+<li>Используйте режим <code>shape</code> для GLB или <code>paint</code> для текстур OBJ. Импортируйте результат в Forma.</li></ol>
+<button id="inspect">Проверить файл GLB</button> <button hidden id="editor">Открыть Forma</button>
+<p id="mesh"></p><small>Модели и среда CUDA в пакет не входят. Студия ничего не загружает из интернета.</small>
+</article></div></section>
+<footer>Mango Ecosystem · 36.6 <span>Локальная обработка</span></footer>
+<input hidden type="file" id="file"></main>
+<script src="studio.js"></script></body></html>

@@ -1,0 +1,12 @@
+{
+  "adb": {
+    "adb.exe": "850de62ff164027a78f23f4ff3e38b1c0b697d84b3271e72f27c345aac02bb5a",
+    "AdbWinApi.dll": "440711d973a1bec0aa50ba6cc9092c6b20fcc9cabbd96774630ef1eaa3f93e9f",
+    "AdbWinUsbApi.dll": "fbdd4b8e9646df7c8bfbefae742727feb0ec23a364c33885de62dab86af902a5"
+  },
+  "fastboot": {
+    "fastboot.exe": "f8335c9f07a945aa5226418906f0be42c6349def16643343549174e55ac7c789",
+    "AdbWinApi.dll": "ed20abfb8b423029a2278d3947c1a1235774afd1b0e0e08405591e6f1d237a49",
+    "AdbWinUsbApi.dll": "ac658211ac7991ce581f4f2efff86358abdca8eb1bc0f38d7686cbf4215f7c1f"
+  }
+}

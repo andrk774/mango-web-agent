@@ -1,0 +1,22 @@
+Subject: =?utf-8?b?0J/Qu9Cw0L0g0LLRi9C/0YPRgdC60LA=?=
+From: =?utf-8?b?0JLQtdGA0LA=?= <vera@example.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3424992607078498384=="
+
+--===============3424992607078498384==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+- Обсудить прототип
+- Сверить сроки
+- Подготовить отчёт
+
+--===============3424992607078498384==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="demo.txt"
+MIME-Version: 1.0
+
+TG9jYWwgcHJldmlldw==
+
+--===============3424992607078498384==--

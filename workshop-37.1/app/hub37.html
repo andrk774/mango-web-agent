@@ -1,0 +1,165 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango 37.1 · Рабочий центр</title><link rel="stylesheet" href="hub37.css">
+<script defer src="common367.js"></script><script defer src="qrcode.js"></script><script defer src="skills14.js"></script><script defer src="hub37.js"></script><script defer src="office37.js"></script>
+<script defer src="factory.js"></script><link rel="stylesheet" href="library371.css"><script defer src="library371.js"></script></head><body>
+<aside><div class="brand"><i></i>Mango <em>37.1</em></div>
+<nav id="tabs"><button data-page="home" class="current">Обзор</button><button data-page="library">База знаний</button><button data-page="inbox">Входящие</button><button data-page="lessons">Курсы</button><button data-page="office">Документы</button><button data-page="team">Команда ИИ</button><button data-page="factory">Фабрика агентов</button><button data-page="assist">Память и проверка</button><button data-page="code">Рабочие ветки</button><button data-page="speed">Тест сети</button></nav>
+<nav class="more"><a href="torrent.html">Mango Torrent</a><a href="lab367.html">Модели GGUF</a><a href="artex.html">Artex · Голос и экран</a><a href="deck367.html">ID и устройства</a><a href="service369.html">Mobile Service</a><a href="gpu.html">GPU Center</a><a href="/">Мастерская</a></nav>
+<div class="bottom"><span id="profile">На этом ПК</span><small id="connection">Подключение…</small></div></aside>
+<main><div id="alert" role="status"></div>
+<section id="home">
+<div class="hero"><div><b class="cap">MANGO &nbsp; / &nbsp; РАБОЧИЙ ЦЕНТР</b><h1>Мой компьютер</h1>
+<p id="fresh">Получаем показания…</p><button data-go="team" class="primary">Новое задание &nbsp; +</button> <button data-go="office">Открыть документ</button> <button data-go="inbox">Входящие</button></div>
+<svg viewBox="0 0 350 205" aria-hidden="true"><g fill="none" stroke="#69a99a" stroke-width="1.2" transform="rotate(-24 170 98)">
+<ellipse cx="175" cy="100" rx="172" ry="56"/><ellipse cx="175" cy="100" rx="135" ry="80"/><circle cx="175" cy="100" r="95" stroke-dasharray="2 6"/>
+<path fill="#ffbe50" stroke="none" d="M129 119C115 63 195 22 222 66C246 107 204 147 179 153C154 160 137 148 129 119Z"/><path fill="#bdebd4" stroke="none" d="M202 53Q186 6 133 31Q166 62 202 53Z"/>
+<circle fill="#c6f4d9" cx="54" cy="65" r="8"/><circle fill="#fff4d9" cx="302" cy="138" r="6"/><circle fill="#ec8752" cx="101" cy="151" r="5"/></g></svg></div>
+<div class="line"><h2>Состояние системы</h2><button class="plain" id="reorder">Настроить порядок</button></div>
+<div id="cards"></div><p id="warning" class="warn"></p>
+<div class="twos"><article><div class="line"><h2>Устройства</h2><a href="deck367.html">Подключить ›</a></div><div id="devices"></div>
+<hr><div class="line"><h2>Домашняя сеть</h2><button data-go="speed">Измерить ›</button></div><p id="network">Проверка скорости между смартфоном и ПК</p></article>
+<article><h2>Копия исходников</h2><p id="backupLabel">До 1 500 доступных текстовых файлов проекта, всего до 24 МиБ. Отдельная копия для каждого профиля.</p>
+<div class="row"><button id="createBackup">Создать копию</button><button id="checkBackup">Проверить</button><button id="getBackup">Скачать ZIP</button></div><p id="backInfo"></p></article></div>
+<article><h2>Последние события</h2><div id="events"></div></article>
+</section>
+<section class="local" id="library" hidden>
+<div class="l-head"><div><span class="cap">ПРОЕКТ &nbsp; / &nbsp; MARKDOWN</span><h1>База знаний</h1></div>
+<div class="row"><button id="lFolder">Из папки</button><button id="lImport">Открыть .md</button><button id="lNew" class="primary">+ Заметка</button></div></div>
+<input type="file" id="lDir" webkitdirectory multiple hidden><input type="file" id="lFiles" multiple accept=".md" hidden>
+<div class="l-grid"><div>
+<article><div class="line"><h2>Заметки</h2><small id="lCount"></small></div>
+<input id="lFind" type="search" placeholder="Название, текст или #тег" aria-label="Поиск по базе">
+<div id="lTags" class="l-tags"></div><div class="l-scroll" id="lList"></div>
+</article><article><h2>Связи</h2><div id="lLinks"></div></article>
+</div><div>
+<article id="lEditor"><div class="line"><h2 id="lHeading">Новая заметка</h2><button id="lDownload">Скачать .md</button></div>
+<label>Путь в базе<input id="lPath" maxlength="225" placeholder="Проект/План.md"></label>
+<label>Markdown<textarea id="lBody" rows="12" maxlength="120000" placeholder="# План проекта&#10;&#10;Добавьте [[Материалы]] и #задачи"></textarea></label>
+<div class="line"><button class="primary" id="lSave">Сохранить</button><small id="lStatus"></small></div>
+<p>Импорт создаёт локальные копии. Исходная папка останется без изменений. Ссылки вида [[План]] связывают заметки.</p></article>
+<article><div class="line"><h2>Фрагменты для агентов</h2><button id="lForward">В фабрику →</button></div>
+<p>Отметьте нужные разделы из результатов поиска. В задание попадёт только выбранный текст.</p><div id="lClips" class="l-scroll"></div></article>
+</div></div>
+<article><div class="line"><h2>Журнал проекта</h2><button id="lJournal">Скачать Markdown</button></div><div id="lEvents" class="l-scroll"></div></article>
+</section>
+<section class="local" id="inbox" hidden>
+<div class="l-head"><div><span class="cap">MANGO MESSENGER &nbsp; / &nbsp; ПОЧТА</span><h1>Входящие Mango</h1></div>
+<div class="row"><a class="p-connect" href="deck367.html" id="pConnect">ID и устройства</a><button id="pRefresh">Обновить</button><button id="pImport">Импорт пакета</button><button id="pNew" class="primary">+ Написать</button></div></div>
+<div id="pDelivery" aria-live="polite"></div><div class="row l-tabs" id="pTabs"></div>
+<input id="pFile" type="file" hidden accept=".eml,.ics,.mpost,.json,.qwk,.zip">
+<article id="pPreview" hidden><div class="line"><h2>Предпросмотр импорта</h2><button id="pClose">Закрыть</button></div>
+<p id="pSummary"></p><label id="pCharset">Кодировка QWK<select id="pCodec"><option value="cp866">DOS · Кириллица</option><option value="cp437">DOS · Латиница</option><option value="cp1251">Windows · Кириллица</option></select></label>
+<div class="l-scroll" id="pItems"></div><div class="row"><button id="pApply" class="primary">Принять выбранное</button><button id="pNone">Снять выделение</button></div></article>
+<div id="pGrid" class="l-grid">
+<div><article><input id="pFind" type="search" placeholder="Поиск в сообщениях" aria-label="Поиск писем">
+<label>Конференция<select id="pRoom"></select></label>
+<div class="row"><button id="pAddRoom">+ Тема</button><button id="pPack">Пакет исходящих</button></div><div id="pList" class="l-scroll"></div>
+</article><article><h2>Локальная доставка</h2><p>Пакеты EML, ICS, QWK и MPOST открываются на ПК. В приложении «Mango Почта» отсканируйте QR и разрешите канал «Почта».</p><a href="deck367.html">ID и устройства ›</a></article></div>
+<div><article id="pRead"></article>
+<article hidden id="pWrite"><div class="line"><h2>Новое сообщение</h2><button id="pCancel">Закрыть</button></div>
+<label>Доставка<select id="pDest"></select></label>
+<div class="twos"><label>От кого<input id="pFrom" maxlength="160" value="Mango"></label><label>Кому<input id="pTo" list="pToList" maxlength="180" placeholder="Имя или адрес"><datalist id="pToList"></datalist></label></div>
+<div class="twos"><label>Папка<select id="pCat"></select></label><label>Конференция<input id="pArea" list="pAreas" maxlength="70" placeholder="Личное сообщение"><datalist id="pAreas"></datalist></label></div>
+<label>Тема<input id="pTitle" maxlength="200"></label><label>Сообщение<textarea id="pBody" rows="7" maxlength="120000"></textarea></label>
+<label id="pAttachLabel">Файл для пакета · до 4 МиБ<input type="file" id="pAttach"></label><small id="pOld"></small>
+<p>Отправка сохраняет черновик. Для другого ПК передайте пакет .mpost, затем импортируйте встречную квитанцию.</p>
+<div class="row"><button id="pSave">В черновики</button><button id="pSend" class="primary">В исходящие</button></div></article>
+</div></div><article id="pOther" hidden></article>
+</section>
+<section class="local" id="lessons" hidden>
+<div class="l-head"><div><span class="cap">АКАДЕМИЯ &nbsp; / &nbsp; МОИ МАТЕРИАЛЫ</span><h1>Курсы</h1></div>
+<div class="row"><a href="academy365.html">Открыть Академию ›</a><button id="cNew" class="primary">+ Курс</button></div></div>
+<div class="l-grid"><div>
+<article><h2>Библиотека</h2><label>Курс<select id="cPick"></select></label><button id="cAdd">+ Видео или PDF</button>
+<input id="cFile" type="file" hidden accept=".mp4,.webm,.m4v,.ogv,.pdf">
+<p>Видео до 4 ГиБ и PDF до 64 МиБ. Локальная копия сохраняется в профиле.</p>
+<div id="cUpload" hidden><progress id="cProgress" max="100"></progress><button id="cAbort">Отменить</button></div>
+<div id="cList" class="l-scroll"></div></article>
+<article><h2>Повторение</h2><p id="cDue"></p><div class="row"><button id="cReview">Повторить</button><button id="cDeck">Создать колоду</button></div><div id="cTest"></div></article>
+</div><div>
+<article><div class="line"><h2 id="cTitle">Выберите урок</h2><small id="cAt"></small></div>
+<div id="cPlayer"></div><div id="cActions" hidden>
+<div class="row"><button id="cMark" class="primary">+ Глава</button><button id="cNote">+ Заметка</button><button id="cFlash">+ Карточка</button></div>
+<div id="cForm"></div><h3>Главы и заметки</h3><div id="cChapters"></div>
+</div></article></div></div>
+</section>
+<section id="team" hidden><span class="cap">КОМАНДА &nbsp; / &nbsp; НА ЭТОМ ПК</span><h1>Задания и навыки</h1>
+<article><div class="line"><h2>Новая задача</h2><a href="lab367.html">Настройка моделей ›</a></div>
+<div class="three"><label>Тип работы<select id="kind"><option value="chat">Поиск по тексту</option><option value="doc">Выдержки</option><option value="code">Проверка кода</option></select></label>
+<label>Поиск навыка<input id="skillFind" type="search" placeholder="Название или категория"></label><label>Навык<select id="skill"></select></label></div>
+<p id="skillHelp"></p><label>Задание<textarea id="query" rows="2" maxlength="6000" placeholder="Что нужно сделать?"></textarea></label>
+<label>Материал<textarea id="material" rows="5" maxlength="60000" placeholder="Вставьте текст, данные или код"></textarea></label>
+<div class="row"><button id="runTool">Применить инструмент</button><button id="useSkill">Вставить инструкцию</button><button id="saveTemplate">Запомнить промпт</button><button id="removeTemplate">Удалить свой</button></div>
+<pre id="toolResult" hidden></pre><hr><h2>Порядок работы</h2>
+<div class="three"><label>01 &nbsp; Ведущий<select id="role0"></select></label><label>02 &nbsp; Исполнитель<select id="role1"></select></label><label>03 &nbsp; Рецензент<select id="role2"></select></label></div>
+<p>Роли выполняются по очереди. Без модели доступны поиск, выдержки и формальные проверки. Для произвольных промптов выберите локальную GGUF. Длинный вход для неё сокращается. Мнение ИИ может быть ошибочным. Результаты проверки файлов смотрите в рабочих ветках.</p>
+<details id="memoryOptions"><summary>Память проекта</summary>
+<label>Приложить заметку к материалу<select id="memo"><option value="">Без заметки</option></select></label>
+<label class="check"><input type="checkbox" id="keep"> Запомнить краткий итог после выполнения</label>
+<p>В историю этого профиля попадают задание, материал и ответы. Фрагменты между &lt;private&gt; и &lt;/private&gt; исключаются из задания до обработки. Заметки ведутся отдельно.</p></details>
+<label>Подтверждение через Mobile Bridge<select id="mobile"></select></label>
+<p id="approvalHint" hidden>Телефон получит первую строку задания. Получите её в канале «Буфер» и отправьте указанную команду в течение двух минут.</p>
+<button id="add" class="primary">Добавить в очередь</button></article>
+<h2>Очередь и результаты</h2><div id="jobs"></div></section>
+<section id="office" hidden><span class="cap">OFFICE &nbsp; / &nbsp; ЛОКАЛЬНАЯ ПОЛКА</span><h1>Документы</h1>
+<article><div class="row"><button class="primary" id="pick">Открыть файл</button><input type="file" hidden id="file" accept=".docx,.pptx,.xlsx,.md,.txt,.html,.pdf"><button id="newMd">Новая заметка</button><button id="newDiagram">Схема</button></div>
+<p>DOCX, XLSX, PPTX и PDF до 8 МиБ. Текст, Markdown и HTML до 1 МБ. Изменения сохраняются отдельно в профиле на этом ПК.</p>
+<details id="drawer"><summary>Мои копии <span id="shelfNum"></span></summary><div id="shelf"></div></details></article>
+<article id="editor" hidden><div class="line"><h2 id="docName"></h2><small id="saved"></small></div>
+<div class="row"><button id="undo">Отменить</button><button id="redo">Вернуть</button><button id="toTeam">Передать текст команде</button><button id="review" class="primary">Проверить правки</button></div>
+<div id="preview" hidden><pre id="delta"></pre><button id="exportDoc" class="primary">Скачать копию</button></div>
+<div id="textEdit"><label>Поиск по содержимому<input type="search" id="match" placeholder="Найти текст или адрес ячейки"></label>
+<div class="line"><button id="prevRow">←</button><span id="matches"></span><button id="nextRow">→</button></div><div id="fields"></div>
+<div id="diagram" hidden><p>Одна строка на шаг. Для перехода используйте →</p><canvas id="scheme"></canvas><button id="schemeSave">Скачать PNG</button></div>
+</div><div id="pdf" hidden><div class="row"><button id="prevPage">←</button><b id="pageNo"></b><button id="nextPage">→</button><button id="rotate">Повернуть ↻</button><button id="extract">Текст страницы в TXT</button></div>
+<label>Пометка на странице<input id="annotation" maxlength="80" placeholder="Введите текст и нажмите на страницу"></label>
+<canvas id="page"></canvas><pre id="pageText"></pre></div>
+</article></section>
+<section id="assist" hidden><span class="cap">МАТЕРИАЛЫ И ИНСТРУМЕНТЫ</span><h1>Память проекта</h1>
+<div class="twos"><article><h2>Личная заметка</h2>
+<p>Здесь можно оставить решение, важное ограничение или следующий шаг. Записи хранятся в текущем профиле этого проекта на ПК.</p>
+<label>Текст заметки<textarea id="memoText" rows="4" maxlength="3000"></textarea></label>
+<div class="row"><button class="primary" id="remember">Запомнить</button><button id="exportMemory">Скачать записи</button></div>
+<p>Типичные пароли и блоки &lt;private&gt; скрываются. Не вставляйте ключи и другие конфиденциальные данные.</p></article>
+<article><h2>Найти в записях</h2><label>Тема или ключевое слово<input type="search" id="memoFind"></label><div id="memories"></div></article></div>
+<article><h2>Подбор навыков и проверка проекта</h2>
+<p>Проверяются синтаксис Python, JSON и CSV, метки конфликтов и признаки открытых секретов. Для HTML доступен обзор структуры страницы. Код проекта не запускается.</p>
+<div class="row"><button class="primary" id="audit">Проверить и подобрать</button><button id="saveAudit" disabled>Скачать отчёт</button></div>
+<p id="scanned"></p><div id="advice"></div><div id="signals"></div><div id="geo"></div></article>
+<article><h2>Поиск по файлам проекта</h2><p>Локальные исходники и сохранённые тексты. В результатах отображаются до 40 совпадений с фрагментами.</p>
+<div class="row"><input placeholder="Слово или фраза" id="sourceQuery" maxlength="100" aria-label="Поиск по файлам"><button id="sourceFind">Найти</button></div><div id="hits"></div></article>
+</section>
+<section id="code" hidden><span class="cap">GIT &nbsp; / &nbsp; РАЗДЕЛЬНЫЕ ПАПКИ</span><h1>Рабочие ветки</h1>
+<article><h2 id="gitStatus">Проект</h2><p>Запустите Start-Mango-37.cmd с путём к корню доверенного репозитория. Каждая задача получит ветку Git и отдельную рабочую папку. Сначала сохраните изменения отслеживаемых файлов в Git.</p>
+<div class="row"><input id="branchName" maxlength="100" placeholder="Название задачи" aria-label="Название задачи"><button class="primary" id="fork">Создать ветку</button></div>
+<label>Рабочая папка<select id="branch"></select></label><p id="path"></p><pre id="status"></pre>
+<div class="row"><button id="reloadBranches">Обновить</button><button id="design">Выбрать элемент Mango</button></div><pre id="element" hidden></pre></article>
+<article hidden id="source"><label>Файл<select id="names"></select></label><textarea id="codeText" spellcheck="false" rows="13" aria-label="Код"></textarea>
+<div class="row"><button id="edit" class="primary">Сохранить в ветке</button><button id="checkCode">В команду</button></div><p id="testResult"></p><pre id="diff"></pre><button id="apply">Применить один файл в проекте</button></article>
+</section>
+<section id="factory" hidden>
+<span class="cap">МАСТЕРСКАЯ &nbsp; / &nbsp; НА ЭТОМ ПК</span><h1>Фабрика ИИ-агентов</h1>
+<article><div class="line"><h2>Мои команды</h2><button id="fNew">Новая команда</button></div>
+<div class="twos"><label>Открыть команду<select id="fTeams"></select></label><label>Название<input maxlength="80" id="fName"></label></div>
+<div class="row"><button id="fSave" class="primary">Сохранить</button><button id="fCopy">Создать копию</button><button id="fDelete">Удалить</button></div>
+<p>От одной до шести ролей. Каждый шаг выполняется на ПК. Правила обрабатывают текст без модели. Для своих инструкций выберите <a href="lab367.html">локальную GGUF</a>.</p></article>
+<div id="fSteps"></div>
+<div class="line"><button id="fAdd">+ Добавить роль</button><small id="fTotal"></small></div>
+<article><h2>Запустить команду</h2>
+<label>Задание<textarea id="fQuery" rows="2" maxlength="6000" placeholder="Собери список задач без повторов"></textarea></label>
+<label>Исходный материал<textarea id="fBody" rows="6" maxlength="60000" placeholder="Вставьте текст или скопируйте его из раздела «Команда ИИ»"></textarea></label>
+<button id="fImport">Взять из «Команды ИИ»</button>
+<label>Подтверждение запуска<select id="fDevice"></select></label><small>При выборе телефона первая строка задания придёт в «Буфер». На ответ есть две минуты.</small>
+<label class="check"><input id="fKeep" type="checkbox"> Запомнить краткий итог последнего шага</label>
+<p>Задание и результаты сохраняются в истории профиля. Текст между &lt;private&gt; и &lt;/private&gt; скрывается. Модель получает сокращённый вход. Ответы стоит проверять.</p>
+<div class="row"><button class="primary" id="fRun">Поставить в очередь</button><button data-go="team">Открыть очередь</button></div>
+</article></section>
+<section id="speed" hidden><span class="cap">WI-FI &nbsp; / &nbsp; ЛОКАЛЬНАЯ СЕТЬ</span><h1>Скорость соединения</h1>
+<div class="twos"><article><h2>С телефона на ПК</h2><p>Подключите оба устройства к одной доверенной сети. Разрешите связь и откройте QR-код обычной камерой телефона.</p>
+<label>Локальный IPv4 этого компьютера<input id="ip" list="ips" placeholder="192.168.1.5"><datalist id="ips"></datalist></label>
+<button class="primary" id="startSpeed">Создать QR на 2 минуты</button>
+<p>Временный HTTP-канал передаёт только тестовые данные, до 16 МиБ. Приложение и документы через него недоступны. Не используйте публичный Wi-Fi.</p>
+<button id="stopSpeed">Закрыть канал</button> <button id="disableLan">Отключить LAN</button></article>
+<article id="pair"><h2>Одно подключение</h2><img hidden id="qr" alt="Разовое подключение к тесту скорости"><p id="url"></p><p id="countdown"></p><div id="results"></div></article></div>
+<article><h2>Что измеряем</h2><p>Приём и отдача на телефоне, медианное время запроса без нагрузки, средняя разница соседних замеров и задержка под нагрузкой. На результат влияют браузер, роутер и ПК.</p><p>Для измерения скорости интернета у провайдера нужен внешний сервер. Mango к нему не подключается.</p></article></section>
+</main></body></html>

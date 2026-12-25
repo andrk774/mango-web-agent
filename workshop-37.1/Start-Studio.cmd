@@ -1,0 +1,19 @@
+@echo off
+setlocal
+set "PROJECT=%~1"
+if not defined PROJECT set "PROJECT=%~dp0demo"
+if defined MANGO35_PYTHON goto custom
+if exist "%~dp0runtime-win64\python.exe" set "MANGO35_PYTHON=%~dp0runtime-win64\python.exe"
+if defined MANGO35_PYTHON goto custom
+where py.exe >nul 2>&1
+if errorlevel 1 goto python
+py -3 -I -B "%~dp0app\server.py" --studio --project "%PROJECT%"
+goto done
+:python
+python.exe -I -B "%~dp0app\server.py" --studio --project "%PROJECT%"
+goto done
+:custom
+"%MANGO35_PYTHON%" -I -B "%~dp0app\server.py" --studio --project "%PROJECT%"
+:done
+if errorlevel 1 pause
+endlocal

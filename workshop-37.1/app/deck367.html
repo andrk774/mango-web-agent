@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Устройства · Mango</title><link rel="stylesheet" href="center.css"><link rel="stylesheet" href="library371.css"></head>
+<body class="mango-link"><header><nav id="nav"><div class="brand"><i></i>Mango</div><a href="lab367.html">Задачи</a><a href="deck367.html" aria-current="page">Устройства</a><a href="service369.html">Mobile Service</a><a href="gallery367.html">Artex UI</a><a href="artex.html">Artex</a><a href="/">Мастерская</a><a href="hub37.html">Mango 37</a></nav></header><main>
+<div class="hero"><div><span class="cap">Mango · Устройства</span><h1>Связь с телефоном</h1><p>Один Mango ID для компьютера и телефона. Домашнего Wi-Fi достаточно.</p></div><svg viewBox="0 0 242 134" fill="none" aria-hidden="true"><circle cx="132" cy="68" r="65" fill="#226659"/>
+<path d="M6 82Q69 15 139 69T235 44" stroke="#9ae0cb" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="rotate(-12 103 73)"><rect x="55" y="17" width="84" height="105" rx="13" fill="#cbeede"/><rect x="64" y="7" width="84" height="105" rx="13" fill="#f7fbef"/><path d="M79 52h52M79 65h36M79 78h44" stroke="#639285" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="29" r="9" fill="#ffb556"/></g>
+<g transform="rotate(14 165 78)"><rect x="135" y="30" width="60" height="95" rx="12" fill="#ffb451"/><rect x="143" y="38" width="44" height="70" rx="7" fill="#164c44"/><path d="M154 71l9 9 14-18" stroke="#b1ecd9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="116" r="3" fill="#163e36"/></g><path d="M208 7l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z" fill="#ffe2a7"/></svg></div>
+<div id="pcMode" class="grid" hidden>
+<div class="stack">
+<section class="box stack">
+<div class="split"><h2>Локальный Mango ID</h2><span id="state" class="tag"></span></div>
+<div class="stack" id="entry">
+<label id="wrapUser">Имя<input id="user" maxlength="72" autocomplete="username" placeholder="Владелец ПК"></label>
+<label>Пароль<input type="password" id="password" maxlength="240" placeholder="Не менее 12 символов" autocomplete="current-password"></label>
+<button class="primary" id="login">Войти</button>
+</div>
+<div id="network" class="stack" hidden>
+<div class="row"><button id="lan">Разрешить локальную сеть</button><button id="logout">Выйти</button></div>
+<small id="policy">Доступен только этот ПК. Для телефона нужна общая домашняя сеть.</small>
+<div class="row" id="listener" hidden>
+<label class="grow">IPv4 этого ПК<datalist id="localIPs"></datalist><input list="localIPs" id="ip" placeholder="192.168.1.20" inputmode="decimal"></label>
+<label>Порт<input id="port" type="number" min="1024" max="65535" value="38610"></label>
+<button class="primary" id="start">Запустить</button>
+</div>
+<div class="stack" id="offer" hidden>
+<div class="split"><span id="address" class="tag on"></span><button id="off" class="danger">Остановить сеть</button></div>
+<label>Метка устройства<input id="label" value="Телефон" maxlength="42"></label>
+<button class="primary" id="issue">Создать одноразовый QR</button>
+<div id="ticket" class="stack" hidden><img alt="Одноразовый QR" id="qrImg"><small>Откройте «Mango Почта» или Mobile Bridge и отсканируйте QR. Для писем включите «Почта». Не пересылайте код.</small><button id="discard">Закрыть приглашение</button></div></div></div>
+</section>
+<section class="box stack"><div class="split"><h2>Устройства</h2><button class="danger" disabled id="all">Отключить всех</button></div><div class="stack" id="list"></div></section>
+<section class="box stack"><div class="split"><h2>Журнал разрешений</h2><button id="reload">Обновить</button></div><small>Только события и ваши метки · до 150 записей на ПК</small><div id="history"></div></section>
+</div>
+<div class="stack" id="slot">
+<section class="box stack" id="postGuide" hidden><span class="cap">MANGO / ПОЧТА</span><h2>Сообщения с телефона</h2><p id="postInfo"></p><small>Для проверки нажмите «Отправить тест» во входящих и дождитесь отметки «Доставлено».</small><a class="primary" href="hub37.html?mail=1">Открыть входящие →</a></section><section class="box stack" id="guide"><div class="split"><h2>Проверка связи</h2><span id="step" class="tag">0 / 5</span></div>
+<progress id="bar" value="0" max="5"></progress><p id="tip">Войдите с локальным Mango ID, создайте QR и подключите телефон.</p>
+<small>Вход → сканирование → отправка → сверка SHA-256 → отзыв. Перед проверкой включите «Файлы» у выбранного устройства.</small>
+<div class="row"><button id="test" disabled>Послать тестовый файл</button><button id="restart">Сначала</button></div>
+</section>
+</div></div>
+<div id="phoneMode" class="stack" hidden>
+<section class="box stack"><h2 id="phoneName">Связь с Центром</h2>
+<small>Откройте на ПК Центр Mango → Устройства. Выберите QR именно из этого раздела.</small>
+<button id="scan" class="primary">Сканировать QR</button><button class="danger" id="leave" hidden>Завершить сеанс</button>
+<p id="message" role="status"></p></section></div>
+<section id="channels" hidden class="box stack">
+<div class="split"><h2 id="selected">Каналы</h2><button id="revoke" class="danger">Отозвать доступ</button></div><div class="row" id="caps"></div>
+<p id="closed" class="muted">Каналы закрыты. Включите нужные на ПК.</p>
+<div id="clip" class="line stack" hidden><h3>Буфер обмена</h3>
+<textarea rows="3" id="text" maxlength="16000" placeholder="Только текст · до 16 000 символов"></textarea>
+<div class="row"><button id="paste">Вставить</button><button id="push" class="primary">Отправить</button><button id="pull" disabled>Получить</button><button id="copy">Копировать</button></div>
+<button id="withdrawClip" hidden>Снять текст с отправки</button><small>Содержимое буфера читается только по кнопке «Вставить».</small></div>
+<div id="mail" class="line stack" hidden><h3>Mango Почта</h3><p>Обмен очередями с приложением «Mango Почта». Письма сохраняются с подтверждением доставки.</p><a href="hub37.html?mail=1">Входящие Mango ›</a></div><div id="torrent" class="line stack" hidden>
+<div class="split"><h3>Mango Torrent</h3><button id="btUpdate">Обновить</button></div>
+<p id="btStatus"></p>
+<div id="btPhone" hidden class="stack">
+<label>Magnet-ссылка<input id="btLink" maxlength="8192" placeholder="magnet:?xt=urn:btih:…"></label>
+<div class="row"><button id="btAdd">Отправить на ПК</button><button id="btPick">Выбрать .torrent</button><input id="btFile" type="file" accept=".torrent" hidden></div>
+<small>Добавление ожидает подтверждения на ПК. Для копирования готового файла нужны разрешения «Торренты» и «Файлы».</small>
+<div id="btList" class="stack"></div>
+</div><a id="btDesktop" href="torrent.html" hidden>Открыть очередь на ПК</a>
+</div>
+<div id="file" class="line stack" hidden><h3>Файлы до 4 МиБ</h3>
+<input id="choose" type="file" hidden><div class="row"><button id="sendFile">Выбрать и отправить</button><button id="fetchFile" disabled>Проверить входящий</button></div>
+<button id="withdrawFile" hidden>Снять файл с отправки</button><small id="digest"></small>
+<div id="receive" hidden class="stack"><p id="filename"></p><div class="row"><button id="saveFile" class="primary">Сохранить копию</button><button id="echo" hidden>Вернуть тест на ПК</button><button id="done">Завершить приём</button></div></div>
+<small>Нажмите «Завершить приём» после сохранения. За один раз передаётся один файл в каждом направлении.</small></div>
+<div id="input" hidden class="line stack"><h3>Указка</h3><canvas width="600" height="320" id="pad" tabindex="0" aria-label="Общая указка"></canvas>
+<small>Проведите пальцем или используйте стрелки на телефоне. Указка действует только в этом поле на ПК.</small></div>
+</section>
+</main><div id="alert" role="alert"></div><script src="qrcode.js"></script><script src="common367.js"></script><script src="deck367.js"></script></body></html>

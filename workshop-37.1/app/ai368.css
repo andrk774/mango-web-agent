@@ -1,0 +1,33 @@
+#ai,#versus{margin-bottom:18px}
+#ai{gap:12px}
+#ai details[open],#entries{display:flex;flex-direction:column;gap:13px}
+#ai summary{color:var(--pine)}
+.gauges,.controlGrid,#answers,.pairing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+.gauges{padding:15px 18px;border-radius:15px;background:#eff4f0;gap:19px}
+.gauges>div,.controlGrid>label,.modelCard,#answers article{min-width:0}
+.gauges strong{font-size:13px;letter-spacing:.06em}
+.gauges progress{margin-top:9px;display:block;appearance:none;height:7px;border:0;background:#dbe6df;border-radius:8px}
+progress::-webkit-progress-bar{background:#dbe6df;border-radius:8px}
+progress::-webkit-progress-value{background:#288876;border-radius:8px}
+#gpuGauge::-webkit-progress-value{background:#5084c5}
+#cpuGauge::-webkit-progress-value{background:#d78324}
+.decision,.activity{background:#e8f5ec;border-radius:12px;font-size:14px;padding:11px 15px;color:#12513a;overflow-wrap:anywhere}
+.decision.amber,.activity{background:#fff2db;color:#694005}
+.modelCard,#answers article{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fcfcfa;gap:10px;overflow-wrap:anywhere}
+.modelCard h3{overflow-wrap:anywhere}
+.modelCard small,.modelCard code{display:block;overflow-wrap:anywhere}
+.modelCard input{flex:1 1 220px;font:13px/1.5 monospace}
+#answers{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#answers pre{background:white;margin-top:10px;padding:9px;max-height:460px}
+#answers article{border-top:3px solid #198875}
+#answers article:nth-child(2){border-top-color:#d68b30}
+#answers article:nth-child(3){border-top-color:#5084c5}
+#catalog p{margin:10px 0}
+#entries{margin-top:12px}
+#hashStatus{word-break:break-word}
+#ai .tag{white-space:normal}
+#ai #filter{max-width:460px}
+#peak:empty,#aDevice:empty{display:none}
+#model,#rival,#third{overflow:hidden;text-overflow:ellipsis}
+#compareOptions{padding:12px 14px;background:#f1f5f1;border-radius:14px}
+@media(max-width:760px){.gauges{gap:12px;padding:12px}.controlGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#ai{padding:14px}#ai select{padding:9px;font-size:14px!important}.modelCard{padding:11px}.modelCard input{flex-basis:100%}#ai .row,#ai .split{gap:6px}#ai small{font-size:12px}#versus{padding:13px}}

@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mango 36.5 · Мастерская</title><link rel="stylesheet" href="style.css"><script defer src="merge.js"></script><script defer src="app.js"></script><script defer src="qrcode.js"></script><script defer src="folders.js"></script><script defer src="records.js"></script><script defer src="owner.js"></script></head>
+<body>
+<header><div class="brand"><svg width="36" height="38" viewBox="0 0 42 42" aria-hidden="true"><path fill="#ff9336" d="M28 11C41 18 36 36 19 39 1 42-1 26 9 17Q18 5 28 11Z"/><path fill="#086853" d="M22 10Q28-1 41 4 34 16 22 10"/><path fill="none" stroke="#ffe5a5" stroke-width="3" stroke-linecap="round" d="M9 28q-1-5 6-10"/></svg>Mango<span>Мастерская</span></div><span class="tag" id="local">Только на устройстве</span><span class="spacer"></span>
+<a href="/academy365.html">Академия</a><a href="/lab367.html">Центр</a><a href="/deck367.html">Устройства</a><a href="/studio.html">Студия</a><button id="gpuCenter" hidden>GPU Center</button><button id="account" class="primary">Mango ID</button><button id="artex">Artex</button><button id="connect">Устройства</button><button id="export">Отчёт</button><button id="stop" class="danger">■ Стоп</button></header>
+<button id="updates" hidden>Поступили изменения · обновить</button><div id="busy" hidden></div>
+<div class="shell"><aside><div class="over">ПРОЕКТ</div><h2 id="folder">Загрузка…</h2>
+<div class="row"><button id="add" class="primary">＋ Задача</button><button id="import">Из Review</button></div>
+<div class="row"><select aria-label="Фильтр" id="filter"><option value="all">Все задачи</option><option value="open">Незакрытые</option><option value="due">Просроченные</option><option value="verified">Проверенные</option></select><button id="board">Доска</button></div>
+<div id="list"></div>
+<div class="tail"><button id="search">Поиск и команды</button><button id="queue">Передача файлов</button><button id="access">Доступ к проекту</button></div></aside>
+<main id="main"></main></div>
+<dialog id="modal"><div class="row"><h2 id="caption"></h2><span class="spacer"></span><button id="close" aria-label="Закрыть">×</button></div><section id="contents"></section><p id="err" role="alert"></p></dialog>
+<div id="toast" hidden role="status"></div></body></html>

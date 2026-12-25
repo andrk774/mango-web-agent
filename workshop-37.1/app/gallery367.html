@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Artex UI · Mango</title><link rel="stylesheet" href="center.css"></head>
+<body><header><nav id="nav"><div class="brand"><i></i>Mango</div><a href="lab367.html">Задачи</a><a href="deck367.html">Устройства</a><a href="gallery367.html" aria-current="page">Artex UI</a><a href="artex.html">Artex</a><a href="/">Мастерская</a></nav></header><main>
+<div class="hero"><div><span class="cap">Mango · Artex UI</span><h1>Формы и жесты</h1><p>Проверьте компонент от первого действия до результата. Попробуйте ошибку, отмену и повтор.</p></div><svg viewBox="0 0 242 134" fill="none" aria-hidden="true"><circle cx="132" cy="68" r="65" fill="#226659"/>
+<path d="M6 82Q69 15 139 69T235 44" stroke="#9ae0cb" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="rotate(-12 103 73)"><rect x="55" y="17" width="84" height="105" rx="13" fill="#cbeede"/><rect x="64" y="7" width="84" height="105" rx="13" fill="#f7fbef"/><path d="M79 52h52M79 65h36M79 78h44" stroke="#639285" stroke-width="6" stroke-linecap="round"/><circle cx="86" cy="29" r="9" fill="#ffb556"/></g>
+<g transform="rotate(14 165 78)"><rect x="135" y="30" width="60" height="95" rx="12" fill="#ffb451"/><rect x="143" y="38" width="44" height="70" rx="7" fill="#164c44"/><path d="M154 71l9 9 14-18" stroke="#b1ecd9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="116" r="3" fill="#163e36"/></g><path d="M208 7l3 12 12 3-12 3-3 12-3-12-12-3 12-3Z" fill="#ffe2a7"/></svg></div>
+<div class="grid"><section class="box stack">
+<div class="split"><h2>Пример компонента</h2><span class="tag on">Artex</span></div>
+<div class="tabs" id="samples"><button data-key="form" aria-pressed="true">Форма</button><button data-key="gesture">Жесты</button><button data-key="file">Файл</button></div>
+<label>Заголовок<input id="caption" value="Новая коллекция" maxlength="70"></label>
+<label>Показать состояние<select id="scene"><option value="empty">Пусто</option><option value="progress">В процессе</option><option value="error">Ошибка</option><option value="success">Готово</option><option value="cancel">Отменено</option></select></label>
+<small>Можно выбрать состояние из списка или пройти сценарий от начала до конца. Пример файла проверяет содержимое на устройстве.</small>
+<div class="row"><button id="reset">Сбросить</button><button class="primary" id="spec">Сохранить сценарий</button><button id="open">Открыть JSON</button><input type="file" hidden id="config" accept=".json"></div>
+</section>
+<div class="stack"><section class="box stack"><div class="split"><h2>Предпросмотр</h2><span class="tag" id="badge">Пусто</span></div>
+<div class="stack box" id="preview"><h2 id="title"></h2><div id="sample" class="stack"></div><div id="feedback" class="stack" role="status"></div></div>
+<small id="how"></small>
+</section>
+<section class="box stack"><h2>Последние действия</h2><div id="log" aria-live="polite"></div></section></div></div>
+</main><div id="alert" role="alert"></div><script src="common367.js"></script><script src="gallery367.js"></script></body></html>

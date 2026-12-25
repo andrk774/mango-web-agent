@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" data-center="yes">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mobile Service · Mango</title>
+<link rel="stylesheet" href="center.css"><link rel="stylesheet" href="service369.css">
+<script src="usbsha.js" defer></script><script src="service369.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="Mango"><div class="brand"><i></i>Mango</div>
+<a id="center" hidden href="lab367.html">Задачи</a><a id="deck" hidden href="deck367.html">Устройства</a>
+<a aria-current="page" href="service369.html">Mobile Service</a><span class="tag on">Локально</span>
+<a href="hub37.html">Mango 37</a></nav></header>
+<main>
+<div class="hero"><div><span class="cap">Mango 36.9 &nbsp; / &nbsp; Mobile Service</span>
+<h1>Диагностика Android</h1>
+<p>Подключите телефон кабелем передачи данных. Начните с проверки драйвера, затем выберите режим подключения.</p></div>
+<svg viewBox="0 0 260 146" aria-hidden="true" fill="none">
+<circle cx="145" cy="76" r="69" fill="#1a5d53"/><path d="M1 79H32l10-16 11 34 12-47 8 29H96" stroke="#70d1ac" stroke-width="3" stroke-linejoin="round"/>
+<g transform="rotate(13 144 74)"><rect x="103" y="9" width="78" height="124" rx="15" fill="#beeadd"/><rect x="109" y="14" width="66" height="111" rx="10" fill="#f6fbef"/><rect x="131" y="19" width="22" height="5" rx="2.5" fill="#296356"/>
+<circle cx="142" cy="72" r="22" fill="#ffb04c"/><path d="M132 72l7 7 13-16" stroke="#173e35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M211 109h-15a16 16 0 000 32h38q18 0 18-20V76" stroke="#95d5c4" stroke-width="5"/>
+<rect x="241" y="53" width="18" height="24" rx="4" fill="#ffc66c"/><rect x="244" y="42" width="12" height="13" rx="2" fill="#edf9ef"/>
+<path d="m208 18 3 9 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#ffda92"/></svg>
+</div>
+<div class="grid">
+<div class="stack">
+<section class="box stack">
+<div class="split"><span class="cap">01 &nbsp; / &nbsp; Windows</span><span class="tag" id="driverState">Ожидание</span></div>
+<h2>Драйверы USB</h2>
+<p class="muted">Проверим интерфейсы MTK, Android ADB, Fastboot и MTP. Короткое подключение MediaTek можно отследить за 10 секунд.</p>
+<div class="row"><button class="primary usb" id="drivers">Проверить драйверы</button><button class="usb" id="watch">Наблюдать 10 с</button></div>
+<div class="stack" id="pnpRows"></div>
+<details><summary>Сравнить драйвер с устройством</summary>
+<p>Сначала проверьте драйверы Windows. Выберите INF из распакованного пакета производителя. Сравнение учитывает явные VID, PID и номер интерфейса MI в разделах моделей Windows x64.</p>
+<label>Драйвер Windows · до 2 МиБ<input class="usb" type="file" id="inf" accept=".inf"></label>
+<output id="infResult" aria-live="polite"></output>
+<p>Совпадение ID не гарантирует совместимость. Подпись пакета и версию ОС проверяет Windows при установке. INF читается как текст и не выполняется.</p></details>
+<details><summary>Как установить драйвер</summary>
+<p>Сверьте VID и PID с пакетом для вашей модели. Для ADB используйте драйвер производителя. Google USB Driver подходит поддерживаемым устройствам Google. Для MediaTek нужен подписанный пакет производителя именно для вашей модели и режима.</p>
+<p>В диспетчере устройств выберите нужный интерфейс → «Обновить драйвер» → «Найти драйверы на этом компьютере» и укажите распакованную папку. Сохраните проверку цифровой подписи включённой. После установки повторите проверку.</p>
+<button id="manager" class="usb">Открыть диспетчер устройств</button></details>
+</section>
+<section class="box stack">
+<div class="split"><span class="cap">02 &nbsp; / &nbsp; Телефон</span><span class="tag" id="phoneState">Поиск вручную</span></div>
+<h2>Подключение</h2>
+<p class="muted">Для ADB включите отладку по USB и разрешите доступ этому компьютеру на экране телефона. Fastboot читает сведения, если телефон уже в этом режиме.</p>
+<div class="row"><button id="adb" class="usb primary">Найти по ADB</button><button id="fastboot" class="usb">Найти в Fastboot</button></div>
+<div id="devices" class="stack"></div>
+<details><summary>Нет кабеля или доступа к ADB</summary>
+<p>Загрузите отчёт «Диагностика» из совместимой версии Mobile Bridge. Поддерживается формат mango.mobile/1 до 64 КиБ.</p>
+<label>Отчёт Mobile Bridge<input id="bridge" class="usb" type="file" accept=".json"></label></details>
+</section>
+<section class="box stack">
+<span class="cap">03 &nbsp; / &nbsp; Локальная проверка</span><h2>Файл прошивки</h2>
+<p class="muted">Сверьте файл с контрольной суммой от производителя. Файл остаётся в браузере. Проверка не записывает прошивку и не подтверждает совместимость.</p>
+<label>Пакет или образ<input type="file" id="firmware"></label>
+<label>Эталон SHA-256<input id="expected" maxlength="64" autocomplete="off" spellcheck="false" placeholder="64 символа · необязательно"></label>
+<label>Код устройства из описания пакета<input id="product" maxlength="64" placeholder="Необязательно" autocomplete="off"></label>
+<div class="row"><button id="verify">Вычислить SHA-256</button><button class="danger" id="cancel" hidden>Отмена</button></div>
+<progress id="progress" max="1" value="0" hidden></progress><output id="digest" aria-live="polite"></output>
+</section>
+</div>
+<div class="stack">
+<section class="box stack" id="report"><div class="split"><h2>Карта диагностики</h2><span id="source" class="tag">Новый сеанс</span></div>
+<div role="status" id="status">Готово к проверке. Команды выполняются по нажатию на этом ПК.</div>
+<div class="stack" id="findings"></div>
+<dl id="fields"></dl>
+<div class="row"><button id="save" disabled class="primary">Сохранить JSON</button><button id="reset">Очистить сеанс</button></div>
+<small>Перед экспортом проверьте сведения. В отчёт входят параметры устройства, результаты тестов и проверки файла. Серийный номер не добавляется в отчёт. IMEI проверяется только в отдельном поле.</small>
+</section>
+<section class="box stack"><div class="split"><h2>Ручная проверка</h2><span class="tag" id="score">0 / 8</span></div>
+<p class="muted">Проверьте функции на телефоне и отметьте результат. При смене телефона отметки сбрасываются.</p>
+<div id="checks"></div></section>
+<section class="box stack"><h2>Контрольная цифра IMEI</h2>
+<p class="muted">Локальная проверка опечаток по алгоритму Луна. Не определяет владельца, статус блокировки или гарантию.</p>
+<label>15 цифр<input type="password" id="imei" maxlength="15" inputmode="numeric" autocomplete="off"></label>
+<div class="row"><button id="checkImei">Проверить и стереть</button><output id="validImei" role="status"></output></div></section>
+<details class="box"><summary>Как работает сервис</summary><p>Данные остаются на вашем компьютере. Диагностика не выполняет сброс, разблокировку, изменение идентификаторов, запись разделов или установку драйверов. Для проверки не требуется root. После работы отзовите разрешение отладки на телефоне и закройте окно программы.</p></details>
+</div></div>
+</main>
+<div id="alert" role="alert"></div>
+</body></html>
