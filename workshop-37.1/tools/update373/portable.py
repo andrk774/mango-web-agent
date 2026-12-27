@@ -16,7 +16,7 @@ def release(destination):
     portable = out/'Mango-37.3'
     portable.mkdir()
     with tempfile.TemporaryFile() as tmp:
-        subprocess.run(['git','archive','--format=zip','HEAD:workshop-37.1'],cwd=HERE,stdout=tmp,check=True)
+        subprocess.run(['git','archive','--format=zip','HEAD:workshop-37.1'],cwd=HERE.parents[2],stdout=tmp,check=True)
         tmp.seek(0)
         with ZipFile(tmp) as tree:
             for entry in tree.infolist():
