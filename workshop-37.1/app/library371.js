@@ -470,6 +470,9 @@ window.MangoLocal=(()=>{
  click('cReview',testCard);
  click('cDeck',async()=>{if(confirm('Создать в Академии колоду самопроверки из карточек этого курса?')){await op('academy',{course});notice('Колода сохранена в Академии')}});
  function lockProfile(){
+  window.MangoFlow?.lock();
+  window.MangoBusiness?.lock();
+  window.MangoCreative?.lock();
   if(document.getElementById('localLock'))return;
   abort=true;currentPage='';pauseMedia();data=null;version++;
   const panel=node('main');panel.id='localLock';
@@ -481,6 +484,9 @@ window.MangoLocal=(()=>{
  if(location.search==='?courses=1')show('lessons');if(location.search==='?mail=1')show('inbox');
  if(location.search)queueMicrotask(()=>navigate(section37));
  const icons={
+  automation:'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
+  business:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0M12 12v3',
+  creative:'M3 5h18v14H3zM3 16l6-6 6 6 3-3 3 3M15 9a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
   home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',
   library:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
   inbox:'M3 5h18v14H3ZM3 6l9 7 9-7',

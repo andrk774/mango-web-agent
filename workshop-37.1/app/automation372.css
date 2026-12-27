@@ -1,0 +1,40 @@
+#automation [hidden]{display:none!important}
+#automation :is(article,pre,small,strong,.item,.ax-entry){overflow-wrap:anywhere}
+#automation article{margin:0 0 17px;padding:clamp(15px,2vw,25px)}
+#automation .ax-top,.ax-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#automation .ax-top{color:#fff;background:linear-gradient(105deg,#123e37,#185848);padding:25px 30px;border-radius:21px}
+#automation .ax-top .cap{color:#acdfc7}
+#automation .ax-top h1{margin:8px 0 0}
+#axHealth{padding:8px 16px;background:#ffffff16;color:#ffe4af;border:1px solid #ffffff24;border-radius:22px;font-size:14px}
+.ax-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}
+.ax-tabs button{background:transparent;border:0;color:var(--muted)}
+.ax-tabs [aria-pressed=true]{background:#174c41;color:white}
+#axExamples{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+#axExamples button{text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;line-height:1.25;font-weight:650}
+#axExamples button:hover{background:#fff2d9;border-color:#e3af54}
+#automation small{display:block;font-size:13px;letter-spacing:0;font-weight:400}
+.ax-columns{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start}
+.ax-pick,.ax-step{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;margin:13px 0}
+.ax-step{grid-template-columns:auto minmax(0,1fr) auto;line-height:1.4;background:#f1f6f2;padding:12px;border-radius:13px}
+.ax-step b{color:#236657;font-size:13px;background:#d7ecdf;padding:7px;border-radius:9px}
+.ax-step strong{font-weight:600}
+.ax-step button{padding:5px 11px;font-size:18px}
+#automation .ax-step.missing,#automation .bad{background:#fff1e4;color:#8e3c17}
+#automation .ax-time{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ax-time input{width:95px}
+#automation pre{white-space:pre-wrap;max-height:300px;overflow:auto}
+#axNote:not(:empty),#axHint{padding:10px 14px;background:#def0e5;color:#184f44;border-radius:10px;margin:10px 0}
+#axNote.bad:not(:empty){background:#ffe7d2;color:#8e3c17}
+.ax-entry{padding:16px 0;border-top:1px solid var(--edge)}
+#axOut{background:#e3f1e8;color:#194838}
+#axOut h2{margin:6px 0}
+#axOut progress{width:100%;accent-color:#186052}
+#automation .row+small{margin-top:10px}
+#axBody{width:100%;min-height:135px;margin:0 0 10px;resize:vertical}
+@media(max-width:1200px){#axExamples{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1010px){.ax-columns{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:570px){#axExamples{grid-template-columns:repeat(2,minmax(0,1fr))}#automation .ax-top{padding:20px 16px}.ax-tabs button{padding:8px}#automation .ax-top h1{font-size:27px}.ax-step{gap:7px;padding:8px}.ax-pick{grid-template-columns:minmax(0,1fr)}#automation select{width:100%}}
+#axWrite textarea{width:100%;margin-bottom:12px;resize:vertical}
+#axDiff .ax-after{background:#daf1e4;color:var(--ink)}
+#axWrite .check{display:flex;align-items:center;gap:8px}
+#axDiff .check input{width:20px;height:20px}

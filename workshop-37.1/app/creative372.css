@@ -1,0 +1,43 @@
+#creative{--mint:#0c584b;--foam:#e4f3ed}
+.c-head h1{margin:3px 0;font-size:clamp(28px,3vw,39px)}
+#creative button,#creative select,#creative input{font-size:14px;padding:9px 12px}
+#creative button{font-weight:600}
+#creative article{padding:19px}
+.c-tabs,.c-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.c-tabs{border-bottom:1px solid var(--edge);padding:6px 0 13px;margin:0 0 16px}
+.c-tabs button{border:0;background:none}
+.c-tabs button:hover,#crLayers button:hover{background:#e0ebe4}
+#creative [aria-pressed=true]{background:var(--mint);color:white}
+.c-work{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,27%,345px);gap:15px;align-items:start}
+.c-tools select{width:auto;max-width:100%}
+.c-stage{display:flex;justify-content:center;align-items:center;overflow:hidden;margin:15px 0;border-radius:13px;background:radial-gradient(#4a635d 1px,transparent 1px) 0 0/15px 15px,#223b38;padding:clamp(12px,2.5vw,34px);min-height:220px}
+.c-stage canvas,.c-stage video{display:block;max-height:56vh;max-width:100%;height:auto;width:auto;margin:0;border:0;box-shadow:0 12px 25px #001e2059;object-fit:contain}
+#crArt{touch-action:none;cursor:grab}
+#crArt:active{cursor:grabbing}
+#crHelp{flex:1 1 185px}
+#crNum{font-size:13px}
+#creative .c-strip{padding-bottom:14px;border-bottom:1px solid var(--edge)}
+.c-side .line{margin:13px 0 7px}
+.c-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#creative .c-side label{font-size:13px;margin:7px 0}
+#creative .c-side input,#creative .c-side select{padding:7px 8px}
+#creative input[type=color]{height:36px;cursor:pointer}
+#creative input[type=range]{accent-color:#176455;cursor:pointer;padding:0}
+#creative summary{font-weight:650;cursor:pointer}
+#crLayers,#crClips{display:grid;gap:4px;max-height:202px;overflow:auto;padding:2px 3px;margin:0 -3px 10px}
+#crLayers button,#crClips button{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#f0f5f1;border-color:transparent}
+#crLayers i{display:inline-block;vertical-align:middle;width:14px;height:14px;margin-right:8px;border-radius:4px;border:1px solid #ffffff5f}
+#creative .c-side .c-tools button{font-size:12px;padding:7px 8px}
+#creative audio,#creative video{width:100%}
+#crSample,#crWave{border-radius:13px;display:block}
+#crSteps{margin:10px 0 20px}
+#crKanban article>div{background:#f3f7f4;padding:14px;border-radius:12px;margin-top:12px}
+#crKanban small{display:block;margin:4px 0 11px}
+#crKanban h2{font-size:18px}
+#crLog{max-height:330px;overflow:auto}
+#crProjects,#crStatus,#crMatches{overflow-wrap:anywhere}
+#creative .c-main{position:sticky;top:12px}
+#crPages{flex:1 1 105px}
+#creative button:disabled{opacity:.48;cursor:default}
+@media(max-width:1120px){#creative article{padding:14px}.c-work{grid-template-columns:minmax(0,1fr) 250px;gap:10px}}
+@media(max-width:780px){.c-work{grid-template-columns:1fr}#creative .c-main{position:static}#creative .c-tabs{gap:4px}#creative .c-tabs button{font-size:13px;padding:8px 10px}.c-stage canvas{max-height:46vh}#crTask,#crOwner{flex-basis:100%}}

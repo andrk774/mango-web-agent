@@ -14,7 +14,7 @@ const MangoFactory=(()=>{
  function render(){
   fill('fTeams',[['','Черновик'],...data.teams.map(t=>[t.id,t.name])],selectedId);
   $('fDelete').disabled=!selectedId;$('fName').value=team.name;
-  const list=team.agents;$('fAdd').disabled=list.length===6;$('fTotal').textContent=list.length+' из 6';
+  $('fLimit').value=team.timeout??900;const list=team.agents;$('fAdd').disabled=list.length===6;$('fTotal').textContent=list.length+' из 6';
   $('fSteps').replaceChildren(...list.map((x,i)=>{
    const a=node('article'),head=node('div','','line'),bar=node('div','','row'),cols=node('div','','three');
    const move=k=>{list.splice(i+k,0,list.splice(i,1)[0]);dirty=true;render()};
@@ -52,6 +52,7 @@ const MangoFactory=(()=>{
  tab.addEventListener('click',guard(load));
  $('fTeams').onchange=()=>{if(leave())open(data.teams.find(t=>t.id===$('fTeams').value)||starter());else $('fTeams').value=selectedId};
  $('fName').oninput=()=>{team.name=$('fName').value;dirty=true};
+ $('fLimit').oninput=()=>{team.timeout=$('fLimit').value===''?'':$('fLimit').valueAsNumber;dirty=true};
  click('fNew',()=>{if(leave())open({name:'Новая команда',agents:[{role:'Автор',model:'',skill:'doc'}]})});
  click('fAdd',()=>{if(team.agents.length<6){team.agents.push({role:'Проверяющий',model:'',skill:'review',previous:true});dirty=true;render()}});
  click('fCopy',()=>{selectedId=version='';team.name=team.name.slice(0,70)+' · копия';dirty=true;render()});
@@ -59,7 +60,17 @@ const MangoFactory=(()=>{
  click('fDelete',async()=>{if(selectedId&&confirm('Удалить сохранённую команду? Задания останутся.')){
   data=await hub('factoryDelete',{id:selectedId,rev:version,approved:true});open(data.teams[0]||starter())
  }});
- click('fImport',()=>{$('fQuery').value=$('query').value;$('fBody').value=$('material').value});
+ function acceptInput(query,body){
+  const prevQuery=$('fQuery').value,prevBody=$('fBody').value;
+  return (!prevQuery&&!prevBody)||(prevQuery===query&&prevBody===body)||
+   confirm('Заменить текст задания и материал в редакторе фабрики?')
+ }
+ click('fImport',()=>{
+  const query=$('query').value,body=$('material').value;
+  if(!query.trim()&&!body.trim())throw Error('В «Команде ИИ» пока нет задания и материала.');
+  if(!acceptInput(query,body))return;
+  $('fQuery').value=query;$('fBody').value=body
+ });
  click('fRun',async()=>{
   $('fRun').disabled=true;
   try{
@@ -67,12 +78,13 @@ const MangoFactory=(()=>{
    $('fKeep').checked=false;await refresh();show('team');$('jobs').scrollIntoView()
   }finally{$('fRun').disabled=false}
  });
- return {async intake(query,body){
+ return {async openPage(){await load();show('factory')},
+ async intake(query,body){
   if(!body.trim()||body.length>60000)throw Error('Выберите до 60 000 знаков материала');
-  if(($('fQuery').value||$('fBody').value)&&!confirm('Заменить текст задания и материал в редакторе фабрики?'))return;
+  if(!acceptInput(query,body))return;
   await load();show('factory');$('fQuery').value=query;$('fBody').value=body;
   $('fQuery').scrollIntoView({block:'center'});notice('Проверьте материал и выберите команду перед запуском')
- },async reopen(v){if(!leave())return;await load();show('factory');open(v.factory);$('fQuery').value=v.query;$('fBody').value=v.body},
+ },async reopen(v){if(!leave()||!acceptInput(v.query,v.body))return;await load();show('factory');open(v.factory);$('fQuery').value=v.query;$('fBody').value=v.body},
  markdown(j){
   const block=s=>'    '+s.replaceAll('\n','\n    ');
   return txt('Mango-'+j.id.slice(0,8)+'.md','# Итоги команды Mango\n\n'+block(j.factory.name+'\n'+j.title+'\n'+j.status)+'\n\n'+j.steps.map((s,i)=>'## Шаг '+(i+1)+'\n\n'+block(s.role+' · '+s.source+'\n\n'+s.answer)).join('\n\n'))

@@ -105,6 +105,12 @@ window.MangoOffline=(()=>{
   file.append(caption,detail);
   if(r.digest)file.title=r.digest;
   if(allowed)actions.append(button('Открыть',()=>open(r)));
+  if(['jpg','jpeg','png','webp'].includes(r.kind)&&r.size<=8*1024**2){
+   actions.append(button('В студию',async()=>{
+    const data=await call('preview',{id:r.id,rev},true);
+    await MangoCreative.picture(new File([data],r.name,{type:'image/'+(r.kind==='jpg'?'jpeg':r.kind)}))
+   }))
+  }
   if(state.windows)actions.append(button('Папка',()=>call('folder',{id:r.id,rev}),'plain'));
   if(r.kind==='mango-pack')actions.append(button('Установить',async()=>{
     if(!confirm('Проверить пакет и распаковать новую версию в библиотеку?'))return;

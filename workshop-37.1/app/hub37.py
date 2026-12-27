@@ -27,6 +27,7 @@ class Hub:
         self.events=load(self.root,'events.json',[])
     def close(self):
         self.closed=True
+        if hasattr(self,"automation"):self.automation.close()
         if hasattr(self,"shelf"):self.shelf.close()
         library371.close(self)
         if self.speed:self.speed.close()
@@ -112,7 +113,16 @@ class Hub:
                                 self.app.running=dict(job=jobid,id='',action='Команда 37',last='План',stop=stop)
                                 busy=False;j['status']='в работе'
                 if busy:time.sleep(.25);continue
+                timer=None
+                expired=threading.Event()
                 try:
+                    if 'factory' in j:
+                        def expire(flag=expired,signal=stop):
+                            flag.set()
+                            signal.set()
+                        timer=threading.Timer(j['factory'].get('timeout',900),expire)
+                        timer.daemon=True
+                        timer.start()
                     agents=j.get('factory',{}).get('agents',[])
                     for k,role in enumerate([x['role'] for x in agents] or ROLES):
                         stepdef=agents[k] if agents else None
@@ -157,12 +167,16 @@ class Hub:
                     status='отменено' if stop.is_set() else 'ошибка'
                     if status=='ошибка':j['error']=str(err)[:220] if isinstance(err,ValueError) else 'Проверьте локальную модель и доступную память'
                 finally:
+                    if timer:timer.cancel()
                     with self.sync.guard:
                         with self.app.p.lock:
                             if (self.app.running or {}).get('job')==jobid:self.app.running=None
                         self.stops.pop(jobid,None)
                         if not self.valid():return
                         j['status']='отменено' if stop.is_set() else status
+                        if expired.is_set():
+                            j['status']='отменено'
+                            j['error']='Watchdog остановил команду по лимиту времени'
                         if j['status']=='готово' and j['keep']:
                             try:
                                 if 'factory' in j:assist37.memory(self.root,'remember',dict(value=j['title']+'\n'+j['steps'][-1]['answer'][:1000],source=j['factory']['name']))
@@ -235,7 +249,7 @@ def command(app,d):
             h=app.hub37=Hub(app,current)
         check(op=='init' or (d.get('user')==current[:12] and d.get('epoch')==h.epoch),'Сеанс изменился. Перезагрузите страницу.')
         if op in ('init','state'):out=h.state()
-        elif op not in ('offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
+        elif op not in ('automation','business','creative','offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
         else:out=None
     if out is not None:
         out['gpu']=app.gpu.snapshot();out['cpu']=app.gpu.cpu_load()
@@ -246,6 +260,18 @@ def command(app,d):
                 import offline372
                 if not hasattr(h,'shelf'):h.shelf=offline372.Shelf(h)
                 out=h.shelf.command(d['request'])
+            elif op=='automation':
+                import automation372
+                with h.sync.guard:
+                    check(h.valid())
+                    if not hasattr(h,'automation'):h.automation=automation372.Panel(h.root)
+                out=h.automation.command(d['request'])
+            elif op=='business':
+                import business372
+                out=business372.command(h.root,d['request'])
+            elif op=='creative':
+                import creative372
+                out=creative372.command(h.root,d['request'])
             elif op=='audit':out=assist37.inspect(app.p,d)
             elif op=='office':out=office37.command(h.root,d['request'])
             elif 'backup' in op.lower():out=work37.backup(app.p,h.root,d)

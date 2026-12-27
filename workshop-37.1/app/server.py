@@ -514,7 +514,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',mime)
         self.send_header('Content-Length',str(len(b)))
         css="; style-src 'self' 'unsafe-inline'" if self.path in ('/artex.html','/hub37.html') else ''
-        if self.path=='/hub37.html':css+="; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
+        if self.path=='/hub37.html':css+="; worker-src 'self' blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
         ancestors = "'self'" if self.path == '/physics.html' else "'none'"
         self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src data:; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
         self.send_header('Cache-Control','no-store')
@@ -534,7 +534,7 @@ class Handler(BaseHTTPRequestHandler):
         for f in ('compute.js','compute-image.js','compute.css','physics.html', 'physics.css', 'physics.js', 'physics-kernel.js', 'physics-worker.js',
                   'physics-webgl.js', 'physics-view.js', 'coreload.js', 'coreload.css'):
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
-        for f in ['pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
+        for f in ['automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','mjs':'text/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]])
         if self.path in ('/Forma.html' ,'/Review.html') and self.headers.get('Host')==self.server.host:
             try:html,policy=drafts.page(self.path[1:-5],self.server.app.gpu.render_mode() if self.path=='/Forma.html' else 'normal')
@@ -626,6 +626,7 @@ if __name__=='__main__':
     try:h.serve_forever()
     except KeyboardInterrupt:pass
     finally:
+        if getattr(app,'hub37',None):app.hub37.close()
         if app.running:app.running['stop'].set()
         app.sync.close_event.set();app.sync.stop(True);app.agent.close();h.server_close();single.close()
 

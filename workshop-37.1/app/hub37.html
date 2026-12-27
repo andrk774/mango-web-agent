@@ -1,15 +1,15 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mango 37.2 · Рабочий центр</title><link rel="stylesheet" href="hub37.css">
+<title>Mango 37.2 · Бизнес и творческая студия</title><link rel="stylesheet" href="hub37.css">
 <script defer src="common367.js"></script><script defer src="qrcode.js"></script><script defer src="skills14.js"></script><script defer src="hub37.js"></script><script defer src="office37.js"></script>
-<script defer src="factory.js"></script><link rel="stylesheet" href="library371.css"><script defer src="library371.js"></script><link rel="stylesheet" href="offline372.css"><script defer src="maps372.js"></script><script defer src="offline372.js"></script></head><body>
+<script defer src="factory.js"></script><link rel="stylesheet" href="library371.css"><script defer src="library371.js"></script><link rel="stylesheet" href="offline372.css"><script defer src="maps372.js"></script><script defer src="offline372.js"></script><link rel="stylesheet" href="creative372.css"><script defer src="creative-draw.js"></script><script defer src="creative-forma.js"></script><script defer src="creative-media.js"></script><script defer src="creative372.js"></script><link rel="stylesheet" href="business372.css"><script defer src="business372.js"></script><script defer src="campaign372.js"></script><link rel="stylesheet" href="automation372.css"><script defer src="automation372.js"></script></head><body>
 <aside><div class="brand"><i></i>Mango <em>37.2</em></div>
-<nav id="tabs"><button data-page="home" class="current">Обзор</button><button data-page="offline">Автономный центр</button><button data-page="library">База знаний</button><button data-page="inbox">Входящие</button><button data-page="lessons">Курсы</button><button data-page="office">Документы</button><button data-page="team">Команда ИИ</button><button data-page="factory">Фабрика агентов</button><button data-page="assist">Память и проверка</button><button data-page="code">Рабочие ветки</button><button data-page="speed">Тест сети</button></nav>
+<nav id="tabs"><button data-page="home" class="current">Обзор</button><button data-page="business">Бизнес <span id="bzBadge" hidden></span></button><button data-page="automation">Автоматизация</button><button data-page="creative">Творческая студия</button><button data-page="offline">Автономный центр</button><button data-page="library">База знаний</button><button data-page="inbox">Входящие</button><button data-page="lessons">Курсы</button><button data-page="office">Документы</button><button data-page="team">Команда ИИ</button><button data-page="factory">Фабрика агентов</button><button data-page="assist">Память и проверка</button><button data-page="code">Рабочие ветки</button><button data-page="speed">Тест сети</button></nav>
 <nav class="more"><a href="torrent.html">Mango Torrent</a><a href="lab367.html">Модели GGUF</a><a href="artex.html">Artex · Голос и экран</a><a href="deck367.html">ID и устройства</a><a href="service369.html">Mobile Service</a><a href="gpu.html">GPU Center</a><a href="physics.html">Физика · Forma 3D</a><a href="/">Мастерская</a></nav>
 <div class="bottom"><span id="profile">На этом ПК</span><small id="connection">Подключение…</small></div></aside>
 <main><div id="alert" role="status"></div>
 <section id="home">
 <div class="hero"><div><b class="cap">MANGO &nbsp; / &nbsp; РАБОЧИЙ ЦЕНТР</b><h1>Мой компьютер</h1>
-<p id="fresh">Получаем показания…</p><button data-go="team" class="primary">Новое задание &nbsp; +</button> <button data-go="office">Открыть документ</button> <button data-go="inbox">Входящие</button></div>
+<p id="fresh">Получаем показания…</p><button data-go="team" class="primary">Новое задание &nbsp; +</button> <button data-go="business">Бизнес</button> <button data-go="office">Открыть документ</button> <button data-go="inbox">Входящие</button></div>
 <svg viewBox="0 0 350 205" aria-hidden="true"><g fill="none" stroke="#69a99a" stroke-width="1.2" transform="rotate(-24 170 98)">
 <ellipse cx="175" cy="100" rx="172" ry="56"/><ellipse cx="175" cy="100" rx="135" ry="80"/><circle cx="175" cy="100" r="95" stroke-dasharray="2 6"/>
 <path fill="#ffbe50" stroke="none" d="M129 119C115 63 195 22 222 66C246 107 204 147 179 153C154 160 137 148 129 119Z"/><path fill="#bdebd4" stroke="none" d="M202 53Q186 6 133 31Q166 62 202 53Z"/>
@@ -21,6 +21,144 @@
 <article><h2>Копия исходников</h2><p id="backupLabel">До 1 500 доступных текстовых файлов проекта, всего до 24 МиБ. Отдельная копия для каждого профиля.</p>
 <div class="row"><button id="createBackup">Создать копию</button><button id="checkBackup">Проверить</button><button id="getBackup">Скачать ZIP</button></div><p id="backInfo"></p></article></div>
 <article><h2>Последние события</h2><div id="events"></div></article>
+</section>
+<section id="business" hidden>
+ <header class="line"><div><span class="cap">MANGO · 37.2 &nbsp; / &nbsp; ЛОКАЛЬНО</span>
+ <h1>Бизнес</h1></div><div class="row"><small id="bzScope"></small><button id="bzReload">Обновить</button><button class="primary" id="bzNew">+ Заявка</button></div></header>
+ <div class="bz-tabs" id="bzTabs" aria-label="Разделы бизнеса">
+ <button data-bz="crm" aria-pressed="true">Клиенты</button><button data-bz="calendar">Расписание</button>
+ <button data-bz="rules">Сценарии</button><button data-bz="agent">ИИ-помощник</button>
+ <button data-bz="promo">Реклама и сайт</button><button data-bz="report">Отчёты</button>
+ </div>
+ <div id="bzMessage" role="status"></div>
+ <div id="bzReminders" hidden></div>
+ <div data-panel="crm">
+ <div class="bz-metrics" id="bzTotals"></div>
+ <div class="bz-split">
+ <article><div class="line"><h2>Заявки и история</h2><small id="bzCount"></small></div>
+ <div class="bz-two"><label>Поиск<input id="bzFilter" type="search" placeholder="Имя, контакт или услуга"></label><label>Этап<select id="bzFilterStage"></select></label></div>
+ <div class="row"><button id="bzRequest">Заявка с сайта</button><input id="bzRequestFile" type="file" hidden accept=".json"></div><div id="bzRows" class="bz-list"></div></article>
+ <article id="bzEditor"><div class="line"><h2 id="bzTitle">Новая заявка</h2><small id="bzRef"></small></div>
+ <div class="bz-two"><label>Клиент<input id="bzName" maxlength="100" placeholder="Имя или псевдоним"></label>
+ <label>Контакт<input id="bzContact" maxlength="120" placeholder="Телефон или почта"></label></div>
+ <label>Услуга или товар<input id="bzService" maxlength="120" placeholder="Например, консультация"></label>
+ <div class="bz-two"><label>Этап<select id="bzStatus"></select></label><label>Сумма, ₽<input id="bzAmount" inputmode="decimal" value="0" maxlength="12"></label>
+ <label>Дата и время<input type="datetime-local" id="bzStart"></label><label>Минут<input id="bzDuration" type="number" min="5" max="480" value="30"></label>
+ <label>Источник<input id="bzSource" maxlength="70" placeholder="Сайт, звонок…"></label><label>Ответственный<input id="bzOwner" maxlength="70"></label></div>
+ <label>Комментарий<textarea rows="2" maxlength="1000" id="bzNote" placeholder="Без медицинских сведений"></textarea></label>
+ <div class="row"><button class="primary" id="bzSave">Сохранить</button><button id="bzSuggest">Подобрать время</button><button id="bzCopy" hidden>Повторная заявка</button><button id="bzDelete" hidden>Удалить</button></div>
+ <p class="bz-hint">Время этого ПК. Один общий календарь на профиль и проект. Хранение на диске без отдельного шифрования.</p>
+ <div id="bzDetails"></div></article></div></div>
+ <div data-panel="calendar" hidden>
+ <article><div class="line"><h2>План дня</h2><div class="row"><button id="bzToday">Сегодня</button><button id="bzPrev" aria-label="Предыдущий день">‹</button><input type="date" id="bzDay" aria-label="Дата"><button id="bzNext" aria-label="Следующий день">›</button></div></div>
+ <p>Нажмите на свободное время, чтобы создать запись на 30 минут. Проверка пересечений действует и вне сетки.</p>
+ <div id="bzSlots"></div></article>
+ <div class="bz-two"><article><h2>Записи за день</h2><div id="bzPlan"></div></article><article><h2>Лист ожидания</h2><div id="bzWait"></div></article></div></div>
+ <div data-panel="rules" hidden>
+ <article><div class="line"><h2>Когда → условие → действие</h2><button id="bzAddRule">+ Шаг</button></div>
+ <p>Сценарий запускается при создании, смене этапа или времени. Шаги идут сверху вниз для исходного события. Последнее присваивание имеет приоритет. Задачи текущего этапа заменяются при переходе.</p>
+ <div id="bzSteps"></div><div class="row"><button class="primary" id="bzRulesSave">Сохранить сценарий</button><button id="bzTry">Проверить на форме заявки</button></div>
+ <pre id="bzTrace" hidden></pre></article></div>
+ <div data-panel="agent" hidden>
+ <div class="bz-split"><article><h2>Диалог по материалам</h2>
+ <label>Вопрос или задание<textarea id="bzQuestion" rows="3" maxlength="850" placeholder="Какие условия возврата?"></textarea></label>
+ <div class="row"><button id="bzFind">Найти в документах</button><button id="bzIndex">Открыть библиотеку файлов</button></div>
+ <div id="bzHits"></div>
+ <label>Материал<textarea rows="5" maxlength="12000" id="bzMaterial" placeholder="Вставьте условия, прайс или результаты поиска"></textarea></label>
+ <div class="bz-two"><label>Вариант А<select id="bzModelA"></select></label><label>Вариант Б<select id="bzModelB"></select></label></div>
+ <div class="row"><button id="bzAsk" class="primary">Получить ответ</button><button id="bzCompare">Сравнить</button><button id="bzAgentStop" hidden>Остановить</button></div>
+ <p class="bz-hint">Задание и материал сохраняются в «Команде ИИ». Модели запускаются по очереди, без передачи ответа друг другу. Для GGUF используется начало материала до 1 300 знаков.</p>
+ </article><article><div class="line"><h2>Навыки и промпты</h2><button id="bzFactory">Фабрика агентов</button></div>
+ <label>Поиск<input type="search" id="bzSkillFind" placeholder="Продажи, документ, реклама…"></label>
+ <label>Библиотека<select id="bzSkill"></select></label><p id="bzSkillText"></p>
+ <div class="row"><button id="bzUse">Подставить</button><button id="bzSaveSkill">Сохранить свой</button></div>
+ <hr><h2>Практика для команды</h2><p>Загрузите вымышленный прайс и сравните поиск по ключевым словам с кратким пересказом. Проверьте цену по источнику.</p><button id="bzLearn">Загрузить учебный пример</button>
+ </article></div>
+ <div class="line"><h2 id="bzJob">Ответы</h2><button id="bzClearChat">Очистить экран</button></div><div id="bzChat"></div></div>
+ <div data-panel="promo" hidden>
+ <div class="bz-split"><article>
+ <h2>Кампания</h2><label>Бренд<input id="bzBrand" maxlength="38" value="Север"></label>
+ <label>Предложение<input id="bzOffer" maxlength="64" value="Уроки керамики"></label>
+ <label>Подробности<textarea id="bzPitch" rows="3" maxlength="160">Сделайте свою первую чашку на занятии в небольшой группе.</textarea></label>
+ <label>Контакт для записи<input id="bzCTA" maxlength="60" value="studio@example.test"></label>
+ <div class="bz-two"><label>Палитра<select id="bzColor"><option value="jade">Хвоя</option><option value="night">Индиго</option><option value="red">Гранат</option></select></label>
+ <label>Портрет или логотип<input type="file" id="bzAvatar" accept="image/png,image/jpeg,image/webp"></label></div>
+ <div class="row"><button id="bzSite">Сайт HTML</button><button id="bzPost">Пост PNG</button><button id="bzMovie">Ролик WebM</button><button id="bzTransfer">В студию</button><button id="bzCopywriter">Текст с ИИ</button></div>
+ <p class="bz-hint" id="bzRenderState">Создание по шаблону на этом ПК. Только собственные изображения. Скачайте материалы до закрытия вкладки.</p>
+ </article><article><canvas id="bzPoster" width="1080" height="1080" aria-label="Образец рекламного поста"></canvas>
+ <div class="line"><h2>План публикаций</h2><button id="bzPosts">Скачать TXT</button></div><p id="bzSmm"></p></article></div></div>
+ <div data-panel="report" hidden>
+ <article><div class="line"><h2>Продажи за два месяца</h2><input type="month" id="bzMonth" aria-label="Отчётный месяц"></div>
+ <p>Учитываются выполненные заявки по дате завершения. Можно сравнить данные из отдельного CSV без добавления в CRM.</p>
+ <div class="row"><button class="primary" id="bzReport">По заявкам</button><button id="bzExample">Пример CSV</button><label>Файл .csv<input id="bzCSV" type="file" accept=".csv"></label><button id="bzImport">По файлу</button></div>
+ <small>UTF-8 · дата, услуга, сумма · дата в формате ГГГГ-ММ-ДД · до 20 000 строк</small></article>
+ <article id="bzStats" hidden><div class="line"><h2 id="bzReportTitle"></h2><button id="bzSlides">Презентация · 5 слайдов</button></div>
+ <div class="bz-metrics" id="bzCompareStats"></div><h2>Лидеры по выручке</h2><div id="bzTop"></div>
+ <div class="row"><button id="bzMailReport">В письмо</button><button id="bzDiscuss">Обсудить с ИИ</button></div></article></div>
+</section>
+<section id="creative" hidden>
+ <div class="line c-head"><div><span class="cap">MANGO &nbsp; / &nbsp; 37.2 &nbsp; +</span><h1>Творческая студия</h1></div>
+ <div class="row"><small id="crStatus" role="status">Новый проект</small><button id="crProjects">Проекты</button><button class="primary" id="crSave">Сохранить</button></div></div>
+ <article id="crFileBox" hidden>
+ <div class="c-fields"><label>Название<input id="crName" maxlength="90" value="Новый проект"></label><label>Проекты в профиле<select id="crList"></select></label></div>
+ <div class="row"><button id="crOpen">Открыть</button><button id="crNew">Новый</button><button id="crCopy">Сохранить копию</button><button id="crJson">Экспорт проекта</button><button id="crImport">Загрузить проект</button></div>
+ <p>Проект хранит страницы, слои, сценарий, задачи и журнал. Исходники видео, аудио, сканы и результаты обработки остаются во временной памяти вкладки. Скачайте их отдельно.</p>
+ </article>
+ <div class="c-tabs" id="crTabs">
+ <button data-cr="Design" aria-pressed="true">Макет</button><button data-cr="Film">Монтаж</button><button data-cr="Sound">Звук</button><button data-cr="Material">Материалы 3D</button><button data-cr="Scan">Сканер</button><button data-cr="Flow">Сценарии и ИИ</button><button data-cr="Board">Задачи</button>
+ </div>
+ <div id="crDesign" class="c-work">
+  <article class="c-main">
+   <div class="c-tools"><button id="crPhoto">+ Фото</button><button id="crType">Текст</button><button id="crRect">Блок</button><button id="crEllipse">Круг</button>
+   <select id="crTool" aria-label="Инструмент"><option value="move">Двигать</option><option value="pen">Кисть</option><option value="curve">Кривая Безье</option><option value="soft">Ретушь</option><option value="erase">Ластик</option></select>
+   <button id="crUndo" title="Отменить изменение">Назад</button><button id="crRedo">Вернуть</button></div>
+   <div class="c-stage"><canvas id="crArt" width="1440" height="960" aria-label="Макет, перетащите выбранный слой"></canvas></div>
+   <div class="line c-strip"><small id="crHelp"></small><div class="row"><button id="crPrev" aria-label="Предыдущая страница">‹</button><b id="crNum"></b><button id="crNext" aria-label="Следующая страница">›</button><button id="crPlus">+ Страница</button><button id="crMinus">Убрать</button></div></div>
+   <div class="c-tools"><select id="crFormat" aria-label="Экспорт"><option>PNG</option><option>JPEG</option><option>SVG</option><option value="PDF">PDF · все страницы</option></select><button class="primary" id="crOut">Скачать</button><button id="crDepot">В библиотеку</button><button id="crVault">Файлы и копии</button></div>
+  </article>
+  <article class="c-side">
+   <div class="c-fields"><label>Шаблон<select id="crTemplate"><option value="" disabled>Выбрать…</option><option>Пейзаж</option><option>Пост</option><option>Презентация</option><option>Афиша</option><option>Чистый лист</option></select></label>
+   <label>Формат<select id="crSize"><option value="1440x960">3 ∶ 2</option><option value="1080x1080">1 ∶ 1</option><option value="1080x1920">9 ∶ 16</option><option value="1920x1080">16 ∶ 9</option><option value="1240x1754">A4</option></select></label></div>
+   <div class="line"><h2>Слои</h2><small id="crCount"></small></div><div id="crLayers"></div>
+   <div class="c-tools"><button id="crUp">Выше</button><button id="crDown">Ниже</button><button id="crHide">Скрыть</button><button id="crDrop">Убрать</button></div>
+   <div id="crProps">
+    <label id="crTxtBox">Текст<input id="crTxt" maxlength="110"></label>
+    <div class="c-fields"><label>Цвет<input type="color" id="crColor" value="#ffbb44"></label><label>Кисть, px<input type="number" min="1" max="140" id="crWidth" value="12"></label></div>
+    <label>Масштаб<input id="crScale" type="range" min="10" max="350"></label><label>Непрозрачность<input type="range" id="crAlpha" min="0" max="100"></label>
+    <details id="crFilters"><summary>Свет, цвет и маска</summary>
+    <label>Яркость<input type="range" id="crBright" min="20" max="200"></label><label>Контраст<input type="range" id="crContrast" min="20" max="200"></label><label>Насыщенность<input type="range" id="crSat" min="0" max="200"></label>
+    <label>Маска<select id="crMask"><option value="none">Без маски</option><option value="circle">Круг</option><option value="round">Скругление</option></select></label></details>
+   </div>
+  </article>
+ </div>
+ <div id="crFilm" class="c-work" hidden><article class="c-main">
+  <div class="line"><h2>Видеоряд</h2><button id="crAddFilm">+ Видео</button></div>
+  <div class="c-stage"><canvas id="crMovie" width="960" height="540"></canvas></div>
+  <div id="crClips"></div><div class="c-tools"><button id="crEarlier">Раньше</button><button id="crLater">Позже</button><button id="crDelFilm">Убрать клип</button></div>
+ </article><article class="c-side"><h2>Таймлайн</h2><p id="crFilmInfo">Без клипов получится слайд-шоу из страниц макета.</p>
+ <div class="c-fields"><label>От, сек<input id="crFrom" type="number" min="0" step=".1"></label><label>До, сек<input id="crTo" type="number" min="0" step=".1"></label></div>
+ <label>Титр<input id="crCaption" maxlength="75"></label><label>Кадр<select id="crAspect"><option>16 ∶ 9</option><option>9 ∶ 16</option><option>1 ∶ 1</option></select></label>
+ <label>Анимация<select id="crMotion"><option>Плавное приближение</option><option>Затемнение</option><option>Без эффекта</option></select></label><label>Слайд, сек<input id="crSeconds" type="number" min="1" max="15" value="3"></label>
+ <div class="row"><button id="crPlay">Смотреть</button><button id="crRecord" class="primary">Скачать WebM</button><button id="crStop" hidden>Стоп</button></div><p id="crTiming" role="status"></p><small>Запись в реальном времени, до 3 минут. Держите вкладку открытой.</small></article></div>
+ <div id="crSound" class="c-work" hidden><article class="c-main"><div class="line"><h2>Обработка голоса</h2><button id="crAudio">Открыть запись</button></div><canvas id="crWave" width="1080" height="310"></canvas><p id="crStats">Откройте запись до 5 минут. Поддерживаемые форматы зависят от браузера.</p><label>Оригинал<audio id="crBefore" controls></audio></label><label>Результат<audio id="crAfter" controls></audio></label></article>
+ <article><h2>Фильтры</h2><label>Порог шума, дБ<input type="number" id="crGate" min="-80" max="-15" value="-42"></label><label>Срез низких частот, Гц<input type="number" id="crHigh" min="0" max="350" value="85"></label><label>Пиковый уровень, дБ<input type="number" id="crGain" min="-24" max="0" value="-2"></label><div class="row"><button class="primary" id="crProcess">Обработать</button><button id="crWav" disabled>Скачать WAV</button></div><p>Срез низких частот, ослабление тихого фона в паузах и нормализация пиков. До двух каналов.</p></article></div>
+ <div id="crMaterial" class="c-work" hidden><article class="c-main"><div class="line"><h2>Материал из макета</h2><button id="crForma">Открыть Forma 3D</button></div><div class="c-stage"><canvas id="crSphere" width="640" height="460"></canvas></div><label>Поворот света<input type="range" id="crLight" min="-160" max="160" value="-40"></label><div class="c-tools"><button id="crBase">Цвет</button><button id="crNormal">Нормали</button><button id="crOrm">ORM</button></div></article>
+ <article><h2>Карты PBR</h2><p>Из яркости макета строится рельеф. Подвижное освещение показывает примерный результат на сфере.</p><label>Сторона текстуры<select id="crMapSize"><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option></select></label><label>Рельеф<input type="range" id="crBump" min="0" max="100" value="56"></label><label>Шероховатость<input type="range" id="crRough" min="1" max="100" value="62"></label><label>Металличность<input type="range" id="crMetal" min="0" max="100" value="18"></label><p id="crEstimate"></p><div class="row"><button class="primary" id="crGlb">Плитка GLB</button><button id="crMap">Карта PNG</button></div><small id="cr3dState" role="status"></small></article></div>
+ <div id="crScan" class="c-work" hidden><article class="c-main">
+ <div class="line"><h2>Страницы</h2><div class="row"><button id="crPaper">Фото или PDF</button><button id="crCamera">Камера</button></div></div>
+ <div class="c-stage"><canvas width="600" height="360" id="crPage"></canvas><video id="crLive" autoplay muted playsinline hidden></video></div>
+ <div class="c-tools"><button id="crShot" hidden>Снимок</button><select id="crPages" aria-label="Страницы"></select><button id="crTurn">Повернуть</button><button id="crBw">Ч/б</button><button id="crLeft">Раньше</button><button id="crRight">Позже</button><button id="crRemove">Убрать</button></div>
+ <div class="row"><button id="crPdf" class="primary">Скачать PDF</button><button id="crOffice">В документы</button></div></article><article><h2>Текст страниц</h2><p>До 12 страниц. Русский и английский. PDF собирается из изображений, текст сохраняется отдельно.</p>
+ <button id="crRecognize">Распознать всё</button><p id="crProgress" role="status"></p><label>Текст страницы<textarea id="crOcr" rows="6"></textarea></label><label>Найти в сканах<input type="search" id="crSearch"></label><div id="crMatches"></div><div class="row"><button id="crTextOut">Скачать TXT</button><button id="crToAI">В команду ИИ</button></div></article></div>
+ <div id="crFlow" class="c-work" hidden><article class="c-main"><h2>Создать макет</h2>
+ <label>Описание<textarea id="crPrompt" rows="3" maxlength="500">Тёплый вечер в горах</textarea></label>
+ <label>Генератор<select id="crEngine"><option value="">Графика по правилам · без модели</option></select></label>
+ <div class="row"><button id="crGen" class="primary">Собрать вариант</button><button id="crAgent">Фабрика агентов</button></div>
+ <p id="crAiState" role="status">Локальная модель GGUF может придумать заголовок и палитру. Геометрию рисует встроенный генератор. При использовании модели запрос останется в истории заданий.</p>
+ <canvas id="crSample" width="720" height="405"></canvas><button id="crAccept" disabled>Добавить страницей</button>
+ </article><article><h2>Цепочка обработки</h2><p>Укажите шаги для текущего макета. Результат откроется на новой странице.</p><label>Операция<select id="crAction"><option value="mono">Чёрно-белый</option><option value="warm">Тёплый тон</option><option value="vivid">Контраст</option><option value="mirror">Отразить</option><option value="square">Квадрат по центру</option><option value="wide">Кадр 16 ∶ 9</option><option value="mark">Подпись проекта</option></select></label><button id="crAddStep">+ Шаг</button><div id="crSteps"></div><button class="primary" id="crRun">Выполнить</button><p>Шаги сохраняются вместе с проектом. Исходная страница остаётся доступной.</p></article></div>
+ <div id="crBoard" hidden><article><div class="line"><h2>План проекта</h2><button id="crReport">Отчёт CSV</button></div><div class="row"><input id="crTask" placeholder="Новая задача" aria-label="Задача" maxlength="140"><input id="crOwner" placeholder="Исполнитель" aria-label="Исполнитель" maxlength="70"><input type="date" id="crDue" aria-label="Срок"><button class="primary" id="crAddTask">Добавить</button></div></article>
+ <div class="three" id="crKanban"></div><article><div class="line"><h2>Журнал проекта</h2><button id="crPlan">План в команду ИИ</button></div><div id="crLog"></div></article></div>
 </section>
 <section id="offline" hidden>
 <header class="o-banner">
@@ -170,6 +308,65 @@
 <article hidden id="source"><label>Файл<select id="names"></select></label><textarea id="codeText" spellcheck="false" rows="13" aria-label="Код"></textarea>
 <div class="row"><button id="edit" class="primary">Сохранить в ветке</button><button id="checkCode">В команду</button></div><p id="testResult"></p><pre id="diff"></pre><button id="apply">Применить один файл в проекте</button></article>
 </section>
+<section id="automation" hidden>
+ <div class="ax-top"><div><span class="cap">MANGO CLI &nbsp; / &nbsp; НА ЭТОМ ПК</span>
+ <h1>Автоматизация</h1></div><span id="axHealth">Проверяем программы…</span></div>
+ <div class="ax-tabs"><button data-ax="make">Сценарий</button><button data-ax="write">Редактор текста</button><button data-ax="past">История</button><button data-ax="safe">Защита и журнал</button></div>
+ <div id="axNote" role="status"></div>
+ <div id="axMake">
+  <div id="axExamples"></div>
+  <div class="ax-columns">
+   <article>
+    <div class="line"><h2>Шаги агента</h2><span id="axCount"></span></div>
+    <label>Мои сценарии<select id="axSaved"></select></label>
+    <label>Название<input id="axName" maxlength="70"></label>
+    <div id="axSteps"></div>
+    <div class="ax-pick"><select aria-label="Следующая команда" id="axPick"></select><button id="axAdd">+ Шаг</button></div>
+    <div class="row"><button id="axSave">Сохранить</button><button id="axCopy">Копия</button><button id="axRemove">Удалить</button></div>
+   </article>
+   <div>
+    <article>
+     <div class="line"><h2>Исходный текст</h2><button id="axFileOpen">Из файла</button></div>
+     <input type="file" id="axFile" hidden accept=".txt,.md,.csv,.json">
+     <textarea id="axBody" rows="6" aria-label="Исходные данные" placeholder="Вставьте текст или выберите пример выше" maxlength="60000"></textarea>
+     <div class="line"><small id="axChars"></small><button id="axImport">Из Фабрики агентов</button></div>
+     <label class="ax-time">Watchdog · лимит в секундах<input id="axTime" type="number" value="60" min="1" max="180"></label>
+     <p id="axHint"></p>
+     <div class="row"><button class="primary" id="axRun">Запустить</button><button id="axTest">Пробный запуск</button><button id="axStop" hidden>Остановить</button></div>
+     <small>Пробный запуск выполняет все шаги без записи материала в историю. В обычном режиме сохраняются исходный текст и результат.</small>
+    </article>
+    <article id="axOut" aria-live="polite"></article>
+   </div>
+  </div>
+ </div>
+ <div id="axWrite" hidden>
+  <div class="ax-columns"><article>
+   <h2>Редактор текста</h2>
+   <label>Режим<select id="axMode"><option value="plain">Ясный русский</option><option value="lint">Разбор штампов</option><option value="voice">Бережная редактура RU / EN</option></select></label>
+   <label>Оригинал<textarea id="axOriginal" rows="9" maxlength="60000" placeholder="Вставьте свой текст или откройте пример"></textarea></label>
+   <label id="axSampleBox" hidden>Ваш образец · по желанию<textarea id="axSample" rows="4" maxlength="6000"></textarea><small>Правила сравнят длину предложений с образцом. Текст и пример не сохраняются в журнале редактора.</small></label>
+   <div class="row"><button id="axReview" class="primary">Проверить текст</button><button id="axWriteDemo">Пример</button><button id="axWriteFrom">Из сценария</button></div>
+   <p>Проверка выполняется на этом компьютере без модели. Редактор пропускает распознанные блоки кода, строки с цитатами, таблицами и ссылками. Перед применением сверьте смысл и факты.</p>
+  </article><article>
+    <h2>Вариант с правками</h2>
+    <p id="axStats">Здесь появятся предложения редактора.</p>
+    <textarea id="axRevision" aria-label="Вариант с правками" rows="8" readonly></textarea>
+    <div class="row"><button id="axApply" class="primary" disabled>В сценарий</button><button id="axWriteDownload" disabled>Скачать TXT</button><button id="axWriteFactory" disabled>В Фабрику агентов</button></div>
+  </article></div>
+  <div id="axDiff"></div>
+ </div>
+ <div id="axPast" hidden><article><div class="line"><h2>Версии результатов</h2><button id="axReload">Обновить</button></div>
+  <p>Сохраняются 12 последних результатов этого профиля. Восстановление создаёт новую версию и заполняет редактор без повторного запуска программ.</p><div id="axHistory"></div></article></div>
+ <div id="axSafe" hidden>
+  <div class="ax-columns"><article><h2>Mango Shield</h2><p>Разрешены только команды из списка. Контрольный файл проверяется во время задания. Его изменение останавливает процесс.</p>
+  <button id="axProbe">Проверить защиту</button><p>Тест изменит только временный контрольный файл.</p>
+  <h2>Изоляция и Watchdog</h2><p>Отдельный процесс и временная папка на каждый запуск. Лимит от 1 до 180 секунд. Внешние программы запускаются с правами пользователя. Здесь можно обрабатывать доверенные материалы.</p>
+  <small>На Windows используется группа процессов Job Object. На Linux дополнительные ограничения зависят от поддержки Landlock. Полной изоляции операционной системы нет.</small></article>
+  <article><h2>Локальные программы</h2><div id="axTools"></div><p>Список показывает наличие исполняемых файлов. Проверить совместимость можно пробным запуском.</p><h2>Командная строка</h2><pre>Mango-CLI.cmd --json list
+Mango-CLI.cmd run clean unique &lt; notes.txt</pre></article></div>
+  <article><div class="line"><h2>Журнал действий</h2><small>Последние 80 событий</small></div><div id="axEvents"></div></article>
+ </div>
+</section>
 <section id="factory" hidden>
 <span class="cap">МАСТЕРСКАЯ &nbsp; / &nbsp; НА ЭТОМ ПК</span><h1>Фабрика ИИ-агентов</h1>
 <article><div class="line"><h2>Мои команды</h2><button id="fNew">Новая команда</button></div>
@@ -181,7 +378,7 @@
 <article><h2>Запустить команду</h2>
 <label>Задание<textarea id="fQuery" rows="2" maxlength="6000" placeholder="Собери список задач без повторов"></textarea></label>
 <label>Исходный материал<textarea id="fBody" rows="6" maxlength="60000" placeholder="Вставьте текст или скопируйте его из раздела «Команда ИИ»"></textarea></label>
-<button id="fImport">Взять из «Команды ИИ»</button>
+<label>Watchdog · лимит команды в секундах<input id="fLimit" type="number" min="1" max="3600" value="900"></label><button id="fToFlow">В автоматизацию</button> <button id="fImport">Взять из «Команды ИИ»</button>
 <label>Подтверждение запуска<select id="fDevice"></select></label><small>При выборе телефона первая строка задания придёт в «Буфер». На ответ есть две минуты.</small>
 <label class="check"><input id="fKeep" type="checkbox"> Запомнить краткий итог последнего шага</label>
 <p>Задание и результаты сохраняются в истории профиля. Текст между &lt;private&gt; и &lt;/private&gt; скрывается. Модель получает сокращённый вход. Ответы стоит проверять.</p>

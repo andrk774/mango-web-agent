@@ -1,0 +1,33 @@
+name: Mango 37.3 offline checks
+on:
+  push:
+    branches: [mango-37.3]
+    paths: ['workshop-37.1/**', '.github/workflows/mango373.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: workshop-37.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Embedded Python and disposable profiles
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          $ok = $true
+          foreach ($name in @("business","automation","creative","local371","offline372","suite373","update373")) {
+            $file = "qa/test_$name.py"
+            if (Test-Path $file) {
+              & .\runtime-win64\python.exe -I -B -X utf8 $file -v
+              if ($LASTEXITCODE) { $ok = $false }
+            }
+          }
+          if (!$ok) { exit 1 }
