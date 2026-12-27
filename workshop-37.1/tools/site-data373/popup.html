@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Данные вкладки</title>
+<link rel="stylesheet" href="popup.css">
+<script defer src="inspect.js"></script>
+<script defer src="popup.js"></script>
+<body>
+<small>MANGO &nbsp; / &nbsp; 37.3</small>
+<h1>Данные вкладки</h1>
+<p>Cookie, пароли, вход в аккаунт и базы данных исключены. Показываются только имена.</p>
+<button id="scan">Проверить текущую вкладку</button>
+<h2 id="origin"></h2>
+<p id="status" role="status"></p>
+<div id="items"></div>
+<div id="actions" hidden>
+<p>Кэш удаляется целиком. При повторном открытии сайт может загрузить ресурсы заново. Отменить удаление нельзя.</p>
+<button id="review" disabled>Проверить выбор</button>
+<div id="confirm" hidden>
+<h2>Подтвердите удаление</h2>
+<p id="selection"></p>
+<button id="erase">Удалить выбранное</button>
+<button id="cancel">Отмена</button>
+</div>
+</div>
+</body>
+</html>

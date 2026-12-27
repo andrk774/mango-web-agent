@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Mango · Данные вкладки",
+  "version": "1.0.0",
+  "description": "Выборочная очистка статических кэшей и настроек отображения на открытом сайте.",
+  "minimum_chrome_version": "106",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html", "default_title": "Данные этой вкладки" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}
