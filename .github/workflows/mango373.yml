@@ -22,6 +22,8 @@ jobs:
         env:
           PYTHONUTF8: '1'
         run: |
+          $env:MANGO_TEST_ROOT = (Get-Location).Path
+          Write-Host "Working directory $env:MANGO_TEST_ROOT; Windows temporary directory $env:TEMP"
           $ok = $true
           foreach ($name in @("business","automation","creative","local371","offline372","suite373","update373")) {
             $file = "qa/test_$name.py"

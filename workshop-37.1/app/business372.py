@@ -170,6 +170,11 @@ def commit(db, d):
         check(old, 'Карточка не найдена')
         return [json.loads(v) for v, in db.execute(
             'SELECT body FROM history WHERE card=? ORDER BY rowid DESC LIMIT 100', (key,))]
+    if op == 'previewCard':
+        foreign = d.get('foreign')
+        check(isinstance(foreign,str) and re.fullmatch('[0-9a-f]{32}',foreign))
+        r, trace = build(d['item'], None, data['rules'])
+        return dict(item=r, existing=any(foreign in (x.get('foreign'), x['id']) for x in rows))
     if op == 'simulate':
         r, trace = build(d['item'], None, validate_rules(d['rules']))
         return dict(result=r, trace=trace)
@@ -189,6 +194,12 @@ def commit(db, d):
         if op == 'save':
             check(old or len(rows)<2000,'Лимит профиля — 2 000 карточек')
             r,trace = build(d['item'],old,data['rules'])
+            foreign = old.get('foreign') if old else d.get('foreign')
+            if foreign is not None:
+                check(isinstance(foreign,str) and re.fullmatch('[0-9a-f]{32}',foreign))
+                check(not any(x['id'] != key and foreign in (x.get('foreign'),x['id']) for x in rows),
+                      'Эта заявка уже есть. Откройте её в списке.')
+                r['foreign'] = foreign
             if r['status']=='book':
                 for x in rows:
                     if x['id']!=key and x['status']=='book' and r['start'] < x['end'] and x['start'] < r['end']:

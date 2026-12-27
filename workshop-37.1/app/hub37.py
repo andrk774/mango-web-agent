@@ -2,6 +2,7 @@
 import os,time,json,threading,secrets,re,shutil,sys
 from pathlib import Path
 import library371
+import suite373
 import factory37
 import assist37,localai,tasks367,office37,work37,speed37,platform36
 from project import check,text,guarded,atomic,dump,now,sha,uid
@@ -27,6 +28,7 @@ class Hub:
         self.events=load(self.root,'events.json',[])
     def close(self):
         self.closed=True
+        if hasattr(self,"island"):self.island.close()
         if hasattr(self,"automation"):self.automation.close()
         if hasattr(self,"shelf"):self.shelf.close()
         library371.close(self)
@@ -190,11 +192,19 @@ class Hub:
         devices=self.sync.deck.desktop({'action':'info'})['devices'] if self.user!='guest' else []
         total,free=localai.memory()
         disk=shutil.disk_usage(self.app.p.root)
-        return dict(user=self.user[:12],epoch=self.epoch,devices=devices,lan=self.sync.enabled(),speed=self.speed.status() if self.speed else {},
+        summary=suite373.delivery(self)
+        if hasattr(self,'island'):
+            self.island.update(summary,sum(a['last']<16 and bool(a['rights'].get('mail')) for a in devices))
+        return dict(delivery=summary,windows=sys.platform=='win32',user=self.user[:12],epoch=self.epoch,devices=devices,lan=self.sync.enabled(),speed=self.speed.status() if self.speed else {},
                     events=self.events,models=tasks367.options(self.app),layout=self.pref,now=now(),ram=[free,total],disk=[disk.free,disk.total],
                     jobs=[{k:v for k,v in j.items() if k not in ('query','body','stamps','memo')} for j in self.jobs],running=(self.app.running or {}).get('action'))
     def fast(self,d):
         op=d['op']
+        if op=='store373':return suite373.store(self.root,d['request'])
+        if op=='island373':
+            check(sys.platform=='win32')
+            if not hasattr(self,'island'):self.island=suite373.Island()
+            return self.island.open()
         if op=='local':return library371.command(self,d['request'])
         if op.startswith('factory'):return factory37.command(self,d)
         if op=='add':return self.add(d)

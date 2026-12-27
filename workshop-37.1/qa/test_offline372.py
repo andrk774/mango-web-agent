@@ -26,7 +26,9 @@ def b64(data):
 
 class Offline(unittest.TestCase):
     def setUp(self):
-        t=tempfile.TemporaryDirectory()
+        # Windows TEMP commonly lives under AppData, which the real app
+        # protects. Exercise ordinary files under a user-selected test root.
+        t=tempfile.TemporaryDirectory(dir=os.getenv("MANGO_TEST_ROOT"))
         self.addCleanup(t.cleanup)
         base=Path(t.name).resolve()
         root=base/'project'
@@ -70,6 +72,13 @@ class Offline(unittest.TestCase):
         state=self.complete()
         self.assertEqual((state['copies'],state['potential']),(1,9))
         return dict(rev=state['revision'],id=next(r['id'] for r in state['rows'] if r.get('original')))
+
+    def test_appdata_is_protected(self):
+        secure=self.folder/'AppData'
+        secure.mkdir()
+        for name in ('one.pdf','two.pdf'):
+            (secure/name).write_bytes(b'%PDF-test')
+        self.assertEqual(self.complete()['copies'],0)
 
     def test_protection(self):
         for name in ('backup','project','code','docs'):
