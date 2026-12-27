@@ -1,5 +1,27 @@
 # Mango Web Agent 12
 
+## Mango 37.3 · Windows x64 и Android
+
+[Обновление Windows с 37.2](workshop-37.1/dist-373/Mango-37.3-Update.zip) · [Mango Почта 1.3 для Android](workshop-37.1/dist-373/Mango-Mail-1.3.apk) · [Инструкция](workshop-37.1/MANGO-37.3-RU.md) · [Проверки](workshop-37.1/docs/CHECKS-373-RU.md) · [SHA-256](workshop-37.1/dist-373/SHA256SUMS.txt)
+
+**Обновление Windows.** Закройте приложение и сохраните резервную копию проекта и профиля. Распакуйте малый ZIP отдельно. Перетащите прежнюю полную папку Mango 37.2 на Update-Mango-37.3.cmd. Сохраните старую папку, к ней привязан проект. Подробности приведены в [руководстве по обновлению](workshop-37.1/tools/update373/README-RU.md).
+
+**Первая установка.** В копии репозитория откройте workshop-37.1 и запустите Start-Mango-37.3-Offline.cmd. Поддерживается Windows x64. Для связи с телефоном используйте Start-Mango-37.3.cmd и раздел «ID и устройства». Подключите оба устройства к одной доверенной сети, отсканируйте QR и разрешите почту.
+
+**Android 10 и новее.** Установите APK поверх версии 1.2. Сверьте подпись в [инструкции](workshop-37.1/MANGO-37.3-RU.md). При ошибке совместимости сохраните установленное приложение и его данные.
+
+В разделе «Инструменты» можно проанализировать локальную копию сайта, вести журнал цитирований, сверить прайсы, обработать фото, послушать свою музыку и сопоставить запись трафика с очередью доставки. В «Бизнесе» доступны клиенты, расписание, отчёты и сценарии. Снимки ниже сделаны с учебными данными.
+
+[![Диагностика доставки и локальная сводка](workshop-37.1/docs/screenshots/mango-37.3/Delivery.png)](workshop-37.1/docs/screenshots/mango-37.3/Delivery.png)
+
+| Сценарии на телефоне | Плеер с соседними обложками | Синхронный текст |
+|---|---|---|
+| ![Сценарии](workshop-37.1/docs/screenshots/mango-37.3/mobile-flows.png) | ![Обложки](workshop-37.1/docs/screenshots/mango-37.3/player-mobile.png) | ![Текст](workshop-37.1/docs/screenshots/mango-37.3/player-lyrics.png) |
+
+[GeoRank](workshop-37.1/docs/screenshots/mango-37.3/GeoRank.png) · [Каталог](workshop-37.1/docs/screenshots/mango-37.3/Catalog.png) · [Все снимки 37.3](workshop-37.1/docs/screenshots/mango-37.3) · [Расширение Chrome и Edge](workshop-37.1/tools/site-data373/README-RU.md)
+
+## Версия 37.2 и прежние выпуски
+
 [Mango 37.2 · Автономный центр](workshop-37.1/OFFLINE-RU.md) · [Обновление Windows](workshop-37.1/dist-372/Mango-37.2.zip) · [Mango Почта 1.2 для Android](workshop-37.1/dist-372/Mango-Mail-1.2.apk) · [Проверки](workshop-37.1/dist-372/CHECKS-RU.md)
 
 ## Галерея Mango 37.2
