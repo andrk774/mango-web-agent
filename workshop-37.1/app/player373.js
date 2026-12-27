@@ -88,11 +88,11 @@
     for (const [id,name] of Object.entries(styles)) select.add(new Option(name,id));
     select.value='wave';
     try {
-      const saved=localStorage.getItem(key);
+      const saved=(window.mangoStore373||localStorage).getItem(key);
       if (Object.hasOwn(styles,saved)) select.value=saved;
     } catch {}
     select.onchange=()=>{
-      try { localStorage.setItem(key,select.value) } catch {}
+      try { (window.mangoStore373||localStorage).setItem(key,select.value) } catch {}
       status(select.value==='spectrum'?'Декоративный спектр':current()?'Файлы на устройстве':'Выберите аудиофайлы');
       paint();
     };

@@ -39,7 +39,7 @@ with sync_playwright() as pw:
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,p.evaluate('document.documentElement.scrollWidth'))
     def screenshot(name):
         p.set_viewport_size({'width':390,'height':844})
-        p.evaluate('window.scrollTo(0,0)')
+        p.evaluate('document.getElementById("exportNotice").textContent="";window.scrollTo(0,0)')
         p.screenshot(path=tmp/('mobile-'+name+'.png'))
     try:
         biz();fits();click('＋ Заявка')
@@ -62,11 +62,66 @@ with sync_playwright() as pw:
         view('editor');put('title','Описание');put('body','На данный момент   готово');click('Упростить')
         assert p.input_value('#mb-body')=='сейчас готово'
         click('Сохранить текст');expect(p.locator('#biz button.mcard')).to_contain_text('Описание')
+        # QR must not interrupt unsaved CRM work, even after switching to Mail.
+        view('clients');click('＋ Заявка');put('name','Несохранённый клиент')
+        p.click('[data-area=mail]')
+        p.evaluate("""()=>{
+          const base=MangoPost.request;
+          MangoPost.request=(n,s)=>{
+           const req=JSON.parse(s),node='a'.repeat(32);
+           const res={join:{label:"Desktop"},status:{rights:{mail:true},generation:{mail:1}},
+              exchange:req.probe?{node,account:"Mango Demo"}:{node,ack:[],items:[]},leave:{}};
+           if(req.op in res)setTimeout(()=>receive(n,res[req.op]),5);else base(n,s)
+          };
+          scanned('mangobridge://hub/192.168.0.8/5301/'+'a'.repeat(64)+'/'+'B'.repeat(43))
+        }""")
+        expect(p.locator('#status')).to_contain_text('На связи')
+        assert p.input_value('#pc')==''
+        p.click('#leave');biz();assert p.input_value('#mb-name')=='Несохранённый клиент'
+        click('Отмена');view('flows');click('Список задач')
+        unchanged=p.evaluate('localStorage.getItem("fixture")')
+        click('Проба без записи')
+        assert p.input_value('#mb-flowOutput')=='TODO Обновить прайс\nTODO Проверить письма'
+        assert p.evaluate('localStorage.getItem("fixture")')==unchanged
+        click('Сохранить шаблон');expect(p.locator('#bNotice')).to_contain_text('Шаблон сохранён')
+        click('Запустить');expect(p.locator('.flow-summary')).to_contain_text('Сохранено в истории')
+        fits();screenshot('flows')
+        p.fill('#mb-flowOutput','Проверено вручную');click('Сохранить правки')
+        p.wait_for_function('JSON.parse(localStorage.fixture).data.business373.local.runs.length===2')
+        click('В письмо');assert p.input_value('#body')=='Проверено вручную';p.click('#close')
+        def flow_file(name,text):
+            p.set_input_files('#biz input[type=file]',{'name':name,'mimeType':'text/plain','buffer':text.encode('utf-8')})
+            expect(p.locator('#mb-flowInput')).to_have_value(text)
+        flow_file('list.txt','TODO Провести встречу');click('Проба без записи')
+        assert p.input_value('#mb-flowOutput')=='TODO Провести встречу'
+        flow_file('data.csv','Имя;Цена\nА;200\nБ');click('Проба без записи')
+        expect(p.locator('#bNotice')).to_contain_text('проверьте количество полей')
+        flow_file('data.csv','Имя;Цена\n"А; Б";200');click('Проба без записи')
+        p.evaluate('window.exported=null');click('Скачать');p.wait_for_function('!!window.exported')
+        assert json.loads(base64.b64decode(p.evaluate('exported')))==[{'Имя':'А; Б','Цена':'200'}]
+        p.get_by_role('button',name='Удалить шаг 1').click()
+        p.select_option('#mb-flowStep','json');click('Добавить шаг')
+        put('flowInput','{"count":1,"count":3}');click('Проба без записи')
+        expect(p.locator('#bNotice')).to_contain_text('повторяющиеся ключи')
+        p.reload();p.wait_for_selector('#rows:not(:empty)');biz()
+        if p.input_value('#pc'):p.select_option('#pc','')
+        view('flows')
+        p.locator('#biz .mcard').filter(has_text='Список задач').nth(1).click()
+        assert p.input_value('#mb-flowOutput')=='Проверено вручную'
+        for step in ['sort','voice','plain','links','count']:
+            p.select_option('#mb-flowStep',step);click('Добавить шаг')
+        expect(p.locator('#biz .flow-step')).to_have_count(8)
+        expect(p.get_by_role('button',name='Добавить шаг')).to_be_disabled()
+        p.select_option('#pc','a'*32);view('flows')
+        expect(p.locator('#biz')).to_contain_text('Пока нет сохранённых шаблонов')
+        p.select_option('#pc','')
         view('backup');p.evaluate('window.exported=null');click('Сохранить копию');p.wait_for_function('!!window.exported')
         blob=base64.b64decode(p.evaluate('exported'));assert len(json.loads(blob)['data']['cards'])==2
         def restore(raw):
             p.set_input_files('#biz input[type=file]',{'name':'CRM.json','mimeType':'application/json','buffer':raw});click('Восстановить')
         restore(blob);expect(p.locator('#bNotice')).to_contain_text('восстановлена')
+        hostile=json.loads(blob);hostile['data']['flows'][0]['steps']=['other']
+        restore(json.dumps(hostile).encode());expect(p.locator('#bNotice')).to_contain_text('Недопустимый шаг')
         corrupt=json.loads(blob);corrupt['data']['cards'][0]['cents']+=1
         restore(json.dumps(corrupt).encode());expect(p.locator('#bNotice')).to_contain_text('разные версии')
         p.select_option('#pc','a'*32);expect(p.locator('#biz')).not_to_contain_text('Алиса')
@@ -96,7 +151,7 @@ with sync_playwright() as pw:
             p.click('[data-area=mail]');p.click('#out')
             expect(p.locator('#rows')).to_contain_text('Ждёт связи')
         assert not errors and not outside,(errors,outside)
-        print('OK: 1.2 migration, rules, CRM, reminders, overlap, revenue, CSV, text, export/restore, conflict, profile isolation, mail transfer, restart, widths 320–470, no external requests.')
+        print('OK: QR protects pending CRM, flow preview/templates/history, TXT/CSV/JSON, 8-step limit, invalid import, 1.2 migration, rules, CRM, reminders, overlap, revenue, CSV, text, export/restore, conflict, profile isolation, mail transfer, restart, widths 320–470, no external requests.')
     except Exception:
         print('Errors',errors,outside);print(p.locator('body').inner_text()[-1200:]);raise
     finally:b.close()

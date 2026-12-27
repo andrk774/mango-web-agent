@@ -17,7 +17,7 @@ function dimensions(buffer){
     const code=v.getUint32(12);
     if(code===0x56503858){
       if(v.getUint8(20)&2)fail('Выберите статичное изображение WebP.');
-      return bounds(1+(v.getUint32(24,true)&0xffffff),1+(v.getUint32(26,true)&0xffffff));
+      return bounds(1+(v.getUint32(24,true)&0xffffff),1+(v.getUint32(26,true)>>>8));
     }
     if(code===0x56503820)return bounds(v.getUint16(26,true)&0x3fff,v.getUint16(28,true)&0x3fff);
     if(code===0x5650384c){

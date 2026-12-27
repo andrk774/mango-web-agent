@@ -183,7 +183,7 @@ click('design',()=>{
 for(const b of document.querySelectorAll('[data-go],[data-page]'))b.onclick=()=>show(b.dataset.go||b.dataset.page);
 guard(async()=>{
  await refresh();
- setInterval(()=>refresh().catch(e=>{$('connection').textContent=e.message;$('fresh').textContent='Показания устарели · '+e.message;$('qr').hidden=true;$('url').textContent='';qr37=''}),2300);
+ setInterval(()=>refresh().catch(e=>{$('connection').textContent=e.message;$('strip373').hidden=true;$('fresh').textContent='Показания устарели · '+e.message;$('qr').hidden=true;$('url').textContent='';qr37=''}),2300);
  setInterval(()=>{if(Date.now()-lastTick>12000)$('fresh').textContent='Нет свежих показаний. Проверьте подключение.'},3000);
  skills37=await (await fetch('skills14.json')).json();custom37=await hub('templates');catalog();
 

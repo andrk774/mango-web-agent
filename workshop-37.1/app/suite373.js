@@ -141,7 +141,7 @@ function network(el,mobile,namespace){
  const input=element('input');input.type='file';input.accept='.pcap,.pcapng,.csv,.tsv,.cap';
  input.setAttribute('aria-label','Загрузить запись трафика');
  const out=element('div',null,'mx-summary');out.setAttribute('role','status');
- const preview=action('Показать пример',()=>render(parseCsv('frame.len,_ws.col.Protocol,tcp.analysis.retransmission\n64,TCP,\n288,UDP,\n64,TCP,1'),true));
+ const preview=action('Показать пример',()=>{clear();render(parseCsv('frame.len,_ws.col.Protocol,tcp.analysis.retransmission\n64,TCP,\n288,UDP,\n64,TCP,1'),true)});
  const exportBtn=action('Скачать отчёт',async()=>{
    if(stats)try{await save('Mango-network.json',{...stats,example,overlap:overlap().length})}catch(e){out.textContent=e.message}
  });
@@ -153,7 +153,7 @@ function network(el,mobile,namespace){
  files.append(help);
  const hints=element('p');
  const overlap=()=>!stats?.first?[]:(report.recent||[]).filter(r=>[r.at,r.ack].some(t=>Date.parse(t)>=stats.first-999&&Date.parse(t)<=stats.last+999));
- const correlate=()=>{hints.textContent=stats?.first?'События в интервале (±1 с) у '+overlap().length+' из последних 30 писем. Совпадение по времени не доказывает доставку.':'Без абсолютного времени сопоставление с почтой недоступно.'};
+ const correlate=()=>{hints.textContent=stats?.first?'События в интервале (±1 с) у '+overlap().length+' из последних '+(report.recent?.length||0)+' писем. Совпадение по времени не доказывает доставку.':'Без абсолютного времени сопоставление с почтой недоступно.'};
  function render(v,demo=false){
    stats=v;example=demo;exportBtn.disabled=false;
    out.replaceChildren(element('b',(demo?'Пример · ':'')+v.packets+' пак. · '+v.bytes.toLocaleString('ru')+' Б'));
@@ -169,10 +169,11 @@ function network(el,mobile,namespace){
  }
  const sessionKey='mango373:summary:'+namespace;
  try{const cached=JSON.parse(sessionStorage.getItem(sessionKey));if(cached)render(cached)}catch{}
- function clear(){ticket++;stats=null;exportBtn.disabled=true;input.value='';out.replaceChildren();sessionStorage.removeItem(sessionKey)}
+ function clear(){ticket++;stats=null;exportBtn.disabled=true;input.value='';out.replaceChildren();try{sessionStorage.removeItem(sessionKey)}catch{}}
  input.onchange=async()=>{
    const file=input.files[0];if(!file)return;
    const pending=++ticket;stats=null;exportBtn.disabled=true;out.textContent='Читаем запись…';
+   try{sessionStorage.removeItem(sessionKey)}catch{}
    try{
      const csv=/\.(csv|tsv)$/i.test(file.name);
      if(file.size>(csv?8:32)*MB)error('Слишком большой файл');
@@ -187,8 +188,8 @@ function network(el,mobile,namespace){
    cards.replaceChildren(...[[online,'На связи'],[report.queued,'В очереди'],[report.delivered,'Доставлено']].map(([v,t])=>{
      const n=element('div');n.append(element('b',v??'—'),element('small',t));return n
    }));
-   ack.textContent=report.last?'Последнее подтверждение · '+readable(report.last):'Подтверждений пока нет';
-   log.replaceChildren(...(report.recent||[]).slice(0,5).map(m=>element('p',(m.ack?'✓ Доставлено':'◷ В очереди')+' · '+readable(m.ack||m.at))));
+   ack.textContent=report.last?'Последнее подтверждение · '+readable(report.last):report.delivered?'Время подтверждения не записано':'Подтверждений пока нет';
+   log.replaceChildren(...(report.recent||[]).slice(0,5).map(m=>element('p',(m.ack?'✓ Доставлено':m.delivered||m.state==='sent'?'✓ Доставлено · отправлено':'◷ В очереди')+' · '+(m.ack||m.at?readable(m.ack||m.at):'Время неизвестно'))));
    if(report.queued)log.prepend(element('p',online?'Оставьте оба приложения открытыми до подтверждения.':'Проверьте общую сеть, Mango ID и право «Почта».'));
    if(stats)correlate()
  }
@@ -250,7 +251,9 @@ function mount(root,platform,ns){
      catch(e){result.textContent='Очистка прервана. '+e.message}
      finally{btn.disabled=false}
    });
-   box.append(btn,result);p.append(box)
+   box.append(btn,result);
+   if(!mobile)box.append(element('p','Данные открытого сайта можно выбрать отдельно в расширении Mango для Chrome или Edge. Инструкция находится в папке tools/site-data373 в поставке Windows.'));
+   p.append(box)
  }
  open('geo');
  return {open,update:()=>net?.update(),destroy(){releasePhoto?.();player?.destroy();clearInterval(timer);root.replaceChildren()}}

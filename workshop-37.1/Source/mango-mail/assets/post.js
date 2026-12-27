@@ -147,7 +147,11 @@ for(const k of ['save','send'])bind(k,async()=>{
   v.node=destination
  }
  saving=true;
- try{await update(d=>{d.rows.unshift(v);d.last=v.node});selected=v.node;tab=v.kind;hide();window.showArea373('mail');render();sync()}
+ try{await update(d=>{d.rows.unshift(v);d.last=v.node});const held=window.businessPending373?.()&&v.node!==selected;
+  if(!held){selected=v.node;tab=v.kind}
+  hide();window.showArea373('mail');render();
+  if(held)$('error').textContent='Письмо сохранено в выбранном профиле. Сначала завершите правки в «Бизнес».';
+  sync()}
  finally{saving=false}
 });
 async function sync(){
@@ -168,7 +172,7 @@ async function sync(){
     if(!item)d.nodes.push(fields);else Object.assign(item,fields);d.last=info.node
    });
    if(ticket!==turn)return;
-   current=info.node;if(window.currentArea==='mail'&&$('compose').hidden){selected=info.node;tab='in'}render()
+   current=info.node;if(window.currentArea==='mail'&&$('compose').hidden&&!window.businessPending373?.()){selected=info.node;tab='in'}render()
   }
   const node=current,ack=state.acks.filter(x=>x.node===node).slice(0,100).map(x=>x.id);
   const send=state.rows.filter(r=>r.kind==='out'&&r.node===node&&!r.delivered).reverse().slice(0,12);

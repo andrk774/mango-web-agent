@@ -92,12 +92,14 @@ press("Бизнес")
 locate("Клиенты")
 press("Записи");locate("Расписание")
 press("Продажи");locate("Выручка")
+press("Автоматизация");locate("Список задач")
 press("Инструменты")
 # Check for a real mounted section instead of only the global navigation.
 for _ in range(10):
     if any(re.search(r"плеер|музык|маркет|мастерск|студия|инструменты 37|локальн.*файл|дубликат|библиотек|монитор|память|анализ|приватност|георанк|georank|сеть",name(n),re.I) for n in hierarchy()):break
     time.sleep(1)
 else: raise AssertionError("No 37.3 tools visible")
+press("Плеер");locate("Моя музыка")
 press("Почта")
 press("Черновики")
 locate(marker)

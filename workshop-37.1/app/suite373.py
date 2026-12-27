@@ -9,7 +9,7 @@ from pathlib import Path
 from project import atomic, check, dump, guarded
 from library371 import storage
 
-KEYS = {'mango373:geo:desktop', 'mango373:prices:desktop'}
+KEYS = {'mango.player373.style', 'mango373:geo:desktop', 'mango373:prices:desktop'}
 LIMIT = 6 * 1024 * 1024
 
 

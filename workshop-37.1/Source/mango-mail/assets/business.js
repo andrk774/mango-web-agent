@@ -249,10 +249,21 @@
   check(Array.isArray(r.tasks)&&r.tasks.length<=24&&typeof r.changed==='string'&&new Date(r.changed).toISOString()===r.changed);
   return {...row,ack:r.ack,reminder:r.reminder||'',draft:value(r.draft,400),tasks:r.tasks.map(t=>value(t,400,true)),changed:r.changed,completed:r.completed||''}
  }
+ function flows(){
+  const target=ns();
+  window.MangoFlows373.mount({root,data,node,note,btn,row,card,field,get,notice,guard,leave,
+   changed:v=>{dirty=v},
+   persist:fn=>update(d=>{
+    check(target===ns(),'Выбран другой профиль');
+    d.business373=d.business373||{};
+    const b=d.business373[target]||defaults();fn(b);d.business373[target]=b
+   })
+  })
+ }
  function backup(){
   const file=node('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Резервная копия JSON');
   const names={cards:'заявок',texts:'текстов',rules:'правил'};
-  const counts=b=>Object.entries(names).map(([k,n])=>n+' · '+b[k].length).join(', ');
+  const counts=b=>Object.entries(names).map(([k,n])=>n+' · '+b[k].length).concat('шаблонов · '+(b.flows?.length||0),'запусков · '+(b.runs?.length||0)).join(', ');
   const save=()=>mangoSaveFile('Mango-Business-'+today()+'.json',JSON.stringify({format:'Mango.Business.373',created:now(),data:data()}),'application/json');
   const restore=async()=>{
    const source=file.files[0],target=ns();check(source,'Выберите файл JSON');check(source.size<=10*1024**2,'Файл больше 10 МиБ');
@@ -263,8 +274,10 @@
    const cards=b.cards.map(restored),rules=b.rules.map(checkedRule),texts=b.texts.map(x=>{
     check(keys(x.id));return {id:x.id,title:value(x.title,150,true),body:value(x.body,12000,true)}
    });
+   const extra=window.MangoFlows373.validatedBackup(b);
    const merge=current=>{
-    for(const [key,entries] of Object.entries({cards,texts})){
+    for(const [key,entries] of Object.entries({cards,texts,...extra})){
+     current[key]=current[key]||[];
      for(const item of entries){
       const old=current[key].find(v=>v.id===item.id);
       if(old){
@@ -272,21 +285,23 @@
       }else{if(key==='cards')checkSlot(current,item);current[key].push(item)}
      }
     }
+    check(current.flows.length<=30&&current.runs.length<=12,'Недостаточно места для объединения шаблонов или истории');
     if(!state.business373?.[target])current.rules=rules;
     else for(const r of rules)if(!current.rules.some(x=>JSON.stringify(x)===JSON.stringify(r)))current.rules.push(r)
    };
    merge(JSON.parse(JSON.stringify(data())));
    if(confirm('Добавить данные из файла в текущий профиль? '+counts(b)+'. Существующие записи сохранятся. Правила будут применяться к новым изменениям.'))await write(merge,'Копия восстановлена')
   };
-  root.append(card(node('h2','Резервная копия'),note(counts(data())),node('p','Копия содержит заявки, продажи, правила и тексты только выбранного профиля. JSON не зашифрован и содержит контакты. Храните его в надёжном месте.'),btn('Сохранить копию',save,'primary')),card(node('h3','Восстановление'),note('Совпадения пропускаются. Конфликт записей или времени отменяет весь импорт. Почта и другие профили сохраняются.'),file,btn('Восстановить',restore)))
+  root.append(card(node('h2','Резервная копия'),note(counts(data())),node('p','Копия содержит заявки, продажи, правила, тексты, шаблоны и историю сценариев только выбранного профиля. JSON не зашифрован и содержит контакты. Храните его в надёжном месте.'),btn('Сохранить копию',save,'primary')),card(node('h3','Восстановление'),note('Совпадения пропускаются. Конфликт записей или времени отменяет весь импорт. Почта и другие профили сохраняются.'),file,btn('Восстановить',restore)))
  }
  function page(name){
   if(!leave())return;
   tab=name;editing=pending='';dirty=false;notice('');root.replaceChildren();
   for(const button of document.querySelectorAll('[data-btab]'))button.setAttribute('aria-pressed',String(button.dataset.btab===tab));
-  ({clients:list,calendar:schedule,sales,rules,editor,backup})[name]()
+  ({clients:list,calendar:schedule,sales,rules,editor,backup,flows})[name]()
  }
  for(const button of document.querySelectorAll('[data-btab]'))button.onclick=guard(()=>page(button.dataset.btab));
+ window.businessPending373=()=>dirty;
  window.mobileBusinessRefresh=key=>{
   if(scope!==key){
    scope=key;dirty=false;root.replaceChildren();tab='clients'

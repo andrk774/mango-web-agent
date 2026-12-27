@@ -26,3 +26,17 @@
 #suite{isolation:isolate}
 
 #areaTitle{font-size:clamp(25px,7.7vw,38px)}
+/* The mobile header already names the current section. */
+#suite>.mx-header{display:none}
+#suite>.mx-tabs{margin-top:14px}
+#biz [data-btab="flows"]{grid-column:1/-1}
+#biz .flow-step {display:flex;align-items:center;gap:4px;padding:7px 0;border-top:1px solid var(--line)}
+#biz .flow-step span{flex:1;font-size:14px}
+#biz .flow-step button{padding:7px;width:39px;background:#edf6f2}
+#biz .flow-choice{display:flex;align-items:center;gap:10px;padding:8px 2px;font-weight:500}
+#biz .flow-choice input{margin:0;width:20px;height:20px;flex:none}
+#biz .flow-choice del,#biz .flow-choice ins{display:block;text-decoration:none}
+#biz .flow-choice del{color:#973d27}
+#biz .flow-choice ins{color:#0e634c}
+#biz .flow-list{max-height:310px;overflow:auto}
+#biz .flow-summary{font-variant-numeric:tabular-nums}
