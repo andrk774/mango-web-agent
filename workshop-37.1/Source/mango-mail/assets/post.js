@@ -22,6 +22,7 @@ let selected='',editing='',saving=false;
 const profiles=()=>state.nodes,display=n=>n?n.label+' · '+n.id.slice(0,6):'Только на телефоне';
 function report(msg,ok=false){$('status').textContent=msg;$('status').className=ok?'ready':''}
 function render(){
+ window.refreshMobile?.();
  const pc=$('pc'),n=profiles().find(v=>v.id===selected);
  pc.replaceChildren(...[...profiles().map(x=>new Option(display(x),x.id)),new Option(display(null),'')]);pc.value=selected;
  $('monogram').textContent=(n?.label||'M')[0].toUpperCase();
@@ -54,6 +55,7 @@ function render(){
   const buttons=add(a,'div','','line');
   add(buttons,'button',tab==='in'?'Ответить':'В редактор').onclick=()=>openEditor(r);
   buttons.classList.add('bookActions');
+  if(r.body?.startsWith('Mango CRM 37.3\n'))add(buttons,'button','Открыть в CRM').onclick=()=>window.importCard373(r.body);
   if(library){
    add(buttons,'button',r.done?'Повторить':'Прочитано').onclick=()=>update(d=>{
     const item=d.books.find(b=>b.id===r.id&&b.node===r.node);if(item)item.done=!item.done
@@ -139,12 +141,13 @@ for(const k of ['save','send'])bind(k,async()=>{
  if(!v.title||!v.body||v.title.length>150||v.body.length>12000)throw Error('Нужны тема до 150 знаков и текст до 12 000 знаков');
  if(/[\0-\x08\x0b-\x1f\u202a-\u202e\u2066-\u2069]/.test(v.title+v.body))throw Error('Уберите управляющие символы из текста');
  if(k==='send'&&!v.node){
-  if(!current)throw Error('Подключите нужный ПК по QR или сохраните черновик');
-  if(!confirm('Передать локальный черновик в '+display(profiles().find(x=>x.id===current))+'?'))return;
-  v.node=current
+  const destination=current||profiles().find(n=>n.id===selected)?.id;
+  if(!destination)throw Error('Подключите нужный ПК по QR или сохраните черновик');
+  if(!confirm('Передать локальный черновик в '+display(profiles().find(x=>x.id===destination))+'?'))return;
+  v.node=destination
  }
  saving=true;
- try{await update(d=>{d.rows.unshift(v);d.last=v.node});selected=v.node;tab=v.kind;hide();render();sync()}
+ try{await update(d=>{d.rows.unshift(v);d.last=v.node});selected=v.node;tab=v.kind;hide();window.showArea373('mail');render();sync()}
  finally{saving=false}
 });
 async function sync(){
@@ -165,7 +168,7 @@ async function sync(){
     if(!item)d.nodes.push(fields);else Object.assign(item,fields);d.last=info.node
    });
    if(ticket!==turn)return;
-   current=selected=info.node;tab='in';render()
+   current=info.node;if(window.currentArea==='mail'&&$('compose').hidden){selected=info.node;tab='in'}render()
   }
   const node=current,ack=state.acks.filter(x=>x.node===node).slice(0,100).map(x=>x.id);
   const send=state.rows.filter(r=>r.kind==='out'&&r.node===node&&!r.delivered).reverse().slice(0,12);
@@ -174,7 +177,7 @@ async function sync(){
   if(res.node!==node)throw Error('Выбран другой профиль');
   if(res.ack.length||res.items.length||ack.length)await update(d=>{
    d.acks=d.acks.filter(x=>x.node!==node||!ack.includes(x.id));
-   for(const r of d.rows)if(r.kind==='out'&&r.node===node&&res.ack.includes(r.id))r.delivered=true;
+   for(const r of d.rows)if(r.kind==='out'&&r.node===node&&res.ack.includes(r.id)){r.delivered=true;r.ack=new Date().toISOString()}
    for(const m of res.items){
     if(!d.rows.some(x=>x.node===node&&x.kind==='in'&&x.id===m.id))d.rows.unshift({...m,node,kind:'in'});
     if(!d.acks.some(x=>x.node===node&&x.id===m.id))d.acks.push({node,id:m.id})
@@ -189,3 +192,11 @@ native('load').then(v=>{
  if(!selected&&state.rows.length)tab='draft';render();setInterval(sync,4500);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 }).catch(e=>$('error').textContent=e.message);
+window.mangoCache373=()=>native('cache373');
+window.mangoDelivery373=()=>{
+ const rows=state?.rows.filter(r=>(r.node||'')===selected&&r.kind==='out')||[];
+ const sent=rows.filter(r=>r.delivered).length;
+ return {queued:rows.length-sent,delivered:sent,last:rows.map(r=>r.ack||'').sort().pop()||'',
+  recent:rows.slice(0,12).map(r=>({at:r.at,ack:r.ack||'',delivered:!!r.delivered})),
+  online:Number(Boolean(current&&current===selected&&$('status').classList.contains('ready')))}
+};

@@ -1,0 +1,28 @@
+#areas,.btabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+#areas{background:#dfeae3;padding:4px;border-radius:17px;gap:2px}
+#areas button{flex:1 1 auto;font-size:clamp(12px,3.4vw,15px);padding:10px 5px;background:transparent}
+#areas button[aria-pressed=true]{color:white;background:#105346;box-shadow:0 3px 8px #104f4720}
+#dueCount{padding:2px 6px;border-radius:16px;background:#ffd785;color:#412500}
+#mail>.line{margin:20px 5px 11px}
+.btabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.btabs button{background:#fff;border:1px solid var(--line);padding:8px 3px;font-size:13px}
+.btabs button[aria-pressed=true]{background:#ffda8c;color:#413218;border-color:#f1c266}
+#biz .brow{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:12px}
+#biz .brow>*{flex:1 0 auto;max-width:100%}
+#biz .brow button{font-size:13px;padding:9px 10px}
+#biz .bgrid{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:0 9px}
+#biz select{width:100%;background:#f6f9f6;border:1px solid #d5e1db;font-size:16px;margin:6px 0 14px;padding:11px 5px}
+#biz .mcard{display:block;text-align:left;width:100%;background:#fff;border:1px solid var(--line);margin-bottom:8px;padding:14px;line-height:1.5}
+#biz .mcard strong{display:block;font-size:17px;letter-spacing:-.4px}
+#biz .mcard b,#biz .mcard small{display:block;font-weight:500}
+#biz .dim{color:#527365;font-size:13px;margin:5px 0 12px}
+#biz .bad{color:#852d15;background:#ffdcd3}
+#biz .bmetric{color:white;background:linear-gradient(130deg,#104437,#146557);padding:19px;border-radius:17px;margin:12px 0}
+#biz .bmetric strong{display:block;font-size:30px;letter-spacing:-1px;margin:2px 0}
+#biz button,#biz input,#biz textarea{overflow-wrap:anywhere}
+#biz pre{max-height:35vh}
+#bNotice:not(:empty){padding:12px;border-radius:14px;background:#fff4d9;margin-bottom:14px}
+#exportNotice:not(:empty){position:fixed;z-index:20;bottom:10px;inset-inline:16px;background:#103833;color:white;padding:12px 18px;border-radius:18px}
+#suite{isolation:isolate}
+
+#areaTitle{font-size:clamp(25px,7.7vw,38px)}

@@ -20,6 +20,10 @@ public final class Post extends Activity {
     private volatile boolean closed,visible;
     private MailCore core;
     private String pendingScan;
+    private SafeDocuments documents;
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css"};
+    boolean trusted(){return visible && !closed && web!=null && (PAGE+"index.html").equals(web.getUrl());}
+    void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     private static final String PAGE="https://post.mango.invalid/";
     static final Pattern QR=MailCore.QR;
     private static String id(){return UUID.randomUUID().toString().replace("-","");}
@@ -35,12 +39,15 @@ public final class Post extends Activity {
         core=new MailCore(new File(getNoBackupFilesDir(),"mail.json"),identity);
         web=new WebView(this);WebSettings cfg=web.getSettings();
         cfg.setAllowFileAccess(false);cfg.setAllowContentAccess(false);cfg.setJavaScriptEnabled(true);cfg.setSupportMultipleWindows(false);
+        cfg.setDomStorageEnabled(true);cfg.setGeolocationEnabled(false);
+        cfg.setJavaScriptCanOpenWindowsAutomatically(false);
+        cfg.setAllowFileAccessFromFileURLs(false);cfg.setAllowUniversalAccessFromFileURLs(false);
         cfg.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
-                for(String file:new String[]{"index.html","post.js","post.css"}){
-                    if((PAGE+file).equals(r.getUrl().toString())&&r.isForMainFrame()==file.endsWith(".html")){
+                for(String file:ASSETS){
+                    if("GET".equals(r.getMethod())&&(PAGE+file).equals(r.getUrl().toString())&&r.isForMainFrame()==file.endsWith(".html")){
                         try{return new WebResourceResponse(file.endsWith(".js")?"text/javascript":file.endsWith(".css")?"text/css":"text/html","UTF-8",getAssets().open(file));}
                         catch(IOException ignored){}
                     }
@@ -48,7 +55,8 @@ public final class Post extends Activity {
                 return new WebResourceResponse("text/plain","UTF-8",403,"Offline",null,new ByteArrayInputStream(new byte[0]));
             }
         });
-        web.setWebChromeClient(new WebChromeClient());
+        documents=new SafeDocuments(this,io);
+        web.setWebChromeClient(documents);
         if(android.os.Build.VERSION.SDK_INT>=35)web.setOnApplyWindowInsetsListener((v,w)->{
             android.graphics.Insets i=w.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.displayCutout()|android.view.WindowInsets.Type.ime());
             v.setPadding(i.left,i.top,i.right,i.bottom);return android.view.WindowInsets.CONSUMED;
@@ -60,20 +68,40 @@ public final class Post extends Activity {
         if(pendingScan!=null){String code=pendingScan;pendingScan=null;notifyJS("scanned("+JSONObject.quote(code)+")");}
         notifyJS("window.sync&&sync()");}
     @Override protected void onPause(){visible=false;if(core!=null)core.visible=false;super.onPause();}
-    @Override protected void onDestroy(){closed=true;if(core!=null)core.close();io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
+    @Override public void onBackPressed(){
+        if(!trusted()){super.onBackPressed();return;}
+        web.evaluateJavascript("!!(window.back373 && back373())",r->{
+            if(!"true".equals(r)&&!closed)moveTaskToBack(true);
+        });
+    }
+    @Override protected void onDestroy(){closed=true;if(documents!=null)documents.cancel();if(core!=null)core.close();io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(documents!=null)documents.result(request,result,data);
         if(request==9&&result==RESULT_OK&&data!=null){
             String code=data.getStringExtra("qr");
             if(code!=null&&QR.matcher(code).matches())pendingScan=code;
         }
     }
     public final class Client {
-        @JavascriptInterface public void scan(){runOnUiThread(()->{if(visible&&!closed)startActivityForResult(new Intent(Post.this,Scan.class),9);});}
+        @JavascriptInterface public void saveFile(String name,String data){
+            runOnUiThread(()->{if(!closed)documents.save(name,data);});
+        }
+        @JavascriptInterface public void scan(){runOnUiThread(()->{if(trusted())startActivityForResult(new Intent(Post.this,Scan.class),9);});}
         @JavascriptInterface public void request(int n,String json){
-            if(closed)return;
+            if(closed || json==null)return;
+            if(json.length()>11*1024*1024){notifyJS("receive("+n+",{error:'Превышен размер хранилища. Создайте копию и освободите место.'})");return;}
             io.execute(()->{
-                try{String result=core.perform(new JSONObject(json)).toString();
+                try{JSONObject input=new JSONObject(json);
+                    if("cache373".equals(input.optString("op"))){
+                        runOnUiThread(()->{
+                            if(!trusted()){notifyJS("receive("+n+",{error:'Откройте приложение'})");return;}
+                            web.clearCache(true);
+                            notifyJS("receive("+n+",{ok:true})");
+                        });
+                        return;
+                    }
+                    String result=core.perform(input).toString();
                     notifyJS("receive("+n+",JSON.parse("+JSONObject.quote(result)+"))");}
                 catch(Exception err){notifyJS("receive("+n+",{error:'Проверьте Wi-Fi, QR и доступ к почте. Очередь сохраняется на устройстве.'})");}
             });

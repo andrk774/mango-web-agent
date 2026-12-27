@@ -33,3 +33,48 @@ jobs:
             }
           }
           if (!$ok) { exit 1 }
+      - name: Native status widget and offline launcher
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $status = Join-Path $env:RUNNER_TEMP "status373.json"
+          '{"queued":2,"online":1,"last":"2026-01-01T01:02:03Z"}' | Set-Content -Path $status -Encoding UTF8
+          & .\app\island373.ps1 -StatusFile $status -Check
+          $env:MANGO36_HOME = Join-Path $env:RUNNER_TEMP 'mango-profile'
+          $test = Join-Path $env:RUNNER_TEMP 'mango demo'
+          New-Item -Type Directory -Path $test | Out-Null
+          $env:MANGO_NO_BROWSER = '1'
+          $stdout = Join-Path $env:RUNNER_TEMP 'mango-local.txt'
+          $p = Start-Process -FilePath 'cmd.exe' -ArgumentList ('/c Start-Mango-37.3-Offline.cmd "' + $test + '"') -RedirectStandardOutput $stdout -PassThru
+          try {
+            for ($i=0; $i -lt 40; $i++) {
+              Start-Sleep -Milliseconds 500
+              $url = (Get-Content $stdout | Select-String -Pattern 'http://127\.0\.0\.1:[0-9]+/hub37.html#' | Select-Object -First 1).Line
+              if ($url) { break }
+            }
+            if (!$url) {throw 'Windows offline launcher did not start'}
+            $page = Invoke-WebRequest $url.Split('#')[0] -UseBasicParsing
+            if (!$page.Content.Contains('suite373.js')) { throw 'Suite missing' }
+            Write-Output 'PASS Windows .cmd, embedded Python, HTML 37.3'
+          } finally { if (!$p.HasExited) {taskkill /T /F /PID $p.Id} }
+  android:
+    name: Android 35 · обновление Mango Почты 1.2 → 1.3
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Разрешить эмулятору доступ к KVM
+        run: |
+          sudo chown "$(id -u)" /dev/kvm
+      - name: Обновить приложение поверх сохранённого черновика
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: python3 workshop-37.1/qa/mobile-upgrade.py

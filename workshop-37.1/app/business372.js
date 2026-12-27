@@ -9,7 +9,7 @@ window.MangoBusiness=(()=>{
  const conditions={all:'Всегда',known:'Есть контакт',missing:'Нет контакта',paid:'Сумма больше нуля'};
  const actions={clarify:'Запросить контакт',remind:'Напомнить за…',owner:'Назначить сотрудника',task:'Добавить задачу',draft:'Черновик ответа'};
  const fields=['Name','Service','Contact','Start','Source','Owner','Note','Status','Amount','Duration'];
- let data=null,key=null,locked=false,writing=false,dirty=false,flowDirty=false,tab='crm',job='',chatFor='',lastDue=0,modelKey='',reportData;
+ let foreign=null,data=null,key=null,locked=false,writing=false,dirty=false,flowDirty=false,tab='crm',job='',chatFor='',lastDue=0,modelKey='',reportData;
  function check(cond,msg){if(!cond)throw Error(msg)}
  function message(t='',bad=false){put('Message',t);el('Message').dataset.error=String(bad);if(bad)notice(t,true)}
  const on=(id,fn)=>el(id).onclick=async e=>{
@@ -33,7 +33,7 @@ window.MangoBusiness=(()=>{
  }
  for(const b of el('Tabs').children)b.onclick=()=>{message();panel(b.dataset.bz)};
  function clearEditor(person){
-  key=null;dirty=false;put('Title','Новая заявка');put('Ref','');
+  foreign=null;key=null;dirty=false;put('Title','Новая заявка');put('Ref','');
   for(const k of fields)set(k,({Status:'new',Duration:30,Amount:'0'})[k]??'');
   if(person){
    for(const k of ['Name','Contact','Service','Owner','Source'])set(k,person[k.toLowerCase()]);
@@ -73,6 +73,12 @@ window.MangoBusiness=(()=>{
   set('Amount',r.cents/100);put('Title','Карточка клиента');put('Ref','№ '+key.slice(0,7));
   el('Copy').hidden=el('Delete').hidden=false;
   const box=el('Details');
+  box.append(button('Карточка → в письмо',()=>{
+   check(!dirty,'Сохраните изменения перед отправкой');
+   if(!confirm('В черновик попадут контакт, сумма и примечание. Продолжить?'))return;
+   const packet=JSON.stringify({id:r.foreign||r.id,item:item()});
+   return MangoLocal.draftText('Mango CRM · '+r.name,'Mango CRM 37.3\n'+packet)
+  }));
   list();
   if(scroll)el('Editor').scrollIntoView({block:'start'});
   const draft=(title,body)=>MangoLocal.draftText(title,body);
@@ -208,7 +214,7 @@ window.MangoBusiness=(()=>{
   }
   throw Error('На ближайший месяц нет мест с 9 до 20 часов')
  });
- on('Save',()=>update('save',{id:key,item:item()}));on('Reload',load);on('New',()=>editStart());
+ on('Save',()=>update('save',{id:key,foreign,item:item()}));on('Reload',load);on('New',()=>editStart());
  on('Copy',()=>{if(discard()){clearEditor(data.rows.find(x=>x.id===key));list()}});
  on('Delete',()=>{if(key&&confirm('Удалить эту карточку и историю заявки из текущего профиля?'))return update('delete',{id:key,approved:true})});
  function steps(){
@@ -412,5 +418,17 @@ window.MangoBusiness=(()=>{
   window.BusinessCampaign?.stop();$('business').replaceChildren()
  }
  window.addEventListener('beforeunload',e=>{if(!locked&&(dirty||flowDirty)){e.preventDefault();e.returnValue=true}});
- return {navigate,sync,lock,prepare}
+ async function receive(body){
+  const packet=JSON.parse(body.slice('Mango CRM 37.3\n'.length));
+  check(!writing&&!locked,'Дождитесь сохранения карточки');
+  const r=await call('previewCard',{item:packet.item,foreign:packet.id});
+  check(!r.existing,'Заявка уже есть в списке. Повторно создавать её не требуется.');
+  if(!data)await load();
+  if(!data||writing||!discard())return;
+  clearEditor();panel('crm');list();foreign=packet.id;
+  for(const k of fields)set(k,packet.item[k.toLowerCase()]??'');
+  dirty=true;show('business');el('Name').focus();
+  message('Проверьте данные из письма. Сохранение запустит правила и проверку времени.')
+ }
+ return {navigate,sync,lock,prepare,receive}
 })();

@@ -226,6 +226,7 @@ window.MangoLocal=(()=>{
    await refreshData();if(chooseNote(data.notes.find(n=>n.id===v.id)))show('library')
   }));
   if(m.state==='in'){
+   if(m.body?.startsWith('Mango CRM 37.3\n'))actions.prepend(button('Проверить заявку',()=>MangoBusiness.receive(m.body)));
    actions.prepend(button('Ответить',()=>compose(null,m),'primary'));
    const s=node('select');s.setAttribute('aria-label','Переместить в папку');s.replaceChildren(...cats.map(x=>new Option(x,x)));s.value=m.cat;
    s.onchange=guard(async()=>{await op('mark',{id:m.id,cat:s.value,seen:true});await refreshMail()});actions.append(s);
@@ -470,6 +471,7 @@ window.MangoLocal=(()=>{
  click('cReview',testCard);
  click('cDeck',async()=>{if(confirm('Создать в Академии колоду самопроверки из карточек этого курса?')){await op('academy',{course});notice('Колода сохранена в Академии')}});
  function lockProfile(){
+  window.desktop373?.lock();
   window.MangoFlow?.lock();
   window.MangoBusiness?.lock();
   window.MangoCreative?.lock();
@@ -484,6 +486,7 @@ window.MangoLocal=(()=>{
  if(location.search==='?courses=1')show('lessons');if(location.search==='?mail=1')show('inbox');
  if(location.search)queueMicrotask(()=>navigate(section37));
  const icons={
+  suite:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 17h6m-3-3v6',
   automation:'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
   business:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0M12 12v3',
   creative:'M3 5h18v14H3zM3 16l6-6 6 6 3-3 3 3M15 9a1 1 0 1 0 2 0 1 1 0 1 0-2 0',

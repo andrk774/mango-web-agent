@@ -516,7 +516,8 @@ class Handler(BaseHTTPRequestHandler):
         css="; style-src 'self' 'unsafe-inline'" if self.path in ('/artex.html','/hub37.html') else ''
         if self.path=='/hub37.html':css+="; worker-src 'self' blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
         ancestors = "'self'" if self.path == '/physics.html' else "'none'"
-        self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src data:; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
+        images="data: blob:" if self.path=='/hub37.html' else "data:"
+        self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src "+images+"; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','no-referrer')
@@ -534,7 +535,7 @@ class Handler(BaseHTTPRequestHandler):
         for f in ('compute.js','compute-image.js','compute.css','physics.html', 'physics.css', 'physics.js', 'physics-kernel.js', 'physics-worker.js',
                   'physics-webgl.js', 'physics-view.js', 'coreload.js', 'coreload.css'):
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
-        for f in ['automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
+        for f in ['care373.js','care373.css','suite373.css','suite373.js','player373.css','player373.js','market373.css','market373.js','automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','mjs':'text/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]])
         if self.path in ('/Forma.html' ,'/Review.html') and self.headers.get('Host')==self.server.host:
             try:html,policy=drafts.page(self.path[1:-5],self.server.app.gpu.render_mode() if self.path=='/Forma.html' else 'normal')
@@ -591,7 +592,7 @@ def serve(app,port=0):
     h.host='127.0.0.1:'+str(h.server_port);h.app=app;app.sync.profile.redirect='http://'+h.host+'/mangoid'
     return h
 if __name__=='__main__':
-    cli=argparse.ArgumentParser();cli.add_argument('--device-only',action='store_true');cli.add_argument('--port',type=int,default=0);cli.add_argument('--project',type=Path,required=True)
+    cli=argparse.ArgumentParser();cli.add_argument('--device-only',action='store_true');cli.add_argument('--port',type=int,default=0);cli.add_argument('--project',required=True)
     cli.add_argument('--model',type=Path,action='append',default=[])
     cli.add_argument('--agent-port',type=int,default=0);cli.add_argument('--no-browser',action='store_true')
     cli.add_argument('--workspace',action='store_true')
@@ -602,8 +603,20 @@ if __name__=='__main__':
     cli.add_argument('--usb-service',action='store_true')
     cli.add_argument('--hub',action='store_true')
     args=cli.parse_args()
+    source = BASE / 'project373.txt'
+    previous = None
+    if source.is_file():
+        previous = Path(guarded(BASE,'project373.txt').read_text(encoding='utf-8-sig').rstrip('\r\n'))
+        check(previous.is_absolute() and previous.name=='demo','Проверьте путь к прежнему проекту')
+    args.project = Path(args.project) if args.project else previous or BASE.parent / 'demo'
+    check(args.project.is_dir(),'Папка проекта недоступна. Перетащите исходную папку на файл запуска.')
     use_folder=not args.model
-    if use_folder:args.model=localai.scan(BASE.parent/'GPU-Models')[:64]
+    if use_folder:
+        args.model=localai.scan(BASE.parent/'GPU-Models')[:64]
+        if previous and (previous.parent/'app/server.py').is_file():
+            known={m.name.casefold() for m in args.model}
+            args.model.extend(m for m in localai.scan(previous.parent/'GPU-Models') if m.name.casefold() not in known)
+            args.model=args.model[:64]
     check(len(args.model)<=64 and all(m.is_file() and m.suffix.lower()=='.gguf' for m in args.model))
     app=Workshop(Project(args.project),args.agent_port,args.model)
     app.ai_folder=use_folder
@@ -622,7 +635,7 @@ if __name__=='__main__':
     except OSError:sys.exit('Проект уже открыт')
     h=serve(app,args.port);url='http://'+h.host+('/hub37.html#' if args.hub else '/service369.html#' if args.usb_service else '/lab367.html#' if args.workspace else '/studio.html#' if args.studio else '/academy365.html#' if args.academy else '/gpu.html#' if args.gpu_center else '/#')+app.key
     print(url,flush=True)
-    if not args.no_browser:webbrowser.open(url)
+    if not args.no_browser and os.getenv('MANGO_NO_BROWSER')!='1':webbrowser.open(url)
     try:h.serve_forever()
     except KeyboardInterrupt:pass
     finally:
