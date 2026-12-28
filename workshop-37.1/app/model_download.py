@@ -20,19 +20,54 @@ class Redirect(urllib.request.HTTPRedirectHandler):
         validate_url(newurl)
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
-def digest(path):
+def check_cancelled(stop):
+    if stop():raise InterruptedError('Загрузка остановлена; частичный файл сохранён')
+
+def digest(path,stop=lambda:False):
     value=hashlib.sha256()
     with path.open('rb') as stream:
-        for chunk in iter(lambda:stream.read(1024*1024),b''):value.update(chunk)
+        while True:
+            check_cancelled(stop)
+            chunk=stream.read(1024*1024)
+            if not chunk:break
+            value.update(chunk)
     return value.hexdigest()
 
 @contextmanager
 def locked(path):
-    handle=path.open('x')
-    try:yield
+    marker=b'MANGO_GGUF_LOCK_V1\n'
+    try:
+        fd=os.open(path,os.O_RDWR|os.O_CREAT|os.O_EXCL,0o600)
+        created=True
+    except FileExistsError:
+        fd=os.open(path,os.O_RDWR|getattr(os,'O_NOFOLLOW',0))
+        created=False
+    handle=os.fdopen(fd,'r+b',buffering=0)
+    acquired=False
+    try:
+        if created:handle.write(marker)
+        handle.seek(0)
+        try:
+            if os.name=='nt':
+                import msvcrt
+                msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except OSError as error:
+            raise FileExistsError('Загрузка уже выполняется другим процессом') from error
+        acquired=True
+        if handle.read(len(marker))!=marker:
+            raise FileExistsError(f'Старый файл блокировки: {path}. Сначала завершите другие загрузки, затем переименуйте этот файл и повторите команду; .part сохраните.')
+        yield
     finally:
+        if acquired:
+            handle.seek(0)
+            if os.name=='nt':msvcrt.locking(handle.fileno(),msvcrt.LK_UNLCK,1)
+            else:fcntl.flock(handle.fileno(),fcntl.LOCK_UN)
         handle.close()
-        path.unlink()
+        # The small lock inode remains. OS locks release on crash; unlinking a
+        # locked file would permit two owners with different inodes on POSIX.
 
 def download(url,target,size,sha256,*,opener=None,stop=lambda:False,progress=lambda done,total:None):
     validate_url(url)
@@ -46,8 +81,9 @@ def download(url,target,size,sha256,*,opener=None,stop=lambda:False,progress=lam
     if target.is_symlink() or part.is_symlink() or lock.is_symlink():raise ValueError('Ссылки вместо файлов не поддерживаются')
     with locked(lock):
         try:
+            check_cancelled(stop)
             if target.exists():
-                if target.stat().st_size==size and digest(target)==sha256:return target
+                if target.stat().st_size==size and digest(target,stop)==sha256:return target
                 raise ValueError('Файл назначения уже существует с другим содержимым')
             offset=part.stat().st_size if part.exists() else 0
             if offset>size:raise ValueError('Частичный файл больше ожидаемого')
@@ -70,11 +106,12 @@ def download(url,target,size,sha256,*,opener=None,stop=lambda:False,progress=lam
                             out.write(chunk);offset+=len(chunk);progress(offset,size)
                         out.flush();os.fsync(out.fileno())
             if part.stat().st_size!=size:raise ValueError('Файл неполный; повторите ту же команду для продолжения')
-            if digest(part)!=sha256:
+            if digest(part,stop)!=sha256:
                 part.rename(part.with_suffix('.invalid'))
                 raise ValueError('SHA-256 не совпал; файл изолирован и не активирован')
             with part.open('rb') as stream:
                 if stream.read(4)!=b'GGUF':raise ValueError('Файл не GGUF')
+            check_cancelled(stop)
             os.replace(part,target)
             return target
         finally:
