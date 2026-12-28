@@ -8,10 +8,11 @@ import stat
 import sys
 import tempfile
 
+VERSION = "37.5.1"
 REQUIRED = {"runtime-win64/python.exe", "app/server.py", "app/sculta.exe",
             "Source/sculta-0.5.1.tar.gz", "licenses/Sculta-GPL-3.0.txt",
             "app/sculta375.js", "app/forma375.html", "app/perf375.js", "app/perf375.css",
-            "Start-Mango-37.5.cmd", "Start-Mango-37.5-Offline.cmd"}
+            f"Start-Mango-{VERSION}.cmd", f"Start-Mango-{VERSION}-Offline.cmd"}
 LINK = "app/project373.txt"
 LEGACY_MODELS = "app/models374.txt"
 MODELS = "app/models375.json"
@@ -83,9 +84,14 @@ def model_folders(old, project):
     if project.parent != old and os.path.lexists(old / "GPU-Models"):
         names.append(old.name)
     if os.path.lexists(old / MODELS):
-        # Do not consume an unrecognised chain or roll a 37.5 update onto itself.
-        raise ValueError("Выберите исходную установку до версии 37.5.")
-    if os.path.lexists(old / LEGACY_MODELS):
+        marker = source(old, MODELS)
+        if marker.stat().st_size > 65536:
+            raise ValueError("Слишком большой список папок моделей.")
+        siblings = json.loads(marker.read_text(encoding="utf-8-sig"))
+        if type(siblings) is not list or len(siblings) > 16 or not all(type(s) is str for s in siblings):
+            raise ValueError("Проверьте список папок моделей в app/models375.json.")
+        names.extend(siblings)
+    elif os.path.lexists(old / LEGACY_MODELS):
         marker = source(old, LEGACY_MODELS)
         if marker.stat().st_size > 4096:
             raise ValueError("Слишком длинное имя папки с моделями.")
@@ -95,7 +101,7 @@ def model_folders(old, project):
     for name in names:
         check_path(name)
         if "/" in name:
-            raise ValueError("В app/models374.txt должно быть имя соседней папки.")
+            raise ValueError("Укажите имя соседней папки с моделями без разделителей пути.")
         sibling = old.parent / name
         plain(sibling)
         source(sibling, "app/server.py")
@@ -103,6 +109,8 @@ def model_folders(old, project):
             raise ValueError(f"Нет папки моделей — {sibling}")
         if sibling != project.parent and name not in result:
             result.append(name)
+    if len(result) > 16:
+        raise ValueError("Превышен лимит в 16 соседних папок моделей.")
     return result
 
 
@@ -120,7 +128,7 @@ def install(previous, bundle):
     folders = model_folders(old, project)
     for name in ("app/server.py", "runtime-win64/python.exe"):
         source(old, name)
-    target = old.parent / "Mango-37.5"
+    target = old.parent / f"Mango-{VERSION}"
     if os.path.lexists(target):
         raise FileExistsError(f"Папка уже существует — {target}. Ничего не заменено.")
 
@@ -128,11 +136,11 @@ def install(previous, bundle):
     bundle = Path(bundle).resolve(strict=True)
     plain(bundle / "payload")
     manifest = json.loads(source(bundle, "manifest.json").read_text(encoding="utf-8"),object_pairs_hook=unique_object)
-    if manifest["version"] != "37.5":
+    if manifest["version"] != VERSION:
         raise ValueError("Неподходящая версия обновления.")
     files = manifest["files"]
     if not isinstance(files, dict) or not REQUIRED.issubset(files):
-        raise ValueError("В обновлении нет обязательных файлов Mango 37.5.")
+        raise ValueError(f"В обновлении нет обязательных файлов Mango {VERSION}.")
     seen = set(MARKERS)
     plan = []
     for name, (kind, digest) in files.items():
@@ -169,9 +177,9 @@ if __name__ == "__main__":
     try:
         previous = sys.argv[1] if len(sys.argv) == 2 else os.environ.get("MANGO375_PREVIOUS")
         if not previous:
-            raise ValueError("Укажите папку предыдущей версии Mango 37.4, 37.3 или 37.2 Automation R2.")
+            raise ValueError("Укажите папку предыдущей версии Mango 37.5, 37.4, 37.3 или 37.2 Automation R2.")
         result = install(previous, Path(__file__).parent)
-        print(f"Готово. Откройте {result / 'Start-Mango-37.5-Offline.cmd'}")
+        print(f"Готово. Откройте {result / f'Start-Mango-{VERSION}-Offline.cmd'}")
         print("Сохраните старые папки. Путь к проекту указан в app/project373.txt.")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"Установка остановлена. {exc}", file=sys.stderr)

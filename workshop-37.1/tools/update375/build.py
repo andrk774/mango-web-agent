@@ -10,12 +10,12 @@ HERE = Path(__file__).resolve().parent
 if __name__ == "__main__":
     # Embeddable CPython and -I omit the script directory from sys.path.
     sys.path.insert(0, str(HERE))
-    from apply import MARKERS, REQUIRED, check_path, plain
+    from apply import MARKERS, REQUIRED, VERSION, check_path, plain
 else:
-    from .apply import MARKERS, REQUIRED, check_path, plain
+    from .apply import MARKERS, REQUIRED, VERSION, check_path, plain
 
 INDEX = HERE / "shared.sha256"
-PREFIX = "Mango-37.5-Update/"
+PREFIX = f"Mango-{VERSION}-Update/"
 SEEDS = {"demo/index.html", "demo/list.csv", "GPU-Models/README.txt"}
 
 
@@ -78,9 +78,9 @@ def build(root, output, index=INDEX):
     if not REQUIRED.issubset(files):
         raise ValueError("Не хватает файлов в новой portable-сборке.")
     output.parent.mkdir(exist_ok=True, parents=True)
-    manifest = json.dumps({"version": "37.5", "files": files}, ensure_ascii=False, separators=(",", ":"))
+    manifest = json.dumps({"version": VERSION, "files": files}, ensure_ascii=False, separators=(",", ":"))
     with ZipFile(output, "x") as z:
-        for name in ("apply.py", "README-RU.md", "Update-Mango-37.5.cmd"):
+        for name in ("apply.py", "README-RU.md", f"Update-Mango-{VERSION}.cmd"):
             data = (HERE / name).read_bytes()
             if name.endswith(".cmd"):
                 data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("portable", type=Path)
     cli.add_argument("output", type=Path)
-    cli.add_argument("--register", type=Path, nargs="+", help="Пересчитать shared.sha256 по полным поставкам 37.2 Automation R2, 37.3 и 37.4")
+    cli.add_argument("--register", type=Path, nargs="+", help="Пересчитать shared.sha256 по полным поставкам 37.2 Automation R2, 37.3, 37.4 и 37.5")
     args = cli.parse_args()
     if args.register:
         baseline(args.register)

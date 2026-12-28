@@ -45,6 +45,24 @@ class SolidTeam(unittest.TestCase):
         self.assertIn('на край', conflict)
         self.assertIn('пересекаются', conflict)
 
+    def test_dimension_consistency(self):
+        case = 'Корпус 12 см × 80 мм × 3 см, стенка 2 мм'
+        self.assertIn('116 × 76 × 28 мм', role('engineer', case))
+        self.assertIn('Зубьев · 30', role('design','Шестерня 30×0,2×0,6 см'))
+        self.assertIn('Наружный Ø шестерни 64 мм',role('engineer','Шестерня 30×0,2×0,6 см'))
+        self.assertIn('Ø · 40',role('design','Cylinder 40, height 80'))
+        self.assertIn('Высота · 8',role('design','Гайка М12×1,75×8'))
+        self.assertIn('Длина · 30',role('design','Болт М6×3см'))
+        self.assertIn('Обод 30 мм',role('engineer','Фланец Ø90, под 4 болта Ø6, центр Ø30 на окружности 66'))
+        self.assertIn('Окружность · 66',role('design','Фланец Ø90, под 4 болта Ø6, центр Ø30 на окружности 66'))
+        self.assertIn('Обод 30 мм',role('engineer','Кольцо Ø80 мм, внутри Ø20 мм, толщина 4'))
+        self.assertIn('Отверстий · 0',role('design','Пластина 8 см на 5 см на 2 мм без отверстий'))
+        self.assertNotIn('не найдено',role('check','Дом с балконом 120×50×20'))
+        self.assertNotIn('не найдено',role('check','Куб 5 дюймов'))
+        self.assertIn('ориентацию',role('check','Конус Ø40, верхний Ø350, высота 140'))
+        self.assertIn('положительными',role('check','Куб -10'))
+        self.assertIn('Ø',role('check','Шестерня 12 зубьев, модуль 1, отверстие Ø30'))
+
     def test_limits_and_private(self):
         self.assertIn('Укажите размеры',role('check','Что-то непонятное'))
         self.assertNotIn('тайна', role('design','Конус Ø60 <private>тайна</private>'))

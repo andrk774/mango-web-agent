@@ -22,15 +22,33 @@ def solid_brief(skill, query, body):
     lines = ['Деталь · ' + brief]
     source = re.sub(r'(?<=\d),(?=\d)', '.', brief.lower().replace('ё','е'))
     number = r'(-?\d{1,8}(?:\.\d{1,5})?)(?!\d|\.\d)'
-    unit = r'\s*(см|cm|мм|mm)?'
-    diameter = r'(?:диаметр[а-я]*|[фø⌀∅d])'
-    hole = r'(?:отверсти[а-я]*|дыр[а-я]*|отв\.?)'
-    shaft = re.search('болт|гайк|винт', source)
+    unit = r'\s*([сcmм][mм])?'
+    dim = number + unit
+    times = r'\s*(?:[xх×*]|на)\s*'
+    diameter = r'(?:диаметр[а-я]*|diameter|[фø⌀∅d])'
+    hole = r'(?:болт[а-я]*|отверсти[а-я]*|дыр[а-я]*|отв\.?)'
+    # Identify the main part before reading references to bolts on a flange or plate.
+    plate = re.search('пластин|плит[акуы]|plate',source)
+    flange = re.search('флан[ец]|flange',source)
+    nut = re.search(r'гайк|гаек|гайч|\bnut\b',source)
+    shaft = not (plate or flange) and (nut or re.search(r'болт|винт|bolt|screw',source))
+    gear = re.search('шестер|колес[оа]|gear',source)
+    ring = re.search('кольц|шайб|втулк|трубк|washer|ring',source)
+    cylinder = re.search('цилиндр|cylinder',source)
+    cone = re.search('конус|cone',source)
+    cube = re.search('куб|cube',source)
+    cup = re.search('стакан|чаш[ак]|cup',source)
+    supported = (plate or flange or shaft or gear or ring or cylinder or cone or cube or cup or
+                 re.search('корпус|коробк|коробоч|контейнер|enclosure|брус[ок]|параллелепипед|блок|box',source))
+    if re.search(r'\d\s*(?:дюйм[а-я]*|in(?:ch(?:es)?)?|″|["”]|[мm]|метр[а-я]*)(?![а-яa-z])',source):
+        return '\n'.join(lines+['Укажите размеры в миллиметрах или сантиметрах.'])
+
     params = {}
 
     def put(key, value, u=''):
         if value is not None:
-            params[key] = float(value) * (10 if u in ('см','cm') else 1)
+            scale = 10 if u and u[0] in 'сc' and key not in ('Отверстий','Зубьев') else 1
+            params[key] = float(value)*scale
 
     def read(key, pattern):
         nonlocal source
@@ -43,50 +61,79 @@ def solid_brief(skill, query, body):
         return f'{value:.3f}'.rstrip('0').rstrip('.').replace('.',',')
 
     if shaft:
-        match = re.search(r'[мm]\s*' + number + r'(?:\s*[xх×*]\s*' + number + r')?(?:\s*[xх×*]\s*' + number + r')?', source)
+        match = re.search(r'(?:^|[^а-яa-z])[мm]\s*' + number + '(?:' + times + dim + ')?(?:' + times + dim + ')?', source)
         if match:
-            d, middle, length = match.groups()
+            d, middle, u, length, v = match.groups()
             put('Ø', d)
             if middle:
-                key = 'Шаг' if 'гайк' in source or length or float(middle)<3 else 'Длина'
-                put(key, middle)
-            put('Длина', length)
-        read('Шаг', 'шаг[а-я]*')
-        read('Под ключ', 'под ключ')
-        read('Зазор', 'зазор[а-я]*')
-    else:
-        match = re.search(number + r'\s*[xх×*]\s*' + number + r'(?:\s*[xх×*]\s*' + number + ')?' + unit, source)
-        if match:
-            x, y, z, u = match.groups()
-            keys = ('Длина','Ширина','Высота')
-            if re.search('кольц|шайб|втулк|трубк', source) or ('флан' in source and z):
-                keys = ('Ø','Проход','Высота')
-            elif re.search('стакан|цилиндр|флан|конус', source):
-                keys = ('Ø','Верх','Высота') if 'конус' in source and z else ('Ø','Высота','Стенка')
-            for k, v in zip(keys,(x,y,z)):
-                put(k,v,u)
+                size = float(middle) * (10 if u and u[0] in 'сc' else 1)
+                put('Шаг' if nut or length or size<3 else 'Длина', size)
+            put('Высота' if nut else 'Длина', length, v)
             source = source[:match.start()] + ' ' + source[match.end():]
-        count = re.search(r'(?<![\d.])(\d{1,6})\s*' + hole, source)
-        if count:
-            put('Отверстий', count[1])
-        read('Окружность', r'(?:окружност[а-я]*|pcd) ?' + diameter + '?')
-        read('Проход', r'(?:центр[а-я]*|внутренн[а-я]*|проход[а-я]*|вал[а-я]*) ?(?:' + hole + ' ?)?' + diameter + '?')
-        read('Ø отверстий', hole + ' ?(?:по )?' + diameter + '?')
-        read('Стенка', r'стенк[а-я]*')
-        read('Радиус', r'радиус[а-я]*|скруглени[а-я]*')
+        read('Шаг', 'шаг[а-я]*|pitch')
+        read('Под ключ', 'под ключ|ключ')
+        read('Зазор', 'зазор[а-я]*')
+        read('Головка', '(?:высот[а-я]* )?(?:головк[а-я]*|шляпк[а-я]*)')
+    else:
+        match = re.search(dim + times + dim + '(?:' + times + dim + ')?', source)
+        if match:
+            x,u,y,v,z,w = match.groups()
+            keys = ('Длина','Ширина','Высота')
+            if ring or (flange and z):
+                keys = ('Ø','Проход','Высота')
+            elif gear:
+                keys = ('Зубьев','Модуль','Высота')
+            elif cup or cylinder or flange or cone:
+                keys = ('Ø','Верх','Высота') if cone and z else ('Ø','Высота','Стенка')
+            common = (w if z else v) if not u and (not z or not v) else None
+            for k, value, suffix in zip(keys,(x,y,z),(u,v,w)):
+                put(k,value,suffix or common)
+            source = source[:match.start()] + ' ' + source[match.end():]
+        elif cube:
+            read('Длина', r'(?:куб[а-я]*|cube)\s*(?:со стороной |с ребром )?')
+            if 'Длина' in params:
+                params['Ширина'] = params['Высота'] = params['Длина']
+        if flange or plate:
+            if re.search('без ' + hole,source):
+                put('Отверстий',0)
+            count = re.search(r'(?<![\d.])' + number + r'\s*(?=' + hole + ')', source)
+            if count:
+                put('Отверстий', count[1])
+                source = source[:count.start()] + ' ' + source[count.end():]
+            read('Отверстий', '(?:количество|число) ' + hole)
+        read('Окружность', r'(?:диаметр[а-я]* )?(?:окружност[а-я]*|pcd|круг[а-я]*|разболтовк[а-я]*) ?' + diameter + '?')
+        read('Проход', r'(?:центр[а-я]*|внутри|внутренн[а-я]*|проход[а-я]*|ось|вал[а-я]*|bore) ?(?:' + hole + ' ?)?' + diameter + '?')
+        read('Проход' if ring or gear else 'Ø отверстий', hole + ' ?(?:по )?' + diameter + '?')
+        read('Стенка', r'(?:толщин[а-я]* )?стенк[а-я]*|wall')
+        read('Радиус', r'радиус[а-я]*|скруглени[а-я]*|закруглени[а-я]*|radius|(?<![а-яa-z])r')
         read('Верх', r'верх[а-я]* ?' + diameter + '?')
-        read('Ширина', r'ширин[а-я]*')
-        read('Модуль', r'модул[а-я]*')
-        teeth = re.search(r'(\d{1,4})\s*зуб[а-я]*', source)
-        if teeth:
-            put('Зубьев', teeth[1])
-    read('Длина', r'длин[а-я]*')
-    read('Высота', r'толщин[а-я]*|высот[а-я]*')
-    read('Ø', diameter + '(?: основания)?')
+        read('Отступ', r'отступ[а-я]*|от края')
+        if gear:
+            read('Модуль', r'модул[а-я]*|module|[мm]')
+            read('Зубьев', r'зуб[а-я]*|teeth|z')
+            teeth = re.search(number + r'\s*(?:зуб[а-я]*|teeth)',source)
+            if teeth:
+                put('Зубьев', teeth[1])
+                source = source[:teeth.start()] + ' ' + source[teeth.end():]
+            read('Высота',r'ширин[а-я]*')
+        elif re.search('глубин|depth',source):
+            read('Длина', 'длин[а-я]*|ширин[а-я]*|length|width')
+            read('Ширина', 'глубин[а-я]*|depth')
+        else:
+            read('Ширина', r'ширин[а-я]*|width')
+    read('Высота' if cylinder or ring else 'Длина', r'длин[а-я]*|length')
+    read('Высота', r'толщин[а-я]*|высот[а-я]*|height|thickness')
+    read('Ø', diameter + '(?: основания| резьбы)?')
+    if 'Ø' not in params and (shaft or ring or cylinder or cone or cup or flange):
+        read('Ø', (shaft or ring or cylinder or cone or cup or flange)[0]+'[а-я]*')
     issues, results = [], []
     if not params:
         issues.append('Укажите размеры, например «Корпус 100×60×25, стенка 2».')
-    if any(v < 0 or (v == 0 and k not in ('Верх','Радиус','Зазор')) for k,v in params.items()):
+    if not supported:
+        issues.append('Тип детали не распознан. Укажите тип из списка Forma 3D.')
+    if re.search(r'\d',source):
+        issues.append('Часть чисел не распознана. Сверьте параметры с описанием.')
+    if any(v < 0 or (v == 0 and k not in ('Верх','Радиус','Зазор','Отверстий')) for k,v in params.items()):
         issues.append('Размеры должны быть положительными.')
     d, bore, hole_d, pcd, n = map(params.get, ('Ø','Проход','Ø отверстий','Окружность','Отверстий'))
     length, width, height, wall = map(params.get, ('Длина','Ширина','Высота','Стенка'))
@@ -94,6 +141,8 @@ def solid_brief(skill, query, body):
         results.append('Обод ' + fmt((d-bore)/2) + ' мм.')
         if bore >= d:
             issues.append('Проход должен быть меньше наружного диаметра.')
+    if n and not n.is_integer():
+        issues.append('Количество отверстий должно быть целым.')
     if n and n > 12:
         issues.append('В образце до 12 отверстий.')
     if n and hole_d and pcd:
@@ -120,10 +169,10 @@ def solid_brief(skill, query, body):
         results.append('Габаритный объём ' + fmt(length*width*height/1000) + ' см³ до вырезов и скруглений.')
     if n and hole_d:
         results.append('Площадь отверстий ' + fmt(n*math.pi*hole_d**2/4) + ' мм².')
-    if d and height and 'конус' in source:
+    if d and height and cone:
         top = params.get('Верх', 0)
         results.append('Объём конуса ' + fmt(math.pi*height*(d*d + d*top + top*top)/12000) + ' см³.')
-    if d and height and 'цилиндр' in source:
+    if d and height and cylinder:
         results.append('Объём цилиндра ' + fmt(math.pi*d*d*height/4000) + ' см³.')
     if shaft and d and params.get('Под ключ'):
         metal = (params['Под ключ']-d)/2 - params.get('Зазор', 0)
@@ -136,7 +185,11 @@ def solid_brief(skill, query, body):
         outside = params['Модуль'] * (params['Зубьев']+2)
         results.append('Наружный Ø шестерни ' + fmt(outside) + ' мм.')
         d = outside
-    if max(d or 0,length or 0,width or 0) > 220 or (height or 0) > 250:
+        if bore and bore > (params['Зубьев']-2.5)*params['Модуль']-1.6:
+            issues.append('Проверьте Ø отверстия шестерни. Недостаточно материала под зубьями.')
+    if 'Зубьев' in params and (not params['Зубьев'].is_integer() or not 10 <= params['Зубьев'] <= 96):
+        issues.append('В Forma доступно от 10 до 96 целых зубьев.')
+    if max(d or 0,params.get('Верх',0),length or 0,width or 0) > 220 or (height or 0) > 250:
         issues.append('Сверьте ориентацию с объёмом печати 220 × 220 × 250 мм.')
     if skill == 'solid_design':
         lines.append('Размеры по описанию в мм, количество в штуках.')

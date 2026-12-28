@@ -9,6 +9,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+from types import SimpleNamespace
 import unittest
 from zipfile import ZipFile
 
@@ -34,7 +36,9 @@ def verify_target(old, new, expected):
     del actual["app/project373.txt"]
     if link.exists() and previous.parent != old and (old/'GPU-Models').is_dir():
         siblings = [old.name]
-        if (old / "app/models374.txt").exists():
+        if (old / "app/models375.json").exists():
+            siblings.extend(json.loads((old / "app/models375.json").read_text(encoding="utf-8-sig")))
+        elif (old / "app/models374.txt").exists():
             siblings.append((old / "app/models374.txt").read_text(encoding="utf-8"))
         assert json.loads((new / "app/models375.json").read_text(encoding="utf-8")) == siblings
         del actual["app/models375.json"]
@@ -77,13 +81,13 @@ def integration(update, source, portable=None, *, chain=False):
         snapshots = {old: files(old)}
         original = old
         if chain:
-            for version in ("37.3", "37.4"):
+            for version in ("37.3", "37.4", "37.5"):
                 archive = WORKSHOP / ("dist-" + version.replace(".", "")) / f"Mango-{version}-Update.zip"
                 old = apply_zip(root, version, archive, old)
                 put(old, f"GPU-Models/test-{version}.gguf", version.encode())
                 snapshots[old] = files(old)
-        target = apply_zip(root, "37.5", update, old)
-        bundle = root / "Mango-37.5-Update"
+        target = apply_zip(root, "37.5.1", update, old)
+        bundle = root / "Mango-37.5.1-Update"
         manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
         expected = {k: v[1] for k, v in manifest["files"].items()}
         if portable and files(Path(portable)) != expected:
@@ -95,7 +99,7 @@ def integration(update, source, portable=None, *, chain=False):
         if chain:
             assert (target / "app/project373.txt").read_text(encoding="utf-8") == str(original / "demo")
             assert json.loads((target / "app/models375.json").read_text(encoding="utf-8")) == [
-                "Mango-37.4", "Mango-37.3"]
+                "Mango-37.5", "Mango-37.4", "Mango-37.3"]
         print(f"PASS: {source.name}; {len(expected)} files; {len(snapshots)} old installations preserved.")
 
 
@@ -106,6 +110,9 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("--integrati
 sys.path.insert(0, str(WORKSHOP))
 from tools.update375.apply import install, REQUIRED
 from tools.update375.build import baseline, build
+sys.path.insert(0, str(WORKSHOP/"app"))
+import localai
+import tasks367
 
 
 class UpdateTests(unittest.TestCase):
@@ -114,7 +121,7 @@ class UpdateTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = self.root = Path(tmp.name).resolve()
         self.old = root / "Старая сборка & Mango 37.4 !"
-        self.new = root / "Mango-37.5"
+        self.new = root / "Mango-37.5.1"
         self.portable = root / "portable"
         for name in ("runtime-win64/python.exe", "runtime-win64/lib", "app/server.py",
                      "demo/index.html", "demo/list.csv", "GPU-Models/README.txt"):
@@ -125,11 +132,11 @@ class UpdateTests(unittest.TestCase):
         for name in ("demo/index.html", "demo/.mango/notes", "GPU-Models/local.bin"):
             put(self.old, name, b"existing user data")
         for name in REQUIRED - {"runtime-win64/python.exe"}:
-            put(self.portable, name, b"v37.5")
+            put(self.portable, name, b"v37.5.1")
         build(self.portable, root / "update.zip", self.index)
         with ZipFile(root / "update.zip") as archive:
             archive.extractall(root)
-        self.bundle = root / "Mango-37.5-Update"
+        self.bundle = root / "Mango-37.5.1-Update"
 
     def test_installs_side_by_side_and_rejects_double_update(self):
         snapshot = files(self.old)
@@ -165,6 +172,52 @@ class UpdateTests(unittest.TestCase):
         install(self.old, self.bundle)
         verify_target(self.old, self.new, files(self.portable))
         self.assertEqual(snapshot, (files(first), files(middle), files(self.old)))
+
+    def test_upgrade_375_with_json_model_folders(self):
+        original = self.root / "Проект 37.2"
+        put(original, "demo/.mango/id", b"original profile")
+        folders = ["Расчёты 37.4", "Документы 37.3"]
+        for name in folders:
+            put(self.root/name, "app/server.py", b"old")
+            put(self.root/name, "GPU-Models/model.gguf", name.encode())
+        put(self.old, "app/project373.txt", str(original / "demo").encode())
+        put(self.old, "app/models375.json", json.dumps(folders).encode("utf-8-sig"))
+        before = files(self.old)
+        install(self.old, self.bundle)
+        verify_target(self.old, self.new, files(self.portable))
+        self.assertEqual(before, files(self.old))
+
+    def test_rejects_invalid_json_model_folders(self):
+        for value in (None, {}, "old", [None], [17], ["/tmp"], ["../a"], ["a/b"],
+                      ["a\b"], ["a:"], ["CON"], ["missing"], [self.old.name] * 17):
+            put(self.old, "app/models375.json", json.dumps(value).encode())
+            with self.assertRaises((ValueError, OSError)):
+                install(self.old, self.bundle)
+            self.assertFalse(self.new.exists())
+
+    def test_rescan_model_names_and_prepared_indices(self):
+        new, middle, previous = [p/"GPU-Models" for p in (self.new,self.old,self.root/"37.3")]
+        put(middle, "Agent.gguf", b"active")
+        put(previous, "agent.GGUF", b"old")
+        folders = (new, middle, previous)
+        active = localai.scan_folders(folders)
+        self.assertEqual(active, [middle/"Agent.gguf"])
+        # Newer same-name model appears after a task was prepared. Keep the old index
+        # until restart but include new names from any of the retained model folders.
+        put(new, "Agent.gguf", b"replacement")
+        put(previous, "Added.gguf", b"just added")
+        sync = SimpleNamespace(guard=threading.RLock(), task_epoch=1, profile=SimpleNamespace(active=False))
+        app = SimpleNamespace(sync=sync, ai_folder=True, p=SimpleNamespace(lock=threading.RLock()),
+                              running=None, models=active, model_folders=folders,
+                              gpu=SimpleNamespace(plan=lambda *_:dict(ram=0,runtime={}),snapshot=lambda:dict(cards=[])))
+        for _ in range(2):
+            tasks367.library(app, dict(epoch=1,profile='guest',scan=True))
+            self.assertEqual(app.models, [middle/"Agent.gguf", previous/"Added.gguf"])
+            self.assertEqual([v["name"] for v in tasks367.options(app)], ["Agent.gguf", "Added.gguf"])
+        self.assertEqual(localai.scan_folders(folders), [new/"Agent.gguf",previous/"Added.gguf"])
+        for index in range(70):
+            put(new, f"Part{index}.gguf", b"model")
+        self.assertEqual(len(localai.scan_folders(folders,app.models)),64)
 
     def test_rejects_unsafe_or_missing_model_locations(self):
         for value in ["", "..", "../a", "/abs", "a/b", "a\\b", "bad:name", "CON", "missing"]:
@@ -263,7 +316,7 @@ class UpdateTests(unittest.TestCase):
             if file.is_file():
                 for directory in (self.old, self.portable):
                     shutil.copyfile(file, directory / "runtime-win64" / file.name)
-        names = ("Start-Mango-37.5.cmd", "Start-Mango-37.5-Offline.cmd")
+        names = ("Start-Mango-37.5.1.cmd", "Start-Mango-37.5.1-Offline.cmd")
         for name in names:
             shutil.copyfile(WORKSHOP / name, self.portable / name)
         # Probe launch arguments without starting services, touching a profile or opening a browser.
@@ -286,7 +339,7 @@ kind = 'offline' if '--device-only' in sys.argv else 'normal'
             subprocess.run(["cmd.exe", "/d", "/c", *args], cwd=cwd, check=True,
                            stdin=subprocess.DEVNULL, timeout=90, env=env)
         snapshot = files(self.old)
-        cmd(self.bundle, "Update-Mango-37.5.cmd", str(self.old))
+        cmd(self.bundle, "Update-Mango-37.5.1.cmd", str(self.old))
         verify_target(self.old, self.new, files(self.portable))
         for name, kind in zip(names, ("normal", "offline")):
             proof = self.new / "app" / (kind + ".txt")

@@ -89,9 +89,7 @@ def library(app,d):
             with app.p.lock:
                 check(not app.running and not getattr(app,'studyAsk',None),'Дождитесь окончания задачи')
                 # Existing indices remain stable for prepared actions in other tabs.
-                app.models=list(app.models)
-                for p in ai.scan(folder):
-                    if p not in app.models and len(app.models)<64:app.models.append(p)
+                app.models=ai.scan_folders(getattr(app,'model_folders',(folder,)),app.models)
     report=app.gpu.plan(mem,ctx,layers)
     try:
         example=json.loads(Path(__file__).with_name('qwen368.json').read_bytes())

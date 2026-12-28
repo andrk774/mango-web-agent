@@ -12,7 +12,7 @@
   const depth = value => field('depth', 'Ширина', value, 12, 500);
   const wall = value => field('wall', 'Стенка и дно', value, 0.5, 50);
   const radius = value => field('radius', 'Радиус углов', value, 0, 150);
-  const holes = n => field('count', 'Отверстия', n, 1, 12, 1, 'шт');
+  const holes = n => field('count', 'Отверстия', n, 0, 12, 1, 'шт');
   const hole = value => field('hole', 'Ø отверстий', value, 1, 80);
   const thread = () => [
     field('diameter', 'Ø резьбы', 8, 3, 40),
@@ -81,7 +81,7 @@
       minWall = Math.min(h, (d - p.bore) / 2);
       size = [d, d, h];
       script.push('part = ' + shaft(d, h), '  | cut(' + shaft(p.bore, h + 2, -1) + ')');
-      if (id === 'flange') {
+      if (id === 'flange' && n) {
         // Keep through cuts clear of the bore, polygonal rim, and one another.
         const sine = Math.sin(Math.PI / Math.max(n, 2));
         const maxHole = Math.min((d - p.bore) / 2 - 2, ((d - 2) * sine - 0.5) / (1 + sine));
@@ -95,6 +95,11 @@
         check(true, 'Отверстия Ø' + mm(p.hole) + ' мм по окружности Ø' + mm(p.pcd) + ' мм, ' + n + ' шт.');
       }
       check(true, 'Центральный проход Ø' + mm(p.bore) + ' мм.');
+    } else if (id === 'plate' && !n) {
+      size = [w,b,h];
+      minWall = Math.min(...size);
+      script.push('part = box(' + size.join(',') + ',z0=0)');
+      check(true, 'Сплошная пластина. Отступ и диаметр отверстий не используются.');
     } else if (id === 'plate') {
       const rows = n <= 2 ? 1 : 2, cols = Math.ceil(n / rows);
       const xGap = cols > 1 ? (w - 2 * (cols - 1)) / 2 : w / 2;
@@ -135,7 +140,7 @@
       const top = id === 'cone' ? p.top : d;
       const outer = Math.max(top,d);
       size = [outer,outer,h];
-      minWall = Math.min(h,d);
+      minWall = Math.min(h,d,top);
       script.push('part = ' + (id === 'cone' ?
         'cone(' + [d/2,top/2,h].map(round).join(',') + ',segs=64,z0=0)' : shaft(d,h)));
       check(top <= d, top > d ? 'Верх шире основания. Проверьте необходимость поддержек.' :
@@ -200,27 +205,35 @@
     const id = requested || (find(fallbackId) ? fallbackId : 'flange');
     const fields = find(id).fields, has = key => fields.some(f=>f.key === key);
     const params = {}, notes = [];
-    if (!requested) notes.push('Тип детали не распознан. Использован образец «' + find(id).name + '».');
+    const unsupportedUnit = /\d\s*(?:метр[а-я]*|дюйм[а-я]*|in(?:ch(?:es)?)?|\u2033|["”]|[мm](?![а-яa-z]))(?![а-яa-z])/i.test(text);
     const number = '(-?\\d+(?:\\.\\d+)?)';
-    const unit = '\\s*(мм|см|mm|cm)?';
+    const unit = '\\s*([сcmм][mм])?';
+    const dim = number + unit;
+    const times = '\\s*(?:[xх×*]|на)\\s*';
     const sep = '\\s*[:=]?\\s*';
-    const dia = '(?:диаметр[а-я]*|[ø⌀∅фd])';
-    const holesWord = '(?:отверсти[а-я]*|дыр[а-я]*|отв\\.?|holes?)';
-    const scale = u => u === 'см' || u === 'cm' ? 10 : 1;
+    const dia = '(?:диаметр[а-я]*|diameter|[ø⌀∅фd])';
+    const holesWord = '(?:болт[а-я]*|отверсти[а-я]*|дыр[а-я]*|отв\\.?|holes?)';
+    const scale = u => u && /[сc]/.test(u[0]) ? 10 : 1;
     function take(re, assign) {
       text = text.replace(re, (match,...parts) => {assign(...parts.slice(0,-2)); return ' ';});
     }
     function label(key, pattern) {
       if (!has(key)) return;
       take(new RegExp('(?:' + pattern + ')' + sep + number + unit),
-        (value, u) => { params[key] = Number(value) * scale(u); });
+        (value, u) => { params[key] = Number(value) * (['count','teeth'].includes(key) ? 1 : scale(u)); });
+    }
+    if (!requested) {
+      take(new RegExp('^'+dim+'$'), (v,u)=>{params[fields[0].key]=+v*(fields[0].unit==='шт' ? 1 : scale(u));});
     }
     if (id === 'bolt' || id === 'nut') {
-      take(/[мm]\s*(\d+(?:\.\d+)?)(?:\s*[xх×*]\s*(\d+(?:\.\d+)?))?(?:\s*[xх×*]\s*(\d+(?:\.\d+)?))?/,
-        (major, middle, length) => {
+      take(new RegExp('(?:^|[^а-яa-z])[мm]\\s*' + number + '(?:' + times + dim + ')?(?:' + times + dim + ')?'),
+        (major, middle, u, length, v) => {
           params.diameter = +major;
-          if (middle && (id === 'nut' || length || +middle < 3)) params.pitch = +middle;
-          if (id === 'bolt' && (length || +middle >= 3)) params.length = Number(length || middle);
+          if (middle === undefined) return;
+          const size = +middle * scale(u);
+          if (id === 'nut' || length !== undefined || size < 3) params.pitch = size;
+          else params.length = size;
+          if (length !== undefined) params[id === 'nut' ? 'height' : 'length'] = +length * scale(v);
         });
       label('head', '(?:высот[а-я]* )?(?:головк[а-я]*|шляпк[а-я]*)');
       label('gap', 'зазор[а-я]*');
@@ -233,30 +246,36 @@
         cylinder:['diameter','height'], cone:['diameter','top','height'],
         flange:['diameter','bore','height'], gear:['teeth','module','height']
       }[id] || ['width','depth','height'];
-      take(/(?:[ø⌀∅фd]\s*)?(\d+(?:\.\d+)?)\s*[xх×*]\s*(\d+(?:\.\d+)?)(?:\s*[xх×*]\s*(\d+(?:\.\d+)?))?\s*(см|мм|mm|cm)?/,
-        (a,b,c,u) => {
+      // A shared suffix scales the entire tuple (12×8×3 см). Explicit units belong
+      // only to their dimensions (12 см×80 мм×30). A tooth count is dimensionless.
+      take(new RegExp('(?:[ø⌀∅фd]\\s*)?' + dim + times + dim + '(?:' + times + dim + ')?'),
+        (a,u,b,v,c,w) => {
           const keys = ['flange','cone'].includes(id) && !c ? ['diameter','height'] : order;
-          [a,b,c].forEach((v,i)=>{
-            if (v && keys[i]) params[keys[i]] = Number(v) * scale(u);
-            if (v && !keys[i]) notes.push('Лишний размер пропущен.');
+          const common = !u && (!c || !v) ? (c ? w : v) : undefined;
+          [a,b,c].forEach((value,i)=>{
+            if (value === undefined) return;
+            const key = keys[i];
+            if (!key) notes.push('Лишний размер пропущен.');
+            else params[key] = Number(value) * (key === 'teeth' ? 1 : scale([u,v,w][i] || common));
           });
         });
       if (id === 'box' && /куб|cube/.test(text)) {
         params.radius = 0;
-        take(/(?:куб[а-я]*|cube)\s*(?:со стороной |с ребром )?(\d+(?:\.\d+)?)\s*(см|мм|cm|mm)?/,
+        take(new RegExp('(?:куб[а-я]*|cube)\\s*(?:со стороной |с ребром )?' + dim),
           (a,u) => { params.width = params.depth = params.height = +a * scale(u); });
       }
       if (has('count')) {
-        take(new RegExp('(\\d+)\\s*(?=' + holesWord + '|болт[а-я]*)'), n=>{params.count = +n;});
+        take(new RegExp('без ' + holesWord),()=>{params.count = 0;});
+        take(new RegExp(number+'\\s*(?=' + holesWord + ')'), n=>{params.count = +n;});
         label('count', '(?:количество|число) ' + holesWord);
         label('pcd', '(?:диаметр[а-я]* )?(?:окружност[а-я]*|pcd|круг[а-я]*|разболтовк[а-я]*) ?' + dia + '?');
         label('inset', 'отступ[а-я]*|от края');
       }
-      label('bore', '(?:внутренн[а-я]*|центр[а-я]*|проход[а-я]*|ось|вал[а-я]*|bore) ?(?:' + holesWord + ' ?)?' + dia + '?');
+      label('bore', '(?:внутри|внутренн[а-я]*|центр[а-я]*|проход[а-я]*|ось|вал[а-я]*|bore) ?(?:' + holesWord + ' ?)?' + dia + '?');
       label(has('hole') ? 'hole' : 'bore', holesWord + ' ?(?:по )?' + dia + '?');
       label('wall', '(?:толщин[а-я]* )?стенк[а-я]*|wall');
       label('top', 'верх[а-я]* ?' + dia + '?');
-      label('radius', 'радиус[а-я]*|скруглени[а-я]*|закруглени[а-я]*|r');
+      label('radius', 'радиус[а-я]*|скруглени[а-я]*|закруглени[а-я]*|radius|r');
       if (has('radius') && /без (?:с|за)круглен/.test(text)) params.radius = 0;
       if (/глубин|depth/.test(text)) {
         label('width', 'длин[а-я]*|ширин[а-я]*|length|width');
@@ -268,7 +287,7 @@
       label('module', 'модул[а-я]*|module|[mм]');
       if (id === 'gear') {
         label('teeth', 'зуб[а-я]*|teeth|z');
-        take(/(\d+)\s*(?:зуб[а-я]*|teeth)/,n=>{params.teeth = +n;});
+        take(new RegExp(number + '\\s*(?:зуб[а-я]*|teeth)'), n=>{params.teeth = +n;});
         label('height', 'ширин[а-я]*');
       }
       if (id === 'ring' || id === 'cylinder') label('height','длин[а-я]*|length');
@@ -284,14 +303,18 @@
     }
     if ((id === 'bolt' || id === 'nut') && params.diameter) {
       const d = params.diameter;
-      if (!params.pitch && metric[d]) params.pitch = metric[d];
+      if (params.pitch === undefined && metric[d]) params.pitch = metric[d];
       if (params.flats === undefined) params.flats = acrossFlats[d] || round(1.6*d);
       if (id === 'bolt' && params.head === undefined) params.head = d === 8 ? 5.3 : Math.round(6.5*d)/10;
       if (id === 'nut' && params.height === undefined) params.height = d === 8 ? 6.5 : Math.round(8*d)/10;
     }
+    const unsupported = !requested && (!Object.keys(params).length || /[а-яa-z]{3,}/.test(text));
+    if (unsupported) notes.push('Тип детали не распознан. Выберите образец и укажите размеры.');
+    if (unsupportedUnit) notes.push('Укажите размеры в миллиметрах или сантиметрах.');
     if (/\d/.test(text)) notes.push('Часть чисел не распознана. Сверьте параметры с описанием.');
     if (!Object.keys(params).length && requested) notes.push('Размеры взяты из образца. Измените их в параметрах.');
     const result = build(id,params);
+    if (unsupported || unsupportedUnit) result.unsupported = true;
     result.warnings.unshift(...notes);
     return result;
   }

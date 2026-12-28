@@ -14,7 +14,7 @@ function openMotion374(text=''){
  else notice('Разрешите открыть вкладку Студии анимации.',true);
 }
 document.querySelectorAll('[data-motion]').forEach(b=>b.onclick=guard(()=>openMotion374()));
-let state37,ctx37={},lastTick=0,section37='home',moving=false,skills37=[],custom37=[],view37,qr37='',pending37=false,jobRev='',roleRev='',phoneRev='';
+let state37,ctx37={},lastTick=0,section37='home',moving=false,skills37=[],custom37=[],view37,qr37='',pending37=null,jobRev='',roleRev='',phoneRev='';
 async function hub(op,body={},binary=false){
  const r=await fetch('/api/hub',{method:'POST',headers:{'Content-Type':'application/json','X-Workshop':key367},body:JSON.stringify({op,...ctx37,...body}),signal:AbortSignal.timeout(90000)});
  if(r.ok&&binary)return new Uint8Array(await r.arrayBuffer());
@@ -105,10 +105,14 @@ function renderJobs(jobs,phones){
  }));
  if(!jobs.length)$('jobs').append(node('p','Заданий пока нет.'))
 }
-async function refresh(){
- if(pending37)return;pending37=true;
- try{const s=await hub(state37?'state':'init');ctx37={user:s.user,epoch:s.epoch};render(s)}
- finally{pending37=false}
+function refresh(){
+ // A second caller (e.g. a fast click on Factory) also needs the loaded profile.
+ if(!pending37){
+  pending37=hub(state37?'state':'init').then(s=>{
+   ctx37={user:s.user,epoch:s.epoch};render(s)
+  }).finally(()=>{pending37=null});
+ }
+ return pending37
 }
 function selected(){return MangoSkills.resolve([...skills37,...custom37],$('skill').value,$('query').value)}
 function skillInfo(){

@@ -57,11 +57,13 @@ const MangoEngine375=(()=>{
  // The optional Windows converter receives only the checked triangle buffer, never user scripts or paths.
  async function output(model,stl,format){
   if(format==='stl')return {bytes:stl,source:'Sculta WASM'};
-  if((['glb','obj'].includes(format)||(format==='step'&&model.asset))&&location.protocol==='http:'&&sessionStorage.workshop){
-   try{
+  if((['glb','obj'].includes(format)||(format==='step'&&model.asset))&&location.protocol==='http:'){
+   let key;
+   try{key=sessionStorage.workshop}catch{ /* Storage is optional for the bundled WASM engine. */ }
+   if(key)try{
     const base=[];
     for(let i=0;i<stl.length;i+=24576)base.push(btoa(String.fromCharCode(...stl.subarray(i,i+24576))));
-    const res=await fetch('/api/solid',{method:'POST',headers:{'X-Workshop':sessionStorage.workshop,'Content-Type':'application/json'},
+    const res=await fetch('/api/solid',{method:'POST',headers:{'X-Workshop':key,'Content-Type':'application/json'},
       body:JSON.stringify({format,mesh:base.join('')}),signal:AbortSignal.timeout(25000)});
     if(res.ok&&res.headers.get('content-type')==='application/octet-stream'){
      return {bytes:new Uint8Array(await res.arrayBuffer()),source:'Sculta · Rust'}

@@ -89,7 +89,8 @@ window.Motion374 = (() => {
        keys:s.keys.map((k,i)=>{check(k&&(!i||k.t>s.keys[i-1].t));return {t:num(k.t,0,1),z:num(k.z,1,3),x:num(k.x,-1,1),y:num(k.y,-1,1)}})};
     })};
    check(duration(result)<=limit+.00001);
-   if(result.scenes.some(s=>s.subject==='turntable')){
+   // A 2D illustration may temporarily replace the last 3D scene. Keep its validated frame set available.
+   if((p.version===2&&p.frames!=null)||result.scenes.some(s=>s.subject==='turntable')){
      if(!Array.isArray(p.frames)||p.frames.length<2||p.frames.length>24||
        p.frames.some(url=>typeof url!=='string')||p.frames.reduce((n,url)=>n+url.length,0)>4194304)
        throw Error('Для 3D нужно от 2 до 24 кадров общей длиной до 4 МиБ.');
@@ -104,9 +105,9 @@ window.Motion374 = (() => {
    const art=window.MangoArt374;
    return lines.map((line,i)=>{
      const pos=line.indexOf('|');
-     const text=pos>0?line.slice(pos+1).trim():line;
-     if(!text||pos>70)throw Error('Укажите короткий заголовок до 70 знаков и текст после черты.');
-     const title=pos>0?line.slice(0,pos).trim():text.split(/\s+/).slice(0,5).join(' ').slice(0,55).replace(/[.,:;!?]+$/,'');
+     const text=pos>=0?line.slice(pos+1).trim():line;
+     if(!text||line.slice(0,Math.max(0,pos)).trim().length>70)throw Error('Укажите короткий заголовок до 70 знаков и текст после черты.');
+     const title=pos>=0?line.slice(0,pos).trim():text.split(/\s+/).slice(0,5).join(' ').slice(0,55).replace(/[.,:;!?]+$/,'');
      const values=(text.replace(/\b\d{1,4}[:\/.]\d{1,2}(?:[.\/]\d{2,4})?\b/g, m=>m.split('.').length===2&&!m.includes(':')&&!m.includes('/')?m:'').match(/[-−+]?\d+(?:[.,]\d+)?/g)||[]).slice(0,12).map(v=>clamp(+v.replace(',','.').replace('−','-'),-1000000,1000000));
      let subject=art.suggest(text+' '+title);
      if(!art.subjects.some(a=>a.id===subject))subject='mountain';

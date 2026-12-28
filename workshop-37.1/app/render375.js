@@ -147,6 +147,13 @@ const MangoRender375=(()=>{
   new ResizeObserver(refresh).observe(stage);
   const zoom=n=>{camera.zoom=min(2.8,max(.45,camera.zoom*n));refresh()};
   stage.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.9:1.1)};
+  function capture(size,yaw,pitch){
+   const frame=document.createElement('canvas');
+   frame.width=frame.height=size;
+   project(mesh,vertices,yaw,pitch,color);
+   software(frame)(vertices,.44*size);
+   return frame.toDataURL('image/png');
+  }
   return {
    set(m){mesh=m;vertices=new Float32Array(m.length*2);camera.zoom=1;refresh()},
    configure(s){settings=s;refresh()},zoom,
@@ -154,12 +161,10 @@ const MangoRender375=(()=>{
    color(hex){color=hex.match(/[a-f0-9]{2}/ig).map(h=>parseInt(h,16)/255);refresh()},
    view(yaw=.54,pitch=.61){Object.assign(camera,{yaw,pitch,zoom:1});refresh()},
    // Offscreen CPU rendering fixes frame size and viewpoint regardless of preview settings.
-   capture(size,angle=0,turn=false){
-    const frame=document.createElement('canvas');
-    frame.width=frame.height=size;
-    project(mesh,vertices,camera.yaw+angle,turn&&Math.abs(camera.pitch)>1.35?.52:camera.pitch,color);
-    software(frame)(vertices,.44*size);
-    return frame.toDataURL('image/png');
+   capture(size){return capture(size,camera.yaw,camera.pitch)},
+   turntable(){
+    const {yaw,pitch}=camera;
+    return (size,angle)=>capture(size,yaw+angle,Math.abs(pitch)>1.35?.52:pitch);
    }
   };
  }

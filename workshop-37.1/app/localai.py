@@ -60,7 +60,21 @@ def scan(root):
         try:stamp(p)
         except (ValueError,OSError,RuntimeError):continue
         found.append(p)
-    return sorted(found,key=lambda p:p.name.casefold())
+    return sorted(found,key=lambda p:(p.name.casefold(),p.name))
+
+def scan_folders(folders,existing=()):
+    """First directory wins at startup. A rescan must not invalidate prepared model indices."""
+    models=list(existing)
+    known={m.name.casefold() for m in models}
+    for folder in folders:
+        if len(models)>=64:break
+        for model in scan(folder):
+            name=model.name.casefold()
+            if name in known:continue
+            models.append(model)
+            known.add(name)
+            if len(models)>=64:break
+    return models
 
 def expected(p):
     ref=KNOWN.get(p.name.lower())

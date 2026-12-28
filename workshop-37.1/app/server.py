@@ -621,7 +621,7 @@ if __name__=='__main__':
     check(args.project.is_dir(),'Папка проекта недоступна. Перетащите исходную папку на файл запуска.')
     use_folder=not args.model
     if use_folder:
-        args.model=localai.scan(BASE.parent/'GPU-Models')[:64]
+        model_folders=[BASE.parent/'GPU-Models']
         roots=[]
         if previous and (BASE/'models375.json').is_file():
             siblings=json.loads(guarded(BASE,'models375.json').read_bytes())
@@ -637,12 +637,12 @@ if __name__=='__main__':
             roots.append(previous.parent)
         for root in roots:
             if root.resolve()==root and (root/'app/server.py').is_file():
-                known={m.name.casefold() for m in args.model}
-                args.model.extend(m for m in localai.scan(root/'GPU-Models') if m.name.casefold() not in known)
-                args.model=args.model[:64]
+                model_folders.append(root/'GPU-Models')
+        args.model=localai.scan_folders(model_folders)
     check(len(args.model)<=64 and all(m.is_file() and m.suffix.lower()=='.gguf' for m in args.model))
     app=Workshop(Project(args.project),args.agent_port,args.model)
     app.ai_folder=use_folder
+    if use_folder:app.model_folders=tuple(model_folders)
     app.reader.public=args.public_review and not args.device_only
     app.live_instance=True
     if args.device_only:app.offline=True

@@ -31,9 +31,24 @@ def run():
             context.route('**/*',route)
             context.on('page',lambda page:page.on('pageerror',lambda e:errors.append(str(e))))
             h=context.new_page()
+            # A quick user can enter the factory while the startup profile is still in flight.
+            h.add_init_script("""{
+                const original = window.fetch;
+                const gate = new Promise(resolve => window.releaseProfile = resolve);
+                window.fetch = async (...args) => {
+                    if(args[0] === '/api/hub' && JSON.parse(args[1].body).op === 'init'){
+                        window.loadingProfile = true;
+                        await gate;
+                    }
+                    return original(...args);
+                };
+            }""")
             h.goto(url)
+            h.wait_for_function("() => window.loadingProfile")
             h.click('[data-page=factory]')
             h.click('#f3D')
+            h.evaluate("window.releaseProfile()")
+            expect(h.locator('#fName')).to_have_value('Деталь для Forma 3D')
             expect(h.locator('#fSteps article')).to_have_count(3)
             h.click('#fRun')
             expect(h.locator('#jobs')).to_contain_text('готово',timeout=20000)
@@ -62,7 +77,9 @@ def run():
             shot('forma')
             print('PASS factory, three offline rules and handoff')
             p.fill('[name=diameter]','96')
-            p.click('#controls button')
+            expect(p.locator('#export')).to_be_disabled()
+            shot('pending')
+            p.click('#apply')
             ready()
             assert '96 × 96 × 8' in p.inner_text('#size')
             p.fill('#description','Корпус 120×60×24, радиус 4, стенка 2')
@@ -94,6 +111,11 @@ def run():
             ready()
             assert 'Открытых рёбер · 0' in p.inner_text('#checklist')
             print('PASS manual parameters, Russian text, 8 widths, WebGL and CPU, open OBJ and repair')
+            prompts=[]
+            def replace_part(dialog):
+                prompts.append(dialog.message)
+                dialog.accept()
+            p.on('dialog',replace_part)
             p.click('[data-id=gear]')
             ready()
             p.click('[aria-label=Нефрит]')
@@ -102,6 +124,8 @@ def run():
             saved=download('#save','forma.json')
             p.click('[data-id=nut]')
             ready()
+            p.remove_listener('dialog',replace_part)
+            assert len(prompts)==2 and 'скачан' in prompts[-1],prompts
             p.set_input_files('#input',saved)
             ready()
             assert p.inner_text('#title')=='Шестерня'
@@ -121,6 +145,8 @@ def run():
             p.set_input_files('#input',output/'Mango-Gear.stl')
             ready()
             assert 'Сетка замкнута' in p.inner_text('#status')
+            p.remove_listener('dialog',replace_part)
+            assert len(prompts)==2 and 'скачан' in prompts[-1],prompts
             p.set_input_files('#input',saved)
             ready()
             p.click('[data-tab=inspect]')

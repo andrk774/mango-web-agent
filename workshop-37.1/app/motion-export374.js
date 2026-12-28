@@ -13,8 +13,8 @@
       return 'video/' + format + (codecs ? ';codecs=' + codecs : '');
     }))].filter(type => MediaRecorder.isTypeSupported(type));
   }
-  function formats() {
-    return ['png', 'gif', ...Object.keys(videoTypes).filter(f => candidates(f, false).length)];
+  function formats(audio=false) {
+    return ['png', 'gif', ...Object.keys(videoTypes).filter(f => candidates(f, audio).length)];
   }
   function guard(signal) {
     if (signal?.aborted) throw new DOMException('Экспорт остановлен', 'AbortError');
@@ -276,7 +276,7 @@
     const {format,canvas,draw,duration,signal} = opts;
     const onProgress = opts.onProgress || (()=>{});
     guard(signal);
-    if (!formats().includes(format)) throw new Error('Формат недоступен в этом браузере');
+    if (!formats(!!opts.audio).includes(format)) throw new Error('Формат недоступен в этом браузере');
     if (!canvas?.width || !canvas.height) throw new Error('Нет кадра для экспорта');
     if (format === 'png') {
       const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));

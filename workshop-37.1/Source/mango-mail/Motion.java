@@ -43,6 +43,8 @@ public final class Motion extends Activity {
     }
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+            android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::onBackPressed);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         String profile=getIntent().getStringExtra("profile");
         String namespace=profile==null||profile.isEmpty()?"motion":
@@ -92,6 +94,14 @@ public final class Motion extends Activity {
         setContentView(web);
         String text=getIntent().getStringExtra("script");
         web.loadUrl(getIntent().getBooleanExtra("forma",false)?forma:home+(text==null||text.isEmpty()?"":"#text="+Uri.encode(text)));
+    }
+    @Override public void onBackPressed(){
+        if(!trusted()||web==null){finish();return;}
+        // Let the active editor dismiss its modal or warn before losing changes.
+        // A missing script, failed page or JS exception must never trap the user.
+        web.evaluateJavascript("(()=>{if(typeof window.mangoBack375!=='function')return false;window.mangoBack375();return true})()",r->{
+            if(!"true".equals(r)&&!closed)finish();
+        });
     }
     @Override protected void onResume(){super.onResume();visible=true;}
     @Override protected void onPause(){visible=false;super.onPause();}
@@ -164,6 +174,9 @@ public final class Motion extends Activity {
         @JavascriptInterface public long totalRamMiB(){return ramMiB(true);}
         @JavascriptInterface public void close(){main.post(()->{if(trusted())finish();});}
         @JavascriptInterface public void speak(String text){main.post(()->synthesize(text));}
+        @JavascriptInterface public void cancelVoice(){
+            main.post(()->{if(utterance!=null)voiceDone(false);});
+        }
         @JavascriptInterface public synchronized int voiceSize(){
             return closed||wav==null||wav.length()>32*1024*1024?0:(int)wav.length();
         }

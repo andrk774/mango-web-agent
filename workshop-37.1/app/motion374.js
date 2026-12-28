@@ -24,7 +24,14 @@
    if(v.frames){const {frames,...rest}=v;return {...clone(rest),frames}}
    return typeof structuredClone==='function'?structuredClone(v):JSON.parse(JSON.stringify(v));
  };
- const take=()=>{undo={p:clone(p),time,track,script:el('script').value};el('undo').disabled=false};
+ let sequence=0,currentEdit=0,savedEdit=0;
+ const take=()=>{
+   undo={p:clone(p),time,track,currentEdit,script:el('script').value};
+   currentEdit=++sequence;el('undo').disabled=false;
+ };
+ const sceneScript=()=>p.scenes.map(s=>s.title+' | '+s.text).join('\n');
+ const project=()=>({...p,script:el('script').value});
+ function discardFrames(q){delete q.frames;q.version=1}
  function stop(){
    if(player){player.stop();player.disconnect();player=null}
    cancelAnimationFrame(timer);playing=false;el('play').textContent='';el('play').setAttribute('aria-label','Воспроизвести');
@@ -78,7 +85,10 @@
    el('delete').disabled=p.scenes.length===1;
    el('inspector').textContent='Сцена '+(index+1);
    const model=s.subject==='turntable';
-   el('turntable').hidden=!model;
+   const unused=!!p.frames&&!p.scenes.some(item=>item.subject==='turntable');
+   el('turntable').hidden=!model&&!unused;
+   el('discard3D').hidden=!unused;
+   if(unused)el('turntable').textContent='В проекте остались кадры Forma 3D. Выберите «Модель Forma 3D» в списке иллюстраций или уберите кадры перед сохранением.';
    if(model)el('turntable').textContent='Forma 3D · '+p.frames.length+' кадров. Настройте направление вращения и фон. Масштаб меняется во вкладке «Камера».';
    el('remix').hidden=model;
    el('styleName').textContent=model?'Палитра фона':'Художественный стиль';
@@ -153,7 +163,7 @@
  }
  click('undo',()=>{
    if(!undo)return;
-   stop();({p,time,track}=undo);el('script').value=undo.script;undo=null;el('undo').disabled=true;ui();status('Изменение отменено.');
+   stop();({p,time,track,currentEdit}=undo);el('script').value=undo.script;undo=null;el('undo').disabled=true;ui();status('Изменение отменено.');
  });
  for(const a of art.subjects)el('subject').add(new Option(a.label,a.id));
  for(const b of all('[data-ratio]'))b.onclick=()=>change(q=>q.ratio=b.dataset.ratio);
@@ -165,12 +175,13 @@
    }
    s[id]=el(id).value;
  }));
- for(const id of ['text','title','name']){
+ for(const id of ['text','title','name','script']){
    const field=el(id);
-   let edited=false;
-   field.onfocus=()=>{stop();edited=false};
+   let edited=false,initial;
+   field.onfocus=()=>{stop();edited=false;initial=field.value};
    field.oninput=()=>{
-     if(!edited){take();edited=true}
+     if(!edited){take();if(id==='script')undo.script=initial;edited=true}
+     if(id==='script')return;
      if(id==='name')p.name=field.value;
      else{
        here()[id]=field.value;
@@ -200,7 +211,11 @@
  });
  click('remix',()=>change(q=>q.scenes[index].seed=Math.floor(Math.random()*2147483647)));
  click('apply',()=>change(q=>q.scenes.forEach(s=>s.style=here().style)));
- click('delete',()=>change(q=>q.scenes.splice(index,1),true,Math.min(index,p.scenes.length-2)));
+ click('discard3D',()=>change(discardFrames));
+ click('delete',()=>change(q=>{
+   const [removed]=q.scenes.splice(index,1);
+   if(removed.subject==='turntable'&&!q.scenes.some(s=>s.subject==='turntable'))discardFrames(q);
+ },true,Math.min(index,p.scenes.length-2)));
  click('add',()=>{change(q=>q.scenes.splice(index+1,0,C.plan('Новая сцена',here().style)[0]),true,index+1);tab('scene')});
  click('copy',()=>change(q=>q.scenes.splice(index+1,0,clone(here())),true,index+1));
  for(const [id,d] of [['left',-1],['right',1]])click(id,()=>change(q=>{
@@ -236,18 +251,26 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  function generate(){
    const scenes=C.plan(el('script').value,here().style);
-   change(q=>{q.scenes=scenes;q.name=scenes[0].title.slice(0,64)},true,0);
+   change(q=>{discardFrames(q);q.scenes=scenes;q.name=scenes[0].title.slice(0,64)},true,0);
    tab('scene');status('Раскадровка готова. Выберите сцену для правки.');
  }
  click('generate',generate);
- click('fromScenes',()=>{el('script').value=p.scenes.map(s=>s.title+' | '+s.text).join('\n')});
- click('example',()=>el('script').value='Как растёт проект | Идея начинается с заметки.\nОт замысла до запуска | Три этапа большого процесса.\nДинамика продаж | Продажи за три месяца составили 15, 32 и 48 тысяч.');
+ click('fromScenes',()=>{take();el('script').value=sceneScript()});
+ click('example',()=>{take();el('script').value='Как растёт проект | Идея начинается с заметки.\nОт замысла до запуска | Три этапа большого процесса.\nДинамика продаж | Продажи за три месяца составили 15, 32 и 48 тысяч.'});
  function dialog(id){
    stop();el(id).showModal();
  }
  for(const button of all('.close'))button.onclick=()=>button.closest('dialog').close();
  click('project',()=>dialog('menu'));
- click('back',()=>{stop();if(mobile)mobile.close();else location.href='hub37.html'});
+ function back(){
+   const modal=document.querySelector('dialog[open]');
+   if(modal){if(modal.id==='wait')el('cancel').click();else modal.close();return}
+   stop();
+   if(currentEdit!==savedEdit&&!confirm('Выйти из студии без сохранения изменений?'))return;
+   if(mobile)mobile.close();else location.href='hub37.html';
+ }
+ window.mangoBack375=back;
+ click('back',back);
  async function busy(title,fn){
    const ctrl=new AbortController(),bar=el('wait').querySelector('progress');
    el('activity').textContent=title;bar.value=0;el('notice').textContent='';
@@ -256,14 +279,15 @@
    el('wait').oncancel=e=>{e.preventDefault();cancel()};el('cancel').onclick=cancel;
    try{await fn(ctrl.signal,v=>bar.value=v)}finally{el('wait').close()}
  }
- async function saveFile(blob,suffix){
+ async function saveFile(blob,suffix,signal){
    const name='Mango-'+(p.name.trim().replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,50)||'Film')+'.'+suffix;
-   if(mobile){if(!await mobile.save(name,blob)){status('Сохранение отменено.');return}}
+   if(mobile){if(!await mobile.save(name,blob,signal)){status('Сохранение отменено.');return false}}
    else{
      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
    }
    status('Готово · '+name+' · '+(blob.size/1048576).toFixed(2)+' МиБ');
+   return true;
  }
  async function render(format){
    el('formats').close();
@@ -273,7 +297,7 @@
      if(format==='png')cx.drawImage(preview,0,0);else draw(0);
      if(['mp4','webm'].includes(format))el('notice').textContent='Не сворачивайте приложение во время записи.';
      const blob=await out.render({format,canvas,duration:total(),draw,audio:track?.buffer||null,onProgress,signal});
-     signal.throwIfAborted();await saveFile(blob,format);
+     signal.throwIfAborted();await saveFile(blob,format,signal);
    });
  }
  click('quick',async()=>{
@@ -283,7 +307,7 @@
  });
  click('export',()=>{
    el('dims').textContent=C.ratios[p.ratio].join(' × ')+' · '+total().toFixed(1)+' с · '+(track?'Со звуком':'Без звука');
-   const formats=out.formats();
+   const formats=out.formats(!!track);
    el('options').replaceChildren(...['mp4','webm','gif','png'].map(f=>{
      const b=btn(f.toUpperCase(),()=>render(f));b.disabled=!formats.includes(f);return b;
    }));
@@ -313,16 +337,22 @@
  }
  click('save',async()=>{
    el('menu').close();
-   const file=JSON.stringify({...p,audio:track?pcm(track.buffer):null});
-   await saveFile(new Blob([file],{type:'application/json'}),'motion.json');
+   const edit=currentEdit,file=JSON.stringify({...project(),audio:track?pcm(track.buffer):null});
+   const write=async signal=>{
+     if(await saveFile(new Blob([file],{type:'application/json'}),'motion.json',signal))savedEdit=edit;
+   };
+   if(mobile)await busy('Сохраняем проект',write);else await write();
  });
  async function restore(doc,signal){
    const incoming=doc&&doc.version===undefined&&Array.isArray(doc.frames);
+   if(!incoming&&doc?.script!==undefined&&(typeof doc.script!=='string'||doc.script.length>6100))
+     throw Error('Проверьте сценарий в файле проекта. Допустимо до 6100 знаков.');
    const checked=await C.prepare(incoming?C.fromForma(doc):doc,signal);
    signal.throwIfAborted();
    const audio=!incoming&&doc.audio?readPcm(doc.audio,C.duration(checked)):null;
    stop();take();p=checked;time=0;track=audio;
-   el('script').value=p.scenes.map(s=>s.title+' | '+s.text).join('\n');
+   el('script').value=incoming?sceneScript():doc.script??sceneScript();
+   if(!incoming)savedEdit=currentEdit;
    ui();tab('scene');status(incoming?'Модель из Forma 3D получена. Нажмите ▶ для просмотра.':'Проект открыт.');
  }
  function pick(button,input,fn){
@@ -346,26 +376,34 @@
  }
  async function draft(save){
    el('menu').close();
-   const key='mango-motion374-v1';let data;
-   if(mobile||location.protocol==='file:'){
-     data=localStorage.getItem(key);
-     if(save){
-       if(data&&revision!==data&&!confirm('Заменить сохранённый черновик?'))return;
-       const value=JSON.stringify(p);
-       try{localStorage.setItem(key,value)}catch{throw Error('Недостаточно свободного места для черновика. Сохраните проект в файл.')}
-       revision=value;
+   await busy(save?'Сохраняем черновик':'Открываем черновик',async signal=>{
+     const key='mango-motion374-v1',value=save?JSON.stringify(project()):null;
+     let data,rev;
+     if(mobile||location.protocol==='file:'){
+       data=localStorage.getItem(key);rev=data;
+       if(save){
+         if(data&&revision!==rev&&!confirm('Заменить сохранённый черновик?'))return;
+         try{localStorage.setItem(key,value)}catch{throw Error('Недостаточно свободного места для черновика. Сохраните проект в файл.')}
+         revision=value;
+       }
+     }else{
+       if(!identity){const {user,epoch}=await post('hub',{op:'init'},signal);identity={user,epoch}}
+       const req=extra=>post('hub',{...identity,op:'motion374',...extra},signal);
+       const result=await req({action:'load'});data=result.value;rev=result.rev;
+       if(save){
+         if(data&&revision!==rev&&!confirm('Заменить сохранённый черновик?'))return;
+         revision=(await req({action:'save',rev,value})).rev;
+       }
      }
-   }else{
-     if(!identity){const {user,epoch}=await post('hub',{op:'init'});identity={user,epoch}}
-     const req=extra=>post('hub',{...identity,op:'motion374',...extra});
-     const result=await req({action:'load'});data=result.value;
      if(save){
-       if(data&&revision!==result.rev&&!confirm('Заменить сохранённый черновик?'))return;
-       revision=(await req({action:'save',rev:result.rev,value:JSON.stringify(p)})).rev;
-     }else revision=result.rev;
-   }
-   if(save)status('Черновик сохранён без звуковой дорожки.');
-   else{if(!data)throw Error('Черновик ещё не сохранён.');await busy('Открываем черновик',signal=>restore(JSON.parse(data),signal))}
+       if(!track)savedEdit=currentEdit;
+       status('Черновик сохранён без звуковой дорожки.');
+     }else{
+       if(!data)throw Error('Черновик ещё не сохранён.');
+       let doc;try{doc=JSON.parse(data)}catch{throw Error('Черновик повреждён. Откройте проект из файла.')}
+       await restore(doc,signal);revision=rev;
+     }
+   });
  }
  click('draft',()=>draft(true));click('load',()=>draft(false));
  function join(buffers,seconds){
@@ -403,7 +441,8 @@
    for(const [i,s] of q.scenes.entries()){
      const text=s.text.trim()||s.title.trim();
      if(!text)throw Error('Добавьте текст в сцену '+(i+1)+'.');
-     const bytes=mobile?await mobile.speak(text):decode((await post('motionvoice',{text},signal)).wav);
+     signal.throwIfAborted();
+     const bytes=mobile?await mobile.speak(text,signal):decode((await post('motionvoice',{text},signal)).wav);
      signal.throwIfAborted();
      const b=await audioDecode(bytes);
      s.seconds=Math.max(.4,b.duration+.18);duration+=s.seconds;
@@ -418,6 +457,7 @@
  const route=new URLSearchParams(location.hash.slice(1));
  const incoming=route.get('text')?.slice(0,6000);
  if(incoming){try{history.replaceState(null,'',location.pathname)}catch{}}
+ if(incoming)currentEdit=++sequence;
  el('script').value=incoming||demo;ui();tab(incoming?'story':'scene');
  status(incoming?'Текст передан из Mango. Проверьте его и создайте сцены.':'Локальный режим · '+art.styles.length+' пресета · до 2 минут');
  if(route.get('from')==='forma375'){

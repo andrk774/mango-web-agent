@@ -8,15 +8,15 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 if __package__:
-    from .build import build, check_path, SEEDS
+    from .build import build, check_path, SEEDS, VERSION
 else:
     sys.path.insert(0, str(HERE.parents[1]))
-    from tools.update375.build import build, check_path, SEEDS
+    from tools.update375.build import build, check_path, SEEDS, VERSION
 
 def release(destination):
     out = Path(destination).resolve()
     out.mkdir(parents=True,exist_ok=True)
-    portable = out/'Mango-37.5'
+    portable = out/f'Mango-{VERSION}'
     portable.mkdir()
     with tempfile.TemporaryFile() as tmp:
         subprocess.run(['git','archive','--format=zip','HEAD:workshop-37.1'],cwd=HERE.parents[2],stdout=tmp,check=True)
@@ -38,11 +38,11 @@ def release(destination):
                 p.write_bytes(tree.read(entry))
     files=sorted(p for p in portable.rglob('*') if p.is_file())
     digest=lambda data:hashlib.sha256(data).hexdigest()
-    index=portable/'MANGO375-SHA256.txt'
+    index=portable/f"MANGO{VERSION.replace('.', '')}-SHA256.txt"
     index.write_bytes(''.join(digest(p.read_bytes())+'  '+p.relative_to(portable).as_posix()+'\n' for p in files).encode())
     files.append(index)
-    build(portable,out/'Mango-37.5-Update.zip')
-    output=out/'Mango-37.5-Windows-x64.zip'
+    build(portable,out/f'Mango-{VERSION}-Update.zip')
+    output=out/f'Mango-{VERSION}-Windows-x64.zip'
     with ZipFile(output,'x') as archive:
         for p in files:
             info=ZipInfo(p.relative_to(out).as_posix(),date_time=(2026,12,28,0,0,0))

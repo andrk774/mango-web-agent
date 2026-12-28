@@ -5,7 +5,13 @@ body,h1,h2,p{margin:0}
 button,input,select{font:inherit;color:inherit;border:1px solid #cfdbde;border-radius:10px;min-height:42px;background:#fff;padding:8px 14px;min-width:0}
 button{cursor:pointer;font-weight:600;transition:.12s}
 button:hover{border-color:var(--green);color:var(--green)}
-button:disabled{opacity:.55;cursor:wait}
+button:disabled{opacity:.55;cursor:not-allowed}
+[aria-busy=true] button:disabled{cursor:wait}
+#pending{position:sticky;top:6px;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff5db;color:#754411;padding:10px 14px;margin-top:10px;border:1px solid #e6cc8b;border-radius:12px;font-size:14px}
+#pending span{flex:1 1 210px}
+#pending button{min-height:36px;padding:7px 10px;font-size:13px}
+#pending #apply{background:#754411;color:#fff;border-color:transparent}
+@media(max-width:580px){#pending{top:0;gap:5px;padding:7px 10px}#pending span{flex-basis:100%}#pending button{flex:1}}
 button.primary,#export{background:var(--green);border-color:transparent;color:white}
 button.primary:hover,#export:hover{background:#005b50}
 :focus-visible{outline:3px solid #e99037;outline-offset:1px}

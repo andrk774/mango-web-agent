@@ -43,7 +43,28 @@ const MangoFactory=(()=>{
  }
  function open(t){selectedId=t.id||'';version=t.rev||'';team=structuredClone(t);dirty=false;render()}
  function leave(){return !dirty||confirm('Закрыть черновик без сохранения?')}
- async function load(){
+ // A list, save or delete response can replace the current team, including all roles.
+ // Leave the task text editable and let the 3D shortcut await the first load.
+ let loading=null,running=false;
+ function syncEditor(){
+  const locked=!ready||!!loading;
+  for(const id of ['fNew','fName','fTeams','fSave','fCopy','fLimit','fDevice'])$(id).disabled=locked;
+  for(const input of $('fSteps').querySelectorAll('input,select,button,textarea'))input.disabled=locked;
+  $('fAdd').disabled=locked||team.agents.length===6;
+  $('fDelete').disabled=locked||!selectedId;
+  $('f3D').disabled=ready&&locked;
+  $('fRun').disabled=locked||running;
+ }
+ function update(message,fn){
+  if(loading)return loading;
+  loading=Promise.resolve().then(fn).finally(()=>{
+   loading=null;$('fBusy').textContent='';syncEditor()
+  });
+  $('fBusy').textContent=message;syncEditor();
+  return loading
+ }
+ function load(){return update('Загружаю команды…',loadTeams)}
+ async function loadTeams(){
   if(!state37)await refresh();
   if(!state37)throw Error('Дождитесь загрузки профиля');
   data=await hub('factoryList');if(!ready){open(data.teams[0]||starter());ready=true}else render()
@@ -72,10 +93,15 @@ const MangoFactory=(()=>{
  });
  click('fAdd',()=>{if(team.agents.length<6){team.agents.push({role:'Проверяющий',model:'',skill:'review',previous:true});dirty=true;render()}});
  click('fCopy',()=>{selectedId=version='';team.name=team.name.slice(0,70)+' · копия';dirty=true;render()});
- click('fSave',async()=>{data=await hub('factorySave',{id:selectedId,rev:version,team});open(data.teams[0]);notice('Команда сохранена')});
- click('fDelete',async()=>{if(selectedId&&confirm('Удалить сохранённую команду? Задания останутся.')){
-  data=await hub('factoryDelete',{id:selectedId,rev:version,approved:true});open(data.teams[0]||starter())
- }});
+ click('fSave',()=>update('Сохраняю команду…',async()=>{
+  data=await hub('factorySave',{id:selectedId,rev:version,team});open(data.teams[0]);notice('Команда сохранена')
+ }));
+ click('fDelete',()=>{
+  if(!selectedId||!confirm('Удалить сохранённую команду? Задания останутся.'))return;
+  return update('Удаляю команду…',async()=>{
+   data=await hub('factoryDelete',{id:selectedId,rev:version,approved:true});open(data.teams[0]||starter())
+  })
+ });
  function acceptInput(query,body){
   const prevQuery=$('fQuery').value,prevBody=$('fBody').value;
   return (!prevQuery&&!prevBody)||(prevQuery===query&&prevBody===body)||
@@ -88,19 +114,19 @@ const MangoFactory=(()=>{
   $('fQuery').value=query;$('fBody').value=body
  });
  click('fRun',async()=>{
-  $('fRun').disabled=true;
+  running=true;syncEditor();
   try{
    await hub('factoryRun',{team,query:$('fQuery').value,body:$('fBody').value,device:$('fDevice').value,keep:$('fKeep').checked});
    $('fKeep').checked=false;await refresh();show('team');$('jobs').scrollIntoView()
-  }finally{$('fRun').disabled=false}
+  }finally{running=false;syncEditor()}
  });
  return {async openPage(){await load();show('factory')},
  async intake(query,body){
   if(!body.trim()||body.length>60000)throw Error('Выберите до 60 000 знаков материала');
-  if(!acceptInput(query,body))return;
-  await load();show('factory');$('fQuery').value=query;$('fBody').value=body;
+  await load();if(!acceptInput(query,body))return;
+  show('factory');$('fQuery').value=query;$('fBody').value=body;
   $('fQuery').scrollIntoView({block:'center'});notice('Проверьте материал и выберите команду перед запуском')
- },async reopen(v){if(!leave()||!acceptInput(v.query,v.body))return;await load();show('factory');open(v.factory);$('fQuery').value=v.query;$('fBody').value=v.body},
+ },async reopen(v){await load();if(!leave()||!acceptInput(v.query,v.body))return;show('factory');open(v.factory);$('fQuery').value=v.query;$('fBody').value=v.body},
  markdown(j){
   const block=s=>'    '+s.replaceAll('\n','\n    ');
   return txt('Mango-'+j.id.slice(0,8)+'.md','# Итоги команды Mango\n\n'+block(j.factory.name+'\n'+j.title+'\n'+j.status)+'\n\n'+j.steps.map((s,i)=>'## Шаг '+(i+1)+'\n\n'+block(s.role+' · '+s.source+'\n\n'+s.answer)).join('\n\n'))

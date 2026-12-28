@@ -25,6 +25,23 @@ function prompts() {
   match('Гайка M12×1,75, зазор 0,15', 'nut', {diameter:12,pitch:1.75,gap:0.15});
   match('Шестерня 26 зубьев, модуль 1,5, вал 4', 'gear', {teeth:26,module:1.5,bore:4});
   match('Усечённый конус 80х20х50', 'cone', {diameter:80,top:20,height:50});
+  // Keep units local to a dimension unless the only unit follows the whole tuple.
+  match('Корпус 12 см × 80 мм × 3 см, стенка 2 мм', 'enclosure', {width:120,depth:80,height:30});
+  match('Цилиндр Ø5см×120 мм','cylinder',{diameter:50,height:120});
+  match('Пластина 8 см на 5 см на 2 мм без отверстий','plate',{width:80,depth:50,height:2,count:0});
+  match('Кольцо Ø80 мм, внутри Ø20 мм, толщина 4','ring',{diameter:80,bore:20,height:4});
+  match('Шестерня 30×0,2×0,6 см','gear',{teeth:30,module:2,height:6});
+  match('Фланец Ø90, под 4 болта Ø6, центр Ø30 на окружности 66','flange',{count:4,hole:6,bore:30});
+  match('Гайка М12×1,75×8','nut',{diameter:12,pitch:1.75,height:8});
+  match('Болт М6×3см','bolt',{diameter:6,length:30});
+  assert.ok(M.parse('Шестерня -20 зубьев, модуль 2').warnings.length);
+  assert.ok(M.parse('Гайка М8, шаг 0').warnings.length);
+  assert.ok(M.parse('Брусок -25×30×5').warnings.length);
+  assert.ok(M.parse('Дом с балконом','box').unsupported);
+  assert.ok(M.parse('Куб 5 дюймов').unsupported);
+  assert.ok(!M.parse('80×40×12','box').unsupported);
+  assert.equal(M.parse('80×40×12','box').params.height,12);
+  assert.ok(!M.parse('Ø60, высота 120','cylinder').unsupported);
   assert.ok(M.parse('Дом с балконом','box').warnings.length);
   assert.ok(M.parse('Фланец Ø60, 8 отверстий Ø12, центр 58').warnings.length);
   assert.ok(M.build('cup',{wall:0.5}).checks.some(c=>!c.ok));

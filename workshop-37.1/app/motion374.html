@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Студия анимации · Mango 37.5</title>
+<title>Студия анимации · Mango 37.5.1</title>
 <link rel="stylesheet" href="motion374.css">
 <script defer src="motion-art374.js"></script>
 <script defer src="motion-core374.js"></script>
@@ -13,7 +13,7 @@
 <body>
 <header>
  <button id="back" title="Вернуться в Mango" aria-label="Вернуться в Mango">‹</button>
- <span class="brand"><i></i>Mango</span><span class="version">37.5</span>
+ <span class="brand"><i></i>Mango</span><span class="version">37.5.1</span>
  <h1>Студия анимации</h1>
  <div class="actions">
  <button id="project">Проект <span>⌄</span></button>
@@ -47,7 +47,7 @@
  <div class="panel" id="story">
   <h2>Из текста в видео</h2>
   <p>Каждая строка или предложение станет сценой. Заголовок можно отделить от текста знаком |.</p>
-  <textarea id="script" rows="8" maxlength="6000" placeholder="Напишите историю…"></textarea>
+  <textarea id="script" rows="8" maxlength="6100" placeholder="Напишите историю…"></textarea>
   <button id="generate" class="hot wide">✦ &nbsp; Создать сцены</button>
   <button id="quick" class="wide">Создать и сохранить видео</button>
   <button id="fromScenes" class="link">Взять текст из сцен</button>
@@ -62,6 +62,7 @@
   <div class="pair"><label>Иллюстрация<select id="subject"></select></label><label>Движение<select id="motion"></select></label></div>
   <label id="chart">Значения через пробел<input id="values" placeholder="12 25 52 80" maxlength="100"></label>
   <p id="turntable" hidden></p>
+  <button id="discard3D" class="link" hidden>Убрать кадры 3D из проекта</button>
   <label><span id="styleName">Художественный стиль</span><select id="style"></select></label>
   <div id="swatches"></div>
   <div class="row"><button class="link" id="apply">Стиль для всех сцен</button><button id="remix" aria-label="Новый вариант рисунка">↻ Вариант</button></div>
@@ -97,7 +98,7 @@
  <input type="file" id="file" accept=".json,application/json" hidden>
  <button class="wide" id="draft">Сохранить локальный черновик</button>
  <button class="wide" id="load">Открыть локальный черновик</button>
- <p>Проект сохраняет сцены, кадры 3D, движение и звук. Черновик сохраняется без звука.</p>
+ <p>Проект сохраняет сценарий, сцены, кадры 3D, движение и звук. Черновик сохраняется без звука.</p>
 </dialog>
 <dialog id="formats">
  <div class="row"><h2>Экспорт</h2><button class="close" aria-label="Закрыть">✕</button></div>
