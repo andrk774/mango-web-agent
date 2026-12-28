@@ -620,7 +620,13 @@ if __name__=='__main__':
         check(not args.device_only,'Загрузка недоступна в режиме без сети')
         check(args.model_name==Path(args.model_name).name and args.model_name.endswith('.gguf'),'Нужно имя GGUF без пути')
         from model_download import download
-        installed=download(args.model_url,BASE.parent/'GPU-Models'/args.model_name,args.model_bytes,args.model_sha256 or '')
+        last_percent=[-1]
+        def model_progress(done,total):
+            percent=done*100//total
+            if percent!=last_percent[0]:
+                last_percent[0]=percent
+                print(f'Модель: {percent}% ({done}/{total} байт). Ctrl+C остановит загрузку с сохранением частичного файла.',flush=True)
+        installed=download(args.model_url,BASE.parent/'GPU-Models'/args.model_name,args.model_bytes,args.model_sha256 or '',progress=model_progress)
         args.model.append(installed)
     source = BASE / 'project373.txt'
     previous = None
