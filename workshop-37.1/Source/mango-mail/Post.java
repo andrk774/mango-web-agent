@@ -87,6 +87,10 @@ public final class Post extends Activity {
         @JavascriptInterface public void saveFile(String name,String data){
             runOnUiThread(()->{if(!closed)documents.save(name,data);});
         }
+        @JavascriptInterface public void openMotion(String script,String profile){
+            if(script==null || script.length()>6000 || profile==null || profile.length()>128)return;
+            runOnUiThread(()->{if(trusted()) startActivity(new Intent(Post.this,Motion.class).putExtra("script",script).putExtra("profile",profile));});
+        }
         @JavascriptInterface public void scan(){runOnUiThread(()->{if(trusted())startActivityForResult(new Intent(Post.this,Scan.class),9);});}
         @JavascriptInterface public void request(int n,String json){
             if(closed || json==null)return;

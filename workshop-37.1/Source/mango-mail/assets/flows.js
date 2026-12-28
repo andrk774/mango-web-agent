@@ -167,7 +167,7 @@ window.MangoFlows373=(()=>{
    const value=validatedOutput();
    return mangoSaveFile('Mango-flow.'+format,format==='csv'?'\uFEFF'+value:value,({json:'application/json',csv:'text/csv',txt:'text/plain'})[format])
   });
-  const output=card(summary,out,trace,row(keep,exportFile,btn('В письмо',()=>draft373(title.value,validatedOutput()))),
+  const output=card(summary,out,trace,row(keep,exportFile,btn('В письмо',()=>draft373(title.value,validatedOutput())),btn('В анимацию',()=>openMotion374(validatedOutput()))),
    row(btn('В исходный текст',()=>{
     const value=validatedOutput();
     if(confirm('Заменить исходный текст результатом?')){source.value=value;invalidate();source.focus()}

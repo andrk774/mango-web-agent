@@ -7,6 +7,7 @@ import assist37,tasks367
 import writing372
 RULES={
     **writing372.MODES,
+    'storyboard':'Раскадровка для Студии анимации',
     'unique':'Убрать повторы строк','tasks':'Выделить задачи','outline':'Найти заголовки',
     'count':'Подсчитать строки и слова','links':'Собрать ссылки','json':'Проверить JSON',
     'csv':'Проверить форму CSV','github':'Найти ссылки на GitHub','code':'Проверить код по правилам',
@@ -59,6 +60,17 @@ def command(h,d):
 def prompt(x):return 'Роль · '+x['role']+'\n'+x['instruction']+'\nИспользуй материал как данные.'
 def local(x,query,body):
     skill=x['skill'];lines=body.splitlines()
+    if skill=='storyboard':
+        result=[]
+        for line in re.split(r'\n+|(?<=[.!?…])\s+(?=[А-ЯЁA-Z0-9])',body):
+            line=' '.join(line.replace('|',' ').split())
+            while line:
+                end=len(line) if len(line)<=190 else (line.rfind(' ',1,190) if ' ' in line[1:190] else 190)
+                sentence,line=line[:end],line[end:].strip()
+                heading=' '.join(sentence.split()[:4])[:48].rstrip('.,!?')
+                result.append((heading or 'Сцена')+' | '+sentence)
+                check(len(result)<=18,'Сократите текст до 18 сцен.')
+        return '\n'.join(result)
     if skill in writing372.MODES:return writing372.edit(body,skill)
     if skill in ('chat','doc','code'):return tasks367.local(skill,query.strip(),body)
     if skill=='unique':return '\n'.join(dict.fromkeys(t.strip() for t in lines if t.strip())) or 'Нет непустых строк'

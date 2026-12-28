@@ -40,3 +40,6 @@
 #biz .flow-choice ins{color:#0e634c}
 #biz .flow-list{max-height:310px;overflow:auto}
 #biz .flow-summary{font-variant-numeric:tabular-nums}
+#openMotion{display:flex;align-items:center;gap:10px;text-align:left;color:#f9fff9;background:linear-gradient(112deg,#113831,#166756);border:1px solid #1b594c;border-radius:15px;padding:9px 15px;width:100%;margin:0 0 12px}
+#openMotion svg{width:29px;height:29px;stroke:none}
+#openMotion b{margin-left:auto;display:flex}#openMotion b svg{width:19px;height:19px}

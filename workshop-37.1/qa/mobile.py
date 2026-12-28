@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     p.route('**/*',serve)
     p.on('dialog',lambda d:d.accept())
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.add_init_script('''window.MangoPost={request:(n,json)=>setTimeout(()=>{
+    p.add_init_script('''window.MangoPost={openMotion:t=>window.scenario=t,request:(n,json)=>setTimeout(()=>{
       const v=JSON.parse(json),old=JSON.parse(localStorage.getItem("fixture")||'{"version":7,"data":{"nodes":[{"label":"Mango Demo","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"rows":[{"kind":"draft","body":"Текст 1.2","title":"Из версии 1.2","node":"","id":"123"}],"acks":[],"last":""}}')
       if(v.op==="load")return receive(n,old);
       if(v.op==="cache373")return receive(n,{ok:true});
@@ -29,6 +29,11 @@ with sync_playwright() as pw:
     },5),saveFile:(name,raw)=>{window.exported=raw;finishExport373(1)}}''')
     p.goto(host+'index.html')
     expect(p.locator('#rows')).to_contain_text('Из версии 1.2')
+    def poll(expr):
+        for i in range(90):
+            if p.evaluate(expr):return
+            p.wait_for_timeout(50)
+        raise AssertionError(expr)
     def click(text): p.locator('#biz').get_by_role('button',name=text,exact=True).click()
     def put(key,text): p.fill('#mb-'+key,text)
     def biz():p.click('[data-area=biz]')
@@ -42,6 +47,9 @@ with sync_playwright() as pw:
         p.evaluate('document.getElementById("exportNotice").textContent="";window.scrollTo(0,0)')
         p.screenshot(path=tmp/('mobile-'+name+'.png'))
     try:
+        if 'assets/motion374.html' in assets.namelist():
+            p.click('#openMotion')
+            assert p.evaluate("scenario===''")
         biz();fits();click('＋ Заявка')
         put('name','Алиса');put('service','Приём');put('amount','123,45');click('Сохранить')
         expect(p.locator('#biz')).to_contain_text('Нужен контакт')
@@ -57,7 +65,7 @@ with sync_playwright() as pw:
         expect(p.locator('#biz')).to_contain_text('Выполнено')
         screenshot('crm')
         view('sales');expect(p.locator('#biz')).to_contain_text('123,45');screenshot('sales')
-        click('Скачать CSV');p.wait_for_function('!!window.exported')
+        click('Скачать CSV');poll('!!window.exported')
         assert '123.45' in base64.b64decode(p.evaluate('exported')).decode()
         view('editor');put('title','Описание');put('body','На данный момент   готово');click('Упростить')
         assert p.input_value('#mb-body')=='сейчас готово'
@@ -87,17 +95,20 @@ with sync_playwright() as pw:
         click('Запустить');expect(p.locator('.flow-summary')).to_contain_text('Сохранено в истории')
         fits();screenshot('flows')
         p.fill('#mb-flowOutput','Проверено вручную');click('Сохранить правки')
-        p.wait_for_function('JSON.parse(localStorage.fixture).data.business373.local.runs.length===2')
+        poll('JSON.parse(localStorage.fixture).data.business373.local.runs.length===2')
         click('В письмо');assert p.input_value('#body')=='Проверено вручную';p.click('#close')
         def flow_file(name,text):
             p.set_input_files('#biz input[type=file]',{'name':name,'mimeType':'text/plain','buffer':text.encode('utf-8')})
             expect(p.locator('#mb-flowInput')).to_have_value(text)
         flow_file('list.txt','TODO Провести встречу');click('Проба без записи')
         assert p.input_value('#mb-flowOutput')=='TODO Провести встречу'
+        if 'assets/motion374.html' in assets.namelist():
+            click('В анимацию')
+            assert p.evaluate('scenario')=='TODO Провести встречу'
         flow_file('data.csv','Имя;Цена\nА;200\nБ');click('Проба без записи')
         expect(p.locator('#bNotice')).to_contain_text('проверьте количество полей')
         flow_file('data.csv','Имя;Цена\n"А; Б";200');click('Проба без записи')
-        p.evaluate('window.exported=null');click('Скачать');p.wait_for_function('!!window.exported')
+        p.evaluate('window.exported=null');click('Скачать');poll('!!window.exported')
         assert json.loads(base64.b64decode(p.evaluate('exported')))==[{'Имя':'А; Б','Цена':'200'}]
         p.get_by_role('button',name='Удалить шаг 1').click()
         p.select_option('#mb-flowStep','json');click('Добавить шаг')
@@ -115,7 +126,7 @@ with sync_playwright() as pw:
         p.select_option('#pc','a'*32);view('flows')
         expect(p.locator('#biz')).to_contain_text('Пока нет сохранённых шаблонов')
         p.select_option('#pc','')
-        view('backup');p.evaluate('window.exported=null');click('Сохранить копию');p.wait_for_function('!!window.exported')
+        view('backup');p.evaluate('window.exported=null');click('Сохранить копию');poll('!!window.exported')
         blob=base64.b64decode(p.evaluate('exported'));assert len(json.loads(blob)['data']['cards'])==2
         def restore(raw):
             p.set_input_files('#biz input[type=file]',{'name':'CRM.json','mimeType':'application/json','buffer':raw});click('Восстановить')

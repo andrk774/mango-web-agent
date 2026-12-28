@@ -1,4 +1,11 @@
 'use strict';
+function openMotion374(text=''){
+ if(text.length>6000)throw Error('Сократите текст до 6 000 знаков.');
+ const win=window.open('motion374.html'+(text?'#text='+encodeURIComponent(text):''),'_blank');
+ if(win)win.opener=null;
+ else notice('Разрешите открыть вкладку Студии анимации.',true);
+}
+document.querySelectorAll('[data-motion]').forEach(b=>b.onclick=guard(()=>openMotion374()));
 let state37,ctx37={},lastTick=0,section37='home',moving=false,skills37=[],custom37=[],view37,qr37='',pending37=false,jobRev='',roleRev='',phoneRev='';
 async function hub(op,body={},binary=false){
  const r=await fetch('/api/hub',{method:'POST',headers:{'Content-Type':'application/json','X-Workshop':key367},body:JSON.stringify({op,...ctx37,...body}),signal:AbortSignal.timeout(90000)});
@@ -77,6 +84,7 @@ function renderJobs(jobs,phones){
    const d=node('details');d.id='step'+j.id+i;d.open=opened.includes(d.id);
    d.append(node('summary',part.role+' · '+part.source+' · '+part.seconds+' с'),node('pre',part.answer),
    button('Скачать TXT',()=>txt(j.id.slice(0,8)+'-'+i+'.txt',part.answer)),
+   button('В Студию анимации',()=>openMotion374(part.answer)),
    button('В автоматизацию',()=>MangoFlow.intake(part.answer)),button('В материал',()=>{$('material').value=part.answer;window.scrollTo(0,0)}));a.append(d)
   });
   if(isLive)bar.append(button('Остановить',async()=>{await hub('cancel',{id:j.id});await refresh()}));

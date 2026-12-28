@@ -14,13 +14,18 @@ import java.util.concurrent.Executor;
 /** The system picker always asks the user. Never open a filesystem path or a remote URL. */
 final class SafeDocuments extends WebChromeClient {
     private static final int PICK = 31, SAVE = 32;
-    private final Post host;
+    private final Activity host;
+    private final java.util.function.BooleanSupplier trusted;
+    private final java.util.function.IntConsumer notifyExport;
     private final Executor io;
     private ValueCallback<Uri[]> callback;
     private boolean multi;
     private String encoded;
-    SafeDocuments(Post host, Executor io) { this.host=host; this.io=io; }
-    private boolean available(){ return callback==null && encoded==null && host.trusted(); }
+    SafeDocuments(Post host, Executor io) { this(host,io,host::trusted,host::exportResult); }
+    SafeDocuments(Activity host, Executor io, java.util.function.BooleanSupplier trusted, java.util.function.IntConsumer notifyExport) {
+        this.host=host;this.io=io;this.trusted=trusted;this.notifyExport=notifyExport;
+    }
+    private boolean available(){ return callback==null && encoded==null && trusted.getAsBoolean(); }
     @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> answer, FileChooserParams p) {
         if (!available() || (p.getMode()!=FileChooserParams.MODE_OPEN && p.getMode()!=FileChooserParams.MODE_OPEN_MULTIPLE)) {
             answer.onReceiveValue(null);return true;
@@ -49,7 +54,7 @@ final class SafeDocuments extends WebChromeClient {
     }
     void save(String name,String payload) {
         if (!available() || name==null || payload==null || payload.length()>32*1024*1024) {
-            host.exportResult(-1);return;
+            notifyExport.accept(-1);return;
         }
         name=name.replaceAll("[^a-zA-Zа-яА-ЯёЁ0-9._ ()-]","_");
         String ext=name.substring(name.lastIndexOf('.')+1).toLowerCase(Locale.ROOT);
@@ -70,14 +75,14 @@ final class SafeDocuments extends WebChromeClient {
             default -> null;
         };
         if (name.length()>140 || name.startsWith(".") || !name.contains(".") || mime==null) {
-            host.exportResult(-1);return;
+            notifyExport.accept(-1);return;
         }
         encoded=payload;
         try {
             host.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
               .addCategory(Intent.CATEGORY_OPENABLE).setType(mime)
               .putExtra(Intent.EXTRA_LOCAL_ONLY,true).putExtra(Intent.EXTRA_TITLE,name),SAVE);
-        } catch (RuntimeException ex) {encoded=null;host.exportResult(-1);}
+        } catch (RuntimeException ex) {encoded=null;notifyExport.accept(-1);}
     }
     void result(int request,int result,Intent data) {
         if(request==PICK && callback!=null) {
@@ -98,9 +103,9 @@ final class SafeDocuments extends WebChromeClient {
             answer.onReceiveValue(items.isEmpty()?null:items.toArray(new Uri[0]));
         } else if(request==SAVE && encoded!=null) {
             String raw=encoded;encoded=null;
-            if(result!=Activity.RESULT_OK || data==null){host.exportResult(0);return;}
+            if(result!=Activity.RESULT_OK || data==null){notifyExport.accept(0);return;}
             Uri uri=data.getData();
-            if(!safe(uri)){host.exportResult(-1);return;}
+            if(!safe(uri)){notifyExport.accept(-1);return;}
             io.execute(()->{
                 try {
                     byte[] body=android.util.Base64.decode(raw,android.util.Base64.NO_WRAP);
@@ -108,8 +113,8 @@ final class SafeDocuments extends WebChromeClient {
                         if(stream==null)throw new java.io.IOException();
                         stream.write(body);stream.flush();
                     }
-                    host.exportResult(1);
-                } catch(Exception ex){host.exportResult(-1);}
+                    notifyExport.accept(1);
+                } catch(Exception ex){notifyExport.accept(-1);}
             });
         }
     }

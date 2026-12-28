@@ -30,6 +30,13 @@
  const click=HTMLAnchorElement.prototype.click;
  HTMLAnchorElement.prototype.click=function(){if(!link(this))click.call(this)};
  document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&link(a))e.preventDefault()},true);
+ window.openMotion374=script=>{
+  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 1.4');
+  if(script.length>6000)return notice('Для анимации выберите текст до 6000 знаков');
+  if(!state)return notice('Дождитесь загрузки профиля');
+  MangoPost.openMotion(script,selected||'')
+ };
+ $('openMotion').onclick=()=>openMotion374('');
  window.currentArea='mail';
  window.showArea373=area=>{
   if(!state)return;

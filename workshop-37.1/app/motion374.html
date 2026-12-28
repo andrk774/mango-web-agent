@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Студия анимации · Mango 37.4</title>
+<link rel="stylesheet" href="motion374.css">
+<script defer src="motion-art374.js"></script>
+<script defer src="motion-core374.js"></script>
+<script defer src="motion-export374.js"></script>
+<script defer src="motion374.js"></script>
+</head>
+<body>
+<header>
+ <button id="back" title="Вернуться в Mango" aria-label="Вернуться в Mango">‹</button>
+ <span class="brand"><i></i>Mango</span><span class="version">37.4</span>
+ <h1>Студия анимации</h1>
+ <div class="actions">
+ <button id="project">Проект <span>⌄</span></button>
+ <button id="export" class="hot"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M4 14v6h16v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Экспорт</button>
+ </div>
+</header>
+<main>
+<section class="stage">
+ <div class="rail">
+  <input id="name" maxlength="64" aria-label="Имя ролика" placeholder="Название проекта">
+  <div id="ratios" aria-label="Соотношение сторон"><button data-ratio="16:9">16:9</button><button data-ratio="9:16">9:16</button><button data-ratio="1:1">1:1</button></div>
+ </div>
+ <div class="screen"><canvas id="preview" aria-label="Предпросмотр ролика" width="960" height="540"></canvas></div>
+ <div class="transport">
+  <button id="prev" title="Предыдущая сцена" aria-label="Предыдущая сцена">❮</button>
+  <button id="play" aria-label="Воспроизвести" title="Пробел"></button>
+  <button id="next" title="Следующая сцена" aria-label="Следующая сцена">❯</button>
+  <output id="time">0:00</output><input type="range" id="seek" aria-label="Позиция" min="0" max="120" step="0.01"><output id="total"></output>
+ </div>
+</section>
+<section class="strip">
+ <div class="row"><h2>Сцены <span id="count"></span></h2><div class="tools">
+ <button id="left" title="Перенести влево" aria-label="Перенести влево">←</button><button id="right" title="Перенести вправо" aria-label="Перенести вправо">→</button>
+ <button id="copy" title="Дублировать" aria-label="Дублировать">⧉</button>
+ <button id="delete" title="Удалить" aria-label="Удалить сцену"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.8"/></svg></button>
+ <button id="add">＋ Сцена</button></div></div>
+ <div id="timeline" aria-label="Раскадровка"></div>
+</section>
+<aside>
+ <nav><button data-tab="story">Сценарий</button><button data-tab="scene">Сцена</button><button data-tab="move">Камера</button><button data-tab="sound">Звук</button></nav>
+ <div class="panel" id="story">
+  <h2>Из текста в видео</h2>
+  <p>Каждая строка или предложение станет сценой. Заголовок можно отделить от текста знаком |.</p>
+  <textarea id="script" rows="8" maxlength="6000" placeholder="Напишите историю…"></textarea>
+  <button id="generate" class="hot wide">✦ &nbsp; Создать сцены</button>
+  <button id="quick" class="wide">Создать и сохранить видео</button>
+  <button id="fromScenes" class="link">Взять текст из сцен</button>
+  <button id="example" class="link">Подставить пример с графиком</button>
+  <p>При создании сцен текущая раскадровка заменится. Для возврата используйте «Отменить».</p>
+ </div>
+ <div class="panel" id="scene" hidden>
+  <div class="row"><h2 id="inspector">Сцена</h2><label class="len"><input id="seconds" type="number" step="any" min=".4" max="120" aria-label="Длительность сцены"> с</label></div>
+  <label>Заголовок<input id="title" maxlength="70"></label>
+  <label>Текст для голоса и субтитров<textarea id="text" maxlength="260" rows="2"></textarea></label>
+  <label class="check"><input type="checkbox" id="captions"> Субтитры во всём ролике</label>
+  <div class="pair"><label>Иллюстрация<select id="subject"></select></label><label>Движение<select id="motion"></select></label></div>
+  <label id="chart">Значения через пробел<input id="values" placeholder="12 25 52 80" maxlength="100"></label>
+  <label>Художественный стиль<select id="style"></select></label>
+  <div id="swatches"></div>
+  <div class="row"><button class="link" id="apply">Стиль для всех сцен</button><button id="remix" aria-label="Новый вариант рисунка">↻ Вариант</button></div>
+ </div>
+ <div class="panel" id="move" hidden>
+  <h2>Ключевые кадры</h2>
+  <label>Переход между сценами<select id="transition"><option value="fade">Плавное смешение</option><option value="wipe">Слева направо</option><option value="cut">Без перехода</option></select></label>
+  <p>Выберите момент, настройте камеру и добавьте кадр. Увеличьте масштаб, чтобы сместить центр. Между точками камера движется плавно.</p>
+  <label>Момент сцены <output id="percent"></output><input id="position" type="range" min="0" max="100" step="1"></label>
+  <label>Масштаб <output id="zoomV"></output><input id="zoom" type="range" min="100" max="300"></label>
+  <label>По горизонтали<input id="x" type="range" min="-100" max="100"></label>
+  <label>По вертикали<input id="y" type="range" min="-100" max="100"></label>
+  <button id="put" class="wide hot">◆ &nbsp; Добавить кадр</button>
+  <div id="keys"></div>
+ </div>
+ <div class="panel" id="sound" hidden>
+  <h2>Локальная озвучка</h2>
+  <p>Используйте установленный системный голос. Каждая сцена займёт столько времени, сколько длится её реплика.</p>
+  <button class="wide hot" id="speak">Озвучить сцены</button>
+  <button class="wide" id="audio">Загрузить свою запись</button>
+  <input hidden type="file" id="audioFile" accept="audio/*">
+  <p>Для своей записи сцены растягиваются пропорционально. Изменение текста или времени отключит дорожку.</p>
+  <strong id="audioInfo"></strong>
+  <button id="mute" class="link">Убрать дорожку</button>
+ </div>
+</aside>
+<footer><span id="status" role="status"></span><button id="undo" disabled>↶ Отменить</button></footer>
+</main>
+<dialog id="menu">
+ <div class="row"><h2>Проект</h2><button class="close" aria-label="Закрыть">✕</button></div>
+ <button id="save" class="wide hot">Сохранить проект в файл</button>
+ <button id="open" class="wide">Открыть проект из файла</button>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+ <button class="wide" id="draft">Сохранить локальный черновик</button>
+ <button class="wide" id="load">Открыть локальный черновик</button>
+ <p>Файл проекта сохраняет сцены, движение и звук. Локальный черновик хранит только раскадровку и настройки.</p>
+</dialog>
+<dialog id="formats">
+ <div class="row"><h2>Экспорт</h2><button class="close" aria-label="Закрыть">✕</button></div>
+ <p id="dims"></p><div id="options"></div>
+ <p>Во время записи видео держите студию на экране. Доступность MP4 и WebM зависит от кодеков устройства. PNG сохраняет текущий кадр, GIF — анимацию без звука.</p>
+</dialog>
+<dialog id="wait"><h2 id="activity">Сохраняем…</h2><progress max="1"></progress><p id="notice"></p><button id="cancel">Отмена</button></dialog>
+<script type="application/json" id="sample">["Рассвет в горах | Первые лучи касаются вершин","Долина просыпается | Ветер шевелит листья деревьев","У самого моря | Солнечный свет играет на волнах","Город в движении | На улицы возвращаются краски"]</script>
+</body></html>
