@@ -238,6 +238,9 @@ class Workshop:
         if op=='torrent':
             import torrent37
             return torrent37.desktop(self,d)
+        if op=='solid':
+            import solid375
+            return solid375.export(d)
         if op=='motionvoice':
             import motion374
             return motion374.voice(d)
@@ -517,9 +520,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',mime)
         self.send_header('Content-Length',str(len(b)))
         css="; style-src 'self' 'unsafe-inline'" if self.path in ('/artex.html','/hub37.html') else ''
+        if self.path=='/forma375.html':css+="; style-src 'self' 'unsafe-inline'; worker-src blob:; script-src 'self' 'wasm-unsafe-eval'"
         if self.path=='/motion374.html':css+="; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self' blob:; script-src 'self'"
         if self.path=='/hub37.html':css+="; worker-src 'self' blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
-        ancestors = "'self'" if self.path == '/physics.html' else "'none'"
+        ancestors = "'self'" if self.path in ('/physics.html','/forma375.html') else "'none'"
         images="data: blob:" if self.path=='/hub37.html' else "data:"
         self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src "+images+"; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
         self.send_header('Cache-Control','no-store')
@@ -534,7 +538,8 @@ class Handler(BaseHTTPRequestHandler):
         for f,mime in [('gpu.html','text/html; charset=utf-8'),('gpu.js','text/javascript'),('gpu.css','text/css'),('reading.html','text/html; charset=utf-8'),('reading.js','text/javascript'),('records.js','text/javascript'),('artex.html','text/html; charset=utf-8'),('artex.js','text/javascript'),('merge.js','text/javascript'),('qrcode.js','text/javascript'),('owner.js','text/javascript'),('folders.js','text/javascript'),('peer.js','text/javascript'),('peer.html','text/html; charset=utf-8'),('peer.css','text/css')]:
             pages['/'+f]=(f,mime)
         for f,mime in [('ai368.css','text/css'),('ai368.js','text/javascript'),('center.css', 'text/css'),('common367.js', 'text/javascript'),('lab367.js', 'text/javascript'),('deck367.js', 'text/javascript'),('gallery367.js', 'text/javascript'),('lab367.html', 'text/html; charset=utf-8'),('deck367.html', 'text/html; charset=utf-8'),('gallery367.html', 'text/html; charset=utf-8'),('studio.html','text/html; charset=utf-8'),('studio.js','text/javascript'),('studio.css','text/css'),('academy365.html', 'text/html; charset=utf-8'), ('academy365.css', 'text/css'), ('cards-core.js', 'text/javascript'), ('academy365.js', 'text/javascript'), ('ocr365/eng.traineddata.gz', 'application/gzip'), ('ocr365/rus.traineddata.gz', 'application/gzip'), ('ocr365/tesseract-core-lstm.wasm.js', 'text/javascript'), ('ocr365/tesseract.min.js', 'text/javascript'), ('ocr365/worker.min.js', 'text/javascript')]:pages['/'+f]=(f,mime)
-        for f in ('motion374.html','motion374.css','motion374.js','motion-core374.js','motion-art374.js','motion-export374.js','service369.html','service369.js','service369.css','usbsha.js'):
+        for f in ('forma375.html','forma375.css','forma375.js','perf375.js','perf375.css',
+                  'models375.js','render375.js','engine375.js','sculta375.js','motion374.html','motion374.css','motion374.js','motion-core374.js','motion-art374.js','motion-export374.js','service369.html','service369.js','service369.css','usbsha.js'):
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
         for f in ('compute.js','compute-image.js','compute.css','physics.html', 'physics.css', 'physics.js', 'physics-kernel.js', 'physics-worker.js',
                   'physics-webgl.js', 'physics-view.js', 'coreload.js', 'coreload.css'):
@@ -618,7 +623,13 @@ if __name__=='__main__':
     if use_folder:
         args.model=localai.scan(BASE.parent/'GPU-Models')[:64]
         roots=[]
-        if previous and (BASE/'models374.txt').is_file():
+        if previous and (BASE/'models375.json').is_file():
+            siblings=json.loads(guarded(BASE,'models375.json').read_bytes())
+            check(type(siblings)==list and len(siblings)<=16,'Проверьте список папок моделей')
+            for sibling in siblings:
+                check(type(sibling)==str and sibling and sibling not in ('.','..') and not any(c in sibling for c in '/\\:'),'Проверьте имя папки моделей')
+                roots.append(BASE.parent.parent/sibling)
+        elif previous and (BASE/'models374.txt').is_file():
             sibling=guarded(BASE,'models374.txt').read_text(encoding='utf-8')
             if sibling and sibling not in ('.','..') and not any(c in sibling for c in '/\\:'):
                 roots.append(BASE.parent.parent/sibling)

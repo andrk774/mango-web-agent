@@ -8,7 +8,7 @@ sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}
 tools=${ANDROID_BUILD_TOOLS:-"$sdk/build-tools/35.0.0"}
 api=${ANDROID_JAR:-"$sdk/platforms/android-35/android.jar"}
 zx=${ZXING_JAR:?Point ZXING_JAR to ZXing core 3.5.3}
-out=${1:-"$PWD/mango-mail-1.4-unsigned.apk"}
+out=${1:-"$PWD/mango-mail-1.5-unsigned.apk"}
 work=$(mktemp -d "${TMPDIR:-/tmp}/mangomail.XXXXXX")
 mkdir "$work/classes" "$work/dex"
 cp -R "$src/assets" "$work/assets"
@@ -18,17 +18,20 @@ for base in suite373 market373 player373 care373; do
   if [ -s "$shared/$name" ]; then cp "$shared/$name" "$work/assets/"; elif [ ! -s "$work/assets/$name" ]; then echo "Missing shared asset: $name" >&2; exit 1; fi
  done
 done
-for name in motion374.html motion374.css motion374.js motion-core374.js motion-art374.js motion-export374.js; do
+for name in motion374.html motion374.css motion374.js motion-core374.js motion-art374.js motion-export374.js \
+  forma375.html forma375.css forma375.js perf375.js perf375.css \
+  models375.js render375.js engine375.js sculta375.js; do
  if [ ! -s "$shared/$name" ]; then echo "Missing studio file: $name" >&2; exit 1; fi
  cp "$shared/$name" "$work/assets/"
 done
 # Load the native bridge before any editor code. The page stays on the bundled origin.
-html="$work/assets/motion374.html"
-grep -q '<head>' "$html" || { echo 'Expected a document head in motion374.html' >&2; exit 1; }
-sed 's|<head>|<head><script src="mobile-motion.js"></script>|' "$html" >"$work/patched.html"
-mv "$work/patched.html" "$html"
+for html in "$work/assets/motion374.html" "$work/assets/forma375.html"; do
+ grep -q '<head>' "$html" || { echo "Expected a document head in $html" >&2; exit 1; }
+ sed 's|<head>|<head><script src="mobile-motion.js"></script>|' "$html" >"$work/patched.html"
+ mv "$work/patched.html" "$html"
+done
 "$tools/aapt2" compile --dir "$src/res" -o "$work/res.zip"
-"$tools/aapt2" link -o "$work/base.apk" --manifest "$src/AndroidManifest.xml" -I "$api" --min-sdk-version 29 --target-sdk-version 35 --version-code 5 --version-name 1.4 -A "$work/assets" "$work/res.zip"
+"$tools/aapt2" link -o "$work/base.apk" --manifest "$src/AndroidManifest.xml" -I "$api" --min-sdk-version 29 --target-sdk-version 35 --version-code 6 --version-name 1.5 -A "$work/assets" "$work/res.zip"
 javac -proc:none -encoding UTF-8 --release 17 -classpath "$api:$zx" -d "$work/classes" "$src"/*.java
 jar cf "$work/app.jar" -C "$work/classes" .
 if [ -n "${R8_JAR:-}" ]; then

@@ -14,11 +14,13 @@ import java.util.concurrent.*;
 
 /** Local studio, isolated from mail and devices by a different origin and a separate bridge. */
 public final class Motion extends Activity {
-    private String origin,home;
+    private String origin,home,forma;
     private static final int SAVE=71, CHUNK=96*1024;
     private static final Set<String> FILES=new HashSet<>(Arrays.asList(
         "motion374.html","motion374.css","motion374.js","motion-art374.js",
-        "motion-core374.js","motion-export374.js","mobile-motion.js"));
+        "motion-core374.js","motion-export374.js","mobile-motion.js",
+        "forma375.html","forma375.css","forma375.js","perf375.js","perf375.css",
+        "models375.js","render375.js","engine375.js","sculta375.js"));
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Bridge bridge=new Bridge();
@@ -30,6 +32,11 @@ public final class Motion extends Activity {
     private volatile File wav;
     private final Runnable timeout=()->voiceDone(false);
 
+    // The 3D editor and timeline share a local origin so the current tab can transfer its frames.
+    private boolean bundled(Uri uri){
+        String url=uri.buildUpon().fragment(null).build().toString();
+        return home.equals(url)||forma.equals(url);
+    }
     private boolean trusted(){return !closed&&loaded&&visible;}
     private void dispatch(String script){
         main.post(()->{if(!closed&&loaded) web.evaluateJavascript(script,null);});
@@ -42,6 +49,7 @@ public final class Motion extends Activity {
             "motion-"+UUID.nameUUIDFromBytes(profile.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         origin="https://"+namespace+".mango.invalid/";
         home=origin+"motion374.html";
+        forma=origin+"forma375.html";
         web=new WebView(this);
         WebSettings s=web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -52,9 +60,11 @@ public final class Motion extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.setWebViewClient(new WebViewClient(){
-            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
+                return !r.isForMainFrame() || !"GET".equals(r.getMethod()) || !bundled(r.getUrl());
+            }
             @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){
-                loaded=home.equals(Uri.parse(url).buildUpon().fragment(null).build().toString());
+                loaded=bundled(Uri.parse(url));
                 if(!loaded)finish();
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest req){
@@ -64,7 +74,7 @@ public final class Motion extends Activity {
                     &&(origin+name).equals(uri.buildUpon().fragment(null).clearQuery().build().toString())){
                     String type=name.endsWith(".html")?"text/html":name.endsWith(".js")?"text/javascript":"text/css";
                     Map<String,String> headers=new HashMap<>();
-                    headers.put("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; connect-src blob: data:; worker-src blob:; base-uri 'none'; form-action 'none'; frame-src 'none'");
+                    headers.put("Content-Security-Policy","default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-src 'none'");
                     headers.put("Cache-Control","no-store");
                     try{return new WebResourceResponse(type,"UTF-8",200,"OK",headers,getAssets().open(name));}
                     catch(IOException ignored){}
@@ -81,7 +91,7 @@ public final class Motion extends Activity {
         web.addJavascriptInterface(bridge,"StudioBridge");
         setContentView(web);
         String text=getIntent().getStringExtra("script");
-        web.loadUrl(home+(text==null||text.isEmpty()?"":"#text="+Uri.encode(text)));
+        web.loadUrl(getIntent().getBooleanExtra("forma",false)?forma:home+(text==null||text.isEmpty()?"":"#text="+Uri.encode(text)));
     }
     @Override protected void onResume(){super.onResume();visible=true;}
     @Override protected void onPause(){visible=false;super.onPause();}
@@ -142,6 +152,16 @@ public final class Motion extends Activity {
         private String mime,name;
         private boolean picking;
         private int expected,received;
+        private long ramMiB(boolean total){
+            if(!trusted())return -1;
+            try{
+                android.app.ActivityManager.MemoryInfo info=new android.app.ActivityManager.MemoryInfo();
+                getSystemService(android.app.ActivityManager.class).getMemoryInfo(info);
+                return (total?info.totalMem:info.availMem)/(1024*1024);
+            }catch(RuntimeException ignored){return -1;}
+        }
+        @JavascriptInterface public long availableRamMiB(){return ramMiB(false);}
+        @JavascriptInterface public long totalRamMiB(){return ramMiB(true);}
         @JavascriptInterface public void close(){main.post(()->{if(trusted())finish();});}
         @JavascriptInterface public void speak(String text){main.post(()->synthesize(text));}
         @JavascriptInterface public synchronized int voiceSize(){
@@ -164,6 +184,9 @@ public final class Motion extends Activity {
                 case "mp4" -> "video/mp4";case "webm" -> "video/webm";
                 case "gif" -> "image/gif";case "png" -> "image/png";
                 case "json" -> "application/json";case "wav" -> "audio/wav";
+                case "glb" -> "model/gltf-binary";case "obj" -> "model/obj";
+                case "step","stp" -> "model/step";case "stl" -> "model/stl";
+                case "svg" -> "image/svg+xml";
                 case "srt","txt" -> "text/plain";default -> null;
             };
             if(mime==null)return false;

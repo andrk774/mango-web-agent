@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Forma 3D Pro · Mango 37.5</title>
+<link rel="stylesheet" href="perf375.css"><link rel="stylesheet" href="forma375.css">
+<script defer src="models375.js"></script><script defer src="perf375.js"></script>
+<script defer src="render375.js"></script><script defer src="engine375.js"></script>
+<script defer src="sculta375.js"></script><script defer src="forma375.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 40 44" width="36" height="40" fill="none" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+   <path fill="#dbfbec" stroke="#068571" d="M20 3 37 12 20 21 3 12Z"/><path fill="#068571" stroke="#068571" d="M3 18 17 26V41L3 33Z"/><path fill="#fbab59" stroke="#fbab59" d="M37 18 23 26V41L37 33Z"/>
+  </svg>
+  <div><span>MANGO　/　37.5</span><h1>Forma 3D <b>Pro</b></h1></div>
+ </div>
+ <div class="actions">
+  <button id="back">В центр</button><button id="open">Открыть</button><input type="file" hidden id="input" accept=".json,.obj,.stl">
+  <button id="save">Сохранить проект</button>
+  <button id="motion" class="primary"><span aria-hidden="true">▷</span> В анимацию</button>
+ </div>
+</header>
+<main>
+ <form id="command">
+  <label for="description">Описание детали</label>
+  <input id="description" required maxlength="1000" autocomplete="off">
+  <button class="primary" id="create">Построить</button>
+ </form>
+ <nav id="presets" aria-label="Примеры деталей"></nav>
+ <div class="layout">
+  <section id="viewport" aria-label="Модель">
+   <div id="stage" role="img" aria-label="Поверните модель мышью или пальцем"></div>
+   <div class="float top">
+    <div><small id="engine">SCULTA　 /　 3D</small><h2 id="title">Подготовка…</h2></div>
+    <button id="spin" aria-pressed="false">↻ Авто</button>
+   </div>
+   <div class="float right">
+    <button id="plus" aria-label="Приблизить">+</button>
+    <button id="minus" aria-label="Отдалить">−</button>
+    <button id="home" aria-label="Исходный ракурс" title="Исходный ракурс">⌂</button>
+   </div>
+   <div class="float bottom">
+    <div id="size"></div>
+    <div class="toolbar">
+     <div class="views"><button id="iso">Объём</button><button id="top">Сверху</button><button id="front">Спереди</button></div>
+     <div id="colors" aria-label="Цвет предпросмотра"></div>
+    </div>
+   </div>
+  </section>
+  <section id="tools">
+   <div id="tabs">
+    <button data-tab="edit" aria-pressed="true">Размеры</button>
+    <button data-tab="inspect">Проверка</button>
+    <button data-tab="power">GPU</button>
+   </div>
+   <div id="edit">
+    <form id="controls">
+     <div class="row"><h2>Параметры</h2><small>мм</small></div>
+     <div id="fields"></div>
+     <button class="primary wide">Применить размеры</button>
+    </form>
+    <p id="importNote" hidden>Импортированная сетка без параметров. Единица измерения — мм. Сохранить её можно через экспорт.</p>
+    <p id="adjust"></p>
+   </div>
+   <div id="inspect" hidden>
+    <h2>Проверка для печати</h2>
+    <div id="checklist"></div>
+    <button class="wide" id="repair">Исправить сетку</button>
+    <p id="repaired"></p>
+    <label>Плотность материала, г/см³<input id="density" type="number" value="1.24" step=".01" min=".01" max="30"></label>
+    <p id="weight"></p>
+   </div>
+   <div id="power" hidden><h2>GPU Center Pro</h2><div id="perf"></div><p>Качество влияет на предпросмотр. Размеры и точность экспорта сохраняются.</p></div>
+   <div class="outputs">
+    <div class="row"><h2>Экспорт</h2><button id="blueprint">Чертёж SVG</button></div>
+    <div class="row"><select id="format" aria-label="Формат">
+     <option value="stl">STL · печать</option><option value="glb">GLB · 3D</option>
+     <option value="obj">OBJ · сетка</option><option value="step">STEP · CAD</option>
+     <option value="svg">SVG · чертёж</option><option value="png">PNG · кадр</option>
+    </select><button id="export">Скачать</button></div>
+   </div>
+  </section>
+ </div>
+ <div id="status" role="status" aria-live="polite">Загружаю локальный движок…</div>
+ <footer><span>STL и OBJ до 4 МиБ · модель в мм · проект .forma.json</span><button id="license">Sculta 0.5.1 · GPL v3+</button></footer>
+</main>
+<dialog id="sheet"><div class="row"><h2 id="caption"></h2><button id="close">Закрыть</button></div>
+ <img id="drawing" alt="Чертёж с размерами"><pre id="notice"></pre><button class="primary" id="svg">Скачать SVG</button>
+</dialog>
+</body>
+</html>

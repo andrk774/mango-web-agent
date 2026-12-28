@@ -1,6 +1,6 @@
 """Local Chromium acceptance. No outside service or hardware GPU required."""
 from pathlib import Path
-import os, sys, threading, tempfile, secrets, shutil
+import os, sys, threading, tempfile, secrets, shutil, re
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[1]
@@ -113,6 +113,12 @@ def ui(ctx,p,origin,td,app):
     lab.locator('#cores meter:visible').first.wait_for()
     lab.locator('#close').click()
     editor.locator('#mangoPhysicsWindow').wait_for(state='detached')
+    editor.locator('#mangoSolid').click()
+    lab.locator('#export:enabled').wait_for()
+    editor.once('dialog',lambda d:d.dismiss())
+    lab.locator('#motion').click()
+    lab.locator('#back').click()
+    editor.locator('#mangoPhysicsWindow').wait_for(state='detached')
     editor.on('dialog',lambda d:d.accept())
     if editor.locator('#robotLab #back').is_visible():
         editor.locator('#mangoPhysics').click()
@@ -124,6 +130,14 @@ def ui(ctx,p,origin,td,app):
             editor.wait_for_timeout(150)
         else:raise AssertionError('Imported part missing from assembly')
         print('Robotics Lab · new STL part OK',flush=True)
+        editor.locator('#mangoSolid').click()
+        lab.locator('#motion:enabled').click()
+        editor.locator('#mangoPhysicsWindow').wait_for(state='detached')
+        for attempt in range(60):
+            if editor.locator('#robotLab input').evaluate_all("xs=>xs.some(x=>x.value.startsWith('Mango-Forma-Pro.stl'))"):break
+            editor.wait_for_timeout(150)
+        else:raise AssertionError('Forma Pro part missing from assembly')
+        print('Robotics Lab · Forma Pro import OK',flush=True)
         editor.locator('#robotLab #back').click()
     editor.locator('#mangoPhysics').click()
     lab.locator('#level').select_option('1')
@@ -136,6 +150,12 @@ def ui(ctx,p,origin,td,app):
     if os.getenv('CAPTURE'):
         editor.wait_for_timeout(1400)
         editor.screenshot(path=os.environ['CAPTURE']+'/import.png')
+    editor.locator('#mangoSolid').click()
+    lab.locator('#motion:enabled').click()
+    editor.locator('#mangoPhysicsWindow').wait_for(state='detached')
+    assert editor.evaluate('window.uploaded')>36084
+    editor.locator('#metrics').first.filter(has_text=re.compile(r'1\s?112 треугольник')).wait_for()
+    print('Forma Pro → Forma import OK',flush=True)
     editor.close()
     fallback=ctx.new_page()
     fallback.add_init_script("""const old=HTMLCanvasElement.prototype.getContext;

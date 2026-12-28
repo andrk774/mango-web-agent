@@ -54,6 +54,22 @@ const MangoFactory=(()=>{
  $('fName').oninput=()=>{team.name=$('fName').value;dirty=true};
  $('fLimit').oninput=()=>{team.timeout=$('fLimit').value===''?'':$('fLimit').valueAsNumber;dirty=true};
  click('fNew',()=>{if(leave())open({name:'Новая команда',agents:[{role:'Автор',model:'',skill:'doc'}]})});
+ if($('f3D'))click('f3D',async()=>{
+  if(!ready)await load();
+  if(dirty)throw Error('Сначала сохраните текущий черновик команды. Текст задания останется в редакторе.');
+  open({name:'Деталь для Forma 3D',agents:[
+   {role:'Конструктор 3D',model:'',skill:'solid_design'},
+   {role:'Инженер',model:'',skill:'solid_engineer',previous:true},
+   {role:'Проверяющий',model:'',skill:'solid_check',previous:true}
+  ]});
+  dirty=true;
+  const query=$('fQuery'),body=$('fBody');
+  if(!query.value.trim()&&!body.value.trim())
+   body.value='Фланец Ø90, толщина 8, центр 30, 6 отверстий Ø6 на окружности 66';
+  if(!query.value.trim())query.value='Проверь размеры детали перед построением в Forma 3D.';
+  body.scrollIntoView({block:'center'});
+  notice('Команда 3D готова. Укажите одну деталь в миллиметрах и поставьте задачу в очередь.');
+ });
  click('fAdd',()=>{if(team.agents.length<6){team.agents.push({role:'Проверяющий',model:'',skill:'review',previous:true});dirty=true;render()}});
  click('fCopy',()=>{selectedId=version='';team.name=team.name.slice(0,70)+' · копия';dirty=true;render()});
  click('fSave',async()=>{data=await hub('factorySave',{id:selectedId,rev:version,team});open(data.teams[0]);notice('Команда сохранена')});

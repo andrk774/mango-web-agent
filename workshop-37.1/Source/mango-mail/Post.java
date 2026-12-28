@@ -91,6 +91,10 @@ public final class Post extends Activity {
             if(script==null || script.length()>6000 || profile==null || profile.length()>128)return;
             runOnUiThread(()->{if(trusted()) startActivity(new Intent(Post.this,Motion.class).putExtra("script",script).putExtra("profile",profile));});
         }
+        @JavascriptInterface public void openForma(String profile){
+            if(profile==null || profile.length()>128)return;
+            runOnUiThread(()->{if(trusted()) startActivity(new Intent(Post.this,Motion.class).putExtra("forma",true).putExtra("profile",profile));});
+        }
         @JavascriptInterface public void scan(){runOnUiThread(()->{if(trusted())startActivityForResult(new Intent(Post.this,Scan.class),9);});}
         @JavascriptInterface public void request(int n,String json){
             if(closed || json==null)return;

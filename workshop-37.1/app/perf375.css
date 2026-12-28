@@ -1,0 +1,80 @@
+/* Component styles shared across the desktop hub and the mobile editor. */
+.perf375 {
+  color-scheme:light;
+  container-type:inline-size;
+  max-width:100%;
+  min-width:0;
+  padding:12px;
+  background:#f3f7f4;
+  border:1px solid #dae7de;
+  border-radius:14px;
+  font:13px/1.45 "Segoe UI",system-ui,sans-serif;
+  color:#47635a;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  box-sizing:border-box;
+}
+.perf375 .pfControls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  align-items:end;
+  margin-bottom:10px;
+}
+.perf375 .pfControls label {
+  display:block;
+  color:#33594e;
+  font:inherit;
+  font-size:12px;
+  font-weight:600;
+  min-width:0;
+  margin:0;
+}
+.perf375 .pfControls select,.perf375 .pfControls button {
+  display:block;
+  width:100%;
+  margin:3px 0 0;
+  padding:6px;
+  min-height:40px;
+  border-radius:9px;
+  border:1px solid #c8dcd2;
+  color:#124d42;
+  background:white;
+  font:600 13px/1.35 "Segoe UI",system-ui,sans-serif;
+  cursor:pointer;
+  box-shadow:0 1px 1px #0d463b07;
+}
+.perf375 .pfControls button {background:#146753;color:white;border-color:#146753}
+.perf375 .pfControls button:enabled:hover {background:#0f5847}
+.perf375 .pfControls :disabled {opacity:.6;cursor:default}
+.perf375 :focus-visible {outline:3px solid #ec9733;outline-offset:2px}
+.perf375 .pfControls .pfSave {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  min-height:40px;
+  line-height:1.25;
+}
+.perf375 .pfSave input {
+  display:inline-block;
+  accent-color:#146753;
+  width:17px;
+  height:17px;
+  min-height:0;
+  margin:0;
+  padding:0;
+  flex:none;
+}
+.perf375 .pfStatus {color:#113f33;font-weight:700;font-size:14px}
+.perf375 .pfNotice,.perf375 .pfLocal {color:#7b4e15}
+.perf375 .pfResult {color:#0d644e;font-weight:650}
+.perf375 details {margin:7px 0 0;padding:0;border:0;background:transparent;color:inherit;font:inherit}
+.perf375 details summary {margin:0;cursor:pointer;color:#195f50;font:inherit;font-weight:650}
+.perf375 details[open] summary {margin-bottom:4px}
+@container (min-width:530px) {
+  .perf375 .pfControls {grid-template-columns:1fr 1fr minmax(132px,1fr) 1fr;gap:14px}
+}
+@container (max-width:210px) {
+  .perf375 .pfControls {grid-template-columns:1fr}
+}

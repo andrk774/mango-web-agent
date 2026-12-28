@@ -3,6 +3,9 @@
 window.Motion374 = (() => {
  const ratios={'16:9':[960,540],'9:16':[540,960],'1:1':[864,864]};
  const motions={pan:'Панорама',draw:'Прорисовка',zoom:'Приближение',rise:'Появление',still:'Без движения'};
+ const turns={turn:'Вращение',reverse:'В обратную сторону',still:'Стоп-кадр'};
+ // One immutable turntable per project. Copies of a scene share the decoded frames.
+ const pictures=new WeakMap();
  const max=18, limit=120;
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const duration=p=>p.scenes.reduce((n,s)=>n+s.seconds,0);
@@ -26,21 +29,72 @@ window.Motion374 = (() => {
    }
    return {...a};
  }
+ // Read the header before decoding. Never give the decoder a huge image,
+ // animated PNG or a URL that might cause an external request.
+ function inspectPng(url){
+   const prefix='data:image/png;base64,';
+   const bad=()=>{throw Error('Ожидаются квадратные PNG до 360 пикселей без анимации.')};
+   if(typeof url!=='string'||url.length>800*1024||!url.startsWith(prefix))bad();
+   let data;
+   try{data=atob(url.slice(prefix.length))}catch{bad()}
+   if(!data.startsWith('\x89PNG\r\n\x1a\n')||data.slice(12,16)!=='IHDR')bad();
+   const read=i=>data.charCodeAt(i)*16777216+data.charCodeAt(i+1)*65536+data.charCodeAt(i+2)*256+data.charCodeAt(i+3);
+   const side=read(16);
+   if(!(side>=1&&side<=360&&side===read(20))||read(8)!==13)bad();
+   for(let i=8;i+12<=data.length;){
+     const name=data.slice(i+4,i+8);
+     if(name==='acTL'||name==='fcTL'||(i!==8&&name==='IHDR'))bad();
+     i+=read(i)+12;
+     if(name==='IEND'&&i===data.length)return side;
+   }
+   bad();
+ }
+ async function prepare(p,signal){
+   const checked=validate(p);
+   const urls=checked.frames;
+   if(!urls||pictures.has(urls))return checked;
+   const sizes=urls.map(inspectPng);
+   if(sizes.some(n=>n!==sizes[0]))throw Error('Кадры 3D должны совпадать по размеру.');
+   const frames=[];
+   for(const url of urls){
+     signal?.throwIfAborted();
+     const img=new Image();img.src=url;
+     try{await img.decode()}catch{throw Error('Не удалось прочитать кадр 3D. Повторите экспорт из Forma.')}
+     if(img.naturalWidth!==sizes[0]||img.naturalHeight!==sizes[0])throw Error('Неверный размер кадра 3D.');
+     frames.push(img);
+   }
+   pictures.set(Object.freeze(urls),frames);
+   return checked;
+ }
+ function fromForma(data){
+   const title=typeof data.name==='string'&&data.name.trim()?data.name.trim().slice(0,64):'Модель Forma';
+   return {version:2,name:title,ratio:'1:1',transition:'fade',captions:true,frames:data.frames,
+     scenes:[{subject:'turntable',style:window.MangoArt374.styles[1].id,motion:'turn',
+       title,text:title,seconds:data.duration??5,seed:0,values:[],keys:[]}]};
+ }
  function validate(p){
    const art=window.MangoArt374;
    function check(b){if(!b)throw Error('Проверьте формат проекта, сцены и длительность до 120 секунд.')}
    function str(v,len){check(typeof v==='string'&&v.length<=len);return v}
    function num(v,a,b){check(Number.isFinite(v)&&v>=a&&v<=b);return v}
-   check(p&&p.version===1&&Object.hasOwn(ratios,p.ratio)&&Array.isArray(p.scenes)&&p.scenes.length>0&&p.scenes.length<=max);
+   check(p&&(p.version===1||p.version===2)&&Object.hasOwn(ratios,p.ratio)&&Array.isArray(p.scenes)&&p.scenes.length>0&&p.scenes.length<=max);
    const result={version:1,ratio:p.ratio,name:str(p.name,64),transition:['fade','wipe','cut'].includes(p.transition)?p.transition:'cut',captions:p.captions!==false,
     scenes:p.scenes.map(s=>{
-     check(s&&art.styles.some(a=>a.id===s.style)&&art.subjects.some(a=>a.id===s.subject)&&Object.hasOwn(motions,s.motion));
+     check(s&&art.styles.some(a=>a.id===s.style));
+     if(s.subject==='turntable')check(p.version===2&&Object.hasOwn(turns,s.motion));
+     else check(art.subjects.some(a=>a.id===s.subject)&&Object.hasOwn(motions,s.motion));
      check(Array.isArray(s.keys)&&s.keys.length<=32&&Array.isArray(s.values)&&s.values.length<=12);
      return {text:str(s.text,260),title:str(s.title,70),subject:s.subject,style:s.style,motion:s.motion,
        seconds:num(s.seconds,.4,120),seed:num(s.seed,0,2147483647),values:s.values.map(v=>num(v,-1000000,1000000)),
        keys:s.keys.map((k,i)=>{check(k&&(!i||k.t>s.keys[i-1].t));return {t:num(k.t,0,1),z:num(k.z,1,3),x:num(k.x,-1,1),y:num(k.y,-1,1)}})};
     })};
    check(duration(result)<=limit+.00001);
+   if(result.scenes.some(s=>s.subject==='turntable')){
+     if(!Array.isArray(p.frames)||p.frames.length<2||p.frames.length>24||
+       p.frames.some(url=>typeof url!=='string')||p.frames.reduce((n,url)=>n+url.length,0)>4194304)
+       throw Error('Для 3D нужно от 2 до 24 кадров общей длиной до 4 МиБ.');
+     result.version=2;result.frames=p.frames;
+   }
    return result;
  }
  function plan(input,style){
@@ -94,13 +148,31 @@ window.Motion374 = (() => {
    ctx.drawImage(layer,0,0);
    ctx.restore();
  }
+ function illustration(ctx,p,s,u){
+   const w=ctx.canvas.width,h=ctx.canvas.height;
+   if(s.subject!=='turntable'){
+     window.MangoArt374.draw(ctx,{...s,width:w,height:h},u);
+     return;
+   }
+   const frames=pictures.get(p.frames);
+   if(!frames)throw Error('Кадры 3D не загружены.');
+   const n=frames.length;
+   const index=s.motion==='still'?0:Math.min(n-1,Math.floor(u*n));
+   const picture=frames[s.motion==='reverse'?n-1-index:index];
+   const colors=window.MangoArt374.styles.find(a=>a.id===s.style).colors;
+   const gradient=ctx.createRadialGradient(w*.5,h*.35,0,w*.5,h*.35,Math.max(w,h)*.7);
+   gradient.addColorStop(0,colors[0]);gradient.addColorStop(1,colors[6]);
+   ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+   const side=Math.min(w,h);
+   ctx.drawImage(picture,(w-side)/2,(h-side)/2,side,side);
+ }
  function shot(ctx,p,s,u){
    const w=ctx.canvas.width,h=ctx.canvas.height;
    const cam=camera(s.keys,u);
    ctx.save();ctx.fillStyle='#18191f';ctx.fillRect(0,0,w,h);
    ctx.translate(-w*(cam.z-1)*(1+cam.x)/2,-h*(cam.z-1)*(1+cam.y)/2);
    ctx.scale(cam.z,cam.z);
-   window.MangoArt374.draw(ctx,{...s,width:w,height:h},u);
+   illustration(ctx,p,s,u);
    ctx.restore();
    ctx.save();
    const g=ctx.createLinearGradient(0,h*.44,0,h);
@@ -136,5 +208,5 @@ window.Motion374 = (() => {
    }
    ctx.restore();
  }
- return {ratios,motions,max,limit,clamp,duration,start,at,camera,validate,plan,caption,frame};
+ return {ratios,motions,turns,max,limit,illustration,fromForma,prepare,clamp,duration,start,at,camera,validate,plan,caption,frame};
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Студия анимации · Mango 37.4</title>
+<title>Студия анимации · Mango 37.5</title>
 <link rel="stylesheet" href="motion374.css">
 <script defer src="motion-art374.js"></script>
 <script defer src="motion-core374.js"></script>
@@ -13,7 +13,7 @@
 <body>
 <header>
  <button id="back" title="Вернуться в Mango" aria-label="Вернуться в Mango">‹</button>
- <span class="brand"><i></i>Mango</span><span class="version">37.4</span>
+ <span class="brand"><i></i>Mango</span><span class="version">37.5</span>
  <h1>Студия анимации</h1>
  <div class="actions">
  <button id="project">Проект <span>⌄</span></button>
@@ -61,7 +61,8 @@
   <label class="check"><input type="checkbox" id="captions"> Субтитры во всём ролике</label>
   <div class="pair"><label>Иллюстрация<select id="subject"></select></label><label>Движение<select id="motion"></select></label></div>
   <label id="chart">Значения через пробел<input id="values" placeholder="12 25 52 80" maxlength="100"></label>
-  <label>Художественный стиль<select id="style"></select></label>
+  <p id="turntable" hidden></p>
+  <label><span id="styleName">Художественный стиль</span><select id="style"></select></label>
   <div id="swatches"></div>
   <div class="row"><button class="link" id="apply">Стиль для всех сцен</button><button id="remix" aria-label="Новый вариант рисунка">↻ Вариант</button></div>
  </div>
@@ -92,11 +93,11 @@
 <dialog id="menu">
  <div class="row"><h2>Проект</h2><button class="close" aria-label="Закрыть">✕</button></div>
  <button id="save" class="wide hot">Сохранить проект в файл</button>
- <button id="open" class="wide">Открыть проект из файла</button>
+ <button id="open" class="wide">Открыть проект или кадры Forma</button>
  <input type="file" id="file" accept=".json,application/json" hidden>
  <button class="wide" id="draft">Сохранить локальный черновик</button>
  <button class="wide" id="load">Открыть локальный черновик</button>
- <p>Файл проекта сохраняет сцены, движение и звук. Локальный черновик хранит только раскадровку и настройки.</p>
+ <p>Проект сохраняет сцены, кадры 3D, движение и звук. Черновик сохраняется без звука.</p>
 </dialog>
 <dialog id="formats">
  <div class="row"><h2>Экспорт</h2><button class="close" aria-label="Закрыть">✕</button></div>

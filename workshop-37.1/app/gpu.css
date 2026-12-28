@@ -19,3 +19,6 @@ section{min-width:0;background:white;border:1px solid #dce4df;border-radius:20px
  .bar b{grid-column:2/-1}
  .bar a[href*="studio"],.bar .back{white-space:normal}
 }
+
+#perf375{margin-top:14px}
+#perf375 summary{margin-top:0}

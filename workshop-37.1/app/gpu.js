@@ -19,6 +19,7 @@ function click(id,fn){$(id).onclick=async e=>{
  try{await fn()}catch(e){error(e)}finally{btn.disabled=false}
 }}
 let current,paused=false,busy=false,tracks=new Map(),saved=null,quality=null,diagnostics={},benching=false;
+const perf375=MangoPerf375.mount($('perf375'),undefined,{poll:false});
 const qualityText={
  normal:'Обычная детализация, сглаживание и стандартный выбор адаптера браузером.',
  auto:'При открытии редактор запрашивает производительный GPU. При нехватке VRAM, нагреве или высокой загрузке он снижает разрешение и отключает сглаживание.',
@@ -45,6 +46,7 @@ function render(){
  if(!current)return;
  const g=current.cards.find(x=>x.id===$('card').value)||current.cards[0];
  const a=g||{},points=tracks.get(a.id)||[];
+ perf375.sample({...a,ram:current.ram,ramTotal:current.ramTotal});
  text('name',a.name||'Доступен режим CPU');
  text('source',[a.source||'Локальная система',a.driver].filter(Boolean).join(' · '));
  text('stamp',clock(current.at));text('note',current.note||'');

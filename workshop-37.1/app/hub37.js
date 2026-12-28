@@ -1,4 +1,12 @@
 'use strict';
+function openForma375(text=''){
+ if(text.startsWith('Деталь · '))text=text.split('\n')[0].slice('Деталь · '.length);
+ if(text.length>1000)throw Error('Сократите описание детали до 1000 знаков.');
+ const win=window.open('forma375.html'+(text?'#text='+encodeURIComponent(text):''),'_blank');
+ if(win)win.opener=null;
+ else notice('Разрешите открыть вкладку Forma 3D Pro.',true);
+}
+document.querySelectorAll('[data-solid]').forEach(b=>b.onclick=guard(()=>openForma375()));
 function openMotion374(text=''){
  if(text.length>6000)throw Error('Сократите текст до 6 000 знаков.');
  const win=window.open('motion374.html'+(text?'#text='+encodeURIComponent(text):''),'_blank');
@@ -85,6 +93,7 @@ function renderJobs(jobs,phones){
    d.append(node('summary',part.role+' · '+part.source+' · '+part.seconds+' с'),node('pre',part.answer),
    button('Скачать TXT',()=>txt(j.id.slice(0,8)+'-'+i+'.txt',part.answer)),
    button('В Студию анимации',()=>openMotion374(part.answer)),
+   button('В Forma 3D',()=>openForma375(part.answer)),
    button('В автоматизацию',()=>MangoFlow.intake(part.answer)),button('В материал',()=>{$('material').value=part.answer;window.scrollTo(0,0)}));a.append(d)
   });
   if(isLive)bar.append(button('Остановить',async()=>{await hub('cancel',{id:j.id});await refresh()}));

@@ -19,7 +19,11 @@
  const here=()=>p.scenes[index];
  const total=()=>C.duration(p);
  const pos=()=>C.clamp((time-C.start(p,index))/here().seconds,0,1);
- const clone=v=>typeof structuredClone==='function'?structuredClone(v):JSON.parse(JSON.stringify(v));
+ // PNG data are immutable. Preserve the shared reference used by the decoder across undo and edits.
+ const clone=v=>{
+   if(v.frames){const {frames,...rest}=v;return {...clone(rest),frames}}
+   return typeof structuredClone==='function'?structuredClone(v):JSON.parse(JSON.stringify(v));
+ };
  const take=()=>{undo={p:clone(p),time,track,script:el('script').value};el('undo').disabled=false};
  function stop(){
    if(player){player.stop();player.disconnect();player=null}
@@ -57,6 +61,9 @@
    syncCam(C.camera(here().keys,t));
  }
  const readCam=()=>({x:+el('x').value/100,y:+el('y').value/100,z:+el('zoom').value/100,t:+el('position').value/100});
+ const paletteOf=a=>a.id.split('-')[0];
+ const palettes=art.styles.filter((a,i,list)=>list.findIndex(b=>paletteOf(a)===paletteOf(b))===i);
+ let modelControls;
  function select(){
    const s=here();
    all('#timeline button').forEach((b,k)=>press(b,index===k));
@@ -70,7 +77,18 @@
    el('right').disabled=el('next').disabled=index===p.scenes.length-1;
    el('delete').disabled=p.scenes.length===1;
    el('inspector').textContent='Сцена '+(index+1);
+   const model=s.subject==='turntable';
+   el('turntable').hidden=!model;
+   if(model)el('turntable').textContent='Forma 3D · '+p.frames.length+' кадров. Настройте направление вращения и фон. Масштаб меняется во вкладке «Камера».';
+   el('remix').hidden=model;
+   el('styleName').textContent=model?'Палитра фона':'Художественный стиль';
+   if(model!==modelControls){
+     modelControls=model;
+     el('motion').replaceChildren(...Object.entries(model?C.turns:C.motions).map(([v,label])=>new Option(label,v)));
+     el('style').replaceChildren(...(model?palettes:art.styles).map(a=>new Option(model?a.label.split(' · ')[0]:a.label,a.id)));
+   }
    for(const id of ['seconds','text','title','subject','motion','style'])el(id).value=s[id];
+   if(model)el('style').value=palettes.find(a=>paletteOf(a)===s.style.split('-')[0]).id;
    el('captions').checked=p.captions;el('chart').hidden=s.subject!=='chart';el('values').value=s.values.join(' ');
    el('swatches').replaceChildren(...art.styles.find(a=>a.id===s.style).colors.map(color=>{
      const item=document.createElement('span');item.style.backgroundColor=color;return item;
@@ -97,7 +115,7 @@
  }
  function thumbnail(i){
    const s=p.scenes[i],b=el('timeline').children[i],c=b.querySelector('canvas');
-   art.draw(c.getContext('2d'),{...s,width:c.width,height:c.height},.8);
+   C.illustration(c.getContext('2d'),p,s,.8);
    b.querySelector('span').textContent=s.title||s.text||'Сцена';
    b.querySelector('small').textContent=String(+s.seconds.toFixed(1))+' с';
  }
@@ -106,6 +124,9 @@
    [preview.width,preview.height]=C.ratios[p.ratio];
    all('[data-ratio]').forEach(b=>press(b,b.dataset.ratio===p.ratio));
    el('count').textContent=p.scenes.length;
+   const option=el('subject').querySelector('[value="turntable"]');
+   if(!p.frames)option?.remove();
+   else if(!option)el('subject').add(new Option('Модель Forma 3D','turntable'));
    el('timeline').replaceChildren(...p.scenes.map((s,i)=>{
      const b=btn('',()=>{jump(i);tab('scene')});
      const thumb=document.createElement('canvas'),k=document.createElement('strong');
@@ -135,10 +156,15 @@
    stop();({p,time,track}=undo);el('script').value=undo.script;undo=null;el('undo').disabled=true;ui();status('Изменение отменено.');
  });
  for(const a of art.subjects)el('subject').add(new Option(a.label,a.id));
- for(const [v,label] of Object.entries(C.motions))el('motion').add(new Option(label,v));
- for(const a of art.styles)el('style').add(new Option(a.label,a.id));
  for(const b of all('[data-ratio]'))b.onclick=()=>change(q=>q.ratio=b.dataset.ratio);
- for(const id of ['style','subject','motion'])el(id).onchange=guard(()=>change(q=>{q.scenes[index][id]=el(id).value}));
+ for(const id of ['style','subject','motion'])el(id).onchange=guard(()=>change(q=>{
+   const s=q.scenes[index];
+   if(id==='subject'){
+     if(el(id).value==='turntable')s.motion='turn';
+     else if(s.subject==='turntable')s.motion='pan';
+   }
+   s[id]=el(id).value;
+ }));
  for(const id of ['text','title','name']){
    const field=el(id);
    let edited=false;
@@ -290,11 +316,14 @@
    const file=JSON.stringify({...p,audio:track?pcm(track.buffer):null});
    await saveFile(new Blob([file],{type:'application/json'}),'motion.json');
  });
- function restore(doc){
-   const checked=C.validate(doc),audio=doc.audio?readPcm(doc.audio,C.duration(checked)):null;
+ async function restore(doc,signal){
+   const incoming=doc&&doc.version===undefined&&Array.isArray(doc.frames);
+   const checked=await C.prepare(incoming?C.fromForma(doc):doc,signal);
+   signal.throwIfAborted();
+   const audio=!incoming&&doc.audio?readPcm(doc.audio,C.duration(checked)):null;
    stop();take();p=checked;time=0;track=audio;
    el('script').value=p.scenes.map(s=>s.title+' | '+s.text).join('\n');
-   ui();tab('scene');status('Проект открыт.');
+   ui();tab('scene');status(incoming?'Модель из Forma 3D получена. Нажмите ▶ для просмотра.':'Проект открыт.');
  }
  function pick(button,input,fn){
    click(button,()=>{stop();el('menu').close();el(input).click()});
@@ -304,9 +333,9 @@
    });
  }
  pick('open','file',async file=>{
-   if(file.size>17*1024*1024)throw Error('Проект больше 17 МиБ.');
+   if(file.size>22*1024*1024)throw Error('Проект больше 22 МиБ.');
    let doc;try{doc=JSON.parse(await file.text())}catch{throw Error('Выберите проект .motion.json')}
-   restore(doc);
+   await busy('Открываем проект',signal=>restore(doc,signal));
  });
  async function post(op,data,signal){
    if(location.protocol!=='http:')throw Error('Откройте студию из рабочего центра Mango.');
@@ -322,7 +351,9 @@
      data=localStorage.getItem(key);
      if(save){
        if(data&&revision!==data&&!confirm('Заменить сохранённый черновик?'))return;
-       const value=JSON.stringify(p);localStorage.setItem(key,value);revision=value;
+       const value=JSON.stringify(p);
+       try{localStorage.setItem(key,value)}catch{throw Error('Недостаточно свободного места для черновика. Сохраните проект в файл.')}
+       revision=value;
      }
    }else{
      if(!identity){const {user,epoch}=await post('hub',{op:'init'});identity={user,epoch}}
@@ -334,7 +365,7 @@
      }else revision=result.rev;
    }
    if(save)status('Черновик сохранён без звуковой дорожки.');
-   else{if(!data)throw Error('Черновик ещё не сохранён.');restore(JSON.parse(data))}
+   else{if(!data)throw Error('Черновик ещё не сохранён.');await busy('Открываем черновик',signal=>restore(JSON.parse(data),signal))}
  }
  click('draft',()=>draft(true));click('load',()=>draft(false));
  function join(buffers,seconds){
@@ -384,8 +415,20 @@
    take();p=q;track={buffer,label:'Системный голос'};time=0;ui();status('Озвучка готова. Нажмите ▶ для проверки.');
  }));
  click('mute',()=>{stop();take();track=null;ui();status('Звук отключён.')});
- const incoming=new URLSearchParams(location.hash.slice(1)).get('text')?.slice(0,6000);
+ const route=new URLSearchParams(location.hash.slice(1));
+ const incoming=route.get('text')?.slice(0,6000);
  if(incoming){try{history.replaceState(null,'',location.pathname)}catch{}}
  el('script').value=incoming||demo;ui();tab(incoming?'story':'scene');
  status(incoming?'Текст передан из Mango. Проверьте его и создайте сцены.':'Локальный режим · '+art.styles.length+' пресета · до 2 минут');
+ if(route.get('from')==='forma375'){
+   guard(async()=>{
+     const key='mango.3d.frames375',json=sessionStorage.getItem(key);
+     if(!json)throw Error('Кадры не найдены. Повторите передачу из Forma или откройте файл .frames.json.');
+     sessionStorage.removeItem(key);
+     try{history.replaceState(null,'',location.pathname)}catch{}
+     let data;
+     try{data=JSON.parse(json)}catch{throw Error('Повреждены данные из Forma.')}
+     await busy('Открываем модель',signal=>restore(data,signal));
+   })();
+ }
 })();

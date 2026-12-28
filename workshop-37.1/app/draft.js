@@ -47,40 +47,49 @@
    const open=document.createElement('button');
    open.id='mangoPhysics';open.textContent='Физика';
    open.style.cssText='pointer-events:auto;margin-left:9px;background:#ffc473;color:#15342f;font:600 12px system-ui;border:0;border-radius:11px;padding:4px 10px;cursor:pointer';
-   badge.append(open);
+   const solid=open.cloneNode(false);
+   solid.id='mangoSolid';solid.textContent='3D Pro';
+   badge.append(open,solid);
    const dialog=document.createElement('dialog');
    dialog.id='mangoPhysicsWindow';
    dialog.style.cssText='padding:0;border:0;border-radius:18px;width:96vw;max-width:1400px;height:94dvh;max-height:94dvh;overflow:hidden;margin:auto;background:#f3f6f2;box-shadow:0 0 0 100vmax #05151eaa';
    const frame=document.createElement('iframe');
    frame.title='Стенд физики Forma 3D';frame.style.cssText='border:0;width:100%;height:100%;display:block';
-   let reading=false;
-   open.onclick=()=>{
+   let reading=false,active;
+   function editor(button){
     if(dialog.open)return;
-    frame.src='/physics.html';dialog.append(frame);
-    document.body.append(dialog);dialog.showModal();
-   };
-   dialog.onclose=()=>{frame.remove();dialog.remove();open.focus()};
+    active=button;
+    frame.title=button===solid?'Forma 3D Pro':'Стенд физики Forma 3D';
+    frame.src=button===solid?'/forma375.html#insert':'/physics.html';
+    dialog.append(frame);document.body.append(dialog);dialog.showModal();
+   }
+   open.onclick=()=>editor(open);
+   solid.onclick=()=>editor(solid);
+   dialog.onclose=()=>{frame.remove();dialog.remove();active.focus()};
    window.addEventListener('message',async event=>{
     if(!dialog.open || event.source!==frame.contentWindow || event.origin!==location.origin)return;
     const data=event.data;
-    if(data?.action==='closePhysics')dialog.close();
+    const pro=active===solid;
+    if(data?.action===(pro?'closeSolid':'closePhysics')){dialog.close();return}
+    if(pro&&data?.action!=='importSolid')return;
     if(data?.action==='physicsCores'&&!reading){
      reading=true;
      let cores=[];
      try{cores=(await call('cores')).cores}catch{}finally{reading=false}
      if(dialog.open)frame.contentWindow.postMessage({action:'cores',cores},location.origin);
     }
-    if(data?.action==='importPhysics'){
+    if(data?.action===(pro?'importSolid':'importPhysics')){
      const mesh=data.mesh;
      if(!(mesh instanceof ArrayBuffer)||mesh.byteLength<134||mesh.byteLength>7*1024*1024||
         84+50*new DataView(mesh).getUint32(80,true)!==mesh.byteLength)return;
      const lab=document.querySelector('#robotLab');
      const robot=!!lab?.getClientRects().length;
      const input=robot?lab.shadowRoot?.querySelector('#models'):document.querySelector('#load');
-     if(!input){alert('Откройте сохранённый STL через меню импорта Forma.');return}
-     if(!confirm(robot?'Добавить снимок физики в сборку?':'Открыть снимок вместо текущей модели? Сначала сохраните нужные изменения.'))return;
+     if(!input){window.alert('Откройте сохранённый STL через меню импорта Forma.');return}
+     const question=robot?'Добавить деталь в сборку?':'Открыть деталь вместо текущей модели? Сначала сохраните нужные изменения.';
+     if(!confirm(pro?question:robot?'Добавить снимок физики в сборку?':'Открыть снимок вместо текущей модели? Сначала сохраните нужные изменения.'))return;
      const transfer=new DataTransfer();
-     transfer.items.add(new File([mesh],'Mango-physics.stl',{type:'model/stl'}));
+     transfer.items.add(new File([mesh],pro?'Mango-Forma-Pro.stl':'Mango-physics.stl',{type:'model/stl'}));
      dialog.close();
      if(robot)lab.shadowRoot.querySelector('#modelTab')?.click();
      input.files=transfer.files;

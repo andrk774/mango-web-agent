@@ -209,7 +209,9 @@ class Center:
         if op=='sample':
             disk=shutil.disk_usage(self.app.p.root)
             snapshot=self.snapshot()
-            return dict(**snapshot,alarms={c['id']:compute.warnings(c) for c in snapshot['cards']},cpu=self.cpu_load(),cores=self.cores.sample(),disk=disk.free//MIB,ram=available()//MIB,quality=self.quality,last=self.last_run,error=self.store_error)
+            total,free=ai.memory()
+            return dict(**snapshot,alarms={c['id']:compute.warnings(c) for c in snapshot['cards']},cpu=self.cpu_load(),cores=self.cores.sample(),disk=disk.free//MIB,
+                        ram=free//MIB if total else None,ramTotal=total//MIB if total else None,quality=self.quality,last=self.last_run,error=self.store_error)
         if op=='setup':
             return dict(windows=WIN,tools={k:installed(k) for k in TOOLS},diagnostics=self.report,editors=__import__('drafts').available())
         if op=='diagnose':

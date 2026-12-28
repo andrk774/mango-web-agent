@@ -70,10 +70,18 @@ def draft(root, data):
     check(data.get('action')=='save' and type(data.get('rev')) is int and data['rev']==saved['rev'],
           'Черновик изменился в другой вкладке. Сохраните свой вариант в файл.')
     value=data.get('value')
-    check(isinstance(value,str) and len(value.encode())<=128*1024,'Слишком большой черновик.')
+    check(isinstance(value,str) and len(value.encode())<=(4096+128)*1024,'Слишком большой черновик.')
     project=json.loads(value)
-    check(isinstance(project,dict) and project.get('version')==1 and
+    check(isinstance(project,dict) and project.get('version') in (1,2) and
           isinstance(project.get('scenes'),list) and 1<=len(project['scenes'])<=18 and 'audio' not in project)
+    if project['version']==2:
+        frames=project.pop('frames',None)
+        check(isinstance(frames,list) and 2<=len(frames)<=24 and
+              all(isinstance(frame,str) and frame.startswith('data:image/png;base64,') and len(frame)<=800*1024 for frame in frames)
+              and sum(map(len,frames))<=4*1024**2, 'Проверьте кадры 3D.')
+        check(len(dump(project))<=128*1024,'Слишком большой черновик.')
+    else:
+        check(len(value.encode())<=128*1024,'Слишком большой черновик.')
     rev=saved['rev']+1
     atomic(path,dump(dict(rev=rev,value=value)))
     return dict(rev=rev)
