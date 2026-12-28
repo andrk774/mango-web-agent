@@ -1,5 +1,21 @@
 # Mango Web Agent 12
 
+## Mango 37.5 · Forma 3D Pro
+
+[Обновление Windows](workshop-37.1/dist-375/Mango-37.5-Update.zip) · [Mango Почта 1.5 для Android](workshop-37.1/dist-375/Mango-Mail-1.5.apk) · [Инструкция](workshop-37.1/MANGO-37.5-RU.md) · [Проверки](workshop-37.1/docs/CHECKS-375-RU.md) · [SHA-256](workshop-37.1/dist-375/SHA256SUMS.txt)
+
+Введите «Шестерня 20 зубьев, модуль 2, толщина 8, отверстие 8» и нажмите **Построить**. Выберите один из 11 видов деталей, уточните размеры, проверьте сетку и откройте чертёж. В **GPU Center Pro** можно сравнить CPU и WebGL 2. Кнопка **В анимацию** передаёт ракурсы в студию. Для этого не нужны подписка, внешний сервис или подключение к интернету.
+
+[![Форма шестерни с размерами и инструментами экспорта](workshop-37.1/docs/screenshots/mango375/gear.png)](workshop-37.1/MANGO-37.5-RU.md)
+
+[Фланец](workshop-37.1/docs/screenshots/mango375/forma.png) · [GPU Center Pro](workshop-37.1/docs/screenshots/mango375/power.png) · [Интерфейс Android](workshop-37.1/docs/screenshots/mango375/android.png) · [Чертёж](workshop-37.1/docs/screenshots/mango375/drawing.png) · [Студия анимации](workshop-37.1/docs/screenshots/mango375/animation.png)
+
+**Пример шестерни** · [Редактируемая деталь](workshop-37.1/docs/screenshots/mango375/Mango-Gear.forma.json) · [STL](workshop-37.1/docs/screenshots/mango375/Mango-Gear.stl) · [GLB](workshop-37.1/docs/screenshots/mango375/Mango-Gear.glb) · [SVG](workshop-37.1/docs/screenshots/mango375/Mango-Gear.svg) · [Ролик MP4](workshop-37.1/docs/screenshots/mango375/Mango-Gear.mp4) · [Проект ролика](workshop-37.1/docs/screenshots/mango375/Mango-Gear.motion.json)
+
+**Обновление** подходит для Windows 37.4, 37.3 и 37.2 Automation R2. Сделайте резервную копию. Распакуйте ZIP отдельно и перетащите прежнюю папку на Update-Mango-37.5.cmd. Сохраните предыдущие папки. Запустите Start-Mango-37.5-Offline.cmd из новой папки. Android APK можно установить поверх Mango Почты 1.4 с тем же сертификатом. Проверки проводились в Linux и Chromium с имитацией функций Android.
+
+[Исходный код и лицензия Sculta](workshop-37.1/Source/SCULTA-RU.md) · [Сборка Android](workshop-37.1/Source/mango-mail/README.md) · [Сборка Windows](workshop-37.1/tools/update375/portable.py)
+
 ## Mango 37.4 · Студия анимации
 
 [Обновление Windows с 37.3 или 37.2 Automation R2](workshop-37.1/dist-374/Mango-37.4-Update.zip) · [Mango Почта 1.4 для Android](workshop-37.1/dist-374/Mango-Mail-1.4.apk) · [Установка и работа](workshop-37.1/MANGO-37.4-RU.md) · [Проверки](workshop-37.1/docs/CHECKS-374-RU.md) · [SHA-256](workshop-37.1/dist-374/SHA256SUMS.txt)
