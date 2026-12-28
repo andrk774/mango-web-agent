@@ -1,0 +1,3 @@
+5a0c634edf59fe9162a4257d90a26dabf500cbb63154efdb25cfa1a3fa4cbb13  Mango-37.4-Update.zip
+82a408e7c007b000b03e3d35e123c563bc39b25cef40aab9469a8ba81e3db17e  Mango-37.4-Windows-x64.zip
+b981dec6b74ec3722b940df54edb4c4e2a484706b673192d53dd7fffa8c60ee2  Mango-Mail-1.4.apk

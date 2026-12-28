@@ -1,6 +1,18 @@
-# Mango 37.3
+# Mango
 
-## Windows x64 и Android
+## Mango 37.4 · Студия анимации
+
+[Обновление Windows с 37.3 или 37.2 Automation R2](dist-374/Mango-37.4-Update.zip) · [Mango Почта 1.4 для Android](dist-374/Mango-Mail-1.4.apk) · [Установка и работа](MANGO-37.4-RU.md) · [Проверки](docs/CHECKS-374-RU.md) · [SHA-256](dist-374/SHA256SUMS.txt)
+
+Вставьте текст в «Сценарий», нажмите «Создать сцены» и выберите оформление. Студия рисует на устройстве. В ней 83 пресета для восьми сюжетов, графики из ваших чисел, субтитры, ключевые кадры и три вида перехода. Для озвучки используйте установленный офлайн-голос или свою запись. Можно передать текст из фабрики агентов и перенести проект с компьютера на телефон файлом .motion.json.
+
+[![Студия анимации на компьютере](docs/screenshots/mango374/studio.png)](MANGO-37.4-RU.md)
+
+[Пример ролика «Первые лучи» без звука](docs/screenshots/mango374/Sunrise.mp4) · [Открыть его проект в студии](docs/screenshots/mango374/Sunrise.motion.json) · [Вид на Android](docs/screenshots/mango374/android.png) · [Пример графика](docs/screenshots/mango374/chart.png)
+
+**Обновление.** Сохраните резервную копию. На Windows распакуйте ZIP отдельно, перетащите старую папку на Update-Mango-37.4.cmd и оставьте её на месте. Запустите Start-Mango-37.4-Offline.cmd из новой папки. На Android установите APK поверх версии 1.3 с тем же сертификатом. Проверки проводились в Linux и Chromium. Кодеки и голос зависят от системы.
+
+## Mango 37.3 · Windows x64 и Android
 
 [Обновление Windows с 37.2](dist-373/Mango-37.3-Update.zip) · [Mango Почта 1.3 для Android](dist-373/Mango-Mail-1.3.apk) · [Инструкция](MANGO-37.3-RU.md) · [Проверки](docs/CHECKS-373-RU.md) · [SHA-256](dist-373/SHA256SUMS.txt)
 
