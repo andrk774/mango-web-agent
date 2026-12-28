@@ -1,5 +1,17 @@
 # Mango
 
+## Mango 37.5.1 · Сохранение проектов и проверка размеров
+
+[Обновление для Windows x64](dist-3751/Mango-37.5.1-Update.zip) · [Mango Почта 1.5.1 для Android](dist-3751/Mango-Mail-1.5.1.apk) · [Инструкция](MANGO-37.5.1-RU.md) · [Проверки](docs/CHECKS-3751-RU.md) · [SHA-256](dist-3751/SHA256SUMS.txt)
+
+В Forma 3D при правке размеров появляется предупреждение. Нажмите **Применить**, чтобы перестроить деталь и включить экспорт, или **Отменить ввод**, чтобы оставить прежнюю геометрию. В студии анимации можно сохранить сценарий ещё до создания сцен.
+
+[![Новый диаметр 96 мм ожидает применения. Экспорт старого фланца на 90 мм заблокирован.](docs/screenshots/mango3751/pending.png)](MANGO-37.5.1-RU.md)
+
+[Доставка на ПК](docs/screenshots/mango3751/FinalDelivery.png) · [Письмо на телефоне](docs/screenshots/mango3751/Phone.png) · [Мобильный редактор](docs/screenshots/mango3751/forma375.png) · [Сцена с вращением детали](docs/screenshots/mango3751/scene375.png)
+
+**Перед обновлением** сделайте резервную копию проекта и профиля. В Windows распакуйте ZIP отдельно и перетащите папку 37.5, 37.4, 37.3 или 37.2 Automation R2 на `Update-Mango-37.5.1.cmd`. Сохраните старые папки с моделями и проектами. На Android установите APK поверх Mango Почты 1.5 без удаления приложения.
+
 ## Mango 37.5 · Forma 3D Pro
 
 [Обновление Windows](dist-375/Mango-37.5-Update.zip) · [Mango Почта 1.5 для Android](dist-375/Mango-Mail-1.5.apk) · [Инструкция](MANGO-37.5-RU.md) · [Проверки](docs/CHECKS-375-RU.md) · [SHA-256](dist-375/SHA256SUMS.txt)

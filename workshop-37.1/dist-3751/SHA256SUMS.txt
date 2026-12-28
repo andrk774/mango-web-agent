@@ -1,0 +1,2 @@
+fddb8105a28aa244f0e2dccc49fef1c33838f790cecef51e4551e7f6ea714229  Mango-37.5.1-Update.zip
+7e8009c5616f7e19c8c18ca549def4e75e0380ca64385d2a707306f129afd7dc  Mango-Mail-1.5.1.apk
