@@ -603,6 +603,10 @@ def serve(app,port=0):
 if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('--device-only',action='store_true');cli.add_argument('--port',type=int,default=0);cli.add_argument('--project',required=True)
     cli.add_argument('--model',type=Path,action='append',default=[])
+    cli.add_argument('--model-url',help='Explicit Hugging Face GGUF download; verify the model licence first')
+    cli.add_argument('--model-sha256')
+    cli.add_argument('--model-bytes',type=int)
+    cli.add_argument('--model-name',default='imported.gguf')
     cli.add_argument('--agent-port',type=int,default=0);cli.add_argument('--no-browser',action='store_true')
     cli.add_argument('--workspace',action='store_true')
     cli.add_argument('--studio',action='store_true')
@@ -612,6 +616,12 @@ if __name__=='__main__':
     cli.add_argument('--usb-service',action='store_true')
     cli.add_argument('--hub',action='store_true')
     args=cli.parse_args()
+    if args.model_url:
+        check(not args.device_only,'Загрузка недоступна в режиме без сети')
+        check(args.model_name==Path(args.model_name).name and args.model_name.endswith('.gguf'),'Нужно имя GGUF без пути')
+        from model_download import download
+        installed=download(args.model_url,BASE.parent/'GPU-Models'/args.model_name,args.model_bytes,args.model_sha256 or '')
+        args.model.append(installed)
     source = BASE / 'project373.txt'
     previous = None
     if source.is_file():
