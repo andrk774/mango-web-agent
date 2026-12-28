@@ -1,0 +1,37 @@
+name: Local model manager checks
+on:
+  pull_request:
+    paths:
+      - 'workshop-37.1/app/**'
+      - 'workshop-37.1/qa/**'
+      - '.github/workflows/model-manager.yml'
+  push:
+    branches: [main, feat/apk-insights-20261228]
+    paths:
+      - 'workshop-37.1/app/**'
+      - 'workshop-37.1/qa/**'
+      - '.github/workflows/model-manager.yml'
+permissions:
+  contents: read
+jobs:
+  model-manager:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Offline model delivery and compute fixtures
+        working-directory: workshop-37.1
+        run: |
+          python -B qa/test_model_download.py
+          python -B qa/compute_tests.py
