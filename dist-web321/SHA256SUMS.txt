@@ -1,0 +1,2 @@
+d990d69465af9e17205a2c96e86fd625d1f7ca2c42f06423b76f4f4c77d46cce  Mango-Web-Agent-32.1-Update.zip
+48d81200f34401dc9f6715fda1f1149e2bd4e7ee6f03efa7c1ee6f8a1a758754  Mango-Web-Agent-32.1.zip
