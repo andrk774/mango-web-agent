@@ -1,4 +1,4 @@
-// Mango Защита 37.6. Purely local checks. Never opens links or runs/extracts file content.
+// Mango Защита 37.7. Purely local checks. Never opens links or runs/extracts file content.
 (function(root){
 'use strict';
 const MAX_BYTES=32*1024*1024, MAX_RULES_BYTES=2*1024*1024, MAX_RULES=30000;
@@ -200,7 +200,7 @@ function inspectZip(bytes,r){
     pos=next;
   }
   if(pos!==end)return invalid();
-  r.add('info','В ZIP проверены только заголовки, пути и размеры. Содержимое вложенных файлов не проверено.');
+  r.add('info','Правила Mango проверили заголовки, пути и размеры ZIP. Результат сканирования ClamAV указан отдельно.');
 }
 function inspectBytes(bytes,ext,r,rules){
   const has=(...prefix)=>prefix.every((byte,i)=>bytes[i]===byte);

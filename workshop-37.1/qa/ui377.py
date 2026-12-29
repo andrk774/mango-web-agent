@@ -49,6 +49,7 @@ def run(url,shots):
         idle()
         expect(shell.locator('.g-report')).to_have_count(2)
         expect(shell.locator('.g-report').first).to_contain_text('Mango.Test.Offline-377')
+        expect(shell.locator('.g-report').first).to_contain_text('Правила Mango проверили заголовки')
         expect(shell.locator('.g-report .g-high')).to_have_count(1)
         expect(shell.locator('.g-report .g-info')).to_have_count(1)
         shell.locator('.g-report').last.scroll_into_view_if_needed()
