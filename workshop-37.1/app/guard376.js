@@ -1,7 +1,7 @@
 // Local checks only. Never run a selected file or navigate to a submitted address.
 (function(){
 'use strict';
-const core=window.MangoGuardCore376, zip=window.MangoGuardZip376;
+const av=window.MangoAV377, core=window.MangoGuardCore376, zip=window.MangoGuardZip376;
 const MB=1024*1024, cap=12*MB;
 const statusNames={info:'Нет совпадений',warn:'Нужна проверка',high:'Высокий риск',unknown:'Проверка неполная'};
 const stamp=at=>new Date(at).toLocaleString('ru',{dateStyle:'short',timeStyle:'short'});
@@ -100,7 +100,7 @@ function back(){
 function renderFrame(root){
  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Mango Защита');
  root.innerHTML=`<div class="g-wrap">
-  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>37.6</small></div>
+  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>37.7</small></div>
    <button type="button" data-g="close">Закрыть ×</button></div>
   <div class="g-hero">
    <div><span class="g-eyebrow">НА ЭТОМ УСТРОЙСТВЕ</span><h2>Защита</h2><p>Проверка без отправки файлов и ссылок в сеть</p></div>
@@ -115,7 +115,7 @@ function renderFrame(root){
   <div class="g-tabs" role="group" aria-label="Разделы защиты"></div>
   <div class="g-msg" role="status" aria-live="polite"></div>
   <div class="g-pane"></div>
-  <p class="g-foot">Локальные правила могут пропустить угрозу. Оставляйте системную антивирусную защиту включённой.</p>
+  <p class="g-foot">Проверка запускается вручную. Даже с актуальными базами возможны пропуски. Оставляйте системную антивирусную защиту включённой.</p>
  </div>`;
 }
 async function open(options){
@@ -141,7 +141,7 @@ async function open(options){
   }
  };
  document.addEventListener('keydown',s.keys,true);
- let state=empty(),rules=parse(''),page='scan',message=options.text||'',results=[],textResult,delta,permissions;
+ let engine, state=empty(),rules=parse(''),page='scan',message=options.text||'',results=[],textResult,delta,permissions;
  const current=()=>assert(s===active,'Окно закрыто.');
  const store=async(...args)=>{
   current();const v=await s.store(...args);current();
@@ -215,19 +215,66 @@ async function open(options){
  async function checkFiles(files){
   assert(files.length<=32,'Выберите до 32 файлов за один раз.');
   await reload();assert(!rules.invalid,'Сначала замените повреждённую базу.');results=[];
+  let stop=false;
   for(const file of files){
-   say('Проверяю файл '+(results.length+1)+' из '+files.length+'…');
-   const r=await core.scan(file,rules);
+   current();
+   if(stop)break;
+   say('ClamAV · файл '+(results.length+1)+' из '+files.length+' · загружаю базы и проверяю содержимое…');
+   if(results.length+1<files.length){
+    const cancel=el('button','Остановить после файла');cancel.type='button';
+    cancel.onclick=()=>{stop=true;say('Завершаю проверку текущего файла…')};
+    msg.append(' ',cancel);
+   }
+   const r=await av.scan(file,rules);
    results.push({file,r});
    await log(r.level,'Файл · '+file.name);
   }
-  await reload();draw('scan');say('Проверено файлов · '+files.length);
+  await reload();draw('scan');
+  const missed=results.filter(x=>!x.r.antivirus||x.r.antivirus==='unknown'||x.r.level==='unknown').length;
+  say('Обработано файлов · '+results.length+' из '+files.length+(stop?' · Остановлено':'')+(missed?' · Неполная проверка · '+missed:''),!!missed);
  }
  async function checkMessage(){
   assert(message.trim(),'Вставьте сообщение или адрес сайта.');
   await reload();assert(!rules.invalid,'Сначала замените повреждённую базу.');textResult=core.text(message,rules);
   await log(textResult.level,'Проверка сообщения или ссылки');
   await reload();draw('scan');
+ }
+ function engineBox(details){
+  const name='ClamAV'+(engine.version?' · '+String(engine.version).replace(/^ClamAV[ /]*/,''):'');
+  const label=!engine.ready?'Недоступен':engine.full?'Полный набор баз':'Базовый набор';
+  const stateLabel=el('span',label,'g-engine-state'+(!engine.ready||!engine.full?' g-limited':''));
+  const line=row(heading(name),stateLabel);
+  const block=div('g-engine',line);
+  if(engine.reason)block.append(note(engine.reason));
+  if(!details){
+   block.append(button('Базы и самопроверка',async()=>{engine=await av.status();draw('rules')},'','avDetails'));
+   return block;
+  }
+  if(engine.databases.length)block.append(el('small','Установлены · '+engine.databases.map(x=>clean(typeof x==='string'?x:x.name)).join(' · ')));
+  block.append(note('ClamAV проверяет содержимое файлов и поддерживаемых архивов. Самопроверка использует безвредную метку и отдельное контрольное правило. Она не оценивает свежесть баз.'));
+  const actions=row(button('Самопроверка',async()=>{
+   say('Запускаю ClamAV и проверяю контрольную метку…');
+   let message;
+   try{message=await av.selftest()}
+   catch(e){await log('unknown','ClamAV · самопроверка не пройдена');throw e}
+   await log('info','ClamAV · самопроверка пройдена');
+   await reload();draw('rules');say(message);
+  },'g-main','avTest'),button('Проверить установку',async()=>{engine=await av.status();draw('rules')},'','avRefresh'));
+  if(mobile){
+   block.append(note('Добавляйте по одному файлу main.cvd, daily.cvd или bytecode.cvd с устройства. Базы ClamAV общие для всех профилей. Для полной базы может потребоваться больше памяти.'));
+   actions.append(button('Установить CVD',async()=>{
+    if(!confirm('Выбрать подписанную базу ClamAV с устройства? Она будет доступна всем профилям.'))return;
+    say('Выберите базу. Проверка подписи и загрузка займут некоторое время…');
+    const result=await av.install();
+    if(result.cancelled){say('Выбор базы отменён.');return}
+    if(result.ok!==true)throw Error(result.reason||'База не установлена.');
+    results=[];engine=await av.status();
+    await log('info','ClamAV · установлена база');
+    await reload();draw('rules');say('База установлена. Повторите проверку файлов.');
+   },'','avInstall'));
+  }else block.append(note('Для обновления закройте Mango и поместите официальные файлы main.cvd, daily.cvd, bytecode.cvd и их подписи в ClamAV/database рядом с папкой app. Сохраните предыдущие базы отдельно.'));
+  block.append(actions);
+  return block;
  }
  function scanPage(){
   const input=el('textarea');input.placeholder='Вставьте ссылку или текст письма';input.rows=3;input.value=message;
@@ -236,10 +283,10 @@ async function open(options){
   const area=div('g-text-result');
   if(textResult)area.append(report(textResult));
   const cards=div('g-grid',
-   div('g-card',heading('Файлы и вложения'),note('До 32 файлов по 32 МиБ. Проверяем тип, содержимое и SHA-256. Файлы не запускаются.'),
+   div('g-card',heading('Файлы и вложения'),note('До 32 файлов по 32 МиБ. ClamAV и правила Mango проверяют содержимое без запуска файла.'),
     picker('Выбрать файлы','files',true,checkFiles,'g-main'),el('small','База · '+rules.name)),
    div('g-card',heading('Ссылки и сообщения'),input,row(button('Проверить текст',checkMessage,'g-main','analyze'),button('Очистить',()=>{message='';textResult=null;draw('scan')})),area));
-  pane.append(cards);
+  pane.append(engineBox(false),cards);
   for(const {file,r} of results){
    const card=div('g-card',row(heading(clean(file.name)),note(size(file.size))),report(r));
    if(r.hash&&isolated(r.hash))card.append(note('Совпадает с записью в карантине. Предпросмотр в почте заблокирован.'));
@@ -393,6 +440,7 @@ async function open(options){
   search.oninput=paint;card.append(search);pane.append(list);paint();
  }
  function rulesPage(){
+  pane.append(engineBox(true));
   const card=div('g-card',heading('Локальные правила'),note('Встроены проверки типов и имён файлов, структуры ZIP, подозрительных ссылок, текста и тестового отпечатка EICAR. Списка всех известных вирусов в комплекте нет.'),
    row(badge('info',rules.name),note('SHA-256 · '+rules.hashes.length+'   /   Домены · '+rules.domains.length)),
    note('Импортируйте доверенный файл UTF-8 до 2 МиБ и 30 000 записей. По одному домену или SHA-256 в строке, либо JSON по образцу. Домены включают поддомены. При импорте заменяется только ваш список.'));
@@ -426,7 +474,7 @@ async function open(options){
   current();page=which;
   pane.replaceChildren();tabs.replaceChildren();
   for(const [k,label] of [['scan','Проверка'],['vault','Карантин'],['projects','Проекты'],['apps','Разрешения'],['rules','Базы'],['journal','Журнал']]){
-   const b=button(label,async()=>{await reload();draw(k)},'',k);
+   const b=button(label,async()=>{await reload();if(k==='rules')engine=await av.status();draw(k)},'',k);
    b.setAttribute('aria-pressed',String(page===k));tabs.append(b);
   }
   ({scan:scanPage,vault:()=>storagePage(true),projects:()=>storagePage(false),apps:appsPage,rules:rulesPage,journal:journalPage})[page]();
@@ -435,6 +483,7 @@ async function open(options){
   const adapter=mobile?await mobileStore(profile):desktopStore();
   if(active!==s){adapter.close?.();return}
   s.store=adapter;
+  engine=await av.status();
   await reload();draw('scan');
   if(options.file)await checkFiles([options.file]);
   else if(message.trim())await checkMessage();
@@ -446,7 +495,7 @@ async function desktop(options={}){
 }
 async function attachment(file){
  const db=desktopStore(),state=await db('list');
- const r=await core.scan(file,parse(state.rules));
+ const r=await av.scan(file,parse(state.rules));
  const blocked=state.items.some(i=>i.kind==='quarantine'&&i.hash===r.hash);
  await db('event',{entry:{level:blocked?'high':r.level,title:('Вложение · '+clean(file.name)).slice(0,200),at:Date.now()}});
  return {blocked,r};

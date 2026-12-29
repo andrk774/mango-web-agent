@@ -67,3 +67,15 @@
  #guard376 .g-event small{margin-left:0}
  #guard376 .g-pane{gap:10px}
 }
+#guard376 .g-engine{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 14px;padding:18px 22px;border:1px solid #c7ded6;background:linear-gradient(105deg,#e3f5ec,#fff);border-radius:17px}
+#guard376 .g-engine>*{grid-column:1}
+#guard376 .g-engine h3{font-size:17px}
+#guard376 .g-engine-state{border-radius:20px;font-size:12px;font-weight:650;padding:4px 10px;color:#105941;background:#c4ecda}
+#guard376 .g-engine-state.g-limited{color:#80520e;background:#fff2d2}
+#guard376 button[data-g=avDetails]{grid-column:2;grid-row:1/span 3}
+#guard376 .g-engine>.g-row:last-child{grid-column:1/-1;margin-top:6px}
+#guard376 .g-engine .g-note{font-size:13px}
+@media(max-width:710px){
+ #guard376 .g-engine{grid-template-columns:minmax(0,1fr);padding:15px 16px}
+ #guard376 button[data-g=avDetails]{grid-column:1;grid-row:auto;justify-self:start}
+}

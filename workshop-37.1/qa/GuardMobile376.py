@@ -39,6 +39,21 @@ def run():
                   {id:'one',node:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',kind:'in',title:'Скидка',body:'Перейдите по ссылке https://example.org'}
                 ]
               }}),5)},
+              avBegin(id,size){window.avInput={id,size,body:''};return true},
+              avChunk(id,data){if(id!==avInput.id)return false;avInput.body+=atob(data);return true},
+              avRun(id,op){
+                const s={engine:'ClamAV',ready:true,full:false,databases:['daily.cvd','mango377.ndb'],
+                         reason:'Тест интерфейса · базовый набор',version:'1.5.5'};
+                let result=s;
+                if(op==='install')result={cancelled:true};
+                if(op==='scan'){
+                  if(id!==avInput.id||avInput.body.length!==avInput.size)return false;
+                  const test=avInput.body.includes('MANGO-CLAMAV-SELFTEST');
+                  result={...s,level:test?'high':'info',reasons:[test?'Mango.Test.Offline-377':'ClamAV · OK']};
+                }
+                setTimeout(()=>MangoAV377.receive(id,result),2);
+                return true;
+              },
               guardStart(name,size){guardCalls.push([name,size]);return true},
               guardChunk(data){guardCalls.push(atob(data).length);return exportMode!==-2},
               guardFinish(){setTimeout(()=>window.guardExportDone376(exportMode),0);return true},
@@ -71,6 +86,16 @@ def run():
                     p.evaluate('document.getElementById("guard376").scrollTop=0')
                     p.screenshot(path=Path(os.environ['MANGO_SHOTS'])/(name+'.png'))
             shot("GuardMobile")
+            go("avDetails")
+            go("avTest")
+            expect(p.locator(".g-msg")).to_contain_text("прошла успешно")
+            go("avInstall")
+            expect(p.locator(".g-msg")).to_contain_text("отменён")
+            go("scan")
+            p.set_input_files("[data-g=files]",dict(name="blocks.txt",mimeType="text/plain",buffer=b"a"*120034))
+            idle()
+            assert p.evaluate("avInput.body.length===120034")
+            expect(p.locator(".g-report")).to_contain_text("ClamAV · OK")
             go("apps")
             go("permissions")
             expect(p.locator("#guard376 summary")).to_contain_text("Камера")

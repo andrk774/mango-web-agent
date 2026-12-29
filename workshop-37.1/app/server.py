@@ -225,12 +225,17 @@ class Workshop:
 
     def dispatch(self,key,op,b):
         p=self.p
-        d={} if op=='scan' else json.loads(b)
+        d={} if op in ('scan','avscan') else json.loads(b)
         role=self.permission(key)
         permitted={'state','picture','progress','report','table','read','search'}
         if role in ('comment','edit'):permitted.add('comment')
         if role=='edit':permitted.update(['create','save'])
         check(role=='owner' or op in permitted,'Роль не разрешает это действие')
+        if op in ('avstatus','avscan'):
+            # No archive paths, switches, or executables are supplied by the caller.
+            # Host and owner checks precede all native calls. Keep sync locks free.
+            import clamwin377
+            return clamwin377.status() if op=='avstatus' else clamwin377.scan(b,'selection.bin')
         if op=='mobileusb':
             check(role=='owner')
             import mobile369
@@ -544,7 +549,7 @@ class Handler(BaseHTTPRequestHandler):
         for f in ('compute.js','compute-image.js','compute.css','physics.html', 'physics.css', 'physics.js', 'physics-kernel.js', 'physics-worker.js',
                   'physics-webgl.js', 'physics-view.js', 'coreload.js', 'coreload.css'):
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
-        for f in ['guard-core376.js','guard376.js','guard-zip376.js','guard376.css','care373.js','care373.css','suite373.css','suite373.js','player373.css','player373.js','market373.css','market373.js','automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
+        for f in ['av377.js','guard-core376.js','guard376.js','guard-zip376.js','guard376.css','care373.js','care373.css','suite373.css','suite373.js','player373.css','player373.js','market373.css','market373.js','automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','mjs':'text/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]])
         if self.path in ('/Forma.html' ,'/Review.html') and self.headers.get('Host')==self.server.host:
             try:html,policy=drafts.page(self.path[1:-5],self.server.app.gpu.render_mode() if self.path=='/Forma.html' else 'normal')
@@ -586,9 +591,14 @@ class Handler(BaseHTTPRequestHandler):
                 request=json.loads(self.rfile.read(n));return self.reply(dump(self.server.app.reader.visit(self.headers.get('X-Reading',''),request['op'])))
             key=self.headers.get('X-Workshop','')
             self.server.app.permission(key)
-            n=int(self.headers['Content-Length']);check(0<n<=(MAX if self.path in ('/api/scan','/api/sync') else 1024 if self.path=='/api/mobileusb' else 18*1024**2))
+            n=int(self.headers['Content-Length'])
+            if self.path=='/api/avscan':
+                check(self.server.app.permission(key)=='owner' and 0<=n<=32*1024**2)
+            else:check(0<n<=(MAX if self.path in ('/api/scan','/api/sync') else 1024 if self.path=='/api/mobileusb' else 18*1024**2))
             self.connection.settimeout(30)
-            value=self.server.app.dispatch(key,self.path[5:],self.rfile.read(n))
+            payload=self.rfile.read(n)
+            check(len(payload)==n)
+            value=self.server.app.dispatch(key,self.path[5:],payload)
             if isinstance(value,bytes):return self.reply(value,'application/octet-stream')
             self.reply(dump(value))
         except (ConnectionResetError,BrokenPipeError):return

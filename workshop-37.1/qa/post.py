@@ -1,5 +1,6 @@
 """Isolated loopback replay. Java TLS client, ZXing QR decoder, APK UI with Android JS shim."""
 from pathlib import Path
+import contextlib
 import shutil,os,sys,tempfile,threading,secrets,socket,zipfile,json,base64,subprocess,hashlib
 from playwright.sync_api import sync_playwright,expect
 q=Path(__file__).resolve().parents[1]
@@ -39,7 +40,8 @@ def page(width=1260):
     p.route('**/*',guard)
     p.on('pageerror',lambda e:failed.append(type(e).__name__))
     return p
-with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile(sys.argv[1]) as apk:
+with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile(sys.argv[1]) as release, contextlib.ExitStack() as stack:
+    apk=stack.enter_context(zipfile.ZipFile(sys.argv[2])) if len(sys.argv)>2 else release
     root=Path(td);os.environ['MANGO36_HOME']=str(root/'accounts')
     a=Workshop(Project(Path(shutil.copytree(q/'demo',root/'Мастерская'))))
     h=serve(a);threading.Thread(target=h.serve_forever,daemon=True).start();host='http://'+h.host
@@ -119,6 +121,27 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile
         p.click('[data-cap=mail]');expect(p.locator('[data-cap=mail]')).to_have_attribute('aria-pressed','false')
         assert 'error' in bridge(dict(op='exchange',generation=gen,probe=True))
         native(dict(op='restart'));m.reload();expect(m.locator('#rows')).to_contain_text('Ответ с ПК')
+        if apk is not release:
+            expect(m.locator('#openGuard')).to_be_visible()
+            assert not m.evaluate('!!window.MangoAV377')
+            before=native(dict(op='load'))['data']
+            assert len(before['rows'])==3
+            m.click('#openGuard')
+            m.set_input_files("[data-g=files]",dict(name="retained.txt",mimeType="text/plain",buffer=b"test"))
+            m.click('[data-g=isolate]')
+            expect(m.locator('.g-pane')).to_contain_text('retained.txt')
+            m.click('[data-g=close]')
+            apk=release
+            native(dict(op='restart'))
+            assert native(dict(op='load'))['data']==before
+            m.reload()
+            expect(m.locator('#rows')).to_contain_text('Ответ с ПК')
+            assert m.evaluate('!!window.MangoAV377')
+            m.click('#openGuard')
+            m.click('[data-g=vault]')
+            expect(m.locator('.g-pane')).to_contain_text('retained.txt')
+            m.click('[data-g=close]')
+            phase('1.6 to 1.7 UI transition with preserved quarantine and three mail rows')
         m.click('#draft');expect(m.locator('#rows')).to_contain_text('Первое письмо')
         if m.locator('#shelf').count():
             m.locator('#rows').get_by_text('В книги',exact=True).first.click()

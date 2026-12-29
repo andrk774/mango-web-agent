@@ -8,7 +8,7 @@ sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}
 tools=${ANDROID_BUILD_TOOLS:-"$sdk/build-tools/35.0.0"}
 api=${ANDROID_JAR:-"$sdk/platforms/android-35/android.jar"}
 zx=${ZXING_JAR:?Point ZXING_JAR to ZXing core 3.5.3}
-out=${1:-"$PWD/mango-mail-1.6-unsigned.apk"}
+out=${1:-"$PWD/mango-mail-1.7-unsigned.apk"}
 work=$(mktemp -d "${TMPDIR:-/tmp}/mangomail.XXXXXX")
 mkdir "$work/classes" "$work/dex"
 cp -R "$src/assets" "$work/assets"
@@ -20,10 +20,16 @@ for base in suite373 market373 player373 care373; do
 done
 for name in motion374.html motion374.css motion374.js motion-core374.js motion-art374.js motion-export374.js \
   forma375.html forma375.css forma375.js perf375.js perf375.css \
-  models375.js render375.js engine375.js sculta375.js guard-core376.js guard-zip376.js guard376.js guard376.css; do
+  models375.js render375.js engine375.js sculta375.js av377.js guard-core376.js guard-zip376.js guard376.js guard376.css; do
  if [ ! -s "$shared/$name" ]; then echo "Missing shared file: $name" >&2; exit 1; fi
  cp "$shared/$name" "$work/assets/"
 done
+cp "$shared/mango377.ndb" "$shared/../ClamAV/database/daily.cvd" "$shared/../ClamAV/database/daily-28210.cvd.sign" "$work/assets/"
+if [ -n "${MANGO_FULL_CVD:-}" ]; then
+ cp "$MANGO_FULL_CVD/main.cvd" "$MANGO_FULL_CVD/main-63.cvd.sign" \
+    "$MANGO_FULL_CVD/bytecode.cvd" "$MANGO_FULL_CVD/bytecode-339.cvd.sign" "$work/assets/"
+ (cd "$work/assets" && sha256sum -c "$src/clamav/FULL-SHA256SUMS" >&2)
+fi
 # Load the native bridge before any editor code. The page stays on the bundled origin.
 for html in "$work/assets/motion374.html" "$work/assets/forma375.html"; do
  grep -q '<head>' "$html" || { echo "Expected a document head in $html" >&2; exit 1; }
@@ -31,7 +37,7 @@ for html in "$work/assets/motion374.html" "$work/assets/forma375.html"; do
  mv "$work/patched.html" "$html"
 done
 "$tools/aapt2" compile --dir "$src/res" -o "$work/res.zip"
-"$tools/aapt2" link -o "$work/base.apk" --manifest "$src/AndroidManifest.xml" -I "$api" --min-sdk-version 29 --target-sdk-version 35 --version-code 8 --version-name 1.6 -A "$work/assets" "$work/res.zip"
+"$tools/aapt2" link -o "$work/base.apk" --manifest "$src/AndroidManifest.xml" -I "$api" --min-sdk-version 29 --target-sdk-version 35 --version-code 9 --version-name 1.7 -A "$work/assets" "$work/res.zip"
 javac -proc:none -encoding UTF-8 --release 17 -classpath "$api:$zx" -d "$work/classes" "$src"/*.java
 jar cf "$work/app.jar" -C "$work/classes" .
 if [ -n "${R8_JAR:-}" ]; then
@@ -41,5 +47,12 @@ else
 fi
 # Match the deterministic ZIP dates used by aapt2, stripping host uid and timestamps.
 (cd "$work/dex" && export TZ=UTC && touch -t 198001010000.00 classes*.dex && zip -Xq ../base.apk classes*.dex)
+# Android installs executable code only from lib/<ABI>/lib*.so. Both bundles
+# are immutable, checksum-pinned local inputs. No download happens at build time.
+(cd "$src/clamav" && sha256sum -c SHA256SUMS >&2)
+for abi in arm64-v8a x86_64; do
+ unzip -q "$src/clamav/$abi.zip" -d "$work"
+done
+(cd "$work" && export TZ=UTC LC_ALL=C && touch -t 198001010000.00 lib/*/*.so && zip -Xq base.apk lib/*/*.so)
 if [ -x "$tools/zipalign" ]; then "$tools/zipalign" -f 4 "$work/base.apk" "$out"; else cp "$work/base.apk" "$out"; fi
 printf '%s\n' "$out"

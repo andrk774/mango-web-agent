@@ -16,12 +16,53 @@ import java.util.regex.*;
 
 public final class Post extends Activity {
     private final ExecutorService io=Executors.newSingleThreadExecutor();
+    private final ExecutorService checks=Executors.newSingleThreadExecutor();
+    private final AvInput377 input=new AvInput377();
+    private final java.util.concurrent.atomic.AtomicBoolean checking=new java.util.concurrent.atomic.AtomicBoolean();
+    private int waitingForCvd;
+    private static final int PICK_CVD=377;
+    private void avResult(int seq,String json) {
+        checking.set(false);
+        if (!closed)notifyJS("window.MangoAV377 && MangoAV377.receive("+seq+",JSON.parse("+JSONObject.quote(json)+"))");
+    }
+    private void avTask(int seq,String op,File temp,android.net.Uri uri) {
+        try {
+            checks.execute(()->{
+                String result;
+                try {
+                    switch(op) {
+                        case "status": result=ClamMobile377.status(Post.this);break;
+                        case "install": result=ClamMobile377.install(Post.this,uri);break;
+                        case "scan": result=ClamMobile377.scan(Post.this,temp,"selection.bin");break;
+                        default: throw new IOException();
+                    }
+                } catch (Exception e) {result="{\"error\":\"Не удалось запустить ClamAV.\"}";}
+                finally {if (temp!=null)temp.delete();}
+                avResult(seq,result);
+            });
+        } catch(RejectedExecutionException e) {
+            if(temp!=null)temp.delete();
+            avResult(seq,"null");
+        }
+    }
+    private void pickCvd(int seq) {
+        if (!trusted()){avResult(seq,"null");return;}
+        try {
+            waitingForCvd=seq;
+            Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("*/*").putExtra(Intent.EXTRA_LOCAL_ONLY,true);
+            startActivityForResult(pick,PICK_CVD);
+        } catch (RuntimeException failed) {
+            waitingForCvd=0;
+            avResult(seq,"{\"error\":\"Нет приложения для выбора файла.\"}");
+        }
+    }
     private WebView web;
     private volatile boolean closed,visible,bundled;
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","av377.js","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
     boolean trusted(){return visible && !closed && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
@@ -82,9 +123,18 @@ public final class Post extends Activity {
             if(!"true".equals(r)&&!closed)moveTaskToBack(true);
         });
     }
-    @Override protected void onDestroy(){closed=true;if(documents!=null)documents.cancel();if(core!=null)core.close();io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){closed=true;input.close();checks.shutdown();if(documents!=null)documents.cancel();if(core!=null)core.close();io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==PICK_CVD) {
+            int seq=waitingForCvd;
+            waitingForCvd=0;
+            if(seq<=0)return;
+            android.net.Uri uri=result==RESULT_OK&&data!=null?data.getData():null;
+            if(uri==null || !"content".equals(uri.getScheme()))avResult(seq,"{\"cancelled\":true}");
+            else avTask(seq,"install",null,uri);
+            return;
+        }
         if(documents!=null)documents.result(request,result,data);
         if(request==9&&result==RESULT_OK&&data!=null){
             String code=data.getStringExtra("qr");
@@ -93,6 +143,25 @@ public final class Post extends Activity {
     }
     public final class Client {
         // @JavascriptInterface is called off the UI thread. Use the navigation flag, never web.getUrl().
+        @JavascriptInterface public boolean avBegin(int seq,int bytes) {
+            return bridgeReady() && !checking.get() && input.begin(getCacheDir(),seq,bytes);
+        }
+        @JavascriptInterface public boolean avChunk(int seq,String encoded) {
+            return bridgeReady() && input.chunk(seq,encoded);
+        }
+        @JavascriptInterface public void avAbort(int seq) {input.abort(seq);}
+        @JavascriptInterface public boolean avRun(int seq,String op) {
+            if(!bridgeReady() || seq<=0 || !("status".equals(op)||"scan".equals(op)||"install".equals(op))
+                || !checking.compareAndSet(false,true))return false;
+            if("install".equals(op)) {
+                runOnUiThread(()->pickCvd(seq));
+            } else {
+                File temp="scan".equals(op)?input.take(seq):null;
+                if("scan".equals(op)&&temp==null){checking.set(false);return false;}
+                avTask(seq,op,temp,null);
+            }
+            return true;
+        }
         @JavascriptInterface public String permissions(){
             return bridgeReady()?GuardPermissions.read(getPackageManager(),getPackageName()):"[]";
         }
