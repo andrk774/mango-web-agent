@@ -1,0 +1,4 @@
+d4c1ee377f40446e1874b7a27c3396ed8ce64fd9c0bd8d538c6b72281a8d8f7f  Mango-Mail-1.7.apk
+98a00a3b09d978ecc41515bd782e7032b97e67f796a44abbe12591f57999b448  Mango-37.7-Android-ClamAV-Source.zip
+733abb44a39c2ad5fae64a0c3f6f7aa508dcf09ea15dadf70fa671311af65cc8  Mango-37.7-ClamAV-main63.zip
+adc3b87a58d9ecfb055c98ae477d050b1ac7f0f54c65f8045c4dcf663c9df49d  Mango-37.7-Update.zip
