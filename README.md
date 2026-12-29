@@ -1,5 +1,19 @@
 # Mango Web Agent 12
 
+## Mango 37.6 · Защита
+
+[Обновление Windows x64](workshop-37.1/dist-376/Mango-37.6-Update.zip) · [Mango Почта 1.6 для Android](workshop-37.1/dist-376/Mango-Mail-1.6.apk) · [Инструкция](workshop-37.1/MANGO-37.6-RU.md) · [Результаты проверок](workshop-37.1/docs/CHECKS-376-RU.md) · [SHA-256](workshop-37.1/dist-376/SHA256SUMS.txt)
+
+Откройте **Защита** на ПК или в Mango Почте. Выберите файлы, проверьте текст сообщения и домены, сравните проект с резервной копией. В разделе **Базы** можно загрузить свой список SHA-256 и доменов из файла. Проверки выполняются на устройстве без облачной учётной записи, внешних API и подписок.
+
+[![На тестовых данных обнаружены запрос кода и совпадение с локальным списком](workshop-37.1/docs/screenshots/mango376/Check.png)](workshop-37.1/MANGO-37.6-RU.md)
+
+[Android](workshop-37.1/docs/screenshots/mango376/GuardMobile.png) · [Разрешения приложения](workshop-37.1/docs/screenshots/mango376/Permissions.png) · [Карантин](workshop-37.1/docs/screenshots/mango376/Vault.png) · [Сравнение проекта](workshop-37.1/docs/screenshots/mango376/Projects.png)
+
+**Важно.** Правила срабатывают по запросу и при просмотре вложений на ПК. Карантин изолирует копию и блокирует совпадающие вложения в почте этого профиля. Исходный файл остаётся на устройстве. Сохраняйте системную антивирусную защиту включённой.
+
+**Переход с предыдущей версии.** Сделайте копию проекта и профиля. В Windows распакуйте ZIP и перетащите папку 37.2 Automation R2, 37.3, 37.4, 37.5 или 37.5.1 на `Update-Mango-37.6.cmd`. Сохраните папки старых версий. На Android установите APK поверх Mango Почты 1.5.1 без очистки данных.
+
 ## Mango 37.5.1 · Сохранение проектов и проверка размеров
 
 [Обновление для Windows x64](workshop-37.1/dist-3751/Mango-37.5.1-Update.zip) · [Mango Почта 1.5.1 для Android](workshop-37.1/dist-3751/Mango-Mail-1.5.1.apk) · [Инструкция](workshop-37.1/MANGO-37.5.1-RU.md) · [Проверки](workshop-37.1/docs/CHECKS-3751-RU.md) · [SHA-256](workshop-37.1/dist-3751/SHA256SUMS.txt)
