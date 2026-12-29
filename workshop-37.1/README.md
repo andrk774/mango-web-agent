@@ -1,5 +1,31 @@
 # Mango
 
+## Mango 37.8 · Рабочий стол
+
+[Обновление для Windows x64](dist-378/Mango-37.8-Update.zip) · [Mango Почта 1.8 для Android 10+](dist-378/Mango-Mail-1.8.apk) · [SHA-256](dist-378/SHA256SUMS.txt)
+
+Откройте **Рабочий стол**, выберите папку и посмотрите, как Mango предлагает распределить ярлыки по группам. Оригиналы останутся на месте. Из результатов поиска можно запустить ClamAV. В этом же разделе есть сейф с паролем, виджеты, темы и снимки раскладки. Для работы не нужны внешние сервисы или оплата.
+
+Перед установкой сохраните резервные копии. В Windows распакуйте обновление отдельно и перетащите прежнюю папку на `Update-Mango-37.8.cmd`. Сохраните предыдущую установку. На Android установите APK поверх 1.7. Сейф привязан к ключу устройства. Встроенная база daily от 13 декабря 2026 года устарела, обновите её вручную.
+
+[Инструкция и ограничения](MANGO-37.8-RU.md) · [Снимки и тесты](docs/CHECKS-378-RU.md) · [Сравнение с iTop](docs/ITOP-EASY-DESKTOP-RU.md) · [Исходники движка](dist-377/Mango-37.7-Android-ClamAV-Source.zip)
+
+[![Рабочий стол Mango 37.8 на ПК](docs/screenshots/mango378/pc-desk.png)](docs/CHECKS-378-RU.md)
+
+<details>
+<summary>Телефон, раскладка, оформление, сейф и проверка файла</summary>
+
+| Android | Порядок групп | Тёмная тема |
+| --- | --- | --- |
+| ![Стол Android](docs/screenshots/mango378/android-desk.png) | ![Настройка групп](docs/screenshots/mango378/android-layout.png) | ![Тема Сумерки](docs/screenshots/mango378/android-style.png) |
+
+![Группы и снимки раскладки на ПК](docs/screenshots/mango378/pc-layout.png)
+![Выбор темы](docs/screenshots/mango378/pc-style.png)
+![Создание защищённой папки](docs/screenshots/mango378/pc-vault.png)
+![Результат проверки файла в ClamAV](docs/screenshots/mango378/pc-scan.png)
+
+</details>
+
 ## Mango 37.7 · Защита с ClamAV
 
 [Обновление Windows x64](dist-377/Mango-37.7-Update.zip) · [Android 10+ ARM64 и x86-64](dist-377/Mango-Mail-1.7.apk) · [Дополнительная база main](dist-377/Mango-37.7-ClamAV-main63.zip) · [База bytecode для Android](ClamAV/database/bytecode.cvd)
