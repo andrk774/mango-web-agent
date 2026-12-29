@@ -5,7 +5,7 @@ const calls=new Map();
 function receive(n,v){if(calls.has(n))calls.get(n)(v)}
 function native(op,values={}){
  return new Promise((ok,fail)=>{
-  const n=++serial,t=setTimeout(()=>{calls.delete(n);fail(Error('Истекло время ожидания'))},40000);
+  const n=++serial,t=setTimeout(()=>{calls.delete(n);fail(Error('Истекло время ожидания'))},op==='pick378'?600000:40000);
   calls.set(n,v=>{calls.delete(n);clearTimeout(t);v.error?fail(Error(v.error)):ok(v)});
   MangoPost.request(n,JSON.stringify({op,...values}))
  })

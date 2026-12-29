@@ -6,8 +6,14 @@
   if(!finish)return;
   const resolve=finish;finish=null;
   notice(result===1?'Файл сохранён':result===0?'Сохранение отменено':'Не удалось записать файл. Проверьте формат и свободное место.');
-  resolve(result===1)
+  resolve(result===1,result)
  };
+ window.captureDesk378=profile=>new Promise((resolve,reject)=>{
+  if(finish||guardJob||document.hidden){reject(Error('Дождитесь завершения сохранения.'));return}
+  const done=(ok,status)=>status<0?reject(Error('Не удалось записать снимок. Проверьте свободное место.')):resolve(ok);
+  finish=done;
+  native('capture378',{profile}).catch(e=>{if(finish===done){finish=null;reject(e)}});
+ });
  window.mangoSaveFile=async(name,value,mime='text/plain')=>{
   if(finish||guardJob||document.hidden)return false;
   const file=value instanceof Blob?value:new Blob([value],{type:mime});
@@ -31,7 +37,7 @@
  HTMLAnchorElement.prototype.click=function(){if(!link(this))click.call(this)};
  document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&link(a))e.preventDefault()},true);
  window.openMotion374=script=>{
-  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 1.7');
+  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 1.8');
   if(script.length>6000)return notice('Для анимации выберите текст до 6000 знаков');
   if(!state)return notice('Дождитесь загрузки профиля');
   MangoPost.openMotion(script,selected||'')
@@ -39,7 +45,7 @@
  $('openMotion').onclick=()=>openMotion374('');
  $('openForma').onclick=()=>{
   if(!state)return notice('Дождитесь загрузки профиля');
-  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 1.7');
+  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 1.8');
   MangoPost.openForma(selected||'')
  };
  const guardRoot=$('guard376');
@@ -53,7 +59,7 @@
   for(const el of old.behind)el.inert=false;
   if(old.focus?.isConnected)old.focus.focus({preventScroll:true})
  }
- window.openGuard376=async(text='')=>{
+ window.openGuard376=async(text='',file=null)=>{
   if(activeGuard)return;
   if(!state)return notice('Дождитесь загрузки профиля');
   const session={profile:profile(),focus:document.activeElement,behind:document.querySelectorAll('body>main,body>header')};
@@ -62,7 +68,7 @@
   document.body.classList.add('guard-open');
   guardRoot.hidden=false;guardRoot.focus({preventScroll:true});guardRoot.scrollTop=0;
   try{
-   await window.MangoGuard376.open({root:guardRoot,profile:session.profile,text,
+   await window.MangoGuard376.open({root:guardRoot,profile:session.profile,text,file,
     close(){if(activeGuard===session)closeGuard()}
    })
   }catch(e){
@@ -111,6 +117,7 @@
  };
  window.refreshMobile=()=>{
   if(!state)return;
+  window.MangoDesk378?.navigate(currentArea,profile());
   if(activeGuard&&activeGuard.profile!==profile()){
    try{window.MangoGuard376?.lock?.()}finally{closeGuard()}
   }
@@ -134,6 +141,7 @@
    }catch(e){closeGuard()}
    return true
   }
+  if(window.MangoDesk378?.back())return true;
   if(!$('compose').hidden){$('close').click();return true}
   if(currentArea!=='mail'){showArea373('mail');return true}
   return false

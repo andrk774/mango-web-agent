@@ -1,0 +1,94 @@
+.w378.w378-panel {
+ --wp:var(--d-paper,#fff); --wi:var(--d-ink,#163e38);
+ --wm:var(--d-muted,#4d6c66); --wl:var(--d-line,#d6e5dd);
+ --wa:var(--d-accent,#126852); --ww:var(--d-wash,#e8f5ee); --wo:var(--d-on,#fff);
+ display:grid; grid-template-columns:minmax(0,1fr); gap:12px;
+ align-content:start; color:var(--wi); line-height:1.42; font-size:14px;
+}
+.w378 * { box-sizing:border-box; min-width:0; overflow-wrap:anywhere }
+.w378 [hidden] { display:none!important }
+.w378 .w378-head,.w378 .w378-row,.w378 .w378-entry {
+ display:flex; align-items:center; gap:7px; justify-content:space-between;
+}
+.w378 .w378-row>* { flex:1 1 0 }
+.w378 .w378-row input[type=time] { flex-basis:44% }
+.w378 .w378-row input[type=time]+button { flex-basis:40% }
+.w378 .w378-head { flex-wrap:wrap }
+.w378 .w378-title { color:var(--wi); letter-spacing:-.025em; font-size:16px; font-weight:690; line-height:1.3 }
+.w378 .w378-hint { font-size:12px; color:var(--wm); line-height:1.5 }
+.w378 .w378-hint:empty,.w378 .w378-entries:empty { display:none }
+.w378 .w378-card,.w378 .w378-options,.w378 .w378-failure {
+ display:grid; gap:10px; grid-template-columns:minmax(0,1fr);
+ padding:15px; border:1px solid var(--wl); border-radius:17px;
+ background:var(--wp); box-shadow:0 2px 7px #103e3606;
+}
+.w378 .w378-entries { display:grid; gap:7px }
+.w378 .w378-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 7px; padding:10px 13px }
+.w378 .w378-switch,.w378 .w378-event {
+ display:flex; align-items:center; gap:7px; color:var(--wi); font-size:13px; cursor:pointer;
+ min-height:38px; font-weight:500; padding:0; margin:0;
+}
+.w378.w378-panel :is(button,select,textarea,input) {
+ box-sizing:border-box; width:auto; max-width:100%; min-height:40px; padding:8px 10px; margin:0;
+ font:inherit; line-height:1.36; color:var(--wi); border-radius:11px;
+ border:1px solid var(--wl); background:var(--wp);
+}
+.w378.w378-panel :is(input,textarea) { font-size:16px; width:100% }
+.w378.w378-panel :is(input,textarea)::placeholder { color:var(--wm); opacity:1; font-size:14px }
+.w378.w378-panel input[type=checkbox] {
+ width:18px; height:18px; min-height:0; padding:0; accent-color:var(--wa); flex:none;
+}
+.w378.w378-panel textarea { resize:vertical; min-height:94px }
+.w378.w378-panel select { font-size:13px; padding:7px 5px; min-height:36px; cursor:pointer }
+.w378.w378-panel button {
+ display:inline-flex; align-items:center; justify-content:center; padding:8px 10px;
+ font-size:13px; font-weight:650; background:var(--ww); border-color:transparent; cursor:pointer;
+}
+.w378.w378-panel button:hover:not(:disabled) { border-color:var(--wa) }
+.w378.w378-panel button:disabled { cursor:default; opacity:.53 }
+.w378.w378-panel :focus-visible { outline:2px solid var(--wa); outline-offset:2px }
+.w378.w378-panel button.w378-primary { color:var(--wo); background:var(--wa) }
+.w378.w378-panel button.w378-link { min-height:34px; padding:6px; background:transparent; color:var(--wi) }
+.w378 .w378-entries button.w378-link { justify-content:flex-start; text-align:left }
+.w378 .w378-entry { gap:4px; border-bottom:1px solid var(--wl) }
+.w378 .w378-event input:checked+span { color:var(--wm); text-decoration:line-through }
+.w378 .w378-entry button.w378-link { flex:0 0 auto; max-width:46%; font-size:12px; color:var(--wm) }
+.w378 .w378-clock {
+ position:relative; isolation:isolate; padding:18px; border-radius:17px; overflow:hidden;
+ background:linear-gradient(112deg,#0b423e,#1f6960 68%,#498c75); color:white;
+}
+.w378 .w378-night { background:linear-gradient(114deg,#142241,#304c6a 70%,#395e74) }
+.w378 .w378-landscape { position:absolute; inset:0 0 0 auto; width:100%; z-index:-1; pointer-events:none }
+.w378 .w378-landscape svg { width:100%; height:100%; stroke:none }
+.w378 .w378-night circle { fill:#deeaf8 }
+.w378 .w378-time,.w378 .w378-counter { font-variant-numeric:tabular-nums; line-height:1.13; font-weight:590; letter-spacing:-.045em }
+.w378 .w378-time { font-size:42px }
+.w378 .w378-counter { font-size:35px }
+.w378 .w378-date { margin-top:4px; font-size:13px; text-shadow:0 1px 4px #0a2c35 }
+.w378 .w378-date::first-letter,.w378 .w378-head .w378-title::first-letter { text-transform:uppercase }
+.w378 progress { appearance:none; border:0; border-radius:10px; overflow:hidden; width:100%; height:6px; background:var(--ww); accent-color:var(--wa) }
+.w378 progress::-webkit-progress-bar { background:var(--ww) }
+.w378 progress::-webkit-progress-value { background:var(--wa); border-radius:10px }
+.w378 .w378-grade {
+ background:var(--ww); border-radius:10px; padding:7px 10px;
+ color:var(--wi); font-size:13px; font-weight:640;
+}
+.w378 .w378-yellow { background:#fff0c4; color:#725016 }
+.w378 .w378-month { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px 0 }
+.w378 .w378-weekday { color:var(--wm); font-size:11px; text-align:center; padding-bottom:4px }
+.w378.w378-panel button.w378-arrow { width:36px; min-height:36px; padding:0; font-size:23px }
+.w378.w378-panel button.w378-day {
+ display:block; position:relative; width:100%; min-height:35px; padding:3px 0;
+ border-radius:9px; font-size:13px; font-weight:550; background:transparent; color:var(--wi);
+}
+.w378.w378-panel button.w378-day[aria-current=date] { border-color:var(--wa) }
+.w378.w378-panel button.w378-day[aria-pressed=true] { background:var(--wa); color:var(--wo) }
+.w378 .w378-day.w378-marked:after {
+ content:''; position:absolute; bottom:3px; width:4px; height:4px; background:currentColor;
+ left:calc(50% - 2px); border-radius:50%;
+}
+@media (max-width:600px) {
+ .w378.w378-panel button:not(.w378-day) { min-height:42px }
+ .w378 .w378-card { padding:13px }
+ .w378 .w378-switch { min-height:42px }
+}

@@ -123,7 +123,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile
         native(dict(op='restart'));m.reload();expect(m.locator('#rows')).to_contain_text('Ответ с ПК')
         if apk is not release:
             expect(m.locator('#openGuard')).to_be_visible()
-            assert not m.evaluate('!!window.MangoAV377')
+            assert not m.evaluate('!!window.MangoDesk378')
             before=native(dict(op='load'))['data']
             assert len(before['rows'])==3
             m.click('#openGuard')
@@ -136,12 +136,12 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile
             assert native(dict(op='load'))['data']==before
             m.reload()
             expect(m.locator('#rows')).to_contain_text('Ответ с ПК')
-            assert m.evaluate('!!window.MangoAV377')
+            assert m.evaluate('!!window.MangoAV377 && !!window.MangoDesk378')
             m.click('#openGuard')
             m.click('[data-g=vault]')
             expect(m.locator('.g-pane')).to_contain_text('retained.txt')
             m.click('[data-g=close]')
-            phase('1.6 to 1.7 UI transition with preserved quarantine and three mail rows')
+            phase('1.7 to 1.8 UI transition with preserved quarantine and three mail rows')
         m.click('#draft');expect(m.locator('#rows')).to_contain_text('Первое письмо')
         if m.locator('#shelf').count():
             m.locator('#rows').get_by_text('В книги',exact=True).first.click()

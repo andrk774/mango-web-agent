@@ -33,6 +33,7 @@ final class ClamMobile377 {
     private final List<File> databases = new ArrayList<>();
     private String reason;
     private int dailyVersion;
+    private long dailyAt;
     private boolean stale;
 
     private ClamMobile377(Context context) throws Exception {
@@ -70,7 +71,8 @@ final class ClamMobile377 {
             if (DAILY.equals(name)) {
                 long[] meta = header(file);
                 dailyVersion = (int) meta[0];
-                stale = System.currentTimeMillis() / 1000 - meta[1] > 7 * 86400;
+                dailyAt = meta[1];
+                stale = System.currentTimeMillis() / 1000 - dailyAt > 7 * 86400;
             }
             if (file.isFile()) databases.add(file);
         }
@@ -169,7 +171,8 @@ final class ClamMobile377 {
         JSONArray list = new JSONArray();
         for (File file : databases) list.put(file.getName());
         return base().put("ok", true).put("ready", true).put("full", databases.size() == 4)
-            .put("databases", list).put("reason", reason).put("stale", stale).put("dailyVersion", dailyVersion);
+            .put("databases", list).put("reason", reason).put("stale", stale)
+            .put("dailyVersion", dailyVersion).put("dailyAt", dailyAt);
     }
 
     private static String failure(ClamMobile377 current, String message) {

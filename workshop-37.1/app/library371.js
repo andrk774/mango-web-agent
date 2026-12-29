@@ -486,6 +486,7 @@ window.MangoLocal=(()=>{
  click('cDeck',async()=>{if(confirm('Создать в Академии колоду самопроверки из карточек этого курса?')){await op('academy',{course});notice('Колода сохранена в Академии')}});
  function lockProfile(){
   window.MangoGuard376?.lock();
+  window.MangoDesk378?.lock();
   window.desktop373?.lock();
   window.MangoFlow?.lock();
   window.MangoBusiness?.lock();

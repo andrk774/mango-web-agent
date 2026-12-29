@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' blob: data:; media-src blob: data:; connect-src blob: data:; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-<title>Mango Почта</title><link rel="stylesheet" href="post.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="market373.css"><link rel="stylesheet" href="player373.css"><link rel="stylesheet" href="care373.css"><link rel="stylesheet" href="suite373.css"><link rel="stylesheet" href="guard376.css"><script defer src="post.js"></script><script defer src="mobile.js"></script><script defer src="flows.js"></script><script defer src="business.js"></script><script defer src="market373.js"></script><script defer src="player373.js"></script><script defer src="care373.js"></script><script defer src="suite373.js"></script><script defer src="guard-core376.js"></script><script defer src="guard-zip376.js"></script><script defer src="av377.js"></script><script defer src="guard376.js"></script></head>
+<title>Mango Почта</title><link rel="stylesheet" href="post.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="market373.css"><link rel="stylesheet" href="player373.css"><link rel="stylesheet" href="care373.css"><link rel="stylesheet" href="suite373.css"><link rel="stylesheet" href="guard376.css"><script defer src="post.js"></script><script defer src="mobile.js"></script><script defer src="flows.js"></script><script defer src="business.js"></script><script defer src="market373.js"></script><script defer src="player373.js"></script><script defer src="care373.js"></script><script defer src="suite373.js"></script><script defer src="guard-core376.js"></script><script defer src="guard-zip376.js"></script><script defer src="av377.js"></script><script defer src="guard376.js"></script><link rel="stylesheet" href="desk378.css"><script defer src="desk378.js"></script><link rel="stylesheet" href="vault378.css"><script defer src="vault378.js"></script><link rel="stylesheet" href="widgets378.css"><script defer src="widgets378.js"></script></head>
 <body><header>
-<div class="brand"><i></i>Mango <span>37.7</span><button id="scan" aria-label="Сканировать QR"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 12h12M8 7h1m6 10h1"/></svg>QR</button><button id="leave" hidden>Отключить</button></div>
+<div class="brand"><i></i>Mango <span>37.8</span><button id="scan" aria-label="Сканировать QR"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M6 12h12M8 7h1m6 10h1"/></svg>QR</button><button id="leave" hidden>Отключить</button></div>
 <div class="hero"><h1 id="areaTitle">Почта</h1><div id="status" role="status">На этом устройстве</div>
 <svg viewBox="0 0 151 100" aria-hidden="true"><path d="M2 62Q-3 30 25 43T36 74Q29 76 28 68T133 40" stroke="#83d7bd" fill="none" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="rotate(-13 91 56)"><rect x="53" y="39" width="82" height="49" rx="8" fill="#0d3d35"/><path d="M53 39L92 10 135 39V82H53Z" fill="#d78b37"/><rect x="63" y="23" width="63" height="50" rx="6" fill="#fffbe9"/><path d="M74 32h31m-31 8h18" stroke="#458578" stroke-linecap="round" stroke-width="3"/><path d="M53 39l41 26 41-26v36q0 7-8 7H61q-8 0-8-7Z" fill="#ffb846"/><path d="M54 79l34-25q6-4 12 0l34 25q-2 4-9 4H63q-7 0-9-4" fill="#ffda83"/></g><path fill="#b1e7c6" d="M35 9l3 9 10 3-10 3-3 9-3-9-9-3 9-3z"/></svg></div>
 </header>
@@ -11,6 +11,7 @@
 <button aria-label="Синхронизировать" title="Синхронизировать" id="retry"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></svg></button></section>
 <div id="areas" role="group" aria-label="Разделы">
 <button data-area="mail" aria-pressed="true">Почта</button>
+<button data-area="desk378" aria-pressed="false">Рабочий стол</button>
 <button data-area="biz" aria-pressed="false">Бизнес <span id="dueCount" hidden></span></button>
 <button data-area="suite" aria-pressed="false">Инструменты</button></div>
 <div class="studios"><button type="button" id="openMotion"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="24" height="20" rx="6" fill="#ffe0a3"/><path d="M11 9 L19 14 L11 19Z" fill="#1b534a"/></svg><span>Студия анимации</span></button>
@@ -27,6 +28,7 @@
 <div class="btabs" role="group" aria-label="Бизнес и автоматизация">
 <button data-btab="clients">Клиенты</button><button data-btab="calendar">Записи</button><button data-btab="sales">Продажи</button><button data-btab="rules">Правила</button><button data-btab="editor">Тексты</button><button data-btab="backup">Копия</button><button data-btab="flows">Автоматизация · сценарии</button></div>
 <div id="bNotice" role="status"></div><div id="bPage"></div></div>
+<div id="desk378" hidden aria-label="Рабочий стол"></div>
 <div id="suite" hidden></div>
 <div id="exportNotice" role="status"></div>
 <section class="sheet" hidden id="compose"><div class="line"><h2>Новое письмо</h2><button id="close">Закрыть</button></div>
@@ -37,5 +39,5 @@
 <div id="composeError" role="alert"></div>
 <div class="line formActions"><button id="save">В черновики</button><button class="primary" id="send">В исходящие</button></div>
 <p>Без связи письмо останется в очереди. Откройте почту при подключении к ПК для отправки.</p></section>
-<footer>На устройстве · Mango Почта 1.7<br>Сканер ZXing 3.5.3 · Apache 2.0</footer>
+<footer>На устройстве · Mango Почта 1.8<br>Сканер ZXing 3.5.3 · Apache 2.0</footer>
 </main><div hidden id="guard376" role="dialog" aria-label="Mango Защита" aria-modal="true" tabindex="-1"></div></body></html>

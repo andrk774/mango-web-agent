@@ -1,0 +1,23 @@
+.v378{box-sizing:border-box;display:grid;gap:16px;max-width:780px;width:100%;margin-inline:auto;padding:clamp(14px,3vw,28px);border:1px solid var(--d-line,#d4e2df);border-radius:20px;background:var(--d-paper,#fff);color:var(--d-ink,#142e2a);text-align:left;font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+.v378 *{box-sizing:border-box;min-width:0}
+.v378 h3,.v378 p,.v378 form{margin:0;color:inherit;text-align:left}
+.v378 h3{font-weight:690;font-size:21px;letter-spacing:-.4px}
+.v378 .v378-state,.v378 .v378-alert{padding:7px 12px;font-size:13px;background:var(--d-wash,#edf6f3);border-radius:10px;color:var(--d-ink,#142e2a)}
+.v378 .v378-state{margin-left:auto;font-weight:600;border-radius:22px}
+.v378 .v378-alert{padding:13px 15px}
+.v378 .v378-body,.v378 form,.v378 .v378-list,.v378 label,.v378 .v378-info{display:grid;gap:14px}
+.v378 .v378-info,.v378 label{gap:5px}
+.v378 .v378-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.v378 .v378-file{border-top:1px solid var(--d-line,#d4e2df);padding-top:13px}
+.v378 .v378-info{flex:1 0 min(100%,200px)}
+.v378 small,.v378 .v378-status{font-size:13px;color:var(--d-muted,#39594f);line-height:1.5}
+.v378 .v378-error,.v378 button.v378-danger{color:#9e3624;background:#fff0eb}
+.v378 .v378-error{padding:10px;border-radius:10px}
+.v378 .v378-status:empty,.v378 [hidden]{display:none!important}
+.v378 .v378-body button,.v378 .v378-body input{display:block;font:600 14px/1.35 system-ui,sans-serif;max-width:100%;width:fit-content;padding:10px 14px;min-height:44px;color:var(--d-ink,#142e2a);background:var(--d-paper,#fff);border:1px solid var(--d-line,#d4e2df);border-radius:12px;cursor:pointer;margin:0}
+.v378 .v378-body input{width:100%;font-size:16px;font-weight:400;cursor:text}
+.v378 .v378-body button.v378-primary{background:var(--d-accent,#046f59);color:var(--d-on,#fff);border-color:transparent}
+.v378 .v378-body button.v378-danger{background:#fff0eb;color:#9e3624}
+.v378 button:hover,.v378 :focus-visible{outline:2px solid var(--d-accent,#046f59);outline-offset:2px}
+.v378[aria-busy] form,.v378[aria-busy] .v378-file{opacity:.72;pointer-events:none}
+.v378.v378-away{visibility:hidden}

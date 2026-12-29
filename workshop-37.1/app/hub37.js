@@ -27,7 +27,7 @@ const info=(s,t)=>{const n=node('div','','item');n.append(node('span',s),node('s
 function show(page){
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==page);
  for(const b of $('tabs').children)b.classList.toggle('current',b.dataset.page===page);
- section37=page;window.desktop373?.navigate(page);window.MangoFlow?.navigate(page);window.MangoBusiness?.navigate(page);window.MangoCreative?.navigate(page);window.MangoOffline?.navigate(page);window.MangoLocal?.navigate(page);window.scrollTo(0,0);if(page==='speed'&&state37&&!$('ip').value)loadAddresses().catch(e=>notice(e.message,true));if(['assist','team'].includes(page)&&state37)refreshMemory().catch(e=>notice(e.message,true))
+ section37=page;window.MangoDesk378?.navigate(page);window.desktop373?.navigate(page);window.MangoFlow?.navigate(page);window.MangoBusiness?.navigate(page);window.MangoCreative?.navigate(page);window.MangoOffline?.navigate(page);window.MangoLocal?.navigate(page);window.scrollTo(0,0);if(page==='speed'&&state37&&!$('ip').value)loadAddresses().catch(e=>notice(e.message,true));if(['assist','team'].includes(page)&&state37)refreshMemory().catch(e=>notice(e.message,true))
 }
 function cards(){
  const s=state37,d=s.disk,r=s.ram,g=s.gpu.cards[0],job=s.jobs[0];

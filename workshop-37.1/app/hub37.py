@@ -262,14 +262,21 @@ def command(app,d):
             h=app.hub37=Hub(app,current)
         check(op=='init' or (d.get('user')==current[:12] and d.get('epoch')==h.epoch),'Сеанс изменился. Перезагрузите страницу.')
         if op in ('init','state'):out=h.state()
-        elif op not in ('guard376','automation','business','creative','offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
+        elif op not in ('desk378','vault378','guard376','automation','business','creative','offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
         else:out=None
     if out is not None:
         out['gpu']=app.gpu.snapshot();out['cpu']=app.gpu.cpu_load()
     else:
         with h.lock:
             with h.sync.guard:check(h.valid())
-            if op=='guard376':
+            if op=='desk378':
+                import desk378
+                if not hasattr(h,'desk378'):h.desk378=desk378.Workspace(h.root)
+                out=h.desk378.command(d['request'])
+            elif op=='vault378':
+                import vault378
+                out=vault378.command(h.root,d['request'])
+            elif op=='guard376':
                 import guard376
                 out=guard376.command(h.root,app.p,d['request'])
             elif op=='offline':

@@ -142,7 +142,8 @@ def status():
         if (datetime.date.today() - date).days > 7:
             messages.append('База старше 7 дней. Нужен новый автономный комплект.')
     labels = [f'{key} {found[key][0]}' if key in DATABASES else 'mango377.ndb' for key in found]
-    return dict(summary, ready=True, full=full, databases=labels, reason=' '.join(messages))
+    return dict(summary, ready=True, full=full, databases=labels, reason=' '.join(messages),
+                dailyAt=found.get('daily', (0, 0))[1])
 
 
 def _run(sample, labels):

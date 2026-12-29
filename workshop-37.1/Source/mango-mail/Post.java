@@ -58,11 +58,54 @@ public final class Post extends Activity {
         }
     }
     private WebView web;
+    private DeskFiles378 desktop;
+    private static final int TREE=378;
+    private int choosing;
+    private String chosenProfile;
+    private void sendDesk(int n,JSONObject data) {
+        notifyJS("receive("+n+",JSON.parse("+JSONObject.quote(data.toString())+"))");
+    }
+    private void deskError(int n) {
+        notifyJS("receive("+n+",{error:'Папка недоступна. Проверьте разрешения, ключ устройства, размер файла и свободное место.'})");
+    }
+    private void pickTree(int n,String profile){
+        if(!trusted()||choosing!=0||!profile.matches("local|[0-9a-f]{32}")){deskError(n);return;}
+        choosing=n;chosenProfile=profile;
+        try {
+            Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION).putExtra(Intent.EXTRA_LOCAL_ONLY,true);
+            startActivityForResult(i,TREE);
+        } catch(RuntimeException e){choosing=0;deskError(n);}
+    }
+    private void captureWorkspace(int n) {
+        if(!trusted()){deskError(n);return;}
+        try {
+            float scale=Math.min(1f,1800f/Math.max(web.getWidth(),web.getHeight()));
+            android.graphics.Bitmap bitmap=android.graphics.Bitmap.createBitmap(
+                (int)(web.getWidth()*scale),(int)(web.getHeight()*scale),android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas canvas=new android.graphics.Canvas(bitmap);
+            canvas.scale(scale,scale);
+            canvas.translate(-web.getScrollX(),-web.getScrollY());
+            web.draw(canvas);
+            io.execute(()->{
+                try (ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                    if(!bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out))throw new IOException();
+                    String encoded=android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP);
+                    runOnUiThread(()->{
+                        if(!trusted()){deskError(n);return;}
+                        documents.save("Mango-Desktop.png",encoded);
+                        notifyJS("receive("+n+",{ok:true})");
+                    });
+                }catch(Exception e){deskError(n);}
+                finally{bitmap.recycle();}
+            });
+        }catch(RuntimeException e){deskError(n);}
+    }
     private volatile boolean closed,visible,bundled;
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","av377.js","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
     boolean trusted(){return visible && !closed && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
@@ -73,6 +116,7 @@ public final class Post extends Activity {
     private void notifyJS(String code){runOnUiThread(()->{if(!closed&&web!=null&&(PAGE+"index.html").equals(web.getUrl()))web.evaluateJavascript(code,null);});}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        desktop=new DeskFiles378(this);
         if(android.os.Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::onBackPressed);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
@@ -123,9 +167,16 @@ public final class Post extends Activity {
             if(!"true".equals(r)&&!closed)moveTaskToBack(true);
         });
     }
-    @Override protected void onDestroy(){closed=true;input.close();checks.shutdown();if(documents!=null)documents.cancel();if(core!=null)core.close();io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){closed=true;input.close();checks.shutdown();if(documents!=null)documents.cancel();if(core!=null)core.close();if(desktop!=null)io.execute(desktop::close);io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==TREE){
+            int n=choosing;String profile=chosenProfile;choosing=0;chosenProfile=null;
+            if(n==0)return;
+            if(result!=RESULT_OK||data==null||data.getData()==null)notifyJS("receive("+n+",{cancelled:true})");
+            else io.execute(()->{try{sendDesk(n,desktop.attach(profile,data.getData()));}catch(Exception ex){deskError(n);}});
+            return;
+        }
         if(request==PICK_CVD) {
             int seq=waitingForCvd;
             waitingForCvd=0;
@@ -193,6 +244,18 @@ public final class Post extends Activity {
             if(json.length()>11*1024*1024){notifyJS("receive("+n+",{error:'Превышен размер хранилища. Создайте копию и освободите место.'})");return;}
             io.execute(()->{
                 try{JSONObject input=new JSONObject(json);
+                    String action=input.optString("op");
+                    if(action.equals("vault378")||action.equals("desk378")||action.equals("pick378")||action.equals("capture378")){
+                        if(!bridgeReady()){deskError(n);return;}
+                        try {
+                            String profile=input.getString("profile");
+                            if(action.equals("pick378"))runOnUiThread(()->pickTree(n,profile));
+                            else if(action.equals("capture378"))runOnUiThread(()->captureWorkspace(n));
+                            else if(action.equals("vault378"))sendDesk(n,Vault378.command(Post.this,profile,input.getJSONObject("request")));
+                            else sendDesk(n,desktop.command(profile,input.getJSONObject("request")));
+                        } catch(Exception ex){deskError(n);}
+                        return;
+                    }
                     if("cache373".equals(input.optString("op"))){
                         runOnUiThread(()->{
                             if(!trusted()){notifyJS("receive("+n+",{error:'Откройте приложение'})");return;}
