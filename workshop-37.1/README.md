@@ -1,5 +1,17 @@
 # Mango
 
+## Mango 37.7 · Защита с ClamAV
+
+[Обновление Windows x64](dist-377/Mango-37.7-Update.zip) · [Android 10+ ARM64 и x86-64](dist-377/Mango-Mail-1.7.apk) · [Дополнительная база main](dist-377/Mango-37.7-ClamAV-main63.zip) · [База bytecode для Android](ClamAV/database/bytecode.cvd)
+
+Откройте **Защита → Базы → Самопроверка**, затем выберите файлы. ClamAV 1.5.5 работает по запросу без облака, внешних API и подписок. Доступна проверка до 32 файлов по 32 МиБ, включая поддерживаемые архивы. **База daily от 13.12.2026 старше недели.** Перенесите обновлённые подписанные базы с доверенного компьютера. Оставьте системную защиту включённой.
+
+На Windows обновление создаёт новую папку рядом с предыдущей установкой. На Android установите APK поверх «Mango Почты» 1.6. Перед обновлением сохраните копии важных данных. Компактный APK содержит daily. Для дополнения извлеките main.cvd из ZIP, затем выберите в «Базах» main.cvd и bytecode.cvd по отдельности.
+
+[Установка и ограничения](MANGO-37.7-RU.md) · [Проверки и снимки экрана](docs/CHECKS-377-RU.md) · [SHA-256](dist-377/SHA256SUMS.txt) · [Исходники ClamAV и libiconv](dist-377/Mango-37.7-Android-ClamAV-Source.zip) · [Лицензия](ClamAV/COPYING.txt)
+
+[![Проверка ZIP и обычного файла в Mango 37.7](docs/screenshots/mango377/Scan.png)](docs/CHECKS-377-RU.md)
+
 ## Mango 37.6 · Защита
 
 [Обновление Windows x64](dist-376/Mango-37.6-Update.zip) · [Mango Почта 1.6 для Android](dist-376/Mango-Mail-1.6.apk) · [Инструкция](MANGO-37.6-RU.md) · [Результаты проверок](docs/CHECKS-376-RU.md) · [SHA-256](dist-376/SHA256SUMS.txt)
