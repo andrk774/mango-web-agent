@@ -238,6 +238,7 @@ window.MangoLocal=(()=>{
     if(confirm('Удалить только этот черновик?')){await op('dropDraft',{id:m.id,rev:m.rev,confirm:true});await refreshMail()}
    }))
   }else if(!m.device)actions.append(button('Скачать пакет',()=>exportPost([m.id])));
+  actions.append(button('Проверить письмо',()=>MangoGuard376.desktop({text:[m.title,m.body].join('\n')})));
   if(m.delivered)panel.append(node('p','Подтверждено · '+when(m.delivered)));
   panel.append(actions);
   m.files.forEach((f,i)=>attach(panel,f,()=>op('attachment',{id:m.id,index:i})));
@@ -249,13 +250,26 @@ window.MangoLocal=(()=>{
  function attach(box,f,load){
   const details=node('details');details.append(node('summary',f.name+' · '+f.size+' Б'));
   details.ontoggle=guard(async()=>{
-   if(!details.open||details.children.length>1)return;
+   if(!details.open){details.replaceChildren(details.firstElementChild);return}
+   if(details.children.length>1)return;
    const file=await load(),b=bytes(file.data);
+   const input=new File([b],f.name), verdict=await MangoGuard376.attachment(input);
+   if(!details.open||!details.isConnected||details.children.length>1)return;
+   details.append(button('Проверить вложение',()=>MangoGuard376.desktop({file:input})));
+   if(verdict.blocked){details.append(node('p','Карантин · доступ к вложению заблокирован.'));return}
+   if(verdict.r.level!=='info'){
+    details.append(node('p','Предпросмотр отключён. '+verdict.r.reasons.join(' ')));
+    return;
+   }
    if(b.length<=500000&&/\.(txt|md|csv|log|json)$/i.test(f.name))details.append(node('pre',new TextDecoder().decode(b).slice(0,8000)));
    else if(b.length<=2*1024**2&&(/\.(png|jpe?g)$/i.test(f.name))&&(file.data.startsWith('iVBORw0KGgo')||file.data.startsWith('/9j/'))){
     const img=node('img');img.alt=f.name;img.src='data:image/'+(file.data.startsWith('/9j/')?'jpeg':'png')+';base64,'+file.data;details.append(img)
    }else details.append(node('p','Предпросмотр содержимого недоступен. Проверьте отправителя перед сохранением.'));
-   details.append(node('small','SHA-256 · '+file.digest),button('Сохранить как .bin',()=>download(f.name+'.bin',b)))
+   details.append(node('small','SHA-256 · '+file.digest),button('Сохранить как .bin',async()=>{
+    const v=await MangoGuard376.attachment(input);
+    if(v.blocked||v.r.level!=='info')throw Error('Доступ ограничен. Повторите проверку вложения.');
+    await download(f.name+'.bin',b)
+   }))
   });
   box.append(details)
  }
@@ -471,6 +485,7 @@ window.MangoLocal=(()=>{
  click('cReview',testCard);
  click('cDeck',async()=>{if(confirm('Создать в Академии колоду самопроверки из карточек этого курса?')){await op('academy',{course});notice('Колода сохранена в Академии')}});
  function lockProfile(){
+  window.MangoGuard376?.lock();
   window.desktop373?.lock();
   window.MangoFlow?.lock();
   window.MangoBusiness?.lock();

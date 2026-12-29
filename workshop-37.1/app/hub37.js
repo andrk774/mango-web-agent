@@ -18,7 +18,7 @@ let state37,ctx37={},lastTick=0,section37='home',moving=false,skills37=[],custom
 async function hub(op,body={},binary=false){
  const r=await fetch('/api/hub',{method:'POST',headers:{'Content-Type':'application/json','X-Workshop':key367},body:JSON.stringify({op,...ctx37,...body}),signal:AbortSignal.timeout(90000)});
  if(r.ok&&binary)return new Uint8Array(await r.arrayBuffer());
- const v=await r.json();if(/^Сеанс (изменился|закрыт)/.test(v.error))window.MangoLocal?.lockProfile();if(!r.ok||v.error)throw Error(v.error||'Откройте через Start-Mango-37');return v
+ const v=await r.json();if(/^Сеанс (изменился|закрыт)/.test(v.error)){window.MangoLocal?.lockProfile();window.MangoGuard376?.lock();}if(!r.ok||v.error)throw Error(v.error||'Откройте через Start-Mango-37');return v
 }
 const gb=v=>v==null?'—':(v/1073741824).toLocaleString('ru',{maximumFractionDigits:1})+' ГиБ';
 const when=t=>new Date(t).toLocaleString('ru');

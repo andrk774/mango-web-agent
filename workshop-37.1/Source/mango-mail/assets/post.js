@@ -55,6 +55,9 @@ function render(){
   const buttons=add(a,'div','','line');
   add(buttons,'button',tab==='in'?'Ответить':'В редактор').onclick=()=>openEditor(r);
   buttons.classList.add('bookActions');
+  const check=add(buttons,'button','Проверить');
+  check.setAttribute('data-guard-message','');
+  check.onclick=()=>window.openGuard376([r.title,r.body].join('\n'));
   if(r.body?.startsWith('Mango CRM 37.3\n'))add(buttons,'button','Открыть в CRM').onclick=()=>window.importCard373(r.body);
   if(library){
    add(buttons,'button',r.done?'Повторить':'Прочитано').onclick=()=>update(d=>{
@@ -172,7 +175,7 @@ async function sync(){
     if(!item)d.nodes.push(fields);else Object.assign(item,fields);d.last=info.node
    });
    if(ticket!==turn)return;
-   current=info.node;if(window.currentArea==='mail'&&$('compose').hidden&&!window.businessPending373?.()){selected=info.node;tab='in'}render()
+   current=info.node;if(window.currentArea==='mail'&&$('guard376').hidden&&$('compose').hidden&&!window.businessPending373?.()){selected=info.node;tab='in'}render()
   }
   const node=current,ack=state.acks.filter(x=>x.node===node).slice(0,100).map(x=>x.id);
   const send=state.rows.filter(r=>r.kind==='out'&&r.node===node&&!r.delivered).reverse().slice(0,12);

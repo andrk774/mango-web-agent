@@ -13,19 +13,31 @@ import java.util.concurrent.Executor;
 
 /** The system picker always asks the user. Never open a filesystem path or a remote URL. */
 final class SafeDocuments extends WebChromeClient {
-    private static final int PICK = 31, SAVE = 32;
+    private static final int PICK = 31, SAVE = 32, GUARD = 33;
     private final Activity host;
     private final java.util.function.BooleanSupplier trusted;
     private final java.util.function.IntConsumer notifyExport;
     private final Executor io;
-    private ValueCallback<Uri[]> callback;
+    private volatile ValueCallback<Uri[]> callback;
+    private volatile GuardPayload staged;
+    private boolean picking;
     private boolean multi;
-    private String encoded;
+    private volatile String encoded;
     SafeDocuments(Post host, Executor io) { this(host,io,host::trusted,host::exportResult); }
     SafeDocuments(Activity host, Executor io, java.util.function.BooleanSupplier trusted, java.util.function.IntConsumer notifyExport) {
         this.host=host;this.io=io;this.trusted=trusted;this.notifyExport=notifyExport;
     }
-    private boolean available(){ return callback==null && encoded==null && trusted.getAsBoolean(); }
+    private boolean available(){ return callback==null && encoded==null && staged==null && trusted.getAsBoolean(); }
+    @Override public boolean onJsConfirm(WebView view,String url,String message,android.webkit.JsResult answer){
+        if(!trusted.getAsBoolean() || host.isFinishing()){answer.cancel();return true;}
+        try{
+            new android.app.AlertDialog.Builder(host).setMessage(message)
+                .setPositiveButton(android.R.string.ok,(dialog,which)->answer.confirm())
+                .setNegativeButton(android.R.string.cancel,(dialog,which)->answer.cancel())
+                .setOnCancelListener(dialog->answer.cancel()).show();
+        }catch(RuntimeException ex){answer.cancel();}
+        return true;
+    }
     @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> answer, FileChooserParams p) {
         if (!available() || (p.getMode()!=FileChooserParams.MODE_OPEN && p.getMode()!=FileChooserParams.MODE_OPEN_MULTIPLE)) {
             answer.onReceiveValue(null);return true;
@@ -84,7 +96,48 @@ final class SafeDocuments extends WebChromeClient {
               .putExtra(Intent.EXTRA_LOCAL_ONLY,true).putExtra(Intent.EXTRA_TITLE,name),SAVE);
         } catch (RuntimeException ex) {encoded=null;notifyExport.accept(-1);}
     }
+    synchronized boolean guardStart(String name,int size) {
+        if(!(host instanceof Post) || staged!=null || callback!=null || encoded!=null)return false;
+        GuardPayload next=new GuardPayload();
+        if(!next.begin(host.getCacheDir(),name,size))return false;
+        staged=next;return true;
+    }
+    synchronized boolean guardChunk(String encoded){return staged!=null && staged.append(encoded);}
+    synchronized boolean guardSeal(){return staged!=null && staged.seal();}
+    synchronized void guardAbort(){
+        if(!picking && staged!=null){staged.close();staged=null;}
+    }
+    synchronized void guardPick(){
+        if(staged==null || picking)return;
+        picking=true;
+        if(!trusted.getAsBoolean()){guardResult(Activity.RESULT_CANCELED,null);return;}
+        try{
+            host.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType(staged.mime)
+                .putExtra(Intent.EXTRA_LOCAL_ONLY,true).putExtra(Intent.EXTRA_TITLE,staged.name),GUARD);
+        }catch(RuntimeException ex){guardResult(Activity.RESULT_OK,null);}
+    }
+    private synchronized void guardResult(int result,Intent data){
+        if(!picking || staged==null)return;
+        GuardPayload file=staged;
+        staged=null;picking=false;
+        Post app=(Post)host;
+        Uri uri=data==null?null:data.getData();
+        if(result!=Activity.RESULT_OK || !safe(uri)){
+            file.close();app.guardResult(result==Activity.RESULT_OK?-1:0);return;
+        }
+        io.execute(()->{
+            try{
+                try(file;OutputStream stream=host.getContentResolver().openOutputStream(uri,"wt")){
+                    if(stream==null)throw new java.io.IOException();
+                    file.writeTo(stream);
+                }
+                app.guardResult(1);
+            }catch(Exception ex){app.guardResult(-1);}
+        });
+    }
     void result(int request,int result,Intent data) {
+        if(request==GUARD){guardResult(result,data);return;}
         if(request==PICK && callback!=null) {
             ValueCallback<Uri[]> answer=callback;callback=null;
             LinkedHashSet<Uri> items=new LinkedHashSet<>();
@@ -118,7 +171,8 @@ final class SafeDocuments extends WebChromeClient {
             });
         }
     }
-    void cancel(){
+    synchronized void cancel(){
+        picking=false;guardAbort();
         if(callback!=null){ValueCallback<Uri[]> previous=callback;callback=null;previous.onReceiveValue(null);}
         encoded=null;
     }

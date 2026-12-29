@@ -113,7 +113,8 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
         wait("db.catalog['Shared/Phone.txt']!=null")
         assert (root/'Shared'/'Phone.txt').read_bytes()==b'From phone'
         peer.reload()
-        wait("!!db.shared[db.catalog['Shared/Readme.txt'][0]]")
+        # Reload finishes before the local cache has necessarily loaded.
+        wait("!!db?.shared?.[db.catalog?.['Shared/Readme.txt']?.[0]]")
         with ThreadPoolExecutor() as pool:
             request=pool.submit(host.sync.approval,'Desktop · Verify file',threading.Event())
             peer.get_by_text('Desktop · Verify file').wait_for()

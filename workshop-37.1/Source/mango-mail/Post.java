@@ -17,19 +17,23 @@ import java.util.regex.*;
 public final class Post extends Activity {
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private WebView web;
-    private volatile boolean closed,visible;
+    private volatile boolean closed,visible,bundled;
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css"};
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
     boolean trusted(){return visible && !closed && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
+    void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
+    private boolean bridgeReady(){return visible && bundled && !closed;}
     private static final String PAGE="https://post.mango.invalid/";
     static final Pattern QR=MailCore.QR;
     private static String id(){return UUID.randomUUID().toString().replace("-","");}
     private void notifyJS(String code){runOnUiThread(()->{if(!closed&&web!=null&&(PAGE+"index.html").equals(web.getUrl()))web.evaluateJavascript(code,null);});}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        if(android.os.Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+            android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::onBackPressed);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         String identity=getPreferences(MODE_PRIVATE).getString("identity","");
         if(identity.isEmpty()){
@@ -44,6 +48,10 @@ public final class Post extends Activity {
         cfg.setAllowFileAccessFromFileURLs(false);cfg.setAllowUniversalAccessFromFileURLs(false);
         cfg.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         web.setWebViewClient(new WebViewClient(){
+            @Override public void onPageStarted(WebView w,String url,android.graphics.Bitmap icon){
+                bundled=(PAGE+"index.html").equals(url);
+                if(!bundled)finish();
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
                 for(String file:ASSETS){
@@ -84,6 +92,21 @@ public final class Post extends Activity {
         }
     }
     public final class Client {
+        // @JavascriptInterface is called off the UI thread. Use the navigation flag, never web.getUrl().
+        @JavascriptInterface public String permissions(){
+            return bridgeReady()?GuardPermissions.read(getPackageManager(),getPackageName()):"[]";
+        }
+        @JavascriptInterface public boolean guardStart(String name,int size){
+            return bridgeReady() && documents.guardStart(name,size);
+        }
+        @JavascriptInterface public boolean guardChunk(String encoded){
+            return bridgeReady() && documents.guardChunk(encoded);
+        }
+        @JavascriptInterface public void guardAbort(){documents.guardAbort();}
+        @JavascriptInterface public boolean guardFinish(){
+            if(!bridgeReady()||!documents.guardSeal())return false;
+            runOnUiThread(()->documents.guardPick());return true;
+        }
         @JavascriptInterface public void saveFile(String name,String data){
             runOnUiThread(()->{if(!closed)documents.save(name,data);});
         }

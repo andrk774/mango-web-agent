@@ -9,7 +9,7 @@
   resolve(result===1)
  };
  window.mangoSaveFile=async(name,value,mime='text/plain')=>{
-  if(finish||document.hidden)return false;
+  if(finish||guardJob||document.hidden)return false;
   const file=value instanceof Blob?value:new Blob([value],{type:mime});
   if(file.size>24*1024*1024){notice('Для экспорта выберите файл до 24 МиБ');return false}
   if(!confirm('Сохранить «'+name+'» на устройстве?'))return false;
@@ -31,7 +31,7 @@
  HTMLAnchorElement.prototype.click=function(){if(!link(this))click.call(this)};
  document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&link(a))e.preventDefault()},true);
  window.openMotion374=script=>{
-  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 1.5.1');
+  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 1.6');
   if(script.length>6000)return notice('Для анимации выберите текст до 6000 знаков');
   if(!state)return notice('Дождитесь загрузки профиля');
   MangoPost.openMotion(script,selected||'')
@@ -39,8 +39,64 @@
  $('openMotion').onclick=()=>openMotion374('');
  $('openForma').onclick=()=>{
   if(!state)return notice('Дождитесь загрузки профиля');
-  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 1.5.1');
+  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 1.6');
   MangoPost.openForma(selected||'')
+ };
+ const guardRoot=$('guard376');
+ const profile=()=>selected||'local';
+ let activeGuard,guardJob;
+ function closeGuard(){
+  if(!activeGuard)return;
+  const old=activeGuard;activeGuard=null;
+  guardRoot.hidden=true;guardRoot.replaceChildren();
+  document.body.classList.remove('guard-open');
+  for(const el of old.behind)el.inert=false;
+  if(old.focus?.isConnected)old.focus.focus({preventScroll:true})
+ }
+ window.openGuard376=async(text='')=>{
+  if(activeGuard)return;
+  if(!state)return notice('Дождитесь загрузки профиля');
+  const session={profile:profile(),focus:document.activeElement,behind:document.querySelectorAll('body>main,body>header')};
+  activeGuard=session;
+  for(const el of session.behind)el.inert=true;
+  document.body.classList.add('guard-open');
+  guardRoot.hidden=false;guardRoot.focus({preventScroll:true});guardRoot.scrollTop=0;
+  try{
+   await window.MangoGuard376.open({root:guardRoot,profile:session.profile,text,
+    close(){if(activeGuard===session)closeGuard()}
+   })
+  }catch(e){
+   if(activeGuard===session){window.MangoGuard376?.lock?.();closeGuard();notice('Не удалось открыть раздел защиты. Обновите Mango Почту.')}
+  }
+ };
+ $('openGuard').onclick=()=>openGuard376();
+ window.guardExportDone376=result=>{
+  if(!guardJob?.resolve)return;
+  if(result<0)guardJob.reject(Error('Не удалось записать файл. Проверьте доступ и свободное место.'));
+  else guardJob.resolve(result===1)
+ };
+ window.saveGuard376=async(name,blob)=>{
+  const message='Не удалось подготовить копию. Проверьте имя файла, разрешения и свободное место.';
+  if(guardJob||finish)throw Error('Дождитесь завершения сохранения.');
+  if(!(blob instanceof Blob)||blob.size>32*1024*1024)throw Error('Предел экспорта — 32 МиБ.');
+  const native=window.MangoPost,chunk=96*1024;
+  if(!native?.guardStart?.(String(name),blob.size))throw Error(message);
+  guardJob={};
+  const owner=activeGuard;
+  try{
+   for(let i=0;i<blob.size;i+=chunk){
+    const bytes=new Uint8Array(await blob.slice(i,i+chunk).arrayBuffer());
+    if(owner!==activeGuard)throw Error('Закрыт профиль защиты.');
+    let part='';
+    for(let j=0;j<bytes.length;j+=8192)part+=String.fromCharCode(...bytes.subarray(j,j+8192));
+    if(!native.guardChunk(btoa(part)))throw Error(message);
+   }
+   return await new Promise((resolve,reject)=>{
+    guardJob={resolve,reject};
+    if(!native.guardFinish())throw Error(message)
+   })
+  }catch(e){native.guardAbort();throw e}
+  finally{guardJob=null}
  };
  window.currentArea='mail';
  window.showArea373=area=>{
@@ -55,6 +111,9 @@
  };
  window.refreshMobile=()=>{
   if(!state)return;
+  if(activeGuard&&activeGuard.profile!==profile()){
+   try{window.MangoGuard376?.lock?.()}finally{closeGuard()}
+  }
   const ns='mango373:mobile:'+(selected||'local');
   if(suiteKey&&suiteKey!==ns){
    if(typeof mounted==='function')mounted();else mounted?.destroy?.();
@@ -68,6 +127,13 @@
  };
  for(const btn of document.querySelectorAll('#areas button'))btn.onclick=()=>showArea373(btn.dataset.area);
  window.back373=()=>{
+  if(activeGuard){
+   try{
+    if(typeof window.MangoGuard376?.back==='function')window.MangoGuard376.back();
+    else closeGuard()
+   }catch(e){closeGuard()}
+   return true
+  }
   if(!$('compose').hidden){$('close').click();return true}
   if(currentArea!=='mail'){showArea373('mail');return true}
   return false

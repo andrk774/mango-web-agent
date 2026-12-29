@@ -45,3 +45,9 @@
 #openForma{background:linear-gradient(110deg,#203551,#254f60);border-color:#194756}
 #openMotion svg,#openForma svg{width:27px;height:27px;stroke:none;flex:none}
 @media(max-width:370px){#openMotion,#openForma{padding:8px;gap:5px;font-size:13px}}
+
+#openGuard{grid-column:1/-1;justify-content:flex-start;gap:10px;background:linear-gradient(112deg,#e0f3ea,#f2f8ef);border:1px solid #bfddcc;color:#104f42;padding:10px 13px}
+#openGuard span{font-weight:500;font-size:12px;color:#44685e}
+#openGuard svg:last-child{margin-inline-start:auto;width:16px}
+body.guard-open{overflow:hidden}
+body.guard-open>header,body.guard-open>main{pointer-events:none}
