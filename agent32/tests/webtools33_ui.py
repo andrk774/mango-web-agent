@@ -116,8 +116,12 @@ def run():
             page.locator('button.wt-catalog').click()
             expect(modal.locator('.wt-ref')).to_have_count(24)
             expect(modal.get_by_text('К импорту')).to_have_count(19)
-            modal.locator('input').fill('JSON-LD')
             shot('catalog')
+            assert modal.locator('input').bounding_box()['height']<=50
+            page.set_viewport_size({'width':320,'height':766})
+            modal.locator('input').fill('JSON-LD')
+            expect(modal.locator('.wt-ref')).to_have_count(1)
+            shot('mobile-catalog')
             modal.get_by_text('К импорту').first.click()
             assert page.locator('[data-h=url]').input_value().endswith('/schema/SKILL.md')
             assert not errors,errors

@@ -166,7 +166,7 @@ window.webTools33=(()=>{
   }
   function catalog(root){
     const open=()=>{
-      const {body,run,dlg}=modal(root,'Подборка GitHub','Mango Skills Hub');
+      const {body,run,dlg}=modal(main,'Подборка GitHub','Mango Skills Hub');
       run(async()=>{
         const r=await fetch('webskills33.json',{cache:'no-store'});
         if(!r.ok)throw Error('Каталог недоступен.');
@@ -176,7 +176,7 @@ window.webTools33=(()=>{
           items.replaceChildren();
           const term=filter.value.trim().toLowerCase();
           for(const e of data.filter(e=>(e.title+' '+e.desc+' '+e.url).toLowerCase().includes(term))){
-            const card=node('section','wt-ref'),source=node('a','','Исходник ↗');
+            const card=node('section','wt-ref'),source=node('a','','Исходник на GitHub');
             source.href=e.url;source.target='_blank';source.rel='noopener noreferrer';
             const title=e.url.split('/')[3]+' / '+e.url.split('/').at(-2);
             const actions=row(source);
