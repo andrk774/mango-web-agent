@@ -6,7 +6,7 @@ from browser import DEMO
 async def main():
  with tempfile.TemporaryDirectory() as tmp:
   app.DB=pathlib.Path(tmp)/'test.sqlite'
-  async with app.lifespan(None):
+  async with app.lifespan(app.app):
    config=app.Command(mode='monitor',urls=[DEMO],cron='*/5 * * * *')
    config.validate_task()
    app.save('monitor',dict(id='test',config=config.model_dump(),active=True,next=app.now()-1,running=False,name='QA'))

@@ -1,6 +1,7 @@
 """Offline tests. Only fixture records, deterministic model and no network search."""
 
 import asyncio
+import threading
 import io
 import json
 import secrets
@@ -15,11 +16,53 @@ from fastapi.testclient import TestClient
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app
 import brain10
+import ai
+import engines
 import backup7
 import examples10
 
 
+def check_skill_prompts():
+    class LocalModel:
+        def tokenize(self, value, **kwargs):
+            # Fixed-width tokenizer so the test runs on hosts without a GGUF.
+            return value.decode()
+
+        def detokenize(self, tokens):
+            return tokens.encode()
+
+        def create_chat_completion(self, messages, **kwargs):
+            self.last = messages[-1]['content']
+            return [dict(choices=[dict(delta=dict(content='ok'))])]
+
+    helper = ai.Assistant()
+    helper.model = LocalModel()
+    helper.loaded = helper.choice
+    question = 'A' * 1800 + ' FINAL QUESTION'
+    try:
+        helper.respond(question, 'Text', threading.Event(), 460, daily='brain')
+        assert helper.model.last.startswith(question) and helper.model.last.endswith('Text')
+        try:
+            helper.respond('X' * 2400, '', threading.Event(), 460, daily='brain')
+        except ai.Problem as e:
+            assert 'контекст' in str(e)
+        else:
+            raise AssertionError('Long prompts must not be silently truncated')
+
+        helper.ollama = 'local-test'
+        with patch.object(engines, 'check', new_callable=AsyncMock), patch.object(
+            engines, 'call', new_callable=AsyncMock, return_value={'message': {'content':'ok'}}
+        ) as call:
+            asyncio.run(helper.ask(question, 'Text', daily='brain'))
+            assert call.await_args.args[1]['messages'][-1]['content'].startswith(question)
+            asyncio.run(helper.ask(question, 'Text'))
+            assert 'FINAL QUESTION' not in call.await_args.args[1]['messages'][-1]['content']
+    finally:
+        helper.pool.shutdown()
+
+
 def test():
+    check_skill_prompts()
     url = "/agent/api/brain"
 
     def start():
@@ -86,6 +129,13 @@ def test():
                 call("/jobs", job(format="python", sample="3 5 4", expected="4"))["id"]
             )
             assert fixed["answer"] == "print(4)" and not fixed["warning"]
+            for item in brain10.HUB.values():
+                if item['category'] != 'Анализ сайтов':
+                    continue
+                question = 'Я' * 1195 + 'Конец'
+                req = dict(job(skill='hub:' + item['id']), question=question)
+                wait(call('/jobs', req)['id'])
+                assert item['text'] in calls[-1][1] and calls[-1][1].endswith(question)
             scheduled = call("/jobs", job(due=int(time.time()) + 3600))["id"]
             call("/access", dict(name="schedule", enabled=False))
             assert wait(scheduled, "stopped")["progress"] == 0

@@ -13,7 +13,7 @@ from pydantic import BaseModel,Field,ConfigDict,field_validator
 from croniter import croniter
 from net import Net,Problem,address,compact,search
 from browser import Browser,DEMO,PWError
-import tabagent, vpn11
+import tabagent, vpn11, webtools33
 import academy102, mosaic93, daily94, shelf95, sys, brain10, knowledge11
 from ai import Assistant
 from diagnostics6 import offline_editor
@@ -313,8 +313,14 @@ def diff_monitor(mid,result):
         changes += text[:17750] or 'Изменение за пределами 4000 символов строки.'
         if len(text)>17750 or max(len(left),len(right))>start+1200:
             changes += '\nСравнение сокращено.'
+        if m.get('watch33') and any(pos<len(lines) and len(lines[pos])>1000 for lines in (left,right)):
+            changes=webtools33.changed_excerpt(left,right,pos)
     result.update(difference=changes,comparison=status)
-    m.update(status=status,last=now(),running=False);save('monitor',m,{'baseline':body,'shot':shot})
+    m.update(status=status,last=now(),running=False)
+    if m.get('watch33'):
+        save('monitor',m,webtools33.remember(previous,body,changes,m['last']))
+    else:
+        save('monitor',m,{'baseline':body,'shot':shot})
 
 async def run(ident,c,mid):
     j=get('job',ident)
@@ -334,6 +340,9 @@ async def run(ident,c,mid):
                 elif c.mode=='dataset':out=await atlas.collect(c,progress)
                 elif c.mode=='agent':out=await atlas.automate(c,progress,ident)
                 elif c.mode=='browser':out=await launch_tab(c,j,progress)
+                elif mid and (watch:=get('monitor',mid).get('watch33')):
+                    progress('Чтение выбранного блока')
+                    out=await webtools33.collect(browser,c,watch)
                 else:out=await content(c,progress)
                 if c.output_schema:
                     if not out.get('docs'):raise Problem('Нужны данные страницы для JSON.')
@@ -360,11 +369,11 @@ async def run(ident,c,mid):
         workers.pop(ident,None)
         if c.event_hook:await atlas.delivery(ident)
 
-def run_monitor(m):
+def run_monitor(m,initial=None):
     if m.get('running'):raise Problem('Проверка уже запущена.')
     c=Command(**m['config'])
     j=persist_job(c.model_copy(update={'mode':'fetch' if c.urls else 'search','ai':False,'visual':True,'ttl':0}),m['id'])
-    m.update(running=True,job=j['id'],next=next_at(c.cron,c.zone));save('monitor',m)
+    m.update(running=True,job=j['id'],next=next_at(c.cron,c.zone));save('monitor',m,initial)
     return j
 
 async def tick():
@@ -452,6 +461,7 @@ async def headers(req:Request,call):
         else:
             limit=60000
             if path=='/agent/api/lab23': limit=256*1024**2
+            elif path=='/agent/api/brain/jobs': limit=384*1024
             elif path=='/agent/api/archive-sync': limit=100*1024**2
             elif path=='/agent/api/knowledge/material': limit=25*1024**2
             elif path.startswith('/agent/api/plugins/unity/export/'): limit=41*1024**2
@@ -606,7 +616,7 @@ async def files(file:str,request:Request):
     if file in ('Mango-PC.zip','Mango-Memory.zip','Mango-Live.zip','Mango-Devices.zip','Mango-Desktop.zip'):return FileResponse(ROOT/'public'/file,filename=file)
     if file=='Mango-YouTube.zip':return FileResponse(ROOT/'public'/file,filename=file)
     if file in ('academy365.html', 'academy365.css', 'cards-core.js', 'academy365.js'):return FileResponse(ROOT/'public'/file)
-    if file not in ('desktop20.js','device19.js','live18.js','memory17.css','memory17.js','pc16.js','pc16.css','skills14.js','skills14.css','skill-panel14.js','skills14.json','media12.css','media12.js','tripo11.js','team11.js','team11.css','activity102.js','start102.css','valley102.svg','tabagent.js','control102.js','control102.css','workspace101.js','gsap.min.js','academy.css','academy.js','academy-tasks.js','academy-editor.js','academy-worker.js','brain10.css','brain10.js','shelf95.js','shelf95.css','daily94.js','daily94.css','reconnect93.js','channel93.js','personal93.js','personal93.css','terminal11.js','browser93.js','browser93.css','mosaic93.js','mosaic93.css','connections93.js','connections93.css','google-return.html','google-return.js','studio93.js','studio93.css','assets93.js','forma93.js','zip93.js','desk92.js','desk92.css','mov92.js','movtobase92.html','suite9.js','office9.js','suite9.css','office9.css','modelview9.js','router-offline.html','network8.js','network8.css','network93.js','network93.css','platform8.js','android8.js','router7.js','router7.css','workbench7.js','code7.js','code7.css','inspect6.mjs','recent6.js','diagnostics6.css','diagnostics6.js','unity6.css','unity6.js','plugins6.js','plugins6.css','tools6.js','sheet6.html','sheet6.js','univer.css','univer.full.umd.js','ru-RU.js','pdf.min.mjs','pdf.worker.min.mjs','pptxgen.bundle.js','ui.js','style.css','plus.css','plus.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','sw.js','offline.html','en.json','v3.js','v3.css','coverage.html','v4.js','v4.css','video.js','video.css','creator.js','vidiq.js','video-demo.mp4','video-example.csv'):raise HTTPException(404)
+    if file not in ('webtools33.js','webtools33.css','webskills33.json','desktop20.js','device19.js','live18.js','memory17.css','memory17.js','pc16.js','pc16.css','skills14.js','skills14.css','skill-panel14.js','skills14.json','media12.css','media12.js','tripo11.js','team11.js','team11.css','activity102.js','start102.css','valley102.svg','tabagent.js','control102.js','control102.css','workspace101.js','gsap.min.js','academy.css','academy.js','academy-tasks.js','academy-editor.js','academy-worker.js','brain10.css','brain10.js','shelf95.js','shelf95.css','daily94.js','daily94.css','reconnect93.js','channel93.js','personal93.js','personal93.css','terminal11.js','browser93.js','browser93.css','mosaic93.js','mosaic93.css','connections93.js','connections93.css','google-return.html','google-return.js','studio93.js','studio93.css','assets93.js','forma93.js','zip93.js','desk92.js','desk92.css','mov92.js','movtobase92.html','suite9.js','office9.js','suite9.css','office9.css','modelview9.js','router-offline.html','network8.js','network8.css','network93.js','network93.css','platform8.js','android8.js','router7.js','router7.css','workbench7.js','code7.js','code7.css','inspect6.mjs','recent6.js','diagnostics6.css','diagnostics6.js','unity6.css','unity6.js','plugins6.js','plugins6.css','tools6.js','sheet6.html','sheet6.js','univer.css','univer.full.umd.js','ru-RU.js','pdf.min.mjs','pdf.worker.min.mjs','pptxgen.bundle.js','ui.js','style.css','plus.css','plus.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','sw.js','offline.html','en.json','v3.js','v3.css','coverage.html','v4.js','v4.css','video.js','video.css','creator.js','vidiq.js','video-demo.mp4','video-example.csv'):raise HTTPException(404)
     if file.endswith(('.js','.css','.mjs','.svg','.png')):
         return await static_files.get_response(file,request.scope)
     return FileResponse(ROOT/'public'/file)
@@ -811,6 +821,53 @@ async def tab_plan(key:str,body:tabagent.Request):
     plan=await tabagent.plan(body.task,controls,text,ai,body.read_only)
     check()
     return plan
+
+def start_watch33(request,text,host,tab):
+    # Capture display settings only. The source profile and its browser storage stay separate.
+    display_zone=tab.profile.get('zone','UTC')
+    records=listing('monitor')
+    if len(records)>=20:raise Problem('Можно создать до 20 наблюдений.')
+    if any(m.get('watch33',{}).get('mode')==request.mode
+           and m['config'].get('layout')==tab.layout and m['config'].get('lang')==tab.lang
+           and m['watch33'].get('display_zone','UTC')==display_zone
+           and m['config']['urls']==[request.page] and m['config'].get('include')==request.selector
+           for m in records):
+        raise Problem('Такое наблюдение уже есть. Откройте «Мониторинг».')
+    name=('Цены' if request.mode=='prices' else 'Текст')+' · '+host
+    if request.selector:name+=' · '+request.selector
+    c=Command(mode='monitor',urls=[request.page],name=name[:100],include=request.selector,
+              layout=tab.layout,lang=tab.lang,cron=webtools33.SCHEDULES[request.period]).validate_task()
+    m=dict(id=uid(),config=c.model_dump(),active=True,changes=0,status='Создание',
+           name=c.name,watch33={'mode':request.mode,'display_zone':display_zone})
+    # Establish the first baseline from the explicitly previewed public page.
+    # No separate personal browser, cookies or credentials are available to the job.
+    run_monitor(m,{'baseline':text,'history':[]})
+    return {'id':m['id'],'next':m['next']}
+
+
+@app.get('/agent/api/watch-history/{key}')
+async def watch_history(key:str):
+    m=get('monitor',key)
+    if not m.get('watch33'):raise Problem('История доступна для наблюдений из вкладки.')
+    data=payload('monitor',key)
+    return {'name':m['name'],'last':m.get('last'),'history':data.get('history',[]),
+            'baseline':data.get('baseline','')[:1600],'partial':len(data.get('baseline',''))>1600}
+
+
+@app.post('/agent/api/jobs/{key}/web-tools')
+async def web_tools(key:str, body:webtools33.Request):
+    tab=tabs.get(key)
+    def current():
+        return tabs.get(key) is tab and get('job',key)['state']=='live'
+    if not tab or not current():raise Problem('Откройте публичную вкладку Mango.')
+    async with tab.lock:
+        if not current():raise Problem('Вкладка закрыта.')
+        await mosaic93.wake(tab)
+        tab.last=time.time()
+        def create(request,text,host):
+            return start_watch33(request,text,host,tab)
+        return await webtools33.handle(body,tab,current,create)
+
 
 @app.post('/agent/api/jobs/{key}/act')
 async def interact(key:str,a:Action):

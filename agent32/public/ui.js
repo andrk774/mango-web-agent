@@ -27,7 +27,7 @@ const modes={search:['Веб-поиск','Найдите в интернете',
  fetch:['Извлечение','Извлечение данных','Прочитайте до десяти страниц с JavaScript и сохраните текст, ссылки и метаданные.','Извлечь'],
  research:['Исследование','Исследование темы','Сопоставьте материалы из нескольких источников. Проверяйте выводы ИИ по ссылкам.','Исследовать'],
  table:['Таблицы','Сбор данных в таблицу','Получите строки по ссылкам или по теме. Выгрузите результат в CSV или JSON.','Собрать'],
- monitor:['Мониторинг','Мониторинг изменений','Следите за текстом страницы или результатами поиска. Расписание работает, пока включён Cloud.','Создать'],
+ monitor:['Мониторинг','Мониторинг изменений','Следите за текстом страницы или результатами поиска. Проверки идут, пока запущен локальный сервер Mango.','Создать'],
  history:['История','История задач','Поиск по названию среди всех сохранённых задач. Закреплённые результаты показаны первыми.'],
  profiles:['Профили','Профили браузера','Сохраните язык и размер экрана для чтения сайтов. При каждом запуске создаётся отдельный контекст без авторизации.']};
 const labels={running:'Выполняется',queued:'В очереди',live:'Вкладка открыта',done:'Готово',error:'Ошибка',cancelled:'Остановлено'};
@@ -87,7 +87,7 @@ function jobs(list,edit){
  return [...list].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(j=>'<div class="job"><span class="sq">'+icon(j.mode)+'</span><button class="jobmain" data-a="job" data-id="'+j.id+'"><b>'+(j.pinned?'★ ':'')+esc(j.title)+'</b><small>'+modes[j.mode][0]+' · '+time(j.created)+'</small></button>'+badge(j)+(edit&&!['running','live','queued'].includes(j.state)?btn('deleteJob','','trash','icon',j.id):'')+'</div>').join('')||'<div class="empty"><div class="sq">'+icon('history')+'</div><div><b>Задач пока нет</b><p>После первого запуска здесь появятся результаты.</p></div></div>'
 }
 function monitorList(){
- return state.monitors.map(m=>'<div class="panel"><div class="row"><h3>'+esc(m.name)+'</h3><span class="grow"></span><span class="pill '+(m.active?'done':'')+'">'+(m.active?'Включён':'Пауза')+'</span></div><p>'+esc(m.running?'Проверка…':m.status)+' · Изменений '+m.changes+'</p><p class="muted">'+esc(m.config.cron)+' '+esc(m.config.zone||'UTC')+(m.active?' · Следующая проверка '+time(m.next):'')+'</p><div class="row toolbar">'+btn('job','Результат','fetch','',m.job)+btn('run','Проверить','repeat','',m.id)+btn(m.active?'pause':'resume',m.active?'Пауза':'Включить','','',m.id)+op3('editmonitor','Изменить',m.id)+btn('delMonitor','Удалить','trash','danger',m.id)+'</div></div>').join('')
+ return state.monitors.map(m=>'<div class="panel"><div class="row"><h3>'+esc(m.name)+'</h3><span class="grow"></span><span class="pill '+(m.active?'done':'')+'">'+(m.active?'Включён':'Пауза')+'</span></div><p>'+esc(m.running?'Проверка…':m.status)+' · Изменений '+m.changes+'</p><p class="muted">'+esc(m.config.cron)+' '+esc(m.config.zone||'UTC')+(m.active?' · Следующая проверка '+time(m.next):'')+'</p><div class="row toolbar">'+btn('job','Результат','fetch','',m.job)+(m.watch33?'<button type="button" data-watch-history="'+esc(m.id)+'">Изменения</button>':'')+btn('run','Проверить','repeat','',m.id)+btn(m.active?'pause':'resume',m.active?'Пауза':'Включить','','',m.id)+op3('editmonitor','Изменить',m.id)+btn('delMonitor','Удалить','trash','danger',m.id)+'</div></div>').join('')
 }
 function title(k){return '<div class="title"><h1>'+modes[k][1]+'</h1><p>'+modes[k][2]+'</p></div>'}
 function mountHistory(){
@@ -153,7 +153,7 @@ function compose(k,c={}){
  const tools='<div class="row tools">'+channel+btn('options','Фильтры','tune','ghost')+'<div class="grow"></div>'+(ai?'<label class="check" title="Анализировать с локальной моделью"><input name="ai" type="checkbox" '+((c.ai??['research','browser'].includes(k))?'checked':'')+'>'+icon('ai')+'ИИ</label>':'')+'<button class="primary" id="send">'+modes[k][3]+icon('right')+'</button></div>';
  const form='<form class="composer" id="compose">'+text+'<div class="formgrid" id="opts" hidden>'+adv+'</div>'+tools+'</form>';
  if(home)return '<div class="hero">'+globe()+'<h1>'+modes[k][1]+'</h1><p>'+modes[k][2]+'</p>'+form+'</div><div class="p6home">'+btn('mode','Каталог плагинов','plugins','small','plugins') +p6Button('open','Обзор','dashboard','small')+'<span>Mango Code, почта и редакторы Mango 9</span></div>'+examples()+'<div class="row sectionhead"><h2>Последние задачи</h2><div class="grow"></div>'+btn('mode','Вся история','history','ghost small','history')+'</div><div id="recent">'+jobs(state.jobs.slice(0,4))+'</div>';
- return title(k)+form+(monitor?'<div class="sectionhead"><h2>Мои наблюдения</h2></div><div id="watch">'+monitorList()+'</div>':'')
+ return title(k)+form+(monitor?'<div class="sectionhead"><h2>Мои наблюдения</h2><button type="button" class="small" data-watch-export>Список для changedetection.io</button></div><div id="watch">'+monitorList()+'</div>':'')
 }
 
 function safeLink(url,title){

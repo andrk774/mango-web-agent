@@ -871,6 +871,7 @@ const browser93 = (() => {
     }
     bar.append(toggle);
     // Keep a new page unobstructed. The first prompt remains reachable below the page.
+    window.webTools33.mount(view,head,current);
     const setting=sessionStorage.getItem('mango.agent11');
     if(setting===null){stage.after(box);toggle.setAttribute('aria-pressed','false')}
     else agentMode(setting==='1');

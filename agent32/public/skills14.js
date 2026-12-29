@@ -5,13 +5,16 @@
 })(globalThis, function(){
   'use strict';
   const clean=s=>String(s||'').trim().toLowerCase().replaceAll('ё','е');
+  const searchText=s=>clean(s).replace(/[‐‑‒–—]/g,'-').replace(/\s+/g,' ');
   function resolve(rows,choice,prompt){
     if(choice==='off')return null;
     if(choice&&choice!=='auto')return rows.find(s=>s.id===choice)||null;
-    const text=clean(prompt).slice(0,8000).split(/[\n:]/,1)[0];
+    const text=searchText(clean(prompt).slice(0,8000).split(/[\n:]/,1)[0]);
     let best=null,score=0;
     for(const item of rows){
       if(item.external)continue;
+      // JSON-LD refers to product markup, not a standalone JSON formatting task.
+      if(item.tool==='json'&&/\bjson[- ]ld\b/.test(text))continue;
       for(const term of [item.name,...(item.terms||[])]){
         const word=clean(term);
         if(!word||!text.includes(word))continue;
@@ -159,5 +162,5 @@
       watch:()=>state.watch,setWatch:value=>save({...state,watch:value}),
       lookup:(prompt,choice=selection())=>resolve(enabled(),choice,prompt)};
   }
-  return {create,parse,github,resolve,run,material};
+  return {create,parse,github,resolve,run,material,searchText};
 });

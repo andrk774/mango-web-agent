@@ -91,6 +91,14 @@ class Assistant:
                 if n < len(body):
                     break
             prompt = question + '\nДанные:\n' + '\n'.join(lines)
+        elif daily=="brain":
+            # Keep the skill and the user's entire question together. The 3,072-token
+            # model reserves 460 for output and the rest for system and chat framing.
+            prompt=question.replace('<|','&lt;|')
+            used=len(self.model.tokenize(prompt.encode(),add_bos=False,special=False))
+            if used>2350-(160 if context else 0):
+                raise Problem('Инструкция и вопрос не помещаются в контекст модели. Сократите их или выберите модель с большим контекстом.')
+            if context:prompt+='\nДанные:\n'+shorten(context,min(1450,2350-used))
         elif daily:
             prompt=shorten(question,900 if daily=="centre" else 520)
             if context:prompt+='\nДанные:\n'+shorten(context,1450 if daily=="centre" else 1850)
@@ -167,7 +175,7 @@ class Assistant:
         engine,model=('local',WEIGHTS.name) if baseline else self.route(task or ('code' if code else 'general'))
         if engine=='ollama':
             import engines
-            return await engines.ask(model,q,context,limit,self.memory,code=code)
+            return await engines.ask(model,q,context,limit,self.memory,code=code,full_question=daily=="brain")
         if not (WEIGHTS.parent/model).is_file():raise Problem('Нет локальной модели. Запустите установку Qwen.')
         stop=threading.Event()
         try:

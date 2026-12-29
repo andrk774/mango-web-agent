@@ -13,14 +13,16 @@
   root.innerHTML='<div class="mh-head"><div><small>MANGO SKILLS HUB</small><h2>Навыки помощника</h2></div><strong data-h="total"></strong></div>'+
     '<p>Автоподбор по запросу включён по умолчанию. Инструменты обрабатывают текст на устройстве. Инструкции добавляются к запросу модели и не дают доступа к сервисам.</p>'+
     '<div class="mh-row"><input data-h="q" type="search" placeholder="Найти навык, тему или автора" aria-label="Найти навык"><select data-h="cat" aria-label="Раздел навыков"></select><button type="button" data-h="auto">Автоподбор</button></div>'+
+    '<button type="button" data-h="sites" aria-pressed="false">Анализ сайтов · 8 навыков</button>'+
     '<details data-h="add"><summary>Свой навык и импорт</summary>'+
-    '<p>Вставьте инструкцию с заголовком, SKILL.md, OpenAPI 3 в JSON или ответ MCP tools/list. Для API и MCP создаются шаблоны запросов. Импортированные инструкции выбираются вручную. Не добавляйте ключи и пароли.</p>'+
+    '<p>Вставьте инструкцию с заголовком, SKILL.md, OpenAPI 3 в JSON или ответ MCP tools/list. Для API и MCP создаются шаблоны запросов. Импортированные инструкции выбираются вручную. Не добавляйте ключи и пароли. До 16 000 символов на инструкцию. Для длинной инструкции может потребоваться модель с большим контекстом.</p>'+
     '<input data-h="file" type="file" accept=".md,.json,.txt" aria-label="Файл навыка">'+
     '<textarea rows="3" data-h="raw" aria-label="Текст навыка" placeholder="# Название навыка&#10;Опишите задачу и нужный формат ответа"></textarea>'+
     '<div class="mh-row"><button type="button" data-h="parse">Проверить текст</button><input type="url" data-h="url" aria-label="Публичный SKILL.md" placeholder="https://github.com/…/SKILL.md"><button type="button" data-h="fetch">Прочитать GitHub</button></div>'+
     '<label><input type="checkbox" data-h="watch"> Проверять обновления GitHub при открытии каталога</label>'+
     '<div data-h="preview" hidden><pre data-h="before"></pre><pre data-h="after"></pre><button type="button" data-h="save" class="mh-go">Сохранить в этом профиле</button></div></details>'+
     '<div data-h="status" role="status"></div><div class="mh-grid" data-h="grid"></div><button type="button" data-h="more">Показать ещё</button>';
+  if(typeof window!=='undefined')window.webTools33?.catalog?.(root);
   const report=msg=>{get('status').textContent=msg;};
   const guard=fn=>async()=>{try{await fn();}catch(e){report(e.message);}};
   const button=(name,fn,cls)=>{
@@ -53,22 +55,27 @@
     for(const title of [...new Set(hub.all().map(s=>s.category))].sort())cat.add(new Option(title,title));
     cat.value=group;if(cat.selectedIndex<0)cat.selectedIndex=0;
     const active=new Set(hub.enabled().map(s=>s.id));
-    const query=get('q').value.trim().toLowerCase();
+    get('sites').setAttribute('aria-pressed',String(cat.value==='Анализ сайтов'));
+    const query=api.searchText(get('q').value);
     const filtered=hub.all().filter(s=>
       (!cat.value||cat.value===s.category||cat.value==='@user'&&s.external||cat.value==='@hidden'&&!active.has(s.id))&&
-      [s.name,s.id,s.text,s.category,s.repo,...(s.terms||[])].join(' ').toLowerCase().includes(query));
+      api.searchText([s.name,s.id,s.text,s.category,s.repo,...(s.terms||[])].join(' ')).includes(query));
     get('total').textContent='Включено '+active.size+' из '+hub.all().length;
     const grid=get('grid');grid.replaceChildren();
     for(const s of filtered.slice(0,limit)){
       const enabled=active.has(s.id);
       const card=node('div','','mh-item'),row=node('div','','mh-row');
       card.append(node('small',s.category+' · '+(s.tool?'без модели':s.external?'вручную':'инструкция')),node('strong',s.name));
+      if(s.example)card.append(node('p','«'+s.example+'»','mh-example'));
       const detail=node('details','');
       detail.append(node('summary',s.tool?'Как запустить':'Показать инструкцию'),node('p',s.tool?'Выберите инструмент и вставьте данные в чат или в поле материала.':s.text));
       if(s.url)detail.append(node('small',s.url));
       if(s.repo)detail.append(node('p','Русский шаблон по теме из '+s.repo+'. Исходный пакет отдельно.'));
       card.append(detail);
-      if(enabled)row.append(button('В чат',()=>choose(s.id),'mh-go'));
+      if(enabled){
+        row.append(button('В чат',()=>choose(s.id),'mh-go'));
+        if(s.example)row.append(button('С примером',()=>choose(s.id,s.example)));
+      }
       row.append(button(enabled?'Выключить':'Включить',()=>{hub.toggle(s.id,!enabled);changed();draw();}));
       if(s.external)row.append(button('Удалить',()=>{hub.remove(s.id);changed();draw();}));
       card.append(row);grid.append(card);
@@ -78,6 +85,11 @@
     get('more').textContent='Показать ещё · осталось '+Math.max(0,filtered.length-limit);
   }
   get('q').oninput=get('cat').onchange=()=>{limit=6;draw();};
+  get('sites').onclick=()=>{
+    const cat=get('cat');
+    cat.value=cat.value==='Анализ сайтов'?'':'Анализ сайтов';
+    get('q').value='';limit=cat.value?8:6;draw();
+  };
   get('auto').onclick=guard(()=>choose('auto'));
   get('more').onclick=()=>{limit+=12;draw();};
   get('watch').checked=hub.watch();

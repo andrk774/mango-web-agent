@@ -40,3 +40,8 @@ The optional installer in java92 downloads separate upstream releases with SHA-2
 ## Mango Live
 
 The optional client for OBS WebSocket uses the published v5 protocol. The main Web Agent distribution does not include OBS executables. The separate Portable distribution includes the original Windows x64 build from [OBS Project](https://github.com/obsproject/obs-studio/releases/tag/33.0.3) and its source archive. The bundled Forma renderer includes the MIT notices for Three.js, fflate and parts of Humanoit in live18/actor.bundle.js. The separate Go launcher is distributed with the Go license.
+
+### Mozilla Readability 0.6.0
+
+- [Readability.js](https://github.com/mozilla/readability/blob/0.6.0/Readability.js) · Git blob `ad32a65c6b094139204ee8af9ae0d2c3a2d72da9`
+- [Upstream notice](vendor/readability/LICENSE.md) and [Apache License 2.0](vendor/readability/Apache-2.0.txt). Loaded from the local copy, with no CDN. Only plain text is displayed.

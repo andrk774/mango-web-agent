@@ -448,7 +448,7 @@ const brain10 = (() => {
       ])
         if (draft[k] && !field(k).disabled) field(k).value = draft[k];
       for (const k of ['shelf', 'notes']) field(k).checked = !!(r[k] && draft[k]);
-      field('more').open = !!(draft.text || draft.web || draft.shelf || draft.notes);
+      field('more').open = !!(draft.text || draft.web || draft.shelf || draft.notes || (draft.skill?.startsWith('hub:') && hub.lookup('',draft.skill.slice(4))?.example));
       field('time').hidden = !draft.due;
       field('photo').hidden = !draft.image;
       if(!field('skill').value)field('skill').value='auto';
@@ -527,7 +527,6 @@ const brain10 = (() => {
         out.textContent=selected.name+' · на устройстве\n'+MangoSkills.run(selected.tool,MangoSkills.material(question,draft.text));
         out.hidden=false;out.scrollIntoView({block:'nearest'});return;
       }
-      if(selected?.text.length>700)return notify('Для модели Web Agent сократите инструкцию до 700 символов в окне импорта.');
       if (!data.rules.model) return notify('Разрешите создание ответов в разделе «Доступ».');
       const due = draft.due ? new Date(draft.due).getTime() / 1000 : 0;
       if (draft.due && !(due > Date.now() / 1000)) return notify('Выберите будущее время.');
@@ -791,8 +790,11 @@ const brain10 = (() => {
           .join('') +
         '</div>';
       mountMangoSkills(field('hub'),MangoSkills,hub,{
-        maximum:700,
-        choose(id){draft.skill=id==='auto'?id:'hub:'+id;show('chat');},
+        choose(id,example){
+          if(example&&draft.q?.trim()&&!confirm('Заменить текст задания примером? Материалы сохранятся.'))return;
+          if(example)draft.q=example;
+          draft.skill=id==='auto'?id:'hub:'+id;show('chat');
+        },
         changed(){if(draft.skill?.startsWith('hub:')&&!hub.lookup('',draft.skill.slice(4)))draft.skill='auto';},
         download:async url=>(await rpc('github-skill',{url})).source,
       });
@@ -1114,13 +1116,17 @@ const brain10 = (() => {
         toggle.disabled = false;
       }
     };
-    draft = { q: c.draft?.slice(0, 1200) || '', text: c.draft?.slice(1200, 9200) || '' };
+    const article = typeof c.article==='string' ? c.article : '';
+    draft = article
+      ? { q: 'Кратко перескажи статью', text: article.slice(0,8000).replace(/[\uD800-\uDBFF]$/,'') }
+      : { q: c.draft?.slice(0, 1200) || '', text: c.draft?.slice(1200, 9200) || '' };
+    if(article.length>8000)notify('В материалы помещено начало статьи до 8 000 символов.');
     try {
       plugins = (await api('plugins')).items;
     } catch {
       notify('Каталог плагинов пока недоступен');
     }
-    const library = initialSkills && !c.job && !c.draft;
+    const library = initialSkills && !c.job && !c.draft && !article;
     initialSkills = false;
     if (alive() && !current) await show(library?'skills':'chat');
     if (alive() && /^[a-f0-9]{20}$/.test(c.job)) await openJob(c.job);

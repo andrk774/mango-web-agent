@@ -12,6 +12,7 @@ SAMPLE="""<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport c
 <input id="search" type="search" placeholder="Поиск материалов"><button id="find">Найти</button>
 <ul><li>Forma 3D — редактор моделей</li><li>Steel Warden — текстуры</li><li>Mango IDE — расширения</li></ul>
 <button onclick="document.querySelector('section').hidden=false">Показать форматы</button>
+<p>Пример для наблюдения · <span class="price">980 ₽</span></p>
 <section hidden><h2>Экспорт</h2><p>Для 3D-моделей доступны GLB, OBJ и STL.</p></section></main>
 <script>document.querySelector('#find').onclick=()=>document.querySelectorAll('li').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(document.querySelector('#search').value.toLowerCase()));</script></html>"""
 
@@ -215,7 +216,7 @@ class Tab:
                 self.url=DEMO
                 if entry:
                     entry.update(status=200,size=len(SAMPLE.encode()))
-                    tools.scripts=[SAMPLE.split('<script>')[1].split('</script>')[0]]
+                    tools.scripts=[block.partition('</script>')[0] for block in SAMPLE.split('<script>')[1:]]
                 return await route.fulfill(status=200,content_type='text/html; charset=utf-8',body=SAMPLE)
             if req.method not in ('GET','HEAD') or req.resource_type not in ('document','script','stylesheet','image','font','xhr','fetch','manifest'):
                 if doc:self.error='Отправка данных на этом сайте требует отдельного браузера.'

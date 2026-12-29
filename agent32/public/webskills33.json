@@ -1,0 +1,194 @@
+[
+  {
+    "title": "Карточки и JSON-LD",
+    "desc": "Сверка структурированных данных с содержимым страницы. Нужны фрагменты HTML или JSON-LD.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+    "sha": "49849a964481fca84bd2aa6101f2f6bcf896f342",
+    "ok": true,
+    "length": 6532
+  },
+  {
+    "title": "Сравнения с конкурентами",
+    "desc": "Проверка заявлений на страницах сравнения по конкретным источникам.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/competitors/SKILL.md",
+    "sha": "0e3cb2143e707a8abda33bc44656087add5b3e89",
+    "ok": true,
+    "length": 11613
+  },
+  {
+    "title": "Формы и конверсия",
+    "desc": "Поиск лишних шагов и непонятных полей при оформлении заявки.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/cro/SKILL.md",
+    "sha": "9022ca8348d34b1e4dc6fbc189e0a717c2701f51",
+    "ok": true,
+    "length": 7249
+  },
+  {
+    "title": "Регистрация",
+    "desc": "Разбор входа, создания аккаунта и старта пробного периода.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/signup/SKILL.md",
+    "sha": "1e5a6fdbf4c13d19e150bb5e1682ddd928489719",
+    "ok": true,
+    "length": 10646
+  },
+  {
+    "title": "Цены и тарифные планы",
+    "desc": "Как упакованы функции, чем различаются тарифы, что проверить в цене.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/pricing/SKILL.md",
+    "sha": "4d3e8cf4919fc174c3347b26234e3a25036d2580",
+    "ok": true,
+    "length": 12781
+  },
+  {
+    "title": "Поисковый аудит",
+    "desc": "Выявление технических и содержательных проблем. Статистика поиска доступна только при наличии отчётов.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/seo-audit/SKILL.md",
+    "sha": "9089bd523db050ae8355129360ee80abcea914dd",
+    "ok": true,
+    "length": 12520
+  },
+  {
+    "title": "Исследование клиентов",
+    "desc": "Сводка из отзывов и интервью с разделением наблюдений и предположений.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/customer-research/SKILL.md",
+    "sha": "6fb68214bda721ddeff6a63266ce6d0ceaddefc9",
+    "ok": true,
+    "length": 14041
+  },
+  {
+    "title": "Видимость в ИИ-поиске",
+    "desc": "Источники и упоминания в ответах. В архиве есть краткий русский сценарий для готовых ответов.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+    "sha": "34e685b81bf751eae90704d706fc79986a1402ef",
+    "ok": false,
+    "length": 35153
+  },
+  {
+    "title": "Профиль конкурента",
+    "desc": "Сводка предложений и изменений по датированным материалам.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/competitor-profiling/SKILL.md",
+    "sha": "c3bd80ad7cb4773820ffcec48009fe1c6607329c",
+    "ok": false,
+    "length": 17266
+  },
+  {
+    "title": "Веб-аналитика",
+    "desc": "Проектирование метрик и проверка качества данных.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/analytics/SKILL.md",
+    "sha": "f517baf8122c75877fca3a48c4b3f84f05854cf9",
+    "ok": false,
+    "length": 18644
+  },
+  {
+    "title": "События конверсии",
+    "desc": "Проверка разметки и учёта целевых действий.",
+    "url": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/SKILL.md",
+    "sha": "07e3b904052fc66d919f2aaaa0614c2cadc7de73",
+    "ok": false,
+    "length": 30926
+  },
+  {
+    "title": "Core Web Vitals",
+    "desc": "Анализ LCP, INP и CLS. Для измерения нужны реальные данные или отчёты браузера.",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/core-web-vitals/SKILL.md",
+    "sha": "60343a52d1832f89eb0ebf6722f4d150fe806777",
+    "ok": true,
+    "length": 9388
+  },
+  {
+    "title": "Производительность",
+    "desc": "Работа с узкими местами загрузки, скриптами и изображениями.",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/performance/SKILL.md",
+    "sha": "913a36c6ad869d530053f20fd05698804cb24e3e",
+    "ok": true,
+    "length": 13449
+  },
+  {
+    "title": "Общая проверка сайта",
+    "desc": "Аудит по нескольким направлениям. Частично совпадает с проверками Mango.",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/web-quality-audit/SKILL.md",
+    "sha": "581ec7c5e8e05e6ac93d99d872906595581efc42",
+    "ok": true,
+    "length": 10083
+  },
+  {
+    "title": "Доступность",
+    "desc": "Проверки клавиатурой, фокус, контраст. В Mango уже есть близкий навык.",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md",
+    "sha": "22a244430f890fe44cbd7a50590d5cbf8528c77b",
+    "ok": true,
+    "length": 13940
+  },
+  {
+    "title": "Качество сайта",
+    "desc": "Проверка стандартов браузера и практик фронтенда по доступным данным.",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/best-practices/SKILL.md",
+    "sha": "54e6c16cd981be84f25804ff7c1bffa4bc5cefa4",
+    "ok": true,
+    "length": 12294
+  },
+  {
+    "title": "SEO страницы",
+    "desc": "Проверка заголовков и поисковой структуры. Частично пересекается с seo-audit.",
+    "url": "https://github.com/addyosmani/web-quality-skills/blob/main/skills/seo/SKILL.md",
+    "sha": "015c2f589896bcb0b08b5b77e058ca3bedcfe9b7",
+    "ok": true,
+    "length": 13629
+  },
+  {
+    "title": "Действия в браузере",
+    "desc": "Краткая инструкция по подключению к agent-browser. Для действий нужны установленная CLI и браузер.",
+    "url": "https://github.com/vercel-labs/agent-browser/blob/main/skills/agent-browser/SKILL.md",
+    "sha": "510bab4e072fb7259952950e23dc39983dd7da72",
+    "ok": true,
+    "length": 2635
+  },
+  {
+    "title": "Тестирование веб-приложения",
+    "desc": "Для запуска нужны Playwright, Python и браузер. Импорт не подключает эти инструменты.",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md",
+    "sha": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+    "ok": true,
+    "length": 3574
+  },
+  {
+    "title": "Оформление интерфейсов",
+    "desc": "Визуальная иерархия и типографика. Есть пересечение с навыками дизайна в Mango.",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+    "sha": "a5333457c414d20d625f307df945842c0952ecc3",
+    "ok": true,
+    "length": 9074
+  },
+  {
+    "title": "Playwright CLI",
+    "desc": "Браузерные действия через отдельную утилиту. Полная инструкция слишком велика.",
+    "url": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md",
+    "sha": "269832650cb2b072bc3489468bf687828fd149f6",
+    "ok": false,
+    "length": 17720
+  },
+  {
+    "title": "Локализация интерфейса",
+    "desc": "Переводы, правила множественного числа, форматы дат и чисел.",
+    "url": "https://github.com/Mindrally/skills/blob/main/internationalization-i18n/SKILL.md",
+    "sha": "374fdd003e6a5c44e6a44f832d33db692e592d09",
+    "ok": true,
+    "length": 4938
+  },
+  {
+    "title": "Проверка cookie",
+    "desc": "Диалог согласия и поведение сайта. Автоматизация требует отдельного тестового профиля и браузера.",
+    "url": "https://github.com/ncklrs/claude-chrome-user-testing/blob/main/skills/cookie-auditor/SKILL.md",
+    "sha": "7c734238e93dee866a115b0b591d9962f44de29a",
+    "ok": true,
+    "length": 7491
+  },
+  {
+    "title": "Многоязычный сайт",
+    "desc": "Проверка строк, языковых ресурсов и форматов. Похож на internationalization-i18n.",
+    "url": "https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/i18n-localization/SKILL.md",
+    "sha": "063614209a9abab7765bdaa7dcb161c8f189d450",
+    "ok": true,
+    "length": 3745
+  }
+]
