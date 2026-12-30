@@ -13,7 +13,19 @@ mail = root / 'Source/mango-mail'
 java = (mail/'Motion.java').read_text()
 origin = 'https://motion.mango.invalid/'
 post = 'https://post.mango.invalid/'
-csp = re.search(r'"Content-Security-Policy","([^"]+)"', java)[1]
+policy = (mail / "Security380.java").read_text()
+
+
+def csp(name):
+    def literal(key):
+        source = policy.split(f"String {key} = ", 1)[1].split(";\n", 1)[0]
+        return "".join(re.findall(r'"([^"]*)"', source))
+    return literal("BASE") + literal(name)
+
+
+mail_csp, studio_csp = csp("MAIL"), csp("STUDIO")
+assert "Security380.headers(true)" in java and "Security380.headers(false)" in (mail / "Post.java").read_text()
+assert "frame-ancestors 'none'" in mail_csp and "wasm-unsafe-eval" in studio_csp and "wasm-unsafe-eval" not in mail_csp
 studio = set(re.findall(r'"([a-z0-9.-]+)"', java.split('FILES=',1)[1].split('));',1)[0]))
 letter = set(re.findall(r'"([a-z0-9.-]+)"', (mail/'Post.java').read_text().split('ASSETS=',1)[1].split('};',1)[0]))
 save_to = Path(os.environ.get('MANGO_SHOTS', tempfile.gettempdir()))
@@ -66,7 +78,7 @@ def run(apk):
                 return route.abort()
             content={'js':'text/javascript','html':'text/html','css':'text/css'}[name.split('.')[-1]]
             return route.fulfill(body=apk.read('assets/'+name),content_type=content+'; charset=utf-8',
-                                 headers={} if is_post else {'Content-Security-Policy':csp})
+                                 headers={'Content-Security-Policy':mail_csp if is_post else studio_csp})
         page.route('**/*',serve)
         page.on('pageerror',lambda exc:errors.append(str(exc)))
         page.on('dialog',lambda d:d.accept())

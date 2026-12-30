@@ -1,0 +1,2 @@
+49c5ff8083b2cefcc3e7ff73a2ba08ead8a3dd54fbba8e57d9a7550097f4846a  Mango-38.0-Update.zip
+50fd8ed8806730ba366db9a6835366e8c3370d853dc74a0e6af9e02a608eb2a7  Mango-Mail-2.0.apk
