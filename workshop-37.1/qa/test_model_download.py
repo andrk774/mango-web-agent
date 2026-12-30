@@ -65,3 +65,7 @@ class Download(unittest.TestCase):
             self.assertEqual(p.with_name(p.name+'.'+SHA[:16]+'.part').read_bytes(),DATA)
             download('https://huggingface.co/test/model',p,len(DATA),SHA,opener=Open(None))
             self.assertEqual(p.read_bytes(),DATA)
+
+
+if __name__ == "__main__":
+    unittest.main()

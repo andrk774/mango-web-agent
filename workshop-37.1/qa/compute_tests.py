@@ -16,6 +16,7 @@ import compute
 import compute_cuda as cuda
 import fixture368
 import gpu
+import identity
 import localai as ai
 from server import Workshop,Project,dump
 
@@ -94,14 +95,34 @@ class Planning(unittest.TestCase):
             self.assertEqual(result['devices'],REPORT['devices'])
 
 
+class ProfileStorage(unittest.TestCase):
+    def test_profile_is_outside_project(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp).resolve()
+            root=base/'project'
+            root.mkdir()
+            project=Project(root)
+            nested=root/'profile'
+            with patch.dict(os.environ,{'MANGO36_HOME':str(nested)}):
+                with self.assertRaisesRegex(ValueError,'Хранилище профиля'):
+                    identity.filespace(project)
+                self.assertFalse(nested.exists())
+            with patch.dict(os.environ,{'MANGO36_HOME':str(base/'user')}):
+                profile=identity.filespace(project)
+                self.assertEqual(profile.parent,base/'user')
+                self.assertTrue(profile.is_dir())
+
+
 class Service(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        home=Path(temp.name).resolve()
+        base=Path(temp.name).resolve()
+        home=base/'project'
+        home.mkdir()
         file=home/'qwen.gguf'
         file.write_bytes(fixture368.binary())
-        env=patch.dict(os.environ,{'MANGO36_HOME':str(home/'user')})
+        env=patch.dict(os.environ,{'MANGO36_HOME':str(base/'user')})
         env.start()
         self.addCleanup(env.stop)
         self.app=Workshop(Project(home),models=[file])
