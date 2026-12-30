@@ -20,7 +20,7 @@ from mobile26.server import require
 HERE=Path(__file__).resolve().parent
 BASE='/agent/control-deck/'
 API=BASE+'command'
-APK='Mango-Mobile-Bridge-0.12.10.apk'
+APK='Mango-Mobile-Bridge-0.12.11.apk'
 LIMIT=196608
 
 def assets():

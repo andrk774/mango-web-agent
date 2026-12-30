@@ -470,6 +470,8 @@ from control28 import host as deck_host
 deck_host.install(app)
 import business322
 business322.install(app,lambda:db)
+import suite323
+suite323.install(app,lambda:db)
 app.state.stopping = lambda: False
 @app.middleware('http')
 async def headers(req:Request,call):
@@ -481,6 +483,7 @@ async def headers(req:Request,call):
         else:
             limit=60000
             if path=='/agent/api/business322':limit=business322.MAX_BYTES
+            if path=='/agent/api/business322/suite':limit=suite323.CAP
             if path.startswith('/agent/api/business322/convert/'):limit=business322.MAX_FILE
             if path=='/agent/api/lab23': limit=256*1024**2
             elif path in ('/agent/api/brain/jobs','/agent/api/brain/tool'): limit=384*1024

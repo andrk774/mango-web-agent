@@ -1,0 +1,44 @@
+.suitePane,.quick323,.catalog323{display:grid;gap:16px}
+.quick323{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick323 button,.catalog323 button{justify-content:flex-start;text-align:left;gap:14px;padding:14px 17px;border-radius:16px;border-color:var(--line);font-size:16px;font-weight:650}
+.quick323 button:first-child{background:#143f36;color:white;border-color:#143f36}
+.quick323 button:first-child:hover{background:#216451}
+.quick323 button:last-child{background:#ebf1ed;border-color:#d5e4da}
+.mark323{display:grid;place-content:center;flex:none;border-radius:12px;background:#d9f1e4;width:42px;height:42px;color:#186549}
+.mark323.sales{background:#ffca7b;color:#472904}
+.mark323.studio{background:#eee3fa;color:#77428b}
+.mark323.projects{background:#e0e8ff;color:#2d4a94}
+.mark323.tables{background:#ffe7de;color:#953621}
+.mark323.hub{background:white;color:#205143}
+.catalog323{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog323 button{min-height:118px;padding:20px;border-radius:18px}
+.catalog323 button small{display:block;font-size:14px;font-weight:400;margin-top:6px;line-height:1.43}
+#results323 .entry{flex-wrap:wrap}
+#results323 .entry small{white-space:pre-wrap}
+#results323 button.link{font-size:16px}
+#record323 .fields{margin:19px 0}
+#cells323 td{white-space:pre-wrap;min-width:88px}
+#cells323 th{white-space:nowrap}
+.preview323{background:white;margin:20px auto 0;border:1px solid var(--line);box-shadow:0 4px 22px #072b2012;border-radius:12px;overflow:auto;max-height:68vh}
+.preview323.narrow{max-width:370px}
+#page #output323:empty{display:none}
+#edit323 input[readonly]{background:#f4f7f5}
+#ver323{max-width:230px}
+#results323 small{max-height:78px;overflow:hidden}
+#studio323 button,#sales323 button{touch-action:manipulation}
+@media(max-width:900px){.quick323 button{padding:10px;gap:7px;font-size:14px}}
+@media(max-width:670px){
+ .catalog323{grid-template-columns:minmax(0,1fr);gap:10px}
+ .catalog323 button{padding:14px;min-height:88px}
+ .quick323{gap:7px}
+ .quick323 button{flex-direction:column;align-items:center;text-align:center;padding:10px 2px;gap:6px;font-size:12px;line-height:1.15}
+ .quick323 .mark323{width:34px;height:34px;border-radius:10px}
+ .suitePane{gap:12px}
+ #results323 .entry .mark323{display:none}
+ #nav button{font-size:10px;padding:7px 0;white-space:nowrap}
+ #nav button[data-do=tools]{font-size:0;gap:0}
+ #nav button[data-do=tools]:after{content:"Ещё";font-size:10px;margin-top:5px}
+ #nav button[data-do=stats]{font-size:0;gap:0}
+ #nav button[data-do=stats]:after{content:"Отчёты";font-size:10px;margin-top:5px}
+}
+@media(max-width:370px){.quick323 button{font-size:11px}#nav{gap:0}}

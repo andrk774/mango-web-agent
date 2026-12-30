@@ -1,4 +1,10 @@
-# Mango Web Agent 32.2 Business
+# Mango Web Agent 32.3 Business
+
+[Продажи, фотостудия и локальные инструменты](MANGO32.3_RU.md) · [Обновление и откат Windows](tools/webupdate323/README-RU.md) · [Android 10+](native/android/web323/README-RU.md)
+
+Откройте **Бизнес · документы и продажи → Ещё**. Старые счета и библиотека остаются в своём разделе. Данные продаж и инструментов экспортируются отдельно через «Обмен».
+
+## Mango Web Agent 32.2 Business
 
 [Документы, распознавание и учёт](MANGO32.2_RU.md) · [Установить поверх 32.1.1 и вернуться к прежней версии](tools/webupdate322/README-RU.md) · [Android 10+](native/android/web322/README-RU.md)
 

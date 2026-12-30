@@ -4,6 +4,7 @@ const S=BizStore,L=BizLedger,E=BizExport,$=s=>document.querySelector(s),money=L.
 const escapeMap={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>escapeMap[c]);
 const icons={
+ tools:'M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 17h7M17.5 13.5v7',
  home:'M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z',
  docs:'M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h6',
  files:'M2 7V4h7l3 3h10v13H2zM2 10h20',
@@ -27,7 +28,7 @@ const date=d=>d?d.split('-').reverse().join('.'):'Без срока';
 const live=group=>S.data[group].filter(r=>!r.archived);
 const docs=()=>live('docs');
 const lookup=(group,id)=>S.data[group].find(r=>r.id===id);
-const nav={home:'Обзор',docs:'Учёт',files:'Файлы',stats:'Аналитика',sync:'Обмен'};
+const nav={home:'Обзор',docs:'Учёт',files:'Файлы',stats:'Аналитика',sync:'Обмен',tools:'Ещё'};
 let view='home',draft,opened,dirty=false,busy=false,timer,conversion=[],engine='builtin',sourcePreview='',cancel=false;
 function toast(message){
   clearTimeout(timer);$('#toast').textContent=message;$('#toast').hidden=false;
@@ -38,12 +39,12 @@ function error(ex){
   $('#alerts').scrollIntoView({block:'center'});
 }
 function leave(){
-  if(busy){toast('Дождитесь завершения операции.');return false}
+  if(busy||Suite323.busy){toast('Дождитесь завершения операции.');return false}
   return !dirty||confirm('Закрыть без сохранения изменений?');
 }
-window.MangoBusinessDirty=()=>dirty||busy;
+window.MangoBusinessDirty=()=>dirty||busy||Suite323.busy;
 function layout(tab,title,html,actions){
-  view=tab;dirty=false;$('#alerts').hidden=true;
+  Suite323.cleanup();view=tab;dirty=false;$('#alerts').hidden=true;
   $('#nav').innerHTML=Object.entries(nav).map(([k,v])=>button(k,v,'',k)).join('');
   $('#nav [data-do="'+tab+'"]').setAttribute('aria-current','page');
   $('#today').textContent='Mango Business   ·   '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
@@ -77,7 +78,7 @@ function reminders(all){
 }
 function home(){
   const all=docs();
-  layout('home','Обзор',metrics(L.stats(all,today()))+
+  layout('home','Обзор',Suite323.shortcuts()+metrics(L.stats(all,today()))+
     `<div class="grid"><div class="stack">${drop()}<section><div class="split"><h2>Последние документы</h2>${button('docs','Весь реестр →','text')}</div>
     ${all.length?'<div class="list">'+entries(all.slice(0,5))+'</div>':empty('Здесь будет ваш реестр','Попробуйте разбор учебного счёта на три позиции. Сохранение только после проверки.','docs',button('sample','Открыть пример'))}</section></div>
     <div class="stack">${reminders(all)}<section><div class="split"><h2>База знаний</h2>${badge('Файлов · '+live('files').length)}</div><p>Сохраните текст из PDF и таблиц, расшифровку записи или заметку в формате Markdown.</p><div class="row">${button('files','Открыть библиотеку','','files')}</div></section></div></div>`);
@@ -224,12 +225,12 @@ function stats(){
   $('#question').onkeydown=e=>{if(e.key==='Enter')$('#page [data-do=ask]').click()};
 }
 function exchange(){
-  layout('sync','Обмен и копии',`<section><div class="split"><h2>Копия на устройстве</h2>${badge((new Blob([JSON.stringify(S.data)]).size/1048576).toFixed(2)+' из 12 МиБ')}</div>
+  layout('sync','Обмен и копии',`<section><div class="split"><h2>Документы и библиотека</h2>${badge((new Blob([JSON.stringify(S.data)]).size/1048576).toFixed(2)+' из 12 МиБ')}</div>
   <p>Документов с архивом · ${S.data.docs.length}. Текстов · ${S.data.files.length}. Перед обновлением сохраните копию отдельно от приложения.</p>
   <div class="row">${button('backup','Сохранить JSON','primary')}${button('restore','Открыть копию')}</div></section>
   <section><h2>С телефона на ПК и обратно</h2><ol><li>Сохраните копии обеих баз.</li><li>Перенесите нужный JSON по USB на другое устройство.</li><li>Нажмите «Открыть копию». Проверьте список изменений и подтвердите объединение.</li></ol>
   <p>Переносятся карточки, тексты и отметки архива. Исходные файлы остаются на устройстве. Более старые версии пропускаются. При независимых правках Mango сохраняет местную запись и показывает конфликт. Сверьте такие документы вручную.</p>
-  <div class="note space">Копия содержит открытый текст, в том числе банковские реквизиты. Храните её в защищённом месте и передавайте только между своими устройствами.</div><div id="changes"></div></section>`,'');
+  <div class="note space">Копия содержит открытый текст, в том числе банковские реквизиты. Храните её в защищённом месте и передавайте только между своими устройствами.</div><div id="changes"></div></section>`+Suite323.backupPanel(),'');
 }
 async function restore(file){
   if(!file)return;
@@ -316,8 +317,9 @@ async function dropped(data){
 }
 async function act(a,id){
   if(a==='cancel'){cancel=true;toast('Остановка после текущего файла.');return}
-  if(busy)return toast('Дождитесь завершения операции.');
+  if(busy||Suite323.busy)return toast('Дождитесь завершения операции.');
   if(['upload','camera','folder','restore'].includes(a))return $('#'+a).click();
+  if(a==='tools')return Suite323.open(id||'hub');
   if(Object.hasOwnProperty.call(nav,a)){
     if(leave())({home,docs:()=>listing('docs'),files:()=>listing('files'),stats,sync:exchange})[a]();
     return;
@@ -412,7 +414,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='engine'){engine=t.value;return}
-  if(t.type!=='file')return;
+  if(t.type!=='file'||!['upload','camera','folder','restore'].includes(t.id))return;
   const files=[...t.files];t.value='';
   try{if(t.id==='restore')await restore(files[0]);else await batch(files)}catch(ex){error(ex)}
 });
@@ -420,10 +422,12 @@ document.addEventListener('dragover',e=>{e.preventDefault();$('.drop')?.classLis
 document.addEventListener('dragleave',()=>$('.drop')?.classList.remove('active'));
 document.addEventListener('drop',e=>{
   e.preventDefault();$('.drop')?.classList.remove('active');
-  if(S.data&&!busy)dropped(e.dataTransfer).catch(error);
+  if(S.data&&!busy&&view!=='tools')dropped(e.dataTransfer).catch(error);
 });
-window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});
-S.open().then(()=>{
+window.addEventListener('beforeunload',e=>{if(dirty||busy||Suite323.busy){e.preventDefault();e.returnValue=''}});
+Suite323.bind({layout,leave,toast,error,dirty:value=>{dirty=!!value},exchange});
+S.open().then(async()=>{
+  await Suite323.init();
   $('#device').textContent=S.native?'База на телефоне':S.addon?'ПК · MarkItDown подключён':'База на компьютере';
   home();
 }).catch(ex=>{$('#page').textContent='Сохранение заблокировано. Откройте раздел заново после проверки базы.';error(ex)});
