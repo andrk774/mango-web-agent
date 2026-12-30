@@ -1,5 +1,21 @@
 # Mango
 
+## Mango Web Agent 32.3 Business
+
+В **Бизнес · документы и продажи → Ещё** появились Авитолог, фотостудия, справочник, таблицы, чтение и веб-проекты. Они обрабатывают локальные файлы без облака, ключей внешних сервисов и подписки. Для публикации на Авито нужен сам сайт. На ПК можно открыть выбранные материалы для локального клиента MCP в режиме чтения.
+
+| Устройство | Файлы |
+| --- | --- |
+| Windows с 32.2 | [Обновление · 383 КиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.3/dist-web323/Mango-Web-Agent-32.3-Update.zip) |
+| Android 10+ | [Mobile Bridge 0.12.11 · тестовый APK · 65,2 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.3/dist-web323/Mango-Mobile-Bridge-0.12.11.apk) |
+| Новая установка Windows x64 | [Программа · 72,9 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.3/dist-web323/Mango-Web-Agent-32.3.zip) и [среда Windows x64 · 87,0 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Web-Agent-32.1.1-Windows-x64.zip) |
+
+**Сохраните копию данных до установки.** Остановите Mango. В Windows перетащите штатную папку 32.2 с `app.py` на распакованный `Update.cmd`. На Android выберите «Обновить» поверх 0.12.10. При конфликте подписи остановитесь. Не удаляйте приложение и не очищайте данные.
+
+[Установка, проверки и снимки экрана](dist-web323/README.md) · [Функции и локальный MCP](agent32/MANGO32.3_RU.md) · [SHA-256](dist-web323/SHA256SUMS.txt) · [История выпусков](https://github.com/andrk774/mango-web-agent/releases)
+
+![Инструменты Mango Business 32.3](dist-web323/screens/suite-hub.png)
+
 ## Mango Web Agent 32.2 Business
 
 Предварительный выпуск для документов и учёта. Откройте **Бизнес · документы и счета**, загрузите PDF, фотографию или таблицу, проверьте распознанные позиции и подтвердите запись. Тексты, расчёты и отчёты остаются на устройстве. Для этого раздела не нужны подписка, облако и ключи внешних сервисов.
