@@ -1,3 +1,33 @@
+# Mango Web Agent 32.2 Business
+
+Предварительный выпуск для документов и учёта. Откройте **Бизнес · документы и счета**, загрузите PDF, фотографию или таблицу, проверьте распознанные позиции и подтвердите запись. Тексты, расчёты и отчёты остаются на устройстве. Для этого раздела не нужны подписка, облако и ключи внешних сервисов.
+
+| Устройство или задача | Загрузка |
+| --- | --- |
+| Windows с версии 32.1.1 | [Обновление · 39,6 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.2/dist-web322/Mango-Web-Agent-32.2-Update.zip) |
+| Windows x64 с нуля | [Программа · 72,8 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.2/dist-web322/Mango-Web-Agent-32.2.zip) и [среда Windows x64 · 87,0 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Web-Agent-32.1.1-Windows-x64.zip) |
+| Microsoft MarkItDown 0.1.10 для Windows x64 | [Дополнительный конвертер · 41,3 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.2/dist-web322/Mango-MarkItDown-32.2-Windows-x64.zip) |
+| Android 10+ | [Mobile Bridge 0.12.10 · тестовый APK · 65,1 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.2/dist-web322/Mango-Mobile-Bridge-0.12.10.apk) |
+
+**Перед обновлением сделайте резервную копию.** Пакет Windows рассчитан на исходную 32.1.1. На Android выбирайте «Обновить». При конфликте подписи не удаляйте действующее приложение.
+
+[Инструкция и снимки экранов](dist-web322/README.md) · [Скачать учебный счёт](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.2/dist-web322/Example-T901.pdf) · [SHA-256](dist-web322/SHA256SUMS.txt) · [Установка и откат](agent32/tools/webupdate322/README-RU.md)
+
+![Сводка по учебному счёту](dist-web322/screens/business-desktop.png)
+
+<details>
+<summary>Загрузка PDF, проверка НДС и реестр в мобильном интерфейсе</summary>
+
+| Текст из PDF | Сверка итогов | Запись в реестре |
+| --- | --- | --- |
+| ![Текст](dist-web322/screens/business-apk-preview.png) | ![Проверка](dist-web322/screens/business-apk-review.png) | ![Реестр](dist-web322/screens/business-apk-register.png) |
+
+Мобильный вид в Chromium с ресурсами APK и учебными данными.
+
+</details>
+
+---
+
 # Mango Web Agent 32.1.1 · Анализ без сети
 
 [Скачать версию 32.1.1 и посмотреть результаты проверки](dist-web3211/README.md) · [Установка и откат](agent32/tools/webupdate3211/README-RU.md)
