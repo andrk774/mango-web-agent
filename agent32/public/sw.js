@@ -1,9 +1,9 @@
-// Only three public recovery assets. No account pages, API responses or jobs.
-const name='mango-offline-9-4-0';
+// Only public offline tools and recovery assets. No account pages, API responses or jobs.
+const name='mango-offline-32-1-1';
 const url=file=>new URL(file,self.location).href;
-const offline=url('router-offline.html'), recovery=url('offline.html'), script=url('reconnect93.js');
+const analysis=url('offline3211.html'), offline=url('router-offline.html'), recovery=url('offline.html'), script=url('reconnect93.js');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
-  const assets=await Promise.all([[offline,'mango-offline-9'],[recovery,'mango-reconnect'],[script,'reconnect-title']].map(async ([key,mark])=>{
+  const assets=await Promise.all([[analysis,'mango-local-3211'],[offline,'mango-offline-9'],[recovery,'mango-reconnect'],[script,'reconnect-title']].map(async ([key,mark])=>{
     const response=await fetch(key,{cache:'no-store',redirect:'error'});
     const type=response.headers.get('Content-Type')||'';
     if(!response.ok||!(key===script?type.includes('javascript'):type.startsWith('text/html'))||
@@ -24,6 +24,10 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const u=new URL(req.url);
   if(u.origin!==self.location.origin)return;
+  if(u.href===analysis && req.mode==='navigate'){
+    event.respondWith(caches.open(name).then(async cache=>await cache.match(analysis)||fetch(req)));
+    return;
+  }
   if(u.href===script){
     event.respondWith(caches.open(name).then(async c=>await c.match(script)||fetch(req)));
     return;

@@ -36,7 +36,7 @@
       }
     }catch{}finally{clearTimeout(timeout);active=false}
     if(auth){
-      status.textContent='Откройте Mango снова и подтвердите доступ к облаку.';
+      status.textContent='Откройте Mango снова и проверьте доступ к серверу.';
       retry.onclick=null;
       retry.textContent='Открыть Mango';
       retry.href='./?reconnect=1'+location.hash;

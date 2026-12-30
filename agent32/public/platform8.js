@@ -26,7 +26,7 @@ const mango8 = (() => {
       <p>До 40 событий этой вкладки без содержимого запросов. После перезагрузки журнал очищается.</p>
       <div data-events></div><div class="row"><button type="button" class="small" data-save>Скачать</button>
       <button type="button" class="small" data-clear>Очистить</button></div>
-      <a href="router-offline.html" download="Mango-Offline.html">Скачать автономные Router, Android и Office</a>`;
+      <a href="offline3211.html" download="Mango-Web-Agent-32.1.1.html">Скачать анализ файлов без сети</a> · <a href="router-offline.html" download="Mango-Offline.html">Скачать автономные Router, Android и Office</a>`;
     panel.querySelector('[data-save]').onclick = () =>
       mvDownload(JSON.stringify(log, null, 2), 'Mango-events.json', 'application/json');
     panel.querySelector('[data-clear]').onclick = () => {
@@ -42,7 +42,7 @@ const mango8 = (() => {
     details.innerHTML = `<summary>Обновления и автономные инструменты</summary>
     <p>Встроенные плагины обновляются вместе с Mango. Для своих шаблонов выберите JSON новой версии и проверьте изменения перед подтверждением.</p>
     <div class="row">${p6Button('install', 'Обновить из JSON')}<button type="button" class="small" data-versions>Список версий</button>
-    <a href="router-offline.html" download="Mango-Offline.html">Скачать Router, Android и Office</a></div>
+    <a href="offline3211.html" download="Mango-Web-Agent-32.1.1.html">Скачать анализ файлов без сети</a> · <a href="router-offline.html" download="Mango-Offline.html">Скачать Router, Android и Office</a></div>
     ${mine.map((x) => `<div class="rt-line"><span>${esc(x.name)} · ${esc(x.version)}</span>${p6Button('open', 'Открыть', x.id)}</div>`).join('')}`;
     document.querySelector('#p6grid').after(details);
     details.querySelector('[data-versions]').onclick = () =>

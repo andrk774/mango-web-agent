@@ -5,9 +5,6 @@ from PIL import Image
 from net import Problem
 from pypdf import PdfReader
 from docx import Document
-from openpyxl import load_workbook, Workbook
-from openpyxl.chart import BarChart,Reference
-from openpyxl.styles import Font, PatternFill
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -47,6 +44,7 @@ def parse(name,data):
                 text='\n'.join(p.text for p in doc.paragraphs)
                 text+='\n'+'\n'.join('\t'.join(cell.text for cell in r.cells) for t in doc.tables for r in t.rows)
             else:
+                from openpyxl import load_workbook
                 wb=load_workbook(io.BytesIO(data),read_only=True,data_only=True,keep_links=False)
                 for sheet in wb.worksheets[:6]:
                     text+='\n'+sheet.title+'\n'
@@ -107,6 +105,9 @@ def export(j,r,ext):
     text=report(j,r)
     rows=r.get('rows') or r.get('sources') or [{'Итог':text}]
     if ext=='xlsx':
+        from openpyxl import Workbook
+        from openpyxl.chart import BarChart,Reference
+        from openpyxl.styles import Font,PatternFill
         w=Workbook();s=w.active;s.title='Mango'
         keys=list(dict.fromkeys(k for row in rows for k in row))
         s.append([safeval(k) for k in keys])
@@ -131,8 +132,9 @@ def export(j,r,ext):
             else:doc.add_paragraph(p)
         doc.save(buf)
     elif ext=='pdf':
-        font=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
-        if not font.exists():font=ROOT/'assets/DejaVuSans.ttf'
+        font=ROOT/'assets/DejaVuSans.ttf'
+        if not font.is_file():font=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+        if not font.is_file():raise Problem('Не найден шрифт DejaVu Sans для PDF. Проверьте поставку программы.')
         if 'MangoSans' not in pdfmetrics.getRegisteredFontNames():pdfmetrics.registerFont(TTFont('MangoSans',str(font)))
         pdf=Canvas(buf,pagesize=(595,842));pdf.setTitle(j['title'][:100])
         def header():

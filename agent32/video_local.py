@@ -1,7 +1,6 @@
 """Local video inspection, time-aligned evidence and media exports."""
 import asyncio,base64,functools,io,json,math,os,shutil,subprocess,tempfile
 from pathlib import Path
-import numpy as np
 from PIL import Image
 from fastapi import APIRouter,UploadFile,File,Form
 from fastapi.responses import Response
@@ -40,9 +39,20 @@ def runtime():
     tok=Tokenizer.from_file(str(WEIGHTS/'tokenizer.json'))
     tok.enable_truncation(max_length=77)
     return load('vision'),load('text'),tok
-def norm(x):return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-8)
+def _arrays():
+    try:
+        import numpy
+    except (ImportError,OSError) as exc:
+        raise Problem('Для анализа видео нужна совместимая локальная библиотека NumPy.') from exc
+    return numpy
+
+
+def norm(x):
+    np=_arrays()
+    return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-8)
 @functools.lru_cache(3)
 def text_vectors(prompts):
+    np=_arrays()
     _,model,tok=runtime()
     vecs=[]
     for prompt in prompts:
@@ -51,6 +61,7 @@ def text_vectors(prompts):
     return norm(np.array(vecs))
 
 def classify(frames,query):
+    np=_arrays()
     vision,_,_=runtime()
     texts=tuple('a video frame of '+x for x in CATS)+((query,) if query else ())
     vectors=text_vectors(texts)
@@ -102,6 +113,7 @@ def shot(path,flags,t,width):
     return invoke(ff(path,flags,t)+['-map','0:v:0','-an','-frames:v','1','-vf',f'scale=min(iw\\,{width}):-2',
                                   '-c:v','mjpeg','-q:v','4','-threads','1','-f','image2pipe','pipe:1'],12)
 def rms(data):
+    np=_arrays()
     if not len(data):return -90
     return round(max(-90.,20*math.log10(max(float(np.sqrt(np.mean(data**2))),1e-6))),1)
 
@@ -118,6 +130,7 @@ def transcript(samples,start,stop):
         return rows
 
 def inspect(path,flags,meta,start,stop,samples,ocr,voice,query,vision):
+    np=_arrays()
     frames=[];previous=None
     duration=stop-start
     notes=[]

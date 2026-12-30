@@ -1029,9 +1029,13 @@ async def local_tool(data: LocalText):
     """Process supplied text on this server without model, job or storage."""
     if not hub_item(data.skill).get("tool"):
         raise HTTPException(400, "Выберите локальный инструмент.")
-    node = shutil.which("node")
+    # Playwright ships a compatible Node on both Windows and Linux.
+    import playwright
+    import sys
+    bundled = Path(playwright.__file__).parent / "driver" / ("node.exe" if sys.platform == "win32" else "node")
+    node = str(bundled) if bundled.is_file() else shutil.which("node")
     if not node:
-        raise HTTPException(503, "Для вызова по API нужен Node.js. Инструмент доступен и в чате.")
+        raise HTTPException(503, "Не найден локальный Node.js. Используйте «Анализ без сети».")
     runner = Path(__file__).resolve().with_name("skill-runner.cjs")
     async with _tool_slots:
         try:

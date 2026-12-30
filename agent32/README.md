@@ -1,4 +1,10 @@
-# Mango Web Agent 32.1
+# Mango Web Agent 32.1.1
+
+[Установка в Windows и Android, автономный анализ и обновление](MANGO32.1.1_RU.md) · [Проверка и откат](tools/webupdate3211/README-RU.md)
+
+Для работы без сервера откройте [локальный анализатор](public/offline3211.html) из распакованной папки в браузере.
+
+## Mango Web Agent 32.1
 
 [Установка, обновление и примеры](MANGO32.1_RU.md) · [Навыки](SKILLS_HUB_RU.md) · [Профили Mango ID](MANGO32_RU.md)
 

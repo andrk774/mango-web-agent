@@ -43,7 +43,7 @@ async function api(path,body,method){
  const r=await fetch('api/'+path,{method:method||(body?'POST':'GET'),headers:{'X-Mango':'1',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'}).catch(e=>{mango8.record('Ошибка связи с сервером');throw e});
  if(!r.ok)mango8.record('Ответ сервера HTTP '+r.status);
  let d;try{d=await r.json()}catch{
-   if(r.redirected||r.status===401||r.status===403)throw Error('Проверьте доступ к странице Mango в облаке (HTTP '+r.status+').');
+   if(r.redirected||r.status===401||r.status===403)throw Error('Проверьте доступ к локальной странице Mango (HTTP '+r.status+').');
    if(r.status===429)throw Error('Слишком много запросов к Mango. Подождите немного и повторите.');
    throw Error('Mango получил неполный ответ или страницу вместо данных (HTTP '+r.status+').');
  }
@@ -87,7 +87,7 @@ function jobs(list,edit){
  return [...list].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(j=>'<div class="job"><span class="sq">'+icon(j.mode)+'</span><button class="jobmain" data-a="job" data-id="'+j.id+'"><b>'+(j.pinned?'★ ':'')+esc(j.title)+'</b><small>'+modes[j.mode][0]+' · '+time(j.created)+'</small></button>'+badge(j)+(edit&&!['running','live','queued'].includes(j.state)?btn('deleteJob','','trash','icon',j.id):'')+'</div>').join('')||'<div class="empty"><div class="sq">'+icon('history')+'</div><div><b>Задач пока нет</b><p>После первого запуска здесь появятся результаты.</p></div></div>'
 }
 function monitorList(){
- return state.monitors.map(m=>'<div class="panel"><div class="row"><h3>'+esc(m.name)+'</h3><span class="grow"></span><span class="pill '+(m.active?'done':'')+'">'+(m.active?'Включён':'Пауза')+'</span></div><p>'+esc(m.running?'Проверка…':m.status)+' · Изменений '+m.changes+'</p><p class="muted">'+esc(m.config.cron)+' '+esc(m.config.zone||'UTC')+(m.active?' · Следующая проверка '+time(m.next):'')+'</p><div class="row toolbar">'+btn('job','Результат','fetch','',m.job)+(m.watch33?'<button type="button" data-watch-history="'+esc(m.id)+'">Изменения</button>':'')+btn('run','Проверить','repeat','',m.id)+btn(m.active?'pause':'resume',m.active?'Пауза':'Включить','','',m.id)+op3('editmonitor','Изменить',m.id)+btn('delMonitor','Удалить','trash','danger',m.id)+'</div></div>').join('')
+ return state.monitors.map(m=>'<div class="panel"><div class="row"><h3>'+esc(m.name)+'</h3><span class="grow"></span><span class="pill '+(m.active?'done':'')+'">'+(m.active?'Включён':'Пауза')+'</span></div><p>'+esc(m.running?'Проверка…':m.status)+' · Изменений '+m.changes+'</p><p class="muted">'+esc(m.config.cron)+' '+esc(m.config.zone||'UTC')+(m.active?' · Следующая проверка '+time(m.next):'')+'</p><div class="row toolbar">'+(m.job?btn('job','Результат','fetch','',m.job):'')+(m.watch33?'<button type="button" data-watch-history="'+esc(m.id)+'">Изменения</button>':'')+btn('run','Проверить','repeat','',m.id)+btn(m.active?'pause':'resume',m.active?'Пауза':'Включить','','',m.id)+op3('editmonitor','Изменить',m.id)+btn('delMonitor','Удалить','trash','danger',m.id)+'</div></div>').join('')
 }
 function title(k){return '<div class="title"><h1>'+modes[k][1]+'</h1><p>'+modes[k][2]+'</p></div>'}
 function mountHistory(){

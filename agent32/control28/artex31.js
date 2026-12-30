@@ -111,7 +111,7 @@ details p{margin:8px 0;font-size:13px}#qr{width:100%;max-width:225px;margin:8px 
 <output id="answer" aria-live="polite"></output><div id="choices" hidden></div>
 <div id="confirm" class="row" hidden><button id="yes">Разрешить шаг</button><button id="remote" hidden>На телефон</button><button id="no">Отмена</button></div>
 <details id="phone"><summary>Подключить телефон</summary>
-<p>Одна локальная сеть. В Mobile Bridge 0.9 откройте «Устройства», выберите «Artex · подсказки» и отсканируйте QR. Экран не передаётся.</p>
+<p>Одна локальная сеть. В Mobile Bridge 0.12.9 откройте «Устройства», выберите «Artex · подсказки» и отсканируйте QR. Экран не передаётся.</p>
 <label for="ip">Адрес ПК в домашней сети</label><input id="ip" inputmode="decimal" autocomplete="off">
 <div class="row" style="margin-top:9px"><button id="pair">Создать QR</button><button id="unlink" hidden>Отключить</button></div>
 <p id="linkInfo" role="status"></p><img id="qr" hidden alt="Приглашение для телефона">

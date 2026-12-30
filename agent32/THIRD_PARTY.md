@@ -45,3 +45,7 @@ The optional client for OBS WebSocket uses the published v5 protocol. The main W
 
 - [Readability.js](https://github.com/mozilla/readability/blob/0.6.0/Readability.js) · Git blob `ad32a65c6b094139204ee8af9ae0d2c3a2d72da9`
 - [Upstream notice](vendor/readability/LICENSE.md) and [Apache License 2.0](vendor/readability/Apache-2.0.txt). Loaded from the local copy, with no CDN. Only plain text is displayed.
+
+### DejaVu Sans
+
+Шрифт для локальных отчётов PDF с кириллицей. [Лицензия](assets/DejaVuSans-LICENSE.txt).

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HASH3211'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mango-local-3211" content="1">
+<meta name="theme-color" content="#f6f7fb">
+<title>Mango Web Agent 32.1.1 · Без сети</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#5548ed"/><path d="M8 27V14a3 3 0 015.4-1.8L20 21l6.7-8.8A3 3 0 0132 14v13" stroke="white" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="20" cy="28.5" r="2.5" fill="#a6f6dd"/></svg>
+<div><b>Mango Web Agent</b><small>32.1.1</small></div></div><span class="badge">Без сети</span></header>
+<main>
+<nav aria-label="Разделы"><button id="edit" aria-pressed="true">Анализ</button><button id="history" aria-pressed="false">Мои отчёты</button></nav>
+<div id="workspace">
+<div class="headline"><h1>Анализ материалов</h1><p>Текст и файлы обрабатываются на этом устройстве.</p></div>
+<section class="select"><label for="tool">Инструмент</label><select id="tool"></select>
+<p id="intro"></p></section>
+<div class="pair"><section><div class="actions"><label for="source" id="material">Материал</label><button id="demo" class="plain">Пример</button><button id="open" class="plain">Файл</button><input hidden type="file" id="pick" accept=".html,.htm,.txt,.md,.json,.csv,text/*,application/json"></div>
+<textarea id="source" maxlength="500000" spellcheck="false" placeholder="Вставьте текст или откройте файл"></textarea>
+<div id="second" hidden><div class="actions"><label id="second-label" for="extra">Второй текст</label><button id="other" class="plain">Файл</button></div>
+<textarea rows="3" id="extra" maxlength="500000" spellcheck="false"></textarea></div>
+<div class="actions"><button id="run" class="primary">Проверить</button><button id="clear" class="plain">Очистить</button></div></section>
+<section><div class="actions"><h2>Результат</h2><span id="size"></span></div>
+<p id="empty">Здесь появится отчёт. Попробуйте пример или добавьте свой материал.</p>
+<pre id="report" hidden tabindex="0"></pre>
+<div class="actions" id="exports" hidden><button id="keep">В мои отчёты</button><button id="txt">TXT</button><button id="html">HTML</button></div></section></div>
+</div>
+<div id="library" hidden>
+<h1>Мои отчёты</h1><p>Отчёты хранятся в этом браузере или приложении. Экспортируйте копию перед переносом на другое устройство.</p>
+<div class="actions"><button id="backup">Скачать все</button><button id="restore">Импорт JSON</button><input hidden id="load" type="file" accept="application/json,.json"></div>
+<div id="saved"></div>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<noscript>Для работы откройте файл в браузере с включённым JavaScript.</noscript>
+</main>
+<script>/*LOGIC*/</script>
+</body></html>

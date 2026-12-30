@@ -157,7 +157,10 @@ def init_db():
         j.update(state='error',recover=retry,message='Сервер перезапущен. Можно повторить задачу.')
         save('job',j)
     for m in listing('monitor'):
-        if m.get('running'):m['running']=False;save('monitor',m)
+        if m.get('running'):
+            # Preserve the schedule, pause flag and last successful snapshot.
+            m.update(running=False,status='Проверка прервана при перезапуске.')
+            save('monitor',m)
 def save(kind,item,result=None):
     db.execute('INSERT INTO items VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET updated=excluded.updated,body=excluded.body,result=coalesce(excluded.result,items.result)',(kind,item['id'],now(),dump(item),dump(result) if result is not None else None))
 def get(kind,ident,required=True):
@@ -290,6 +293,19 @@ async def close_tab(ident):
         try:await tab.__aexit__()
         except PWError:pass
 
+def monitor_cards():
+    # Results also expire through retention cleanup. A monitor keeps its own
+    # snapshot even when the linked result is older than the recent job list.
+    monitors=listing('monitor')
+    ids=[m['job'] for m in monitors if m.get('job')]
+    if ids:
+        sql="SELECT id FROM items WHERE kind='job' AND id IN ("+','.join('?' for _ in ids)+")"
+        available={row[0] for row in db.execute(sql,ids)}
+        for m in monitors:
+            if m.get('job') not in available:
+                m.pop('job',None)
+    return monitors
+
 def diff_monitor(mid,result):
     m=get('monitor',mid,False)
     if not m:return
@@ -298,6 +314,8 @@ def diff_monitor(mid,result):
     shot=(result['docs'][0].pop('shot','') if result['docs'] else '')
     if shot:result['visual']={'before':previous.get('shot',''),'after':shot}
     old=previous.get('baseline')
+    if old and old!=body and m.get('watch33',{}).get('mode')=='prices':
+        old=webtools33.align_prices(old,body)
     status='Первый снимок' if old is None else 'Есть изменения' if old!=body else 'Без изменений'
     changes=''
     if old is not None and old!=body:
@@ -461,7 +479,7 @@ async def headers(req:Request,call):
         else:
             limit=60000
             if path=='/agent/api/lab23': limit=256*1024**2
-            elif path=='/agent/api/brain/jobs': limit=384*1024
+            elif path in ('/agent/api/brain/jobs','/agent/api/brain/tool'): limit=384*1024
             elif path=='/agent/api/archive-sync': limit=100*1024**2
             elif path=='/agent/api/knowledge/material': limit=25*1024**2
             elif path.startswith('/agent/api/plugins/unity/export/'): limit=41*1024**2
@@ -491,9 +509,8 @@ async def headers(req:Request,call):
     if (req.url.path.startswith('/agent/') and req.url.path.count('/')==2
             and req.url.path.endswith(('.js','.css','.mjs','.svg','.png')) and r.status_code in (200,304)):
         r.headers['Cache-Control']='private, no-cache'
-    if req.url.path=='/agent/router-offline.html' and r.status_code==200:
-
-        with (ROOT/'public/router-offline.html').open(encoding='utf-8') as html:
+    if req.url.path in ('/agent/router-offline.html','/agent/offline3211.html') and r.status_code==200:
+        with (ROOT/'public'/req.url.path.rsplit('/',1)[-1]).open(encoding='utf-8') as html:
             policy=re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"',html.read(1024))
         r.headers['Content-Security-Policy']=policy.group(1) if policy else "default-src 'none'"
     if req.url.path=='/agent/desk6.html' and r.status_code==200:
@@ -564,6 +581,8 @@ async def media25_file(request: Request,token: str):
 
 @app.get('/agent/{file}')
 async def files(file:str,request:Request):
+    if file=='offline3211.html':
+        return FileResponse(ROOT/'public'/file,media_type='text/html')
     if file=='Mango-YouTube-Panel.zip':
         import zipfile
         origin=request.query_params.get('origin','http://127.0.0.1:3000')
@@ -623,7 +642,7 @@ async def files(file:str,request:Request):
 
 @app.get('/agent/api/state')
 async def state():
-    return {'jobs':recent_jobs(),'monitors':listing('monitor'),'profiles':listing('profile'),'ai':ai.available,'clock':now(),'nodes':[{ 'name':n.name,'region':n.region } for n in pool4.NODES],'model':ai.ollama or ai.choice}
+    return {'jobs':recent_jobs(),'monitors':monitor_cards(),'profiles':listing('profile'),'ai':ai.available,'clock':now(),'nodes':[{ 'name':n.name,'region':n.region } for n in pool4.NODES],'model':ai.ollama or ai.choice}
 @app.post('/agent/api/archive-sync')
 async def telegram_archive(request: Request):
     from desk20 import sync21
@@ -851,6 +870,7 @@ async def watch_history(key:str):
     if not m.get('watch33'):raise Problem('История доступна для наблюдений из вкладки.')
     data=payload('monitor',key)
     return {'name':m['name'],'last':m.get('last'),'history':data.get('history',[]),
+            'checked':data.get('checked'),'status':'Проверка…' if m.get('running') else m.get('status',''),
             'baseline':data.get('baseline','')[:1600],'partial':len(data.get('baseline',''))>1600}
 
 

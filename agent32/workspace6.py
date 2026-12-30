@@ -59,15 +59,17 @@ def convert(title, text, fmt):
             out = io.StringIO()
             csv.writer(out).writerows([[value(v) for v in row] for row in rows])
             return out.getvalue().encode("utf-8-sig")
-        wb = docs.Workbook()
+        from openpyxl import Workbook
+        from openpyxl.styles import Font, PatternFill
+        wb = Workbook()
         sheet = wb.active
         sheet.freeze_panes = "A2"
         for i, row in enumerate(rows):
             sheet.append([value(v) if i else docs.safeval(v) for v in row])
         sheet.auto_filter.ref = sheet.dimensions
         for cell in sheet[1]:
-            cell.fill = docs.PatternFill("solid", fgColor="5146DF")
-            cell.font = docs.Font(color="FFFFFF", bold=True)
+            cell.fill = PatternFill("solid", fgColor="5146DF")
+            cell.font = Font(color="FFFFFF", bold=True)
             sheet.column_dimensions[cell.column_letter].width = 24
         buf = io.BytesIO()
         wb.save(buf)

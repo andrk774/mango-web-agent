@@ -96,6 +96,15 @@ def run():
             assert status=='Без изменений',status
             page.click('[data-a=pause]')
             page.wait_for_selector('[data-a=resume]')
+            # Removing a job leaves the independent watch snapshot and schedule intact.
+            result_button=page.locator('#watch [data-a=job]')
+            expect(result_button).to_have_count(1)
+            page.evaluate('''async id=>{await api('jobs/'+id,null,'DELETE');await go('monitor')}''',m['job'])
+            expect(result_button).to_have_count(0)
+            page.click('[data-watch-history]');done()
+            expect(modal).to_contain_text('Последняя успешная проверка')
+            expect(modal.locator('pre').first).to_have_text('980 ₽')
+            click('close')
             print('PASS mobile, checks, watch, scheduled capture, mismatch rejection and pause')
             # The export confirmation has a user action. No subscription or remote service.
             page.evaluate('''state.monitors.push({config:{urls:['https://example.org/a','https://example.org/a']}})''')

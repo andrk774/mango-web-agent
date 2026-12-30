@@ -406,7 +406,7 @@ const brain10 = (() => {
         btn('unpic', 'Убрать снимок') +
         '</div>' +
         '<div id="b10-time" hidden><label>Когда запустить по местному времени<input type="datetime-local" id="b10-due"></label>' +
-        info('После сна Cloud задача продолжится при пробуждении.') +
+        info('Для выполнения по расписанию оставьте сервер Mango запущенным.') +
         '</div>' +
         '<div class="b-row b-send">' +
         btn('picture', 'Снимок', '', 'ghost small', 'layout') +
@@ -840,7 +840,7 @@ const brain10 = (() => {
         info(
           'В работе и в очереди — ' +
             data.pending +
-            '. После пробуждения Cloud продолжит незаконченные этапы.',
+            '. Незаконченные этапы продолжатся после запуска Mango.',
         ) +
         '<div id="b10-queue">' +
         jobList(data.jobs) +

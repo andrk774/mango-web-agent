@@ -128,6 +128,33 @@ _CURRENCY = r'(?:₽|€|\$|£|₸|₴|руб(?:лей|ля|ль|\.)?|р\.|RUB|U
 _PRICE = re.compile(r'(?<![\w.,])(?:'+_CURRENCY+r'\s*'+_AMOUNT+'|'+_AMOUNT+r'\s*'+_CURRENCY+r')(?!\w)', re.I)
 
 
+def _price_key(value):
+    """Exact denomination and minor units. Keep ambiguous symbols such as $ distinct."""
+    if not _PRICE.fullmatch(value):
+        return value
+    amount = re.search(_AMOUNT,value)
+    if not amount:
+        return value
+    code=(value[:amount.start()]+value[amount.end():]).strip().upper()
+    if code.startswith('РУБ') or code=='Р.':
+        code='RUB'
+    code={'₽':'RUB','€':'EUR','£':'GBP','₸':'KZT','₴':'UAH'}.get(code,code)
+    parts=re.split(r'[.,](?=\d{1,2}$)',amount.group())
+    major=re.sub(r'\D','',parts[0]).lstrip('0') or '0'
+    minor=parts[1].ljust(2,'0') if len(parts)>1 else '00'
+    return code,major,minor
+
+
+def align_prices(old, current):
+    """Remove formatting-only differences from the comparison, preserving displayed values."""
+    before=old.splitlines()
+    after=current.splitlines()
+    if len(before)!=len(after):
+        return old
+    return '\n'.join(b if a!=b and _price_key(a)==_price_key(b) else a
+                     for a,b in zip(before,after))
+
+
 async def observe(page, selector, mode):
     result = await asyncio.wait_for(_isolated(page,'('+_WATCH_JS+')('+json.dumps(selector)+')'),7)
     if result.get('invalid'):
@@ -154,10 +181,14 @@ async def collect(browser, cmd, spec):
     async with browser.slots:
         async with browser.page(cmd,profile) as tab:
             await tab.goto(url)
-            if tab.url!=url:
+            def changed_url():
+                # Tab.url tracks network requests, but pushState/replaceState
+                # can change the product URL without a new document request.
+                return (tab.url!=url or tab.p.url.partition('#')[0]!=url.partition('#')[0])
+            if changed_url():
                 raise Problem('Переадресация. Откройте конечный адрес и создайте новое наблюдение.')
             text=await observe(tab.p,cmd.include,spec['mode'])
-            if tab.url!=url:
+            if changed_url():
                 raise Problem('Адрес изменился во время проверки.')
     title=cmd.name or url
     return {'docs':[dict(url=url,text=text,title=title,description='',index=0)],
@@ -181,7 +212,7 @@ def remember(previous, body, changes, timestamp):
     history=previous.get('history',[])
     if changes:
         history=[{'at':timestamp,'diff':changes[:2500],'short':len(changes)>2500}]+history[:11]
-    return {'baseline':body,'history':history}
+    return {'baseline':body,'history':history,'checked':timestamp}
 
 
 async def handle(body, tab, current, create):

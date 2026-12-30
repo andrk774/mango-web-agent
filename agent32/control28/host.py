@@ -20,7 +20,7 @@ from mobile26.server import require
 HERE=Path(__file__).resolve().parent
 BASE='/agent/control-deck/'
 API=BASE+'command'
-APK='Mango-Mobile-Bridge-0.9.apk'
+APK='Mango-Mobile-Bridge-0.12.9.apk'
 LIMIT=196608
 
 def assets():
@@ -168,10 +168,22 @@ def install(app):
     @app.get(BASE+'{name}')
     async def page(request:Request,name:str=''):
         require(local(request.headers.get('host'),request.client.host,request.headers,False),'Пульт открывается только на вашем ПК. Запустите локальный Mango.',403)
-        if name==APK and (HERE/APK).is_file():
-            return FileResponse(HERE/APK,media_type='application/vnd.android.package-archive',filename=APK)
+        if name==APK:
+            package=HERE/APK
+            if not package.is_file() or package.is_symlink():
+                return Response('Поместите проверенный файл '+APK+' в папку control28 и обновите страницу.',status_code=404,media_type='text/plain')
+            return FileResponse(package,media_type='application/vnd.android.package-archive',filename=APK)
         require(BASE+name in files,code=404)
         mime,body=files[BASE+name]
+        if mime=='text/html' and (not (HERE/APK).is_file() or (HERE/APK).is_symlink()):
+            # The source distribution ships without a signed mobile package.
+            # Keep the local installer link only when the user provided that file.
+            text=body.decode('utf-8')
+            if APK in text:
+                text=re.sub(r'<a [^>]*href="'+re.escape(APK)+r'"[^>]*>.*?</a>',
+                            '<span>Установка Android · скопируйте '+APK+' на телефон. Для загрузки с ПК поместите APK в папку control28.</span>',
+                            text, flags=re.S)
+                body=text.encode('utf-8')
         return Response(body,media_type=mime,headers={'X-Frame-Options':'DENY','Cache-Control':'no-store'})
     @app.post(API)
     async def command(request:Request):

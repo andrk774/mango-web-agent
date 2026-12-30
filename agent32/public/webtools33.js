@@ -127,7 +127,7 @@ window.webTools33=(()=>{
           preview.scrollIntoView({block:'nearest'});
         });
         body.append(desc('Проверки выполняются при запущенном Web Agent. Каждая проверка открывает адрес заново, без действий и входа в аккаунт.'),
-          row(mode,period),css,desc('Оставьте поле пустым для всей страницы. Показатели сохраняются в истории Mango. В режиме цен сравниваются все найденные суммы по порядку.'),
+          row(mode,period),css,desc('Оставьте поле пустым для всей страницы. Показатели сохраняются в истории Mango. Цены сравниваются в порядке появления. Например, 980 ₽ и 980,00 RUB считаются одной ценой.'),
           row(button('Предпросмотр',start),button('Мои наблюдения',()=>{dlg.close();go('monitor')})),preview);
       }else{
         const input=node('textarea');input.rows=3;input.maxLength=2000;input.value=scenario;
@@ -212,7 +212,10 @@ window.webTools33=(()=>{
     const {body,run}=modal(main,'История изменений','Мониторинг');
     run(async()=>{
       const data=await api('watch-history/'+b.dataset.watchHistory);
-      body.append(node('h3','',data.name),desc(data.partial?'Текущий фрагмент':'Текущий текст'),node('pre','wt-clip',data.baseline));
+      body.append(node('h3','',data.name));
+      if(data.status)body.append(desc(data.status));
+      const stamp=data.checked?'Последняя успешная проверка · '+new Date(data.checked*1000).toLocaleString('ru-RU'):'Сохранённые данные';
+      body.append(desc(stamp+(data.partial?' · фрагмент':'')),node('pre','wt-clip',data.baseline));
       if(!data.history.length)body.append(desc('Изменений пока нет.'));
       else body.append(desc('Последние изменения · до 12 записей'));
       for(const h of data.history)body.append(node('b','',new Date(h.at*1000).toLocaleString('ru-RU')+(h.short?' · фрагмент':'')),node('pre','wt-clip',h.diff));
