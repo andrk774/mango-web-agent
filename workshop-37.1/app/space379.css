@@ -1,0 +1,58 @@
+/* File map and cleanup share the desktop's palette, focus ring and motion setting. */
+#desk378 .sp379 {container:space379 / inline-size; font-variant-numeric:tabular-nums}
+#desk378 .sp379, #desk378 .sp-result, #desk378 .sp-progress:not(:empty), #desk378 .sp-detail:not(:empty) {
+ display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-content:start
+}
+#desk378 .sp-nav .d-button {flex:1}
+#desk378 .sp-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,27%) auto;gap:8px}
+#desk378 .sp-count,#desk378 .sp-caption,#desk378 .sp-info small {
+ display:block;color:var(--d-muted);font:400 13px/1.4 "Segoe UI",system-ui,sans-serif
+}
+#desk378 .sp-total strong {font-size:clamp(23px,4cqw,32px);font-weight:700;letter-spacing:-.7px}
+#desk378 .sp-count {font-weight:600;background:var(--d-wash);color:var(--d-accent);padding:5px 11px;border-radius:14px}
+#desk378 .sp-meter {display:flex;background:var(--d-bg);height:27px;gap:2px;border-radius:9px;overflow:hidden}
+#desk378 .sp-map [data-part="0"] {--sp-color:#339987}
+#desk378 .sp-map [data-part="1"] {--sp-color:#dc8c42}
+#desk378 .sp-map [data-part="2"] {--sp-color:#638abb}
+#desk378 .sp-map [data-part="3"] {--sp-color:#b178b7}
+#desk378 .sp-map [data-part="4"] {--sp-color:#9eae4c}
+#desk378 .sp-map [data-part="5"] {--sp-color:#be7262}
+#desk378 .sp-map [data-part="6"] {--sp-color:#73858e}
+#desk378 .sp-piece {background:var(--sp-color);flex-basis:0}
+#desk378 .sp-piece.sp-dim {opacity:.3}
+#desk378 .sp-tiles {display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr))}
+#desk378 .sp379 .sp-tile {display:flex;gap:8px;justify-content:start;font-size:13px;padding:9px 10px}
+#desk378 .sp-tile .sp-lbl {text-align:left;flex:1}
+#desk378 .sp-dot {background:var(--sp-color);width:11px;height:11px;border-radius:4px;flex-shrink:0}
+#desk378 .sp-file {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;
+ padding-top:12px;border-top:1px solid var(--d-line)}
+#desk378 .sp-item {display:flex;align-items:center;justify-content:space-between;gap:10px}
+#desk378 .sp-info b {font-size:14px}
+#desk378 .sp-info small {margin-top:3px}
+#desk378 .sp-amount,#desk378 .sp-pick b {font-size:14px;font-weight:600;color:var(--d-accent)}
+#desk378 .sp-file .d-button {font-size:13px;min-height:40px;padding:8px 10px;flex:1 1 auto}
+#desk378 .sp-detail:empty,#desk378 .sp-progress:empty {display:none}
+#desk378 .sp-detail {grid-column:1 / -1;padding:12px;background:var(--d-bg);border-radius:12px}
+#desk378 .sp-detail .d-button {justify-self:start}
+#desk378 .sp-photo {display:block;width:auto;height:auto;max-width:100%;max-height:55vh;
+ object-fit:contain;border-radius:8px;margin:0 auto 6px;cursor:default}
+#desk378 .sp-gauge {display:block;width:100%;height:13px;accent-color:var(--d-accent)}
+#desk378 .sp-picks {display:grid;grid-template-columns:minmax(0,1fr);overflow-y:auto;max-height:min(40vh,360px);padding:3px;gap:8px}
+#desk378 .sp-pick {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;cursor:pointer;
+ padding:10px;border:1px solid var(--d-line);border-radius:12px;color:var(--d-ink);font:400 14px/1.4 "Segoe UI",system-ui,sans-serif}
+#desk378 .sp-pick input {accent-color:var(--d-accent);width:20px;height:20px;min-height:0;margin:0}
+@container space379 (max-width:760px){
+ #desk378 .sp-file {grid-template-columns:minmax(0,1fr)}
+ #desk378 .sp-file .d-button {min-height:42px}
+}
+@container space379 (max-width:500px){
+ #desk378 .sp379 .d-card {padding:14px}
+ #desk378 .sp379 .sp-nav {gap:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+ #desk378 .sp-nav .d-button {font-size:13px;padding:7px 3px}
+ #desk378 .sp-fields {grid-template-columns:minmax(0,1fr) auto}
+ #desk378 .sp-fields input {grid-column:1 / -1}
+ #desk378 .sp-meter {height:20px}
+ #desk378 .sp379 .sp-tile {font-size:13px}
+ #desk378 .sp-file .d-button {padding:8px}
+ #desk378 .sp-amount {max-width:40%;flex-shrink:0}
+}

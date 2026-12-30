@@ -59,6 +59,21 @@ public final class Post extends Activity {
     }
     private WebView web;
     private DeskFiles378 desktop;
+    private Scratch379 scratch;
+    private final Monitor379 monitor = new Monitor379();
+
+    private void openAppSettings(int n) {
+        if (!trusted()) {deskError(n); return;}
+        try {
+            Intent details = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.fromParts("package", getPackageName(), null));
+            startActivity(details);
+            notifyJS("receive("+n+",{opened:true})");
+        } catch (RuntimeException unavailable) {
+            notifyJS("receive("+n+",{error:'Откройте настройки приложения вручную.'})");
+        }
+    }
+
     private static final int TREE=378;
     private int choosing;
     private String chosenProfile;
@@ -105,7 +120,7 @@ public final class Post extends Activity {
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
     boolean trusted(){return visible && !closed && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
@@ -117,6 +132,7 @@ public final class Post extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         desktop=new DeskFiles378(this);
+        scratch=new Scratch379(getCacheDir());
         if(android.os.Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::onBackPressed);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
@@ -245,6 +261,22 @@ public final class Post extends Activity {
             io.execute(()->{
                 try{JSONObject input=new JSONObject(json);
                     String action=input.optString("op");
+                    if ("monitor379".equals(action)) {
+                        try {
+                            String profile = input.getString("profile");
+                            JSONObject req = input.getJSONObject("request");
+                            String op = req.getString("action");
+                            if (!bridgeReady() || !profile.matches("local|[0-9a-f]{32}")) throw new IOException();
+                            if ("snapshot".equals(op)) sendDesk(n, monitor.snapshot(Post.this, profile));
+                            else if ("settings".equals(op) && "app".equals(req.optString("target"))
+                                    && Boolean.TRUE.equals(req.opt("approved")))
+                                runOnUiThread(() -> openAppSettings(n));
+                            else throw new IOException();
+                        } catch (Exception ex) {
+                            notifyJS("receive("+n+",{error:'Монитор недоступен. Вернитесь в Mango и повторите.'})");
+                        }
+                        return;
+                    }
                     if(action.equals("vault378")||action.equals("desk378")||action.equals("pick378")||action.equals("capture378")){
                         if(!bridgeReady()){deskError(n);return;}
                         try {
@@ -252,7 +284,13 @@ public final class Post extends Activity {
                             if(action.equals("pick378"))runOnUiThread(()->pickTree(n,profile));
                             else if(action.equals("capture378"))runOnUiThread(()->captureWorkspace(n));
                             else if(action.equals("vault378"))sendDesk(n,Vault378.command(Post.this,profile,input.getJSONObject("request")));
-                            else sendDesk(n,desktop.command(profile,input.getJSONObject("request")));
+                            else {
+                                JSONObject req = input.getJSONObject("request");
+                                String op = req.getString("action");
+                                if ("cachePreview".equals(op) || "cacheClean".equals(op))
+                                    sendDesk(n, scratch.command(profile, req));
+                                else sendDesk(n, desktop.command(profile, req));
+                            }
                         } catch(Exception ex){deskError(n);}
                         return;
                     }

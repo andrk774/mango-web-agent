@@ -262,14 +262,28 @@ def command(app,d):
             h=app.hub37=Hub(app,current)
         check(op=='init' or (d.get('user')==current[:12] and d.get('epoch')==h.epoch),'Сеанс изменился. Перезагрузите страницу.')
         if op in ('init','state'):out=h.state()
-        elif op not in ('desk378','vault378','guard376','automation','business','creative','offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
+        elif op not in ('monitor379','desk378','vault378','guard376','automation','business','creative','offline','audit','branches','view','fork','inspect','edit','apply','office','createBackup','getBackup','checkBackup','backup'):return h.fast(d)
         else:out=None
     if out is not None:
         out['gpu']=app.gpu.snapshot();out['cpu']=app.gpu.cpu_load()
     else:
         with h.lock:
             with h.sync.guard:check(h.valid())
-            if op=='desk378':
+            if op=='monitor379':
+                import monitor379
+                req=d['request']
+                action=req['action']
+                if action=='snapshot':
+                    out=monitor379.snapshot(detail=req.get('detail') is not False)
+                elif action=='startup':
+                    out=monitor379.startup()
+                elif action=='locks':
+                    check(hasattr(h,'desk378'),'Обновите список файлов.')
+                    out=monitor379.locks(h.desk378,req.get('id'))
+                else:
+                    check(action=='settings' and req.get('target') in ('startup','tasks') and req.get('approved') is True)
+                    out=monitor379.open_settings(req['target'])
+            elif op=='desk378':
                 import desk378
                 if not hasattr(h,'desk378'):h.desk378=desk378.Workspace(h.root)
                 out=h.desk378.command(d['request'])

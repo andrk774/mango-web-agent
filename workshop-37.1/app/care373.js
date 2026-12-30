@@ -257,4 +257,5 @@ window.mountCare373=function(container){
   get('save').onclick=()=>output(true);
   return ()=>{loading++;version++;source.width=source.height=image.width=image.height=1;prepared=null;strokes=[];active=null;original=null;root.remove();};
 };
+window.mountCare373.dimensions=dimensions;
 })();

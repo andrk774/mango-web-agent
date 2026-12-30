@@ -30,6 +30,8 @@ function validate(data){
  return data;
 }
 const icons={
+ pulse:'M3 12h4l3-9 4 18 3-9h4',
+ space:'M3 7l3-3h12l3 3v12H3z M3 11h18 M7 15h3',
  folder:'M3 6a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h19',
  file:'M5 3h9l5 5v13H5z M14 3v6h5M9 13h6M9 17h4',
  scan:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6',
@@ -109,12 +111,13 @@ async function mount(s){
  }
  let board=validate(await get('board')),wall=await get('wall');
  current();
- let page='files',files=[],folders=[],temporary=[],query='',kind='',visible=36,busy=false,widgetsDispose,vaultDispose;
+ let page='files',files=[],folders=[],temporary=[],query='',kind='',visible=36,busy=false,widgetsDispose,vaultDispose,spaceDispose,monitorDispose,pro,metrics;
+ const monitor=(action,params)=>{current();return request('monitor379',action,params)};
  const scene=box('d-scene'),tools=box('d-tools'),content=box('d-body'),side=box('d-side'),message=el('div','d-msg');
  message.setAttribute('role','status');
  const notify=(text,bad=false)=>{
   if(s!==active)return;
-  message.textContent=text;message.classList.toggle('d-bad',bad);
+  message.textContent=text;pro?.notice(text,bad);message.classList.toggle('d-bad',bad);
   if(bad)message.scrollIntoView({block:'nearest'});
  };
  const run=async fn=>{
@@ -144,7 +147,7 @@ async function mount(s){
  function hero(){
   // Fixed, original scenery. File names and all other user content use textContent.
   scene.innerHTML='<svg class="d-hills" viewBox="0 0 630 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="453" cy="99" r="67" fill="#ffc26b"/><path d="M0 168L140 126 208 138 296 65 366 95 415 122 511 67 560 95 630 58V200H0" fill="#78b2a2"/><path d="m0 160 176-24 155-40 97 52 127-44 75-6v102H0" fill="#438b80"/><path d="m0 151 184-24 163 36 141-35 142 4v68H0" fill="#235b57"/><path d="m0 147 168-12 128 31 92 19 156-34 86 3v46H0" fill="#163e40"/><path d="M480 200q-78-17 15-35t-22-36q130 17 35 37t31 34" fill="#9bdfc1"/><path d="M245 44q9-5 16 2 5-8 14-7M349 31q7-2 12 3 4-5 10-4" fill="none" stroke="#f6f2cd" stroke-width="2"/></svg>';
-  scene.append(box('d-heading',el('span','d-kicker','MANGO   /   37.8'),el('h2','','Рабочий стол'),
+  scene.append(box('d-heading',el('span','d-kicker','MANGO   /   37.9'),el('h2','','Рабочий стол Pro'),
    row(btn('Подключить папку',attach,'attach','folder','d-sun'),picker('Добавить файлы','single',true,addFiles))));
   theme();
  }
@@ -413,6 +416,8 @@ async function mount(s){
   function search(){
    const text=q.value.trim();
    if(!text)throw Error('Введите запрос.');
+   if(/^(?:открой |покажи |проверить )?(?:монитор|нагрузку|загрузку|процессы|автозагрузку|нагрузка|память|диспетчер задач)[.!?]?$/i.test(text))return draw('monitor');
+   if(/(?:дубликат|занима[ею]т место|освободи.*место|очист[ик].*кэш|место на диске)/i.test(text))return draw('space',/дубликат/i.test(text)?'dups':/очист|освободи/i.test(text)?'clean':'size');
    let list=all(),description='Результаты поиска';
    const rules=[[/архив/i,['zip','7z','rar','gz','tar']], [/документ/i,words(defaults().groups[0].types)], [/фото|картин|изображ/i,['jpg','jpeg','gif','png','webp','svg']], [/музык|аудио/i,['mp3','wav','flac','m4a','ogg']]];
    const category=rules.find(([re])=>re.test(text));
@@ -440,38 +445,56 @@ async function mount(s){
     },'model','star'),hint('В редактор попадёт только ваш вопрос. Запуск на ПК подтвердите после просмотра.'));
    }else panel.append(hint('Для ответов локальной модели подключите GGUF в разделе «Модели». Поиск работает и без неё.'));
   }
+  panel.append(row(btn('Проверить нагрузку',()=>draw('monitor'),'helpMonitor','pulse'),btn('Найти дубликаты',()=>draw('space','dups'),'helpSpace','space')));
   content.append(panel,results);
  }
- function draw(which){
-  current();page=which;s.cancel=null;vaultDispose?.();vaultDispose=null;
+ function draw(which,spaceMode='size'){
+  current();
+  spaceDispose?.();spaceDispose=null;monitorDispose?.();monitorDispose=null;
+  page=which;s.cancel=null;vaultDispose?.();vaultDispose=null;
+  pro?.switchPage(page);metrics?.navigate(page,!!board.economy);
   const vault=which==='vault';
-  scene.hidden=vault;side.hidden=vault;root.classList.toggle('d-vault',vault);
+  const wide=['monitor','space'].includes(which);
+  root.classList.toggle('p379-wide',wide);
+  scene.hidden=vault;side.hidden=vault||wide;root.classList.toggle('d-vault',vault);
   tools.replaceChildren();content.replaceChildren();
-  for(const [key,label,glyph] of [['files','Файлы','board'],['sources','Папки','folder'],['layout','Раскладка','layout'],['style','Вид','sliders'],['assistant','Помощник','star'],['vault','Сейф','safe']]){
+  for(const [key,label,glyph] of [['files','Файлы','board'],['monitor','Монитор','pulse'],['space','Место','space'],['sources','Папки','folder'],['layout','Раскладка','layout'],['style','Вид','sliders'],['assistant','Помощник','star'],['vault','Сейф','safe']]){
    const b=btn(label,()=>draw(key),key,glyph);b.setAttribute('aria-pressed',String(key===which));tools.append(b);
   }
   if(!vault)tools.append(btn('Снимок',capture,'capture','photo'));
   if(vault){
    vaultDispose=MangoVault378.mount(content,{profile,notify,save,call:(op,params)=>{current();return request('vault378',op,params)}});
+  }else if(which==='space'){
+   spaceDispose=MangoSpace379.mount(content,{mode:spaceMode,mobile,all,folders:()=>folders,fileBytes,guard,notify,sync,save,desk,
+    locks:file=>monitor('locks',{id:file.id}),cancel:fn=>{s.cancel=fn},
+    removeTemporary:ids=>{temporary=temporary.filter(f=>!ids.includes(f.id));for(const id of ids)delete board.pins[id]}});
+  }else if(which==='monitor'){
+   monitorDispose=metrics.view(content);
   }else ({files:filesView,sources,layout,style,assistant})[which]();
  }
  function back(){
   if(busy){notify('Дождитесь окончания действия.');return true}
+  if(pro?.back())return true;
   if(s.cancel){s.cancel();return true}
   if(page!=='files'){draw('files');return true}
   return false;
  }
  s.back=back;
  const onKey=e=>{if(e.key==='Escape'&&document.getElementById('guard376').hidden&&back()){e.preventDefault();e.stopPropagation()}};
- const onVisible=()=>{if(!document.hidden&&s===active&&!busy&&folders.length&&page!=='vault'&&!s.cancel)run(async()=>{await sync();if(page==='files'||page==='sources')draw(page)})};
+ const onVisible=()=>{if(!document.hidden&&s===active&&!busy&&folders.length&&!['vault','space','monitor'].includes(page)&&!s.cancel)run(async()=>{await sync();if(page==='files'||page==='sources')draw(page)})};
  document.addEventListener('keydown',onKey);
  document.addEventListener('visibilitychange',onVisible);
  s.dispose=()=>{
   document.removeEventListener('keydown',onKey);document.removeEventListener('visibilitychange',onVisible);
-  vaultDispose?.();widgetsDispose?.();temporary=[];files=[];
+  vaultDispose?.();spaceDispose?.();monitorDispose?.();metrics?.dispose();pro?.dispose();
+  widgetsDispose?.();temporary=[];files=[];
  };
  hero();root.replaceChildren(scene,tools,message,box('d-columns',content,side));
- widgetsDispose=MangoWidgets378.mount(side,{profile,mobile,load:()=>get('widgets'),save:data=>put('widgets',data),notify,openGuard:()=>guard()});
+ const go=page=>run(()=>{draw(page);tools.scrollIntoView({block:'nearest'})});
+ pro=MangoPro379.mount(root,{scene,side,mobile,go,notify,profile,guard:()=>run(()=>guard())});
+ metrics=MangoMonitor379.create({mobile,monitor,notify,go,save,load:()=>get('metrics379'),
+   persist:data=>put('metrics379',data),indicator:data=>pro.indicator(data)});
+ widgetsDispose=MangoWidgets378.mount(side,{profile,mobile,load:()=>get('widgets'),save:data=>put('widgets',data),notify,focusChange:(end,left)=>pro.focus(end,left),openGuard:()=>guard()});
  draw('files');
  await run(async()=>{await sync();draw('files')});
 }

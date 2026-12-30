@@ -13,7 +13,7 @@ from project import atomic, check, dump, guarded, sha, uid
 
 MAX_FILES = 500
 MAX_READ = 32 * 1024 ** 2
-LIMITS = {'board': 512*1024, 'widgets': 256*1024, 'wall': 1400*1024}
+LIMITS = {'metrics379':128*1024, 'board': 512*1024, 'widgets': 256*1024, 'wall': 1400*1024}
 
 
 def choose():
@@ -200,6 +200,9 @@ class Workspace:
 
     def command(self, req):
         op=req.get('action')
+        if op in ('cachePreview','cacheClean'):
+            import space379
+            return space379.cache(self,req)
         if op in ('get','put'):
             key=req.get('key')
             check(key in LIMITS)

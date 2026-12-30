@@ -60,7 +60,7 @@ function removal(label,key,onRemove){
 const hint=str=>el('div','hint',str);
 const title=str=>el('strong','title',str);
 
-function mount(root,{load,save,notify,openGuard}){
+function mount(root,{load,save,notify,openGuard,focusChange}){
  const panel=box('panel');
  panel.classList.add('w378');
  panel.setAttribute('aria-label','Виджеты рабочего стола');
@@ -165,6 +165,7 @@ function mount(root,{load,save,notify,openGuard}){
     t.running=false;t.end=0;t.left=0;changed();
     if(visible('focus'))message('Время фокусировки закончилось.');
    }
+   focusChange?.(t.running?t.end:0,left);
    const seconds=Math.ceil(left/1000);
    display.textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
    progress.max=duration;progress.value=duration-left;

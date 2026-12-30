@@ -505,10 +505,15 @@
     const resize=new ResizeObserver(restart);
     resize.observe(canvas);
     reduced.addEventListener('change',restart);
+    // The desktop capsule operates on the same queue and audio element.
     const api={
+      audio, title:()=>current()?.title||'', count:()=>items.length, step,
+      addMusic:files=>add(files,'files',current()),
+      toggle(){if(audio.paused)play();else audio.pause()},
       pause(){audio.pause()},
       destroy(){
         if(destroyed)return;
+        if(window.mangoPlayer379===api)delete window.mangoPlayer379;
         destroyed=true;token++;
         document.removeEventListener('visibilitychange',restart);
         reduced.removeEventListener('change',restart);resize.disconnect();
@@ -518,6 +523,7 @@
       }
     };
     instances.set(container,api);
+    window.mangoPlayer379=api;
     refresh();
     return api;
   };
