@@ -1,0 +1,38 @@
+.quick323{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mark323.ops{color:#825514;background:#ffe4ab}
+#ops324{min-width:0;overflow-wrap:anywhere}
+#ops324 .op-tabs,#ops324 .op-summary{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#ops324 .op-tabs button{flex:1;min-width:105px}
+#ops324 .op-intro{background:linear-gradient(115deg,#103f38,#175747);color:#fff;border:0}
+#ops324 .op-intro h2{margin:6px 0}
+#ops324 .op-intro small,#ops324 .op-intro p{color:#d9eae0}
+#ops324 .op-intro button.primary{color:#173e36;background:#ffcc80}
+#ops324 .op-item{padding:18px 0;border-bottom:1px solid var(--line)}
+#ops324 .op-item:last-child{border-bottom:none;padding-bottom:0}
+#ops324 .op-progress{height:6px;background:#e9efeb;border-radius:9px;overflow:hidden;margin:12px 0}
+#ops324 .op-progress div{height:100%;background:#2c916d}
+#ops324 .op-bid{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:14px}
+#ops324 .op-bid:has(:checked){background:#f3faf5;border-color:#6fb293}
+#ops324 .op-value,#ops324 .ok{color:var(--green);font-weight:650;margin-top:12px}
+#ops324 .op-bid .fields{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(156px,100%),1fr))}
+#ops324 .op-summary{justify-content:space-between;background:var(--mint);padding:14px;border-radius:14px;margin:18px 0}
+#ops324 .op-overview{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+#ops324 .op-overview div{padding:14px;background:var(--mint);border-radius:14px}
+#ops324 .op-overview b{display:block;margin-top:5px;font-size:clamp(16px,2vw,22px)}
+#ops324 .op-scan{margin-top:12px}
+#ops324 h3 small{font-weight:500}
+#ops324 .op-item span{font-size:14px}
+#ops324 input[type=search]{max-width:460px}
+@media(max-width:1100px){.quick323{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){
+ #ops324 .op-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ops324 .op-overview div{padding:10px 7px}
+ #ops324 .op-overview small{font-size:11px}
+ #ops324 .op-bid{padding:12px}
+ #ops324 .op-bid .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ops324 .op-bid .fields label:first-child{grid-column:span 2}
+}
+#ops324 .op-bid input[type=radio]{width:19px;height:19px;min-height:19px;margin:0;accent-color:var(--green)}
+#ops324 .op-bid .check{display:flex;gap:8px;align-items:center;justify-content:start;font-weight:700;cursor:pointer}
+#ops324 #orderCode canvas{display:block;width:min(100%,520px);height:auto;image-rendering:pixelated;margin:0 auto}
+#ops324 #orderCode{margin-top:12px;border:1px solid var(--line);padding:12px;border-radius:16px}

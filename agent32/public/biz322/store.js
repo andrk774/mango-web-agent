@@ -75,6 +75,8 @@ async function save(group,record) {
   if(group==='docs'&&!record.archived){
     const {errors}=BizLedger.validate(record,current.docs.filter(r=>!r.archived));
     check(!errors.length,errors.join('\n'));
+    const issue=window.MangoOps?.validateBill?.(record);
+    check(!issue,issue);
   }
   const row=version(record,old);
   await commit({...current,[group]:[row,...data.filter(r=>r.id!==row.id)]});
@@ -98,7 +100,15 @@ async function addFiles(files){
   if(insert.length)await commit({...current,files:[...insert,...current.files]});
   return insert.length;
 }
+// Prevent a 32.2/32.3 client silently importing a 32.4-only backup as RUB.
+// This marker only changes the exported file, never an existing SQLite row.
+const portable='mango-business-324';
+function backup(){
+  const extended=current.docs.some(d=>BizLedger.currency(d)!=='RUB'||d.purchaseId||BizLedger.region(d)!=='RU');
+  return JSON.stringify(extended?{...current,format:portable}:current);
+}
 function mergePlan(incoming){
+  if(incoming?.format===portable)incoming={...incoming,format};
   validate(incoming);
   const next={format,docs:current.docs.slice(),files:current.files.slice()};
   const stats={added:0,updated:0,skipped:0,conflicts:[]};
@@ -127,6 +137,6 @@ function mergePlan(incoming){
   const source=current;
   return {stats,apply:async()=>{check(source===current,'Содержимое изменилось. Повторите импорт.');await commit(next)}};
 }
-window.BizStore={open,save,addFiles,purgeText,mergePlan,validate,textFields,itemFields,request,
+window.BizStore={open,save,backup,addFiles,purgeText,mergePlan,validate,textFields,itemFields,request,
   get native(){return !!native},get addon(){return addon}, get data(){return current}};
 })();

@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 const format='mango-suite-323', limit=8*1024**2;
-const names={sales:'Авитолог',studio:'Фотостудия',docs:'Справочник',projects:'Веб-проекты',tables:'Таблицы',browser:'Чтение'};
-const about={sales:'Объявления, конкуренты, сделки и прибыль',studio:'Снимки товаров, текст и видеокарточки',docs:'Поиск в документации и примеры для агента',projects:'Проверка страниц, версии и сборка сайта',tables:'Локальные базы, структура и правка CSV',browser:'Сохранённые страницы без скриптов и рекламы'};
-const paths={sales:'M3 4h3l3 11h10l2-8H7M10 20h.1M18 20h.1',studio:'M3 5h18v14H3zM3 17l6-7 5 6 3-4 4 5M16 8h.1',docs:'M12 6Q6 3 2 5v15q4-2 10 0 6-2 10 0V5q-4-2-10 1v14',projects:'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',tables:'M3 4h18v16H3zM3 9h18M3 15h18M10 9v11',browser:'M3 4h18v16H3zM3 9h18M6 6.5h.1M7 13h10M7 16h7',hub:'M4 12h.1M12 12h.1M20 12h.1'};
+const names={ops:'Закупки и склад',sales:'Авитолог',studio:'Фотостудия',docs:'Справочник',projects:'Веб-проекты',tables:'Таблицы',browser:'Чтение'};
+const about={ops:'Поставщики, приёмка товара и штрихкоды',sales:'Объявления, конкуренты, сделки и прибыль',studio:'Снимки товаров, текст и видеокарточки',docs:'Поиск в документации и примеры для агента',projects:'Проверка страниц, версии и сборка сайта',tables:'Локальные базы, структура и правка CSV',browser:'Сохранённые страницы без скриптов и рекламы'};
+const paths={ops:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5',sales:'M3 4h3l3 11h10l2-8H7M10 20h.1M18 20h.1',studio:'M3 5h18v14H3zM3 17l6-7 5 6 3-4 4 5M16 8h.1',docs:'M12 6Q6 3 2 5v15q4-2 10 0 6-2 10 0V5q-4-2-10 1v14',projects:'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',tables:'M3 4h18v16H3zM3 9h18M3 15h18M10 9v11',browser:'M3 4h18v16H3zM3 9h18M6 6.5h.1M7 13h10M7 16h7',hub:'M4 12h.1M12 12h.1M20 12h.1'};
 const keys=Object.keys(names), native=window.MangoSuite;
 const clone=v=>JSON.parse(JSON.stringify(v));
 const size=v=>new Blob([JSON.stringify(v)]).size;
@@ -21,8 +21,9 @@ const date=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',ho
 const $=s=>document.querySelector(s);
 let state,rev,ui,opened='',busy=false,failure='',focusRow,margin;
 function check(s){
-  ensure(obj(s)&&s.format===format&&Object.keys(s).length===7&&keys.every(k=>obj(s[k])));
+  ensure(obj(s)&&s.format===format&&Object.keys(s).length===(s.ops===undefined?7:8)&&keys.every(k=>obj(s[k])||k==='ops'&&s.ops===undefined));
   ensure(size(s)<=limit,'Суммарный объём инструментов превышает 8 МиБ. Сохраните копию и уменьшите объём записей.');
+  if(s.ops)MangoOps.validate(s.ops);
   if(Object.keys(s.sales).length){ensure(window.MangoSales?.validate,'Модуль продаж не загружен.');MangoSales.validate(s.sales)}
   if(Object.keys(s.studio).length&&window.MangoStudio?.validate)MangoStudio.validate(s.studio);
   for(const k of ['docs','browser','tables','projects']){
@@ -52,7 +53,7 @@ async function init(){
       ensure(typeof raw==='string','Хранилище инструментов недоступно.');
       state=check(raw?JSON.parse(raw):{format,...Object.fromEntries(keys.map(k=>[k,{}]))});
     }else{
-      ensure(!BizStore.native,'Обновите Mobile Bridge до 0.12.11.');
+      ensure(!BizStore.native,'Обновите Mobile Bridge до 0.12.12.');
       const data=await BizStore.request('/suite');state=check(data.state);rev=data.revision;
     }
   }catch(e){failure=e.message;state=null}
@@ -81,6 +82,7 @@ function open(k='hub',params={}){
   const bar=k==='hub'?btn('back','К обзору'):btn('hub','Все инструменты');
   ui.layout('tools',names[k]||'Инструменты',`<div class="suitePane" id="${k}323"></div>`,bar);
   opened=k;
+  if(k==='ops'){document.querySelector('#ops323').id='ops324';return MangoOps.render()}
   if(k==='sales')return MangoSales.render();
   if(k==='studio')return MangoStudio.render(params);
   if(k==='hub'){
@@ -94,14 +96,14 @@ function open(k='hub',params={}){
 function backupPanel(){
   if(!state)return '<section><h2>Инструменты</h2><p>'+esc(failure)+'</p></section>';
   return `<section id="suiteBackup"><div class="split"><h2>Продажи и инструменты</h2><span class="badge">${(size(state)/1048576).toFixed(2)} из 8 МиБ</span></div>
-  <p>Отдельный файл для объявлений, сделок, таблиц, проектов, справочника, чтения и настроек студии. Документы и библиотека сохраняются выше. Копии содержат открытые данные.</p>
+  <p>Отдельный файл для закупок, склада, объявлений, сделок, таблиц, проектов, справочника, чтения и настроек студии. Документы и библиотека сохраняются выше. Копии содержат открытые данные.</p>
   <div class="row">${btn('backup','Сохранить инструменты','','primary')}${btn('restore','Восстановить инструменты')}<input type="file" id="suiteRestore" hidden accept=".json"></div>
   <div id="suitePlan"></div></section>`;
 }
 let plan;
 function summary(s){
-  const amounts=[s.sales.ads?.length||0,s.sales.deals?.length||0,...['tables','docs','browser','projects'].map(k=>s[k].items?.length||0)];
-  return ['Объявления','Сделки','Таблицы','Справочник','Страницы','Проекты'].map((x,i)=>x+' · '+amounts[i]).join(' / ');
+  const amounts=[s.ops?.orders?.length||0,s.sales.ads?.length||0,s.sales.deals?.length||0,...['tables','docs','browser','projects'].map(k=>s[k].items?.length||0)];
+  return ['Заказы','Объявления','Сделки','Таблицы','Справочник','Страницы','Проекты'].map((x,i)=>x+' · '+amounts[i]).join(' / ');
 }
 function list(k=opened){return state[k].items||[]}
 function byId(id,k=opened){const r=list(k).find(x=>x.id===id);ensure(r,'Запись недоступна.');return r}
@@ -417,8 +419,8 @@ async function handle(a,id){
   if(a==='restore')return $('#suiteRestore').click();
   if(a==='apply'){
     ensure(plan&&plan.target===$('#suitePlan')&&plan.base===state,'Проверьте копию ещё раз.');
-    if(!confirm('Заменить данные всех инструментов выбранной копией? Сохраните текущие данные в отдельном файле перед заменой.'))return;
-    await commit(plan.next);plan=null;ui.exchange();ui.toast('Инструменты восстановлены.');return;
+    if(!confirm('Заменить данные инструментов выбранной копией, включая закупки и склад, если они есть в копии? Сохраните текущие данные в отдельном файле перед заменой.'))return;
+    await commit({...state,...plan.next});plan=null;ui.exchange();ui.toast('Инструменты восстановлены.');return;
   }
   if(a==='upload')return $('#src323').click();
   if(a==='list'){if(ui.leave())listing(opened);return}
@@ -500,6 +502,7 @@ document.addEventListener('change',async e=>{
   try{
     ensure(file.size<=limit,'Предел файла инструментов 8 МиБ.');
     const next=check(JSON.parse(await file.text()));
+    if(next.ops===undefined&&state.ops)next.ops=state.ops;
     if(target!==$('#suitePlan'))return;
     plan={next,target,base:state};
     target.innerHTML=`<div class="note space">В базе сейчас\n${esc(summary(state))}\n\nВ выбранной копии\n${esc(summary(next))}\n\nЗаменяются только инструменты. Документы и библиотека остаются на месте.</div><div class="row">${btn('apply','Заменить инструменты из копии','','danger')}</div>`;
@@ -507,8 +510,8 @@ document.addEventListener('change',async e=>{
 });
 window.Suite323=Object.freeze({
   bind:uiHooks=>{ui=uiHooks},init,cleanup,open,save,backupPanel,
-  data:k=>clone(state[k]),dirty:v=>ui.dirty(v),error:e=>ui.error(e),toast:t=>ui.toast(t),download:down,
+  data:k=>clone(state[k]||{}),dirty:v=>ui.dirty(v),error:e=>ui.error(e),toast:t=>ui.toast(t),download:down,
   get busy(){return busy},get available(){return !!state},
-  shortcuts:()=>`<div class="quick323">${['sales','studio','hub'].map(k=>card(k)).join('')}</div>`
+  shortcuts:()=>`<div class="quick323">${['ops','sales','studio','hub'].map(k=>card(k)).join('')}</div>`
 });
 })();

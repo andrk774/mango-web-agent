@@ -85,10 +85,10 @@ def validate(data):
     limit = (1 << 53) - 1
 
     def units(value, mode='rub'):
-        # Monetary values in kopecks, VAT in basis points, quantities in millionths.
+        # Prices in hundredths of the selected currency and VAT in basis points.
         value = value.translate(ws).strip(' ')
         check(len(value) <= 64)
-        if mode == 'rub':
+        if mode == 'rub' and currency == 'RUB':
             value = re.sub(r' *(?:₽|р\.|руб(?:ля|ль|лей|\.)?|RUB)$', '', value, flags=re.I).strip(' ')
         if mode == 'rate':
             value = re.sub(' *%$', '', value)
@@ -110,6 +110,17 @@ def validate(data):
     def check_accounts(row):
         inn, kpp, bik, account, corr = (
             row[k].translate(ws).replace(' ', '') for k in ('inn','kpp','bik','account','corrAccount'))
+        country = row.get('country') or {'RUB': 'RU', 'UZS': 'UZ'}.get(row.get('currency', 'RUB'), 'OTHER')
+        if country == 'UZ':
+            if inn:
+                check(re.fullmatch(r'[0-9]{9}(?:[0-9]{5})?', inn))
+            if bik:
+                check(re.fullmatch(r'[0-9]{5}', bik))
+            if account:
+                check(re.fullmatch(r'[0-9]{20}', account))
+            return
+        if country == 'OTHER':
+            return
         if inn:
             check(re.fullmatch('[0-9]{10}(?:[0-9]{2})?', inn) and len(set(inn)) > 1)
             weights = [(2,4,10,3,5,9,4,6,8)] if len(inn) == 10 else [
@@ -132,6 +143,13 @@ def validate(data):
         for k in fields:
             text(row.get(k), 20000 if k == 'notes' else 512)
         check(type(row.get('vatIncluded')) is bool and type(row.get('stock')) is bool)
+        # Older revisions carry RUB amounts and Russian details implicitly.
+        currency = row.get('currency', 'RUB')
+        check(currency in ('RUB', 'UZS', 'USD', 'EUR'))
+        check(row.get('country', '') in ('', 'RU', 'UZ', 'OTHER'))
+        purchase = row.get('purchaseId', '')
+        check(type(purchase) is str and (not purchase or re.fullmatch('[a-f0-9]{24}', purchase)))
+        check(not purchase or (not row['stock'] and row['direction'] == 'expense' and row['kind'] != 'contract'))
         check(row['kind'] in ('invoice','receipt','delivery','contract','act'))
         check(row['direction'] in ('income','expense') and row['supplier'].strip(spaces))
         check(row['kind'] == 'receipt' or row['number'].strip(spaces))

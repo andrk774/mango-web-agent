@@ -6,6 +6,7 @@ import sqlite3
 
 from fastapi import HTTPException, Request
 from business322 import private, bounded
+import ops324
 
 CAP = 8 * 1024**2
 MODULES = ('sales', 'studio', 'docs', 'browser', 'projects', 'tables')
@@ -120,9 +121,11 @@ def _table(row):
 
 
 def validate(s):
-    _check(type(s) is dict and s.keys() == empty().keys() and s['format'] == FORMAT)
+    _check(type(s) is dict and s.keys() - {'ops'} == empty().keys() and s['format'] == FORMAT)
     _check(all(type(s[k]) is dict for k in MODULES))
     _check(len(json.dumps(s, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()) <= CAP)
+    if 'ops' in s:
+        ops324.validate(s['ops'])
     if s['sales']:
         _sales(s['sales'])
     if s['studio']:

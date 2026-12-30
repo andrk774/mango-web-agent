@@ -32,12 +32,31 @@
     return scripts.get(name);
   }
   const zipLib = () => library('fflate.js', 'fflate');
+  // Never use arbitrary language IDs from imported data in a model URL.
+  const languages = [
+    {key:'default',label:'Русский и английский',models:['rus','eng']},
+    {key:'uzb',label:'Узбекский · латиница',models:['uzb']},
+    {key:'uzb_cyrl',label:'Узбекский · кириллица',models:['uzb_cyrl']},
+    {key:'mixed',label:'Узбекский и русский · обе азбуки',models:['uzb','uzb_cyrl','rus']}
+  ];
+  let language = languages[0];
+  function languagePicker() {
+    const choices=languages.map(v=>'<option value="'+v.key+'"'+(language===v?' selected':'')+'>'+v.label+'</option>');
+    return '<label>Язык сканов и фото<select id="ocrLanguage324">'+choices.join('')+'</select></label>';
+  }
+  document.addEventListener('change',e=>{
+    if (e.target.id==='ocrLanguage324') {
+      language=languages.find(v=>v.key===e.target.value)||languages[0];
+    }
+  });
+
   class Output {
     constructor(progress) {
       this.markdown = [];
       this.text = [];
       this.warnings = new Set();
       this.progress = progress;
+      this.language = language;
       this.size = this.cells = this.scanCount = this.entries = this.expanded = 0;
     }
     add(text, md = safe(text)) {
@@ -84,9 +103,9 @@
   }
   async function recognize(canvas, out) {
     if (!out.worker) {
-      out.progress('Загружаю русский и английский словари с устройства…');
+      out.progress('Словари на устройстве · '+out.language.label+'…');
       const engine = await library('tesseract.min.js', 'Tesseract');
-      const startup = engine.createWorker(['rus','eng'], 1, {
+      const startup = engine.createWorker(out.language.models.slice(), 1, {
         workerPath:asset('worker.min.js'), corePath:asset('tesseract-core-lstm.wasm.js'),
         langPath:vendor.href.slice(0,-1), workerBlobURL:false, cacheMethod:'none', gzip:true,
         errorHandler:() => {},
@@ -141,12 +160,11 @@
     canvas.height = Math.max(1,Math.round(height));
     return canvas;
   }
-  async function image(bytes,out) {
+  async function photoCanvas(bytes,upscale=true) {
     const [w,h,type] = dimensions(bytes);
     check(w>0 && h>0 && w*h<=32000000 && Math.max(w,h)<=16000, 'Снимок больше 32 Мп или 16 000 пикселей по стороне. Уменьшите его.');
-    check(++out.scanCount <= 8, 'Предел распознавания за один раз — 8 страниц.');
     const bitmap = await createImageBitmap(new Blob([bytes], {type}));
-    const scale = Math.min(scaleFor(bitmap.width,bitmap.height), Math.max(1,1800/Math.max(bitmap.width,bitmap.height)));
+    const scale = Math.min(scaleFor(bitmap.width,bitmap.height), upscale?Math.max(1,1800/Math.max(bitmap.width,bitmap.height)):1);
     const canvas = newCanvas(bitmap.width * scale, bitmap.height * scale);
     const ctx = canvas.getContext('2d', {alpha:false});
     try {
@@ -154,6 +172,11 @@
       ctx.fillRect(0,0,canvas.width,canvas.height);
       ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
     } finally { bitmap.close(); }
+    return canvas;
+  }
+  async function image(bytes,out) {
+    check(++out.scanCount <= 8, 'Предел распознавания за один раз — 8 страниц.');
+    const canvas=await photoCanvas(bytes);
     try { check(await recognize(canvas,out),'На снимке не найден текст. Проверьте резкость и освещение.'); }
     finally { canvas.width = canvas.height = 0; }
   }
@@ -683,5 +706,5 @@
     put('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ns+'"><sheetData>'+body.join('')+'</sheetData></worksheet>');
     return new Blob([fflate.zipSync(files,{level:4})],{type:mime+'.sheet'});
   }
-  window.BizConvert=Object.freeze({convert,xlsx});
+  window.BizConvert=Object.freeze({convert,xlsx,photoCanvas,languagePicker});
 })();

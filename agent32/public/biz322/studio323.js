@@ -84,20 +84,64 @@ function clusters(points){
   }
   return means;
 }
-function mask(source,marks,bias){
+// Joint bilateral filter for the matte, guided by the unedited RGB image.
+// Samples from the opposite side of a pronounced colour edge have little weight.
+// An isolated noisy pixel without colour support uses the local spatial average.
+function refineMask(rgba,alpha,w,h){
+  const out=new Uint8ClampedArray(alpha.length);
+  const weights=[1,2,3,2,1];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const p=y*w+x,i=p*4;
+    if(!rgba[i+3])continue;
+    const a=alpha[p];
+    if((a===0||a===255)&&x>0&&x+1<w&&y>0&&y+1<h&&
+       alpha[p-1]===a&&alpha[p+1]===a&&alpha[p-w]===a&&alpha[p+w]===a&&
+       alpha[p-w-1]===a&&alpha[p-w+1]===a&&alpha[p+w-1]===a&&alpha[p+w+1]===a){
+      out[p]=a;continue;
+    }
+    let sum=0,total=0,spatial=0,mass=0;
+    for(let dy=Math.max(-2,-y);dy<=2&&y+dy<h;dy++){
+      for(let dx=Math.max(-2,-x);dx<=2&&x+dx<w;dx++){
+        const q=p+dy*w+dx,j=q*4;
+        if(!rgba[j+3])continue;
+        const base=weights[dy+2]*weights[dx+2];
+        const dr=rgba[j]-rgba[i],dg=rgba[j+1]-rgba[i+1],db=rgba[j+2]-rgba[i+2];
+        const dist=(dr*dr+dg*dg+db*db)/3200;
+        const weight=base/(1+dist*dist);
+        sum+=weight*alpha[q];total+=weight;
+        spatial+=base*alpha[q];mass+=base;
+      }
+    }
+    // The centre contributes 9. Trust at least one matching neighbour before
+    // retaining a sharp feature. Preserve lines, corners and the image boundary.
+    const v=(total-9<2 && mass>=40 ? spatial/mass : sum/total)/255;
+    out[p]=255*v*v*(3-2*v);
+  }
+  return out;
+}
+function mask(source,marks,bias,refine=false){
   const scale=Math.min(1,640/Math.max(source.width,source.height));
   const w=Math.max(1,Math.round(source.width*scale)),h=Math.max(1,Math.round(source.height*scale));
   const c=canvas(w,h),ctx=context(c);
   ctx.drawImage(source,0,0,w,h);
   const pixels=ctx.getImageData(0,0,w,h),d=pixels.data;
   const samples=[[],[]];
-  function take(k,x,y){
+  function take(k,x,y,manual=false){
     if(x<0||y<0||x>=w||y>=h)return;
     const i=(x+y*w)*4;
-    if(d[i+3]>50)samples[k].push([d[i],d[i+1],d[i+2]]);
+    if(d[i+3]<=50)return;
+    if(!refine||manual){samples[k].push([d[i],d[i+1],d[i+2]]);return}
+    // A single faulty pixel must not create a spurious automatic colour class.
+    // Keep explicit user samples unfiltered.
+    const channels=[[],[],[]];
+    for(let y0=Math.max(0,y-1);y0<=y+1&&y0<h;y0++)for(let x0=Math.max(0,x-1);x0<=x+1&&x0<w;x0++){
+      const j=(x0+y0*w)*4;
+      if(d[j+3]>50)for(let n=0;n<3;n++)channels[n].push(d[j+n]);
+    }
+    samples[k].push(channels.map(c=>c.sort((a,b)=>a-b)[c.length>>1]));
   }
   for(const [k,x,y] of marks){
-    for(let a=-3;a<=3;a+=2)for(let b=-3;b<=3;b+=2)take(k,Math.floor(x*w)+a,Math.floor(y*h)+b);
+    for(let a=-3;a<=3;a+=2)for(let b=-3;b<=3;b+=2)take(k,Math.floor(x*w)+a,Math.floor(y*h)+b,true);
   }
   if(!samples[0].length)for(let i=0;i<200;i++){
     const x=Math.floor(i*w/200),y=Math.floor(i*h/200);
@@ -115,9 +159,14 @@ function mask(source,marks,bias){
     }
     return Math.sqrt(best);
   }
+  const alpha=new Uint8ClampedArray(w*h);
   for(let i=0;i<d.length;i+=4){
     const delta=distance(i,back)-distance(i,front)+bias;
-    d[i]=d[i+1]=d[i+2]=255;d[i+3]=clamp((delta+8)*13,0,255);
+    alpha[i/4]=clamp((delta+8)*13,0,255);
+  }
+  const matte=refine?refineMask(d,alpha,w,h):alpha;
+  for(let i=0;i<d.length;i+=4){
+    d[i]=d[i+1]=d[i+2]=255;d[i+3]=matte[i/4];
   }
   ctx.putImageData(pixels,0,0);
   return c;
@@ -156,6 +205,8 @@ function template(){
       <div class="row">${button('object','Товар')}${button('back','Фон')}${button('move','Двигать')}</div>
       <small data-st-role="points"></small>
       ${range('bias','Сохранять больше товара',-80,80)}
+      <label class="check"><input type="checkbox" data-st-role="refine">Уточнить края</label>
+      <small>После удаления фона уменьшает мелкие пятна. Отключите, если теряются тонкие детали.</small>
       <label class="check"><input type="checkbox" data-st-role="alpha">Прозрачность в PNG</label>
     </div>
     <div data-st-panel="type" hidden>
@@ -206,7 +257,7 @@ function render(options={}){
   const screen=role('screen'),ctx=screen.getContext('2d'),inputs=all('[data-key]');
   const offer=options?.title?{caption:String(options.title).slice(0,70),price:String(options.price||'').slice(0,38),mark:''}:null;
   let config={...example,...offer,bias:0},src=sample(),name='Учебный пример',photo=false,layer=src;
-  let active=true,recording=null,busy=false,changed=false,grip,mode='move',cut=false,marks=[],trans=false;
+  let active=true,recording=null,busy=false,changed=false,grip,mode='move',cut=false,marks=[],trans=false,refine=false;
   let transform=null,frame=0,editFrame=0,heavy=false,stopRun=null;
   const supported=typeof MediaRecorder!=='undefined'&&typeof screen.captureStream==='function'&&
     ['video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
@@ -244,6 +295,7 @@ function render(options={}){
       if(input.type==='range')el(`[data-out="${k}"]`).value=input.value;
     }
     role('alpha').checked=trans;
+    role('refine').checked=refine;
     role('name').textContent=name;
     role('dimensions').textContent=shapes[config.shape].join(' × ');
     updateTools();
@@ -264,9 +316,9 @@ function render(options={}){
     }
     if(cut){
       try{
-        const alpha=mask(src,marks,config.bias);
+        const alpha=mask(src,marks,config.bias,refine);
         cx.globalCompositeOperation='destination-in';cx.drawImage(alpha,0,0,c.width,c.height);
-      }catch(ex){cut=false;mode='move';status(ex.message+' Для прозрачного изображения используйте PNG.',true)}
+      }catch(ex){cut=refine=false;mode='move';status(ex.message+' Для прозрачного изображения используйте PNG.',true)}
     }
     layer=c;
   }
@@ -332,7 +384,7 @@ function render(options={}){
       src=sample();photo=false;name='Учебный пример';
       config={...example,...offer,bias:0};
     }else config={...defaults,bias:0};
-    cut=trans=false;marks=[];mode='move';layer=src;refresh(false,false);dirty(false);
+    cut=trans=refine=false;marks=[];mode='move';layer=src;refresh(false,false);dirty(false);
   }
   async function open(file){
     if(!file||busy)return;
@@ -441,7 +493,7 @@ function render(options={}){
       case 'mirror':config.flip=!config.flip;break;
       case 'object':case 'back':case 'move':mode=id;updateTools();return;
       case 'original':case 'cut':
-        cut=id==='cut';marks=[];mode='move';config.bias=0;return refresh(true);
+        cut=id==='cut';if(!cut)refine=false;marks=[];mode='move';config.bias=0;return refresh(true);
       case 'light':
         Object.assign(config,estimate(src));refresh(true);
         status('Подобраны яркость и контраст. При необходимости сдвиньте ползунки.');return;
@@ -477,6 +529,11 @@ function render(options={}){
     heavy=heavy||['light','contrast','saturation','bias'].includes(k);
     if(!editFrame)editFrame=requestAnimationFrame(flush);
     dirty(true);
+  };
+  role('refine').onchange=e=>{
+    refine=e.target.checked;
+    if(refine)cut=true;
+    refresh(true);
   };
   role('alpha').onchange=e=>{trans=e.target.checked;refresh()};
   role('file').onchange=e=>{

@@ -146,7 +146,7 @@ def load(path, share):
     require(len(raw) == meta.st_size)
     data = decode(raw)
     require(type(data) is dict and data.get('format') == 'mango-suite-323')
-    require(set(data) == {'format', 'studio', 'sales', *GROUPS})
+    require(set(data) - {'ops'} == {'format', 'studio', 'sales', *GROUPS})
     selected = {}
     for group in GROUPS:
         if group not in share:

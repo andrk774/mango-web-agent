@@ -47,12 +47,12 @@ async function pdf(title,lines){
   return doc.output('blob');
 }
 function details(d){
-  const t=L.totals(d);
-  return [kinds[d.kind]+' № '+d.number+' от '+d.date+'   ·   '+d.supplier,
-    [d.inn&&'ИНН '+d.inn,d.kpp&&'КПП '+d.kpp,d.bik&&'БИК '+d.bik,d.account&&'Р/с '+d.account,d.corrAccount&&'К/с '+d.corrAccount].filter(Boolean).join('   '),
-    ...d.items.map((i,n)=>`${n+1}. ${i.name}   ${i.qty} ${i.unit} × ${i.price} ₽   Скидка ${i.discount||0} ₽   Сумма ${L.money(L.line(i).total)}`),
-    d.kind==='contract'?'Вне финансового учёта':(d.direction==='income'?'Доход':'Расход')+'    '+L.money(t.total)+'    НДС '+L.money(t.vat)+'    Оплачено '+L.money(t.paid)+'    Остаток '+L.money(t.due),
-    d.dueDate&&'Срок оплаты '+d.dueDate,d.notes,' '].filter(Boolean);
+  const t=L.totals(d),code=L.currency(d),money=n=>L.money(n,code);
+  return [kinds[d.kind]+' № '+d.number+' от '+d.date+'   ·   '+d.supplier+'   ·   '+code,
+    [d.inn&&'ИНН '+d.inn,d.kpp&&'КПП '+d.kpp,d.bik&&(L.region(d)==='UZ'?'МФО ':'БИК ')+d.bik,d.account&&'Р/с '+d.account,d.corrAccount&&'К/с '+d.corrAccount].filter(Boolean).join('   '),
+    ...d.items.map((i,n)=>`${n+1}. ${i.name}   ${i.qty} ${i.unit} × ${i.price} ${code}   Скидка ${i.discount||0} ${code}   Сумма ${money(L.line(i).total)}`),
+    d.kind==='contract'?'Вне финансового учёта':(d.direction==='income'?'Доход':'Расход')+'    '+money(t.total)+'    НДС '+money(t.vat)+'    Оплачено '+money(t.paid)+'    Остаток '+money(t.due),
+    d.purchaseId&&'Заказ '+d.purchaseId,d.dueDate&&'Срок оплаты '+d.dueDate,d.notes,' '].filter(Boolean);
 }
 async function report(type,docs,single=false){
   if(!docs.length)throw Error('Нет записей для выгрузки.');
@@ -61,15 +61,16 @@ async function report(type,docs,single=false){
   if(type==='csv')return save(name+'.csv',L.csv(docs));
   if(type==='md')return save(name+'.md','# '+details(first).join('\n\n'));
   if(type==='pdf'){
-    const stats=L.stats(docs),head=single?[]:['Доходы '+L.money(stats.income)+'    Расходы '+L.money(stats.expense)+'    Баланс '+L.money(stats.balance),' '];
+    const head=single?[]:L.groupedStats(docs).map(s=>s.currency+'    Доходы '+L.money(s.income,s.currency)+
+      '    Расходы '+L.money(s.expense,s.currency)+'    Баланс '+L.money(s.balance,s.currency)).concat(' ');
     return save(name+'.pdf',await pdf(single?'Карточка документа':'Реестр документов',head.concat(docs.flatMap(details))));
   }
-  const rows=[['Дата','Тип','Номер','Контрагент','ИНН','Операция','До скидок','Скидка','НДС','Сумма','Оплачено','Остаток','Срок','Позиции','Комментарий']];
+  const rows=[['Дата','Тип','Номер','Контрагент','ИНН','Операция','До скидок','Скидка','НДС','Сумма','Оплачено','Остаток','Срок','Позиции','Комментарий','Валюта','Страна реквизитов','Код заказа']];
   for(const d of docs){
     const t=L.totals(d),contract=d.kind==='contract';
     rows.push([d.date,kinds[d.kind],d.number,d.supplier,d.inn,contract?'':d.direction==='income'?'Доход':'Расход',
       ...[t.subtotal,t.discount,t.vat,t.total,t.paid,t.due].map(v=>contract?'':v/100),d.dueDate,
-      d.items.map(i=>i.name+' × '+i.qty+' '+i.unit).join(' / '),d.notes]);
+      d.items.map(i=>i.name+' × '+i.qty+' '+i.unit).join(' / '),d.notes,L.currency(d),L.region(d),d.purchaseId||'']);
   }
   return save(name+'.xlsx',await BizConvert.xlsx(rows,'Документы'));
 }

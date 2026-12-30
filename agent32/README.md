@@ -1,4 +1,8 @@
-# Mango Web Agent 32.3 Business
+# Mango Web Agent 32.4 Business
+
+[Закупки, склад, QR, учёт валют и перенос](MANGO32.4_RU.md) · [Сравнение технологий производителей](VENDORS324_RU.md) · [Обновление Windows](tools/webupdate324/README-RU.md) · [Android 10+](native/android/web324/README-RU.md)
+
+## Mango Web Agent 32.3 Business
 
 [Продажи, фотостудия и локальные инструменты](MANGO32.3_RU.md) · [Обновление и откат Windows](tools/webupdate323/README-RU.md) · [Android 10+](native/android/web323/README-RU.md)
 
