@@ -152,5 +152,14 @@ globalThis.MangoGuardZip376=(()=>{
   archive.add('index.json',utf8.encode(JSON.stringify(copy.manifest)),Date.now());
   return {blob:archive.finish(),manifest:copy.manifest};
  }
- return {create,compare,verifyManifest,restore};
+ // Only the freshly generated, fixed Office parts supplied by documents381.js.
+ function office(parts){
+  const archive=writer();
+  for(const [name,body] of Object.entries(parts)){
+   if(!['[Content_Types].xml','_rels/.rels','word/document.xml'].includes(name))throw Error('Недопустимая часть DOCX.');
+   archive.add(name,utf8.encode(body),Date.now());
+  }
+  return archive.finish();
+ }
+ return {create,compare,verifyManifest,restore,office,crc32};
 })();

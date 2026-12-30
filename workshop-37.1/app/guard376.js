@@ -104,7 +104,7 @@ function back(){
 function renderFrame(root){
  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Mango Защита');
  root.innerHTML=`<div class="g-wrap">
-  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.0</small></div>
+  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.1</small></div>
    <button type="button" data-g="close">Закрыть ×</button></div>
   <div class="g-hero">
    <div><span class="g-eyebrow">НА ЭТОМ УСТРОЙСТВЕ</span><h2>Защита</h2><p>Проверка без отправки файлов и ссылок в сеть</p></div>
@@ -241,7 +241,7 @@ async function open(options){
    await log(r.level,'Файл · '+file.name);
   }
   await reload();draw('scan');
-  const missed=results.filter(x=>!x.r.antivirus||x.r.antivirus==='unknown'||x.r.level==='unknown').length;
+  const missed=results.filter(x=>!x.r.antivirus||x.r.antivirus==='unknown'||x.r.level==='unknown'||x.r.document?.complete===false).length;
   say('Обработано файлов · '+results.length+' из '+files.length+(stop?' · Остановлено':'')+(missed?' · Неполная проверка · '+missed:''),!!missed);
  }
  async function checkMessage(){
@@ -287,6 +287,38 @@ async function open(options){
   block.append(actions);
   return block;
  }
+ function officeTools(card,r){
+  const doc=r.document,tools=row(),box=div('g-office381');
+  const engineState=r.antivirus==='info'?'нет совпадений':r.antivirus==='high'?'обнаружение':'см. результат';
+  box.append(row(el('strong',doc.summary),el('small','ClamAV · '+engineState)));
+  const blocked=isolated(r.hash)||!r.hash||r.antivirus==='high'||rules.hashes.includes(r.hash);
+  const exportFile=async(name,blob,kind)=>{
+   const done=await save(name,blob);
+   current();
+   if(done)await log('info','Проверка документа · '+kind);
+   say(done?'Файл передан для сохранения. Исходный документ не изменён.':'Сохранение отменено.');
+  };
+  if(!blocked&&doc.complete&&doc.text){
+   const preview=el('details');
+   preview.dataset.g='docPreview381';
+   preview.append(el('summary','Показать извлечённый текст'),el('pre',doc.text));
+   box.append(preview,note('Новая копия содержит только показанный текст. Оформление, изображения, формулы, макросы и активные ссылки не переносятся. Проверьте адреса и личные данные перед отправкой.'));
+   const copy=async word=>{
+    const latest=await store('list');
+    assert(latest.rules===state.rules&&!latest.items.some(i=>i.kind==='quarantine'&&i.hash===r.hash),
+     'Изменились правила или карантин. Проверьте документ ещё раз.');
+    if(!confirm('Сохранить только извлечённый текст в новом файле '+(word?'DOCX':'TXT')+'? Исходный документ останется на месте.'))return;
+    const blob=word?window.MangoDocuments381.cleanWord(doc.text):new Blob([doc.text],{type:'text/plain;charset=utf-8'});
+    await exportFile(word?'Mango-Document.docx':'Mango-Document.txt',blob,word?'копия DOCX':'копия TXT');
+   };
+   tools.append(button('Копия DOCX',()=>copy(true),'g-main','docWord381'),
+    button('Копия TXT',()=>copy(false),'','docText381'));
+  }else box.append(note(blocked?'Просмотр и копирование ограничены результатом проверки или карантином.':
+   'Нет доступного текста для копии. Для старых и зашифрованных форматов доступен только отчёт.'));
+  tools.append(button('Сохранить отчёт',()=>exportFile('Mango-Document-Report.txt',
+   new Blob([window.MangoDocuments381.report(r)],{type:'text/plain;charset=utf-8'}),'отчёт TXT'),'','docReport381'));
+  box.append(tools);card.append(box);
+ }
  function scanPage(){
   const input=el('textarea');input.placeholder='Вставьте ссылку или текст письма';input.rows=3;input.value=message;
   input.setAttribute('aria-label','Ссылка или сообщение');input.dataset.g='message';
@@ -295,11 +327,14 @@ async function open(options){
   if(textResult)area.append(report(textResult));
   const cards=div('g-grid',
    div('g-card',heading('Файлы и вложения'),note('До 32 файлов по 32 МиБ. ClamAV и правила Mango проверяют содержимое без запуска файла.'),
-    picker('Выбрать файлы','files',true,checkFiles,'g-main'),el('small','База · '+rules.name)),
+    row(picker('Выбрать файлы','files',true,checkFiles,'g-main'),el('small','База · '+rules.name)),
+    div('g-formats381',row(el('b','W'),el('b','X'),el('b','P')),div('',el('strong','Документы Office'),note('Макросы, вложения, внешние связи и копия текста.')))),
    div('g-card',heading('Ссылки и сообщения'),input,row(button('Проверить текст',checkMessage,'g-main','analyze'),button('Очистить',()=>{message='';textResult=null;draw('scan')})),area));
-  pane.append(engineBox(false),cards);
+  const office=results.some(x=>x.r.document);
+  if(!office)pane.append(engineBox(false),cards);
   for(const {file,r} of results){
    const card=div('g-card',row(heading(clean(file.name)),note(size(file.size))),report(r));
+   if(r.document)officeTools(card,r);
    if(r.hash&&isolated(r.hash))card.append(note('Совпадает с записью в карантине. Предпросмотр в почте заблокирован.'));
    else if(r.hash&&file.size<=cap)card.append(button('В карантин',async()=>{
     if(!confirm('Изолировать копию в Mango и заблокировать предпросмотр совпадающих вложений? Исходный файл на устройстве останется на месте.'))return;
@@ -310,6 +345,7 @@ async function open(options){
    pane.append(card);
   }
   if(results.length)pane.append(button('Очистить результаты',()=>{results=[];draw('scan')}));
+  if(office)pane.append(engineBox(false),cards);
  }
  function showDelta(d){
   const report=div('g-report',heading('Сравнение с копией'),note('Без изменений · '+d.same));
@@ -532,7 +568,9 @@ async function desktop(options={}){
 async function attachment(file){
  const db=desktopStore(),state=await db('list');
  const r=await av.scan(file,parse(state.rules));
- const blocked=state.items.some(i=>i.kind==='quarantine'&&i.hash===r.hash);
+ const latest=await db('list');
+ assert(state.rules===latest.rules,'Список правил изменился. Проверьте вложение повторно.');
+ const blocked=latest.items.some(i=>i.kind==='quarantine'&&i.hash===r.hash);
  await db('event',{entry:{level:blocked?'high':r.level,title:('Вложение · '+clean(file.name)).slice(0,200),at:Date.now()}});
  return {blocked,r};
 }

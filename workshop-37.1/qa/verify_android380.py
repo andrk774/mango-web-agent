@@ -1,4 +1,4 @@
-"""Check a 1.9 → 2.0 release pair without installing it or accessing private keys."""
+"""Check a 2.0 → 2.1 release pair without installing it or accessing private keys."""
 from pathlib import Path
 import argparse
 import re
@@ -18,7 +18,7 @@ def verify(apksig, aapt2, previous, release):
     result = run("java", "-cp", apksig, ROOT/"qa/Verify.java", previous, release)
     if result.count("v3=true SHA-256 " + signer) != 2:
         raise ValueError("Expected two v3 signatures matching the on-device reference")
-    for apk, code, name in [(previous, 11, "1.9"), (release, 12, "2.0")]:
+    for apk, code, name in [(previous, 12, "2.0"), (release, 13, "2.1")]:
         info = run(aapt2, "dump", "badging", apk)
         if f"package: name='app.mango.post' versionCode='{code}' versionName='{name}'" not in info:
             raise ValueError(f"Unexpected identity for {apk}")
@@ -37,7 +37,7 @@ def verify(apksig, aapt2, previous, release):
             if name.startswith("lib/") or name.endswith((".cvd", ".sign", ".ndb")):
                 if old.read(name) != new.read(name):
                     raise ValueError(f"Unexpected engine or database change in {name}")
-    print(f"PASS 1.9 → 2.0 package, v3 certificate and runtime reference, permissions, libraries, bases, {len(names)} UI assets")
+    print(f"PASS 2.0 → 2.1 package, v3 certificate and runtime reference, permissions, libraries, bases, {len(names)} UI assets")
 
 
 if __name__ == "__main__":

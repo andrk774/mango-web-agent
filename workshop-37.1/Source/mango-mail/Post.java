@@ -129,7 +129,7 @@ public final class Post extends Activity {
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","guard-zip376.js","security380.js","security380.css","guard376.js","guard376.css"};
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","documents381.js","guard-zip376.js","security380.js","security380.css","guard376.js","guard376.css"};
     boolean trusted(){return bridgeReady() && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}

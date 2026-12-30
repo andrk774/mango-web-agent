@@ -1,4 +1,4 @@
-// Mango Защита 37.7. Purely local checks. Never opens links or runs/extracts file content.
+// Mango Защита 38.1. Purely local checks. Never opens links or runs/extracts file content.
 (function(root){
 'use strict';
 const MAX_BYTES=32*1024*1024, MAX_RULES_BYTES=2*1024*1024, MAX_RULES=30000;
@@ -14,6 +14,7 @@ function report(){
   const notes=new Map();
   return {
     add(level,message){notes.set(message,level)},
+    remove(message){notes.delete(message)},
     result(){
       const sorted=[...notes].sort((a,b)=>rank[b[1]]-rank[a[1]]);
       return sorted.length ? {level:sorted[0][1],reasons:sorted.map(item=>item[0])} :
@@ -146,7 +147,8 @@ function text(value,rules){
 
 const runnable=/^(exe|dll|sys|com|msi|msp|mst|scr|cpl|sh|ps1|psm1|vbs|vbe|bat|cmd|js|jse|mjs|wsf|wsh|hta|reg|lnk|url|jar|apk|apks|dex|aab|chm|pif|scf)$/;
 const zipExt=/^(zip|apk|apks|aab|jar|docx|xlsx|pptx|docm|xlsm|pptm|odt|ods|odp|epub|xps|kmz)$/;
-const macroExt=/^(docm|xlsm|pptm|xlam|xltm|dotm|potm|ppsm)$/;
+const macroNotice='Возможны макросы Office. Открывайте документ с отключёнными макросами.';
+const macroExt=/^(docm|xlsm|pptm|xlam|xltm|dotm|potm|ppsm|ppam|sldm|xlsb)$/;
 function checkName(name,r,inside=false){
   if(bidi.test(name)||hidden.test(name))r.add('high','Скрытые символы в имени файла могут маскировать расширение.');
   const clean=name.normalize('NFKC').toLowerCase().replace(/[ .]+$/,'');
@@ -157,7 +159,7 @@ function checkName(name,r,inside=false){
       r.add('high','Двойное расширение скрывает программу или сценарий.');
     else r.add('warn',inside?'Архив содержит программу или сценарий.':'Файл может запускать код или открывать внешние ресурсы.');
   }
-  if(macroExt.test(ext)||base==='vbaproject.bin')r.add('warn','Возможны макросы Office. Открывайте документ с отключёнными макросами.');
+  if(macroExt.test(ext)||base==='vbaproject.bin')r.add('warn',macroNotice);
   return ext;
 }
 function inspectZip(bytes,r,collect=false){
@@ -207,7 +209,7 @@ function inspectZip(bytes,r,collect=false){
     const key=name.normalize('NFC').toUpperCase();
     if(names.has(key))r.add('warn','В ZIP повторяются имена файлов.');
     names.add(key);
-    if(collect)entries.push({name,size,crc:u32(pos+16),flags,time:u16(pos+12),date:u16(pos+14),
+    if(collect)entries.push({name,size,method,packedBytes:bytes.subarray(start,start+packed),crc:u32(pos+16),flags,time:u16(pos+12),date:u16(pos+14),
       stored:method===0&&!(flags&1)?bytes.subarray(start,start+packed):null});
     if(/(?:^\/|^[a-z]:|(?:^|\/)\.\.(?:\/|$)|\0)/i.test(name))
       r.add('high','Путь внутри ZIP может выходить за пределы папки назначения.');
@@ -236,8 +238,7 @@ function inspectBytes(bytes,ext,r,rules){
     (ext==='gif'&&!has(71,73,70,56)))r.add('warn','Заголовок файла не совпадает с расширением. Возможно повреждение или переименование.');
   if(zip){
     if(!zipExt.test(ext)&&!macroExt.test(ext))r.add('warn','Под этим расширением обнаружен архив ZIP.');
-    inspectZip(bytes,r);
-    return;
+    return inspectZip(bytes,r,!!root.MangoDocuments381);
   }
   if(has(82,97,114,33,26,7)||has(55,122,188,175,39,28)||has(31,139,8)){
     r.add('unknown','Вложенные файлы этого архива не проверены.');
@@ -279,8 +280,22 @@ async function scan(file,rules){
   }catch{r.add('unknown','Недоступен SHA-256. Совпадения по контрольной сумме не проверены.')}
   const ext=checkName(String(file.name||''),r);
   if(!bytes.length)r.add('info','Файл пуст.');
-  else inspectBytes(bytes,ext,r,rules);
-  return {...r.result(),hash};
+  const zip=bytes.length?inspectBytes(bytes,ext,r,rules):null;
+  const result={hash};
+  if(root.MangoDocuments381){
+    const doc=await root.MangoDocuments381.analyze(bytes,ext,zip,r.result().level);
+    if(doc){
+      if(doc.findings.some(item=>['vba','xlm','macro'].includes(item.code)))r.remove(macroNotice);
+      for(const issue of doc.findings)r.add(issue.level,issue.message);
+      if(doc.text){
+        // Avoid treating ordinary spreadsheet decimals as web addresses.
+        const urls=doc.text.slice(0,MAX_TEXT).match(/https?:\/\/[^\s<>"']+/gi);
+        if(urls)checkLinks(urls.join(' '),rules,r);
+      }
+      result.document=doc;
+    }
+  }
+  return {...r.result(),...result};
 }
 // Shared by the desktop hub and the Android WebView. Bound work before JSON.parse.
 // Keep duplicate handling consistent with Mango's desktop JSON data imports.
@@ -402,6 +417,13 @@ async function preview(file){
     const summary=array?'Записей в массиве · '+value.length:object?'Полей верхнего уровня · '+keys.length:'Одно значение';
     for(const key of keys.slice(0,12))items.push(label(key));
     return {type:'JSON',summary,items,warnings};
+  }
+  if(root.MangoDocuments381?.supports(ext)){
+    const value=await scan(file);
+    if(!value.document)fail('Проверка недоступна. Выберите документ до 32 МиБ.');
+    const doc=value.document;
+    return {type:doc.format.toUpperCase(),summary:doc.summary,items:['Для чтения текста и создания копии откройте «Проверка» и выберите этот файл.'],
+      warnings:value.level==='info'?[]:value.reasons};
   }
   if(ext!=='pdf'&&!/^(zip|docx|xlsx|pptx|odt|ods|odp|epub)$/.test(ext))
     fail('Выберите JSON до 4 МиБ или PDF, ZIP, DOCX, XLSX, PPTX, ODT, ODS, ODP, EPUB до 32 МиБ.');

@@ -96,7 +96,7 @@ final class Security380 {
             if (!Manifest.permission.CAMERA.equals(name) && !Manifest.permission.INTERNET.equals(name)) limited=false;
         JSONArray checks = new JSONArray()
             .put(check("signer", "Подпись приложения", signer(a),
-                "Android подтвердил сертификат Почты 1.9.", "Сертификат выпуска 1.9 не подтверждён. Проверьте источник APK."))
+                "Android подтвердил сертификат Почты 2.0.", "Сертификат выпуска 2.0 не подтверждён. Проверьте источник APK."))
             .put(check("origin", "Источник интерфейса", page.equals(view.getUrl()),
                 "Открыта встроенная страница Почты.", "Адрес страницы не совпадает со встроенным."))
             .put(check("renderer", "Доступ WebView", restricted,

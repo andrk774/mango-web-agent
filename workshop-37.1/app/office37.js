@@ -10,7 +10,7 @@ async function shelf37(){
  const docs=await office('shelf');$('shelfNum').textContent='· '+docs.length;
  $('shelf').replaceChildren(...docs.map(d=>{
   const n=info(d.name,when(d.at));
-  n.append(button('Открыть',async()=>{await persist37();await display37(await office('resume',{id:d.id}))}),
+  n.append(button('Открыть',()=>resume37(d.id)),
   button('Убрать копию',async()=>{if(!confirm('Удалить эту локальную копию и её правки? Исходный файл сохранится.'))return;
    if(doc37?.id===d.id){await persist37();d.revision=doc37.revision}
    await office('discard',{id:d.id,revision:d.revision,confirm:true});
@@ -48,11 +48,46 @@ async function display37(d){
  if(pdf37)await renderPDF();else fields37();
  if(!d.revision){changed();await persist37()}
 }
+const officeType37=name=>/\.(docx|xlsx|pptx)$/i.exec(name)?.[1].toLowerCase();
+async function checkOffice37(file){
+ const kind=officeType37(file.name);
+ if(!kind)return;
+ const help='Для извлечения текста выберите файл в разделе «Защита → Проверка».';
+ let result;
+ try{result=await window.MangoGuard376.attachment(file)}
+ catch{throw Error('Не удалось завершить проверку Office. '+help)}
+ const {blocked,r}=result||{};
+ if(blocked)throw Error('Копия файла уже в карантине. Откройте раздел «Защита».');
+ if(r?.antivirus==='unknown')throw Error('ClamAV не завершил проверку. '+help);
+ if(r?.level!=='info'||!r.document?.complete||r.document.format!==kind)
+  throw Error('Редактор не открыл документ. Проверка обнаружила риск или не подтвердила формат. '+help)
+}
+let selection37=0;
 async function open37(f){
  if(!f)return;
  if(f.size>8388608)throw Error('Файл больше 8 МиБ');
- await persist37();const body=b64(new Uint8Array(await f.arrayBuffer()));await display37(await office('open',{name:f.name,body}))
+ const seq=++selection37,prev=doc37;
+ const bytes=new Uint8Array(await f.arrayBuffer());
+ if(bytes.length!==f.size)throw Error('Размер файла изменился. Выберите файл заново.');
+ // Scan a snapshot and pass exactly those bytes to the editor.
+ if(officeType37(f.name))await checkOffice37(new File([bytes],f.name,{type:f.type,lastModified:f.lastModified}));
+ if(seq!==selection37||doc37!==prev)return;
+ await persist37();
+ if(seq!==selection37||doc37!==prev)return;
+ const doc=await office('open',{name:f.name,body:b64(bytes)});
+ if(seq===selection37&&doc37===prev&&!dirty37)await display37(doc)
 }
+async function resume37(id){
+ const seq=++selection37,prev=doc37;
+ await persist37();
+ const doc=await office('resume',{id});
+ if(officeType37(doc.name)){
+  const data=Uint8Array.from(atob(doc.body),c=>c.charCodeAt(0));
+  await checkOffice37(new File([data],doc.name))
+ }
+ if(seq===selection37&&doc37===prev&&!dirty37)await display37(doc)
+}
+
 function set37(key,v){
  if(key==='pdf'){doc37.annotations=v;return}
  if(doc37.rows[Number(key)].value===v)delete doc37.changes[key];else doc37.changes[key]=v

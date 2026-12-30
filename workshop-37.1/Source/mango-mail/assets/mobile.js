@@ -37,7 +37,7 @@
  HTMLAnchorElement.prototype.click=function(){if(!link(this))click.call(this)};
  document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&link(a))e.preventDefault()},true);
  window.openMotion374=script=>{
-  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 2.0');
+  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 2.1');
   if(script.length>6000)return notice('Для анимации выберите текст до 6000 знаков');
   if(!state)return notice('Дождитесь загрузки профиля');
   MangoPost.openMotion(script,selected||'')
@@ -45,7 +45,7 @@
  $('openMotion').onclick=()=>openMotion374('');
  $('openForma').onclick=()=>{
   if(!state)return notice('Дождитесь загрузки профиля');
-  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 2.0');
+  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 2.1');
   MangoPost.openForma(selected||'')
  };
  const guardRoot=$('guard376');
@@ -76,6 +76,34 @@
   }
  };
  $('openGuard').onclick=()=>openGuard376();
+
+ // Phone mail is text-only. Never attach a picked file to the mailbox or to its sync queue.
+ const attachment=$('attachment381');
+ let picking;
+ $('checkAttachment381').onclick=()=>{
+  if(!state)return notice('Дождитесь загрузки профиля');
+  if(activeGuard||guardJob||finish)return notice('Завершите текущую операцию.');
+  picking=epoch380;
+  attachment.value='';
+  attachment.click()
+ };
+ attachment.oncancel=()=>{picking=undefined};
+ attachment.onchange=()=>{
+  const file=attachment.files[0],epoch=picking;
+  picking=undefined;
+  attachment.value='';
+  if(!file)return;
+  // SAF can return just before onResume. Wait for the visible page before using the bridge.
+  const scan=()=>{
+   if(document.hidden)return;
+   document.removeEventListener('visibilitychange',scan);
+   if(epoch!==epoch380||activeGuard||currentArea!=='mail'||!$('compose').hidden)
+    return notice('Вернитесь в нужный профиль и выберите файл заново.');
+   openGuard376('',file)
+  };
+  if(document.hidden)document.addEventListener('visibilitychange',scan);
+  else scan()
+ };
  window.guardExportDone376=result=>{
   if(!guardJob?.resolve)return;
   if(result<0)guardJob.reject(Error('Не удалось записать файл. Проверьте доступ и свободное место.'));
@@ -85,6 +113,14 @@
   const message='Не удалось подготовить копию. Проверьте имя файла, разрешения и свободное место.';
   if(guardJob||finish)throw Error('Дождитесь завершения сохранения.');
   if(!(blob instanceof Blob)||blob.size>32*1024*1024)throw Error('Предел экспорта — 32 МиБ.');
+  if(/^Mango-Document(?:-Report)?\.txt$/i.test(name)){
+   if(!/^text\/plain(?:;\s*charset=utf-8)?$/i.test(blob.type))throw Error('Для копии нужен текст UTF-8.');
+   if(blob.size>1024*1024)throw Error('Предел текстовой копии — 1 МиБ.');
+  }
+  if(/^Mango-Document\.docx$/i.test(name)){
+   if(blob.type!=='application/vnd.openxmlformats-officedocument.wordprocessingml.document')throw Error('Нужен документ DOCX.');
+   if(blob.size>4*1024*1024)throw Error('Предел копии DOCX — 4 МиБ.');
+  }
   const native=window.MangoPost,chunk=96*1024;
   if(!native?.guardStart?.(String(name),blob.size))throw Error(message);
   guardJob={};

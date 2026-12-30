@@ -79,3 +79,19 @@
  #guard376 .g-engine{grid-template-columns:minmax(0,1fr);padding:15px 16px}
  #guard376 button[data-g=avDetails]{grid-column:1;grid-row:auto;justify-self:start}
 }
+#guard376 .g-formats381{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #dfebe6;width:100%}
+#guard376 .g-formats381>div:last-child{flex:1 1 145px}
+#guard376 .g-formats381 .g-note{font-size:13px;margin-top:3px}
+#guard376 .g-formats381 .g-row{gap:3px}
+#guard376 .g-formats381 b{width:27px;line-height:31px;border-radius:5px 10px 5px 5px;background:#2660a1;color:#fff;text-align:center;font-size:13px}
+#guard376 .g-formats381 b:nth-child(2){background:#11734f}
+#guard376 .g-formats381 b:nth-child(3){background:#b94928}
+#guard376 .g-office381{width:100%;border-radius:12px;padding:16px;display:grid;gap:11px;background:#eef7f3;color:#173b33}
+#guard376 .g-office381 summary{color:#00634d;line-height:1.4;padding:6px 0}
+#guard376 .g-office381 pre,#pRead .p-document381{display:block;max-height:270px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;padding:14px;margin:7px 0;background:white;color:#183d34;border:1px solid #d2e3dc;border-radius:10px;font:15px/1.55 system-ui;text-align:left;direction:ltr}
+#guard376 .g-office381 .g-note{font-size:13px}
+#guard376 .g-office381 .g-row{gap:8px}
+@media(max-width:500px){
+ #guard376 .g-office381{padding:12px}
+ #guard376 .g-office381 button{flex:1 1 100px;padding-inline:8px}
+}

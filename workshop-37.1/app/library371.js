@@ -248,20 +248,46 @@ window.MangoLocal=(()=>{
   await download('Mango-'+Date.now()+'.mpost',await op('export',{ids},true))
  }
  function attach(box,f,load){
-  const details=node('details');details.append(node('summary',f.name+' · '+f.size+' Б'));
+  const details=node('details'),summary=node('summary',f.name+' · '+f.size+' Б');
+  const result=node('small','');result.setAttribute('aria-live','polite');result.dataset.verdict='pending';
+  summary.append(result);details.append(summary);
+  const session={...ctx37};
+  const current=()=>details.isConnected&&session.user===ctx37.user&&session.epoch===ctx37.epoch;
+  let pending;
+  function scan(){
+   if(!pending)pending=(async()=>{
+    result.textContent=' · Проверяю…';
+    try{
+     const file=await load();
+     if(!current())return;
+     const b=bytes(file.data),input=new File([b],f.name),verdict=await MangoGuard376.attachment(input);
+     if(!current())return;
+     if(!verdict.r.hash||verdict.r.hash!==file.digest||file.digest!==f.digest)throw Error('Вложение изменилось. Откройте письмо повторно.');
+     const status=verdict.blocked?'blocked':verdict.r.level;
+     result.dataset.verdict=status;
+     result.textContent=' · '+({blocked:'Карантин',high:'Высокий риск',warn:'Нужна проверка',unknown:'Неполная проверка',info:'Нет совпадений'})[status];
+     return {file,b,input,verdict};
+    }catch(e){
+     if(current()){result.dataset.verdict='unknown';result.textContent=' · Не проверено'}
+     throw e;
+    }
+   })().finally(()=>{pending=null});
+   return pending;
+  }
   details.ontoggle=guard(async()=>{
    if(!details.open){details.replaceChildren(details.firstElementChild);return}
    if(details.children.length>1)return;
-   const file=await load(),b=bytes(file.data);
-   const input=new File([b],f.name), verdict=await MangoGuard376.attachment(input);
-   if(!details.open||!details.isConnected||details.children.length>1)return;
+   const checked=await scan();
+   if(!checked||!details.open||!current()||details.children.length>1)return;
+   const {file,b,input,verdict}=checked;
    details.append(button('Проверить вложение',()=>MangoGuard376.desktop({file:input})));
    if(verdict.blocked){details.append(node('p','Карантин · доступ к вложению заблокирован.'));return}
    if(verdict.r.level!=='info'){
     details.append(node('p','Предпросмотр отключён. '+verdict.r.reasons.join(' ')));
     return;
    }
-   if(b.length<=500000&&/\.(txt|md|csv|log|json)$/i.test(f.name))details.append(node('pre',new TextDecoder().decode(b).slice(0,8000)));
+   if(verdict.r.document?.text)details.append(node('pre',verdict.r.document.text.slice(0,8000),'p-document381'));
+   else if(b.length<=500000&&/\.(txt|md|csv|log|json)$/i.test(f.name))details.append(node('pre',new TextDecoder().decode(b).slice(0,8000)));
    else if(b.length<=2*1024**2&&(/\.(png|jpe?g)$/i.test(f.name))&&(file.data.startsWith('iVBORw0KGgo')||file.data.startsWith('/9j/'))){
     const img=node('img');img.alt=f.name;img.src='data:image/'+(file.data.startsWith('/9j/')?'jpeg':'png')+';base64,'+file.data;details.append(img)
    }else details.append(node('p','Предпросмотр содержимого недоступен. Проверьте отправителя перед сохранением.'));
@@ -271,7 +297,13 @@ window.MangoLocal=(()=>{
     await download(f.name+'.bin',b)
    }))
   });
-  box.append(details)
+  box.append(details);
+  // Scan a selected message, not every entry in a large imported mailbox.
+  // Discard stale callbacks when the user changes the visible letter or profile.
+  if(box===$('pRead'))setTimeout(()=>{
+   if(current()&&currentPage==='inbox'&&result.dataset.verdict==='pending'&&!details.open)
+    scan().catch(()=>{ /* Status is shown on the closed attachment. */ });
+  },200);
  }
  async function refreshMail(){await refreshData();mail()}
  $('pFind').oninput=renderMail;$('pRoom').onchange=()=>{if($('pRoom').value)tab='Конференции';mail()};

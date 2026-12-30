@@ -538,6 +538,7 @@ class Shelf:
                 name = depot.component(name)
             raw = base64.b64decode(d['data'],validate=True)
             check(0<len(raw)<=12*M and shutil.disk_usage(self.home).free>len(raw)+16*M,'Проверьте размер и место на диске')
+            office37.check_import(raw,Path(name).suffix.lower()[1:])
             path=guarded(self.home,name)
             check(not path.exists(),'Файл уже существует')
             with path.open('xb') as f:

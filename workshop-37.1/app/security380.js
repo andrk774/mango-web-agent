@@ -92,7 +92,7 @@ function render(pane,ui){
    throw error;
   }
  },'g-main');
- const files=card('Проверка перед импортом',note('JSON до 4 МиБ. PDF, ZIP, документы Office, OpenDocument и EPUB до 32 МиБ.'),
+ const files=card('Проверка перед импортом',note('JSON до 4 МиБ. PDF, ZIP, документы Office, OpenDocument и EPUB до 32 МиБ. Текст и создание копии доступны на вкладке «Проверка».'),
   note('Показывает структуру без запуска содержимого. Для поиска вредоносных файлов откройте «Проверка».'),inspectFile,result);
  pane.append(div('s380-grid',access,files));
 

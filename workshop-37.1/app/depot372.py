@@ -10,6 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+import office37
 from formats372 import checked_entries, read_json
 from project import check, dump, guarded, safe, sha, text
 
@@ -35,6 +36,7 @@ def archive(files, title, version):
         for name,raw in files:
             name = component(name)
             check(name.casefold() not in used and raw,'Одинаковые имена или пустые файлы')
+            office37.check_import(raw, Path(name).suffix.lower()[1:])
             used.add(name.casefold())
             data['files'].append(dict(name=name,size=len(raw),sha256=sha(raw)))
             z.writestr(name,raw)
@@ -69,12 +71,17 @@ def install(path, home, alive):
             for item,name in zip(files,listed):
                 hashed = hashlib.sha256()
                 check(type(item['size']) is int and 0 < item['size']==z.getinfo(name).file_size)
+                kind = Path(name).suffix.lower()[1:]
+                if kind in office37.PART:
+                    check(item['size']<=office37.MAX,'Нужен файл Office до 8 МиБ')
                 with z.open(name) as src,guarded(tmp,name).open('xb') as dst:
                     while block:=src.read(M):
                         check(alive(),'Сеанс закрыт')
                         hashed.update(block)
                         dst.write(block)
                 check(hashed.hexdigest()==item['sha256'],'Контрольная сумма не совпала · '+name)
+                if kind in office37.PART:
+                    office37.check_import(guarded(tmp,name).read_bytes(), kind)
             (tmp/'.manifest').write_bytes(dump(data))
             check(alive() and not target.exists() and not target.is_symlink())
             tmp.rename(target)
