@@ -1,0 +1,4 @@
+cc323869766baa0b4c850fb421367f8857c6107111289653aaed13ec6b50d08a  Mango-MarkItDown-32.2-Windows-x64.zip
+6978b7604eccc5e09c9fd433d67c504c2c59029b4bbe6832b94c214475f7fae2  Mango-Web-Agent-32.2-Update.zip
+a5d065ecfdfeafe8dab1b0b2ec2fa0eec283fe81406938ea178a8088a550a89c  Mango-Web-Agent-32.2.zip
+7502a61d70fe874c417087f942cbe5a48dc12590decafd5af3035eff9f4fbf4a  Mango-Mobile-Bridge-0.12.10.apk
