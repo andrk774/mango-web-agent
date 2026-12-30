@@ -1,5 +1,22 @@
 # Mango
 
+## Mango Web Agent 32.1.1 · Анализ без сети
+
+Сравнивайте цены с доставкой, читайте сохранённые страницы и находите изменения между версиями. Все 17 инструментов в разделе **Анализ без сети** работают локально без регистрации, платных ключей и внешних сервисов.
+
+| Задача | Скачать |
+| --- | --- |
+| Обновить исходную версию 32.1 | [Обновление с 32.1 · 741 КиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Web-Agent-32.1.1-Update.zip) |
+| Windows x64 · первый запуск | [Программа · 33,3 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Web-Agent-32.1.1.zip) и [Windows x64 · Python и библиотеки · 87,0 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Web-Agent-32.1.1-Windows-x64.zip) |
+| Работать без сервера и установки | [Автономный HTML · 31 КиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Web-Agent-32.1.1.html) |
+| Android 10+ · Mobile Bridge 0.12.9 | [Тестовый APK · 19,9 МиБ](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-Mobile-Bridge-0.12.9.apk) |
+
+[Установка, проверка и снимки экранов](dist-web3211/README.md) · [SHA-256](dist-web3211/SHA256SUMS.txt) · [Отчёт со скриншотами](https://raw.githubusercontent.com/andrk774/mango-web-agent/web-agent-v32.1.1/dist-web3211/Mango-32.1.1-Report-RU.html)
+
+Перед обновлением сделайте отдельную копию программы и данных. APK подписан тестовым сертификатом Mobile Bridge 0.12.8. Обновление на устройстве пока не подтверждено. При отказе Android сохраните прежнюю установку и её данные.
+
+![Сравнение цен с учётом доставки в Mango Web Agent](dist-web3211/screens/offline-pc.png)
+
 ## Mango Web Agent 32.1 · Анализ сайтов
 
 [Обновление с Web Agent 32, 431 КиБ](dist-web321/Mango-Web-Agent-32.1-Update.zip) · [Полные исходники, 32,9 МиБ](dist-web321/Mango-Web-Agent-32.1.zip) · [SHA-256](dist-web321/SHA256SUMS.txt) · [Как установить](agent32/MANGO32.1_RU.md) · [Снимки и проверки](dist-web321/README.md)

@@ -1,0 +1,6 @@
+edca568f61a15e1a5486fd158e72a9920a137de183b5280f3cf4a1c4f59b7c0d  Mango-Web-Agent-32.1.1-Windows-x64.zip
+d1428c2a5ea49449b59acc2910eda451c5d333c7a9e9aba5cbc59540ef7f065b  Mango-Web-Agent-32.1.1-Update.zip
+2776c8440898439f8df2b73ba5866f08e0f67763ee7921abdb0b2eded885780d  Mango-Web-Agent-32.1.1.zip
+9c8c2a685ff3fe270a94f14c41362d8e1f5e05348b7c18d02c05bd2d2368b017  Mango-Mobile-Bridge-0.12.9.apk
+496cc051bdec93f914e63a69f2ef69af46a8cb89afd43780dca719015284c5e2  Mango-Web-Agent-32.1.1.html
+b1640842bbdda227ef89d38b021a9c1122988af77ed227bb69fcd0718051ba53  Mango-32.1.1-Report-RU.html

@@ -1,3 +1,9 @@
+# Mango Web Agent 32.1.1 · Анализ без сети
+
+[Скачать версию 32.1.1 и посмотреть результаты проверки](dist-web3211/README.md) · [Установка и откат](agent32/tools/webupdate3211/README-RU.md)
+
+---
+
 # Mango Web Agent 12 · предварительная версия
 
 [Мастерская 36.4, Web Agent 32, Mobile Bridge, Forma 3D и Control Deck](MANGO-36.4.md)
