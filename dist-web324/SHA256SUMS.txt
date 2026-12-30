@@ -1,0 +1,3 @@
+ea854bca9a3e294e2b3dea259a53702e4dca9221d42c187b871c3cc5fd440613  Mango-Mobile-Bridge-0.12.12.apk
+0e47daf44e1e2d28e9f64d4a30ccb1ab15ee4e8a92992c42fe32a738988ff091  Mango-Web-Agent-32.4-Update.zip
+406c8eb34311ae3f7af61147366e188e593644aadc6e72a543c2d852084bc3da  Mango-Web-Agent-32.4.zip
