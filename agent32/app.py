@@ -468,6 +468,8 @@ from mobile26 import server as mobile26_server
 mobile26_server.install(app)
 from control28 import host as deck_host
 deck_host.install(app)
+import business322
+business322.install(app,lambda:db)
 app.state.stopping = lambda: False
 @app.middleware('http')
 async def headers(req:Request,call):
@@ -478,6 +480,8 @@ async def headers(req:Request,call):
             r=JSONResponse({'detail':'Откройте Mango Web Agent.'},403)
         else:
             limit=60000
+            if path=='/agent/api/business322':limit=business322.MAX_BYTES
+            if path.startswith('/agent/api/business322/convert/'):limit=business322.MAX_FILE
             if path=='/agent/api/lab23': limit=256*1024**2
             elif path in ('/agent/api/brain/jobs','/agent/api/brain/tool'): limit=384*1024
             elif path=='/agent/api/archive-sync': limit=100*1024**2
@@ -497,6 +501,9 @@ async def headers(req:Request,call):
     if r is None:
         r=await call(req)
     r.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; form-action 'none'"})
+    if path.startswith('/agent/biz322/'):
+        r.headers['Content-Security-Policy']=business322.CSP+"; frame-ancestors 'none'"
+        r.headers['Cross-Origin-Resource-Policy']='same-origin'
     if path==mobile26_server.BASE:
         r.headers['Content-Security-Policy']=mobile26_server.CSP
         r.headers["Referrer-Policy"]="same-origin"
