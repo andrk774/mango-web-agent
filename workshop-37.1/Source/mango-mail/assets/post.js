@@ -2,12 +2,20 @@
 const $=id=>document.getElementById(id),id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 let state,version,serial=0,channel='',current='',tab='in',busy=false,lock=Promise.resolve(),turn=0;
 const calls=new Map();
+let scope380='',epoch380=0;
 function receive(n,v){if(calls.has(n))calls.get(n)(v)}
 function native(op,values={}){
  return new Promise((ok,fail)=>{
+  const scoped=values.profile!==undefined,epoch=epoch380;
+  if(scoped&&values.profile!==scope380)return fail(Error('Профиль изменился'));
   const n=++serial,t=setTimeout(()=>{calls.delete(n);fail(Error('Истекло время ожидания'))},op==='pick378'?600000:40000);
-  calls.set(n,v=>{calls.delete(n);clearTimeout(t);v.error?fail(Error(v.error)):ok(v)});
-  MangoPost.request(n,JSON.stringify({op,...values}))
+  calls.set(n,v=>{
+   calls.delete(n);clearTimeout(t);
+   if(scoped&&epoch!==epoch380)return fail(Error('Профиль изменился'));
+   v.error?fail(Error(v.error)):ok(v)
+  });
+  try{MangoPost.request(n,JSON.stringify({...values,op}))}
+  catch(e){calls.delete(n);clearTimeout(t);fail(e)}
  })
 }
 function bind(k,fn){$(k).onclick=async()=>{if(!state)return;$(k).disabled=true;$('error').textContent=$('composeError').textContent='';try{await fn()}catch(e){$($('compose').hidden?'error':'composeError').textContent=e.message}finally{$(k).disabled=false}}}
@@ -22,6 +30,14 @@ let selected='',editing='',saving=false;
 const profiles=()=>state.nodes,display=n=>n?n.label+' · '+n.id.slice(0,6):'Только на телефоне';
 function report(msg,ok=false){$('status').textContent=msg;$('status').className=ok?'ready':''}
 function render(){
+ const id380=selected||'local';
+ if(id380!==scope380){
+  epoch380++;
+  if(MangoPost.selectProfile380?.(id380)===false){
+   scope380='';throw Error('Профиль недоступен. Откройте Почту заново.')
+  }
+  scope380=id380
+ }
  window.refreshMobile?.();
  const pc=$('pc'),n=profiles().find(v=>v.id===selected);
  pc.replaceChildren(...[...profiles().map(x=>new Option(display(x),x.id)),new Option(display(null),'')]);pc.value=selected;
@@ -89,7 +105,7 @@ $('bookQuery').oninput=()=>{if(state)render()};
 function routeMap(parent,body){
  if(!body.startsWith('Mango GeoJSON\n'))return false;
  try{
-  const data=JSON.parse(body.slice(14)),items=data.type==='FeatureCollection'?data.features:[data];
+  const data=window.MangoImport380.parseJSON(body.slice(14),64*1024),items=data.type==='FeatureCollection'?data.features:[data];
   const paths=[],pins=[];
   for(const item of items){
    const g=item.geometry||item;
@@ -131,9 +147,10 @@ bind('scan',()=>MangoPost.scan());
 bind('join',async()=>{
  if(channel)throw Error('Закройте прежний сеанс');
  const qr=$('qr').value.trim();$('qr').value='';
- if(!/^mangobridge:\/\/hub\/[0-9.]+\/\d+\/[0-9a-f]{64}\/[\w-]{43}$/.test(qr))throw Error('Проверьте код');
- if(!confirm('Подключить почту к '+qr.split('/')[3]+'? После выдачи разрешения компьютер получит адресованные ему исходящие.'))return;
- const v=await native('join',{qr});channel=v.label;current='';turn++;render();report('Проверка разрешений…');sync()
+ const match=/^mangobridge:\/\/hub\/([0-9.]{7,15})\/([0-9]{4,5})\/[0-9a-f]{64}\/[\w-]{43}$/.exec(qr);
+ if(!match||MangoPost.validPair380?.(qr)===false)throw Error('Проверьте код и адрес ПК в локальной сети');
+ if(!confirm('Подключить почту к '+match[1]+':'+match[2]+'? Сверьте адрес с компьютером. После выдачи разрешения он получит адресованные ему исходящие.'))return;
+ const v=await native('join',{qr,approved:true});channel=v.label;current='';turn++;render();report('Проверка разрешений…');sync()
 });
 bind('leave',async()=>{turn++;channel=current='';render();report('Сеанс завершён');await native('leave').catch(()=>{})});
 bind('retry',()=>{if(channel)return sync();$('instructions').open=true;$('instructions').scrollIntoView({block:'nearest'})});
@@ -157,18 +174,38 @@ for(const k of ['save','send'])bind(k,async()=>{
   sync()}
  finally{saving=false}
 });
+function mailBatch380(res,send){
+ const invalid=()=>{throw Error('Проверьте формат писем на ПК. Очередь сохранена.')};
+ const ids=new Set(send.map(m=>m.id));
+ if(!Array.isArray(res.ack)||res.ack.length>ids.size||res.ack.some(k=>!ids.delete(k))
+    ||!Array.isArray(res.items)||res.items.length>12)invalid();
+ const seen=new Set();
+ const text=(s,max)=>typeof s==='string'&&s.length<=max*2&&[...s].length<=max
+   &&!/[\0-\x08\x0b\x0c\x0e-\x1f\u202a-\u202e\u2066-\u2069]/.test(s);
+ return res.items.map(m=>{
+  if(typeof m?.id!=='string'||!/^[0-9a-f]{32}$/.test(m.id)||seen.has(m.id)
+     ||!text(m.title,150)||!text(m.body,12000)||!text(m.sender,160)
+     ||!text(m.room,70)||!text(m.at,64))invalid();
+  seen.add(m.id);
+  const {id,title,body,sender,room,at}=m;
+  return {id,title,body,sender,room,at}
+ })
+}
 async function sync(){
  if(!state||!channel||busy||document.hidden)return;
  busy=true;const ticket=turn;
  try{
   const v=await native('status');if(ticket!==turn)return;
-  if(!v.rights.mail){current='';report('Разрешите «Почта» на ПК');render();return}
-  const generation=v.generation.mail;
+  if(v.rights?.mail!==true){current='';report('Разрешите «Почта» на ПК');render();return}
+  const generation=v.generation?.mail;
+  if(!Number.isSafeInteger(generation)||generation<0)throw Error('Проверьте разрешения на ПК');
   if(!current){
    const info=await native('exchange',{generation,probe:true});if(ticket!==turn)return;
-   if(!/^[0-9a-f]{32}$/.test(info.node))throw Error('Проверьте профиль на ПК');
+   if(typeof info.node!=='string'||!/^[0-9a-f]{32}$/.test(info.node)||
+      [info.account,info.project,info.profile].some(v=>v!=null&&(typeof v!=='string'||v.length>512)))throw Error('Проверьте профиль на ПК');
    const label=info.account?[info.account,info.project].filter(Boolean).join(' / '):'Компьютер';
    await update(d=>{
+    if(ticket!==turn)return false;
     let item=d.nodes.find(x=>x.id===info.node);
     if(item&&item.profile&&item.profile!==info.profile)throw Error('Mango ID этого проекта изменился');
     const fields={id:info.node,label,profile:info.profile||''};
@@ -182,10 +219,12 @@ async function sync(){
   const res=await native('exchange',{node,generation,send,ack});
   if(ticket!==turn)return;
   if(res.node!==node)throw Error('Выбран другой профиль');
-  if(res.ack.length||res.items.length||ack.length)await update(d=>{
+  const items=mailBatch380(res,send);
+  if(res.ack.length||items.length||ack.length)await update(d=>{
+   if(ticket!==turn)return false;
    d.acks=d.acks.filter(x=>x.node!==node||!ack.includes(x.id));
    for(const r of d.rows)if(r.kind==='out'&&r.node===node&&res.ack.includes(r.id)){r.delivered=true;r.ack=new Date().toISOString()}
-   for(const m of res.items){
+   for(const m of items){
     if(!d.rows.some(x=>x.node===node&&x.kind==='in'&&x.id===m.id))d.rows.unshift({...m,node,kind:'in'});
     if(!d.acks.some(x=>x.node===node&&x.id===m.id))d.acks.push({node,id:m.id})
    }
@@ -196,6 +235,7 @@ async function sync(){
 }
 native('load').then(v=>{
  state=v.data||{rows:[],acks:[],nodes:[]};version=v.version;selected=state.last??state.nodes[0]?.id??'';
+ if(selected&&!state.nodes.some(n=>n.id===selected))selected='';
  if(!selected&&state.rows.length)tab='draft';render();setInterval(sync,4500);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 }).catch(e=>$('error').textContent=e.message);

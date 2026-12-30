@@ -183,7 +183,7 @@ window.MangoBusiness=(()=>{
   const f=el('RequestFile').files[0];
   if(!f)return;
   check(f.size<=8192,'Заявка до 8 КиБ');
-  const v=JSON.parse(await f.text());
+  const v=await MangoImport380.readJSON(f,8192);
   if(locked)return;
   check(data&&!writing,'Дождитесь загрузки заявок');
   check(v?.format==='Mango-Request/1'&&['name','contact','service','start'].every(k=>
@@ -419,12 +419,12 @@ window.MangoBusiness=(()=>{
  }
  window.addEventListener('beforeunload',e=>{if(!locked&&(dirty||flowDirty)){e.preventDefault();e.returnValue=true}});
  async function receive(body){
-  const packet=JSON.parse(body.slice('Mango CRM 37.3\n'.length));
+  const packet=MangoImport380.readCard(body);
   check(!writing&&!locked,'Дождитесь сохранения карточки');
   const r=await call('previewCard',{item:packet.item,foreign:packet.id});
   check(!r.existing,'Заявка уже есть в списке. Повторно создавать её не требуется.');
   if(!data)await load();
-  if(!data||writing||!discard())return;
+  if(locked||!data||writing||!discard())return;
   clearEditor();panel('crm');list();foreign=packet.id;
   for(const k of fields)set(k,packet.item[k.toLowerCase()]??'');
   dirty=true;show('business');el('Name').focus();

@@ -49,33 +49,7 @@ window.MangoFlows373=(()=>{
   rows.forEach((r,i)=>ensure(r.length===keys.length,'CSV · проверьте количество полей в записи '+(i+2)));
   return {keys,rows}
  }
- function checkedJson(text){
-  // Reject duplicate keys before JSON.parse can silently overwrite them.
-  const levels=[];
-  for(let i=0;i<text.length;i++){
-   const c=text[i];
-   if(c==='['||c==='{'){
-    ensure(levels.length<32,'В JSON допускается до 32 уровней');
-    levels.push(c==='{'?new Set():null)
-   }else if(c===']'||c==='}')levels.pop();
-   else if(c==='"'){
-    const start=i++;
-    while(i<text.length&&text[i]!=='"'){if(text[i]==='\\')i++;i++}
-    let next=i+1;while(next<text.length&&/\s/.test(text[next]))next++;
-    const keys=levels[levels.length-1];
-    if(keys&&text[next]===':'){
-     let key;
-     try{key=JSON.parse(text.slice(start,i+1))}catch{throw Error('Проверьте имена полей JSON')}
-     ensure(!keys.has(key),'В JSON есть повторяющиеся ключи');
-     keys.add(key)
-    }
-   }
-  }
-  try{return JSON.parse(text,(k,v)=>{
-   if(typeof v==='number')ensure(Number.isFinite(v)&&(!Number.isInteger(v)||Number.isSafeInteger(v)));
-   return v
-  })}catch{throw Error('Проверьте синтаксис или числа в JSON')}
- }
+ const checkedJson=text=>MangoImport380.parseJSON(text,240000);
  const phraseMap={'на данный момент':'сейчас','в настоящее время':'сейчас','имеется возможность':'можно','в случае если':'если','на регулярной основе':'регулярно','по причине того, что':'потому что','in order to':'to','due to the fact that':'because','at this point in time':'now','prior to':'before'};
  const simplify=(line,bilingual)=>{
   if(/https?:\/\/|@|[|«»\x60]|^([#>]|[-*]\s)/i.test(line))return line;
@@ -282,8 +256,8 @@ window.MangoFlows373=(()=>{
    const f=file.files[0];file.value='';
    if(!f)return;
    ensure(/\.(csv|txt)$/i.test(f.name)&&f.size<=240000,'Откройте TXT или CSV до 60 000 знаков');
-   const text=material(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()));
-   if(!file.isConnected||source.value&&!confirm('Заменить текущий материал содержимым файла?'))return;
+   const text=material(await MangoImport380.readText(f,240000));
+   if(!file.isConnected||source.value&&!confirm('Заменить текущий материал текстом из файла ('+text.length+' знаков)?'))return;
    source.value=text;invalidate();
    if(/\.csv$/i.test(f.name)){steps=['csv'];saved='';title.value='Проверка таблицы';draw()}
   });

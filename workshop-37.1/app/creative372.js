@@ -218,7 +218,7 @@ window.MangoCreative=(()=>{
  on('Json',()=>saveFile(base()+'.mango-art',new Blob([JSON.stringify({name:title(),project:D.validate(book)})],{type:'application/json'})));
  on('Import',()=>pick('.mango-art',async file=>{
   check(file.size<=24*1024**2,'Файл проекта до 24 МиБ');
-  const data=JSON.parse(await file.text());check(typeof data.name==='string'&&data.name.length<=90);
+  const data=await MangoImport380.readJSON(file,24*1024**2);check(typeof data.name==='string'&&data.name.length<=90);
   loadProject({name:data.name,project:data.project})
  }));
  window.addEventListener('beforeunload',e=>{if(serial!==saved&&!locked){e.preventDefault();e.returnValue=true}});

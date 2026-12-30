@@ -62,8 +62,17 @@ public final class Post extends Activity {
     private Scratch379 scratch;
     private final Monitor379 monitor = new Monitor379();
 
-    private void openAppSettings(int n) {
-        if (!trusted()) {deskError(n); return;}
+    private void reportSecurity(int n, String profile){
+        try {
+            if(!trusted() || !core.active(profile))throw new IOException();
+            sendDesk(n,Security380.status(this,web,PAGE+"index.html"));
+        } catch(Exception e){
+            notifyJS("receive("+n+",{error:'Вернитесь в выбранный профиль и повторите проверку.'})");
+        }
+    }
+
+    private void openAppSettings(int n, String profile) {
+        if (!trusted() || !core.active(profile)) {deskError(n); return;}
         try {
             Intent details = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 android.net.Uri.fromParts("package", getPackageName(), null));
@@ -84,7 +93,7 @@ public final class Post extends Activity {
         notifyJS("receive("+n+",{error:'Папка недоступна. Проверьте разрешения, ключ устройства, размер файла и свободное место.'})");
     }
     private void pickTree(int n,String profile){
-        if(!trusted()||choosing!=0||!profile.matches("local|[0-9a-f]{32}")){deskError(n);return;}
+        if(!trusted()||choosing!=0||!core.active(profile)){deskError(n);return;}
         choosing=n;chosenProfile=profile;
         try {
             Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
@@ -92,8 +101,8 @@ public final class Post extends Activity {
             startActivityForResult(i,TREE);
         } catch(RuntimeException e){choosing=0;deskError(n);}
     }
-    private void captureWorkspace(int n) {
-        if(!trusted()){deskError(n);return;}
+    private void captureWorkspace(int n, String profile) {
+        if(!trusted()||!core.active(profile)){deskError(n);return;}
         try {
             float scale=Math.min(1f,1800f/Math.max(web.getWidth(),web.getHeight()));
             android.graphics.Bitmap bitmap=android.graphics.Bitmap.createBitmap(
@@ -107,7 +116,7 @@ public final class Post extends Activity {
                     if(!bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out))throw new IOException();
                     String encoded=android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP);
                     runOnUiThread(()->{
-                        if(!trusted()){deskError(n);return;}
+                        if(!trusted()||!core.active(profile)){deskError(n);return;}
                         documents.save("Mango-Desktop.png",encoded);
                         notifyJS("receive("+n+",{ok:true})");
                     });
@@ -120,8 +129,8 @@ public final class Post extends Activity {
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","guard-zip376.js","guard376.js","guard376.css"};
-    boolean trusted(){return visible && !closed && web!=null && (PAGE+"index.html").equals(web.getUrl());}
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","guard-zip376.js","security380.js","security380.css","guard376.js","guard376.css"};
+    boolean trusted(){return bridgeReady() && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
     private boolean bridgeReady(){return visible && bundled && !closed;}
@@ -142,12 +151,8 @@ public final class Post extends Activity {
             if(!getPreferences(MODE_PRIVATE).edit().putString("identity",identity).commit()){finish();return;}
         }
         core=new MailCore(new File(getNoBackupFilesDir(),"mail.json"),identity);
-        web=new WebView(this);WebSettings cfg=web.getSettings();
-        cfg.setAllowFileAccess(false);cfg.setAllowContentAccess(false);cfg.setJavaScriptEnabled(true);cfg.setSupportMultipleWindows(false);
-        cfg.setDomStorageEnabled(true);cfg.setGeolocationEnabled(false);
-        cfg.setJavaScriptCanOpenWindowsAutomatically(false);
-        cfg.setAllowFileAccessFromFileURLs(false);cfg.setAllowUniversalAccessFromFileURLs(false);
-        cfg.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        web=new WebView(this);
+        Security380.configure(web);
         web.setWebViewClient(new WebViewClient(){
             @Override public void onPageStarted(WebView w,String url,android.graphics.Bitmap icon){
                 bundled=(PAGE+"index.html").equals(url);
@@ -157,7 +162,7 @@ public final class Post extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
                 for(String file:ASSETS){
                     if("GET".equals(r.getMethod())&&(PAGE+file).equals(r.getUrl().toString())&&r.isForMainFrame()==file.endsWith(".html")){
-                        try{return new WebResourceResponse(file.endsWith(".js")?"text/javascript":file.endsWith(".css")?"text/css":"text/html","UTF-8",getAssets().open(file));}
+                        try{return new WebResourceResponse(file.endsWith(".js")?"text/javascript":file.endsWith(".css")?"text/css":"text/html","UTF-8",200,"OK",Security380.headers(false),getAssets().open(file));}
                         catch(IOException ignored){}
                     }
                 }
@@ -189,8 +194,9 @@ public final class Post extends Activity {
         if(request==TREE){
             int n=choosing;String profile=chosenProfile;choosing=0;chosenProfile=null;
             if(n==0)return;
+            if(!core.active(profile)){deskError(n);return;}
             if(result!=RESULT_OK||data==null||data.getData()==null)notifyJS("receive("+n+",{cancelled:true})");
-            else io.execute(()->{try{sendDesk(n,desktop.attach(profile,data.getData()));}catch(Exception ex){deskError(n);}});
+            else io.execute(()->{try{if(!core.active(profile))throw new IOException();sendDesk(n,desktop.attach(profile,data.getData()));}catch(Exception ex){deskError(n);}});
             return;
         }
         if(request==PICK_CVD) {
@@ -243,34 +249,51 @@ public final class Post extends Activity {
             if(!bridgeReady()||!documents.guardSeal())return false;
             runOnUiThread(()->documents.guardPick());return true;
         }
+        @JavascriptInterface public boolean selectProfile380(String profile) {
+            return bundled && !closed && core.select(profile);
+        }
+        @JavascriptInterface public boolean validPair380(String qr) {
+            return bridgeReady() && MailCore.validPair(qr);
+        }
         @JavascriptInterface public void saveFile(String name,String data){
             runOnUiThread(()->{if(!closed)documents.save(name,data);});
         }
         @JavascriptInterface public void openMotion(String script,String profile){
             if(script==null || script.length()>6000 || profile==null || profile.length()>128)return;
-            runOnUiThread(()->{if(trusted()) startActivity(new Intent(Post.this,Motion.class).putExtra("script",script).putExtra("profile",profile));});
+            runOnUiThread(()->{if(trusted() && core.active(profile.isEmpty()?"local":profile)) startActivity(new Intent(Post.this,Motion.class).putExtra("script",script).putExtra("profile",profile));});
         }
         @JavascriptInterface public void openForma(String profile){
             if(profile==null || profile.length()>128)return;
-            runOnUiThread(()->{if(trusted()) startActivity(new Intent(Post.this,Motion.class).putExtra("forma",true).putExtra("profile",profile));});
+            runOnUiThread(()->{if(trusted() && core.active(profile.isEmpty()?"local":profile)) startActivity(new Intent(Post.this,Motion.class).putExtra("forma",true).putExtra("profile",profile));});
         }
         @JavascriptInterface public void scan(){runOnUiThread(()->{if(trusted())startActivityForResult(new Intent(Post.this,Scan.class),9);});}
         @JavascriptInterface public void request(int n,String json){
-            if(closed || json==null)return;
+            if(closed || n<=0 || json==null)return;
+            if(!bundled){notifyJS("receive("+n+",{error:'Откройте Почту'})");return;}
             if(json.length()>11*1024*1024){notifyJS("receive("+n+",{error:'Превышен размер хранилища. Создайте копию и освободите место.'})");return;}
             io.execute(()->{
                 try{JSONObject input=new JSONObject(json);
                     String action=input.optString("op");
+                    if (!bundled || closed) return;
+                    if (!"load".equals(action) && !"save".equals(action) && !bridgeReady()) throw new IOException();
+                    if ("join".equals(action) && !Boolean.TRUE.equals(input.opt("approved"))) throw new IOException();
+                    if ("security380".equals(action)) {
+                        String profile = input.getString("profile");
+                        if (!core.active(profile) || !"status".equals(input.getJSONObject("request").getString("action")))
+                            throw new IOException();
+                        runOnUiThread(() -> reportSecurity(n,profile));
+                        return;
+                    }
                     if ("monitor379".equals(action)) {
                         try {
                             String profile = input.getString("profile");
                             JSONObject req = input.getJSONObject("request");
                             String op = req.getString("action");
-                            if (!bridgeReady() || !profile.matches("local|[0-9a-f]{32}")) throw new IOException();
+                            if (!bridgeReady() || !core.active(profile)) throw new IOException();
                             if ("snapshot".equals(op)) sendDesk(n, monitor.snapshot(Post.this, profile));
                             else if ("settings".equals(op) && "app".equals(req.optString("target"))
                                     && Boolean.TRUE.equals(req.opt("approved")))
-                                runOnUiThread(() -> openAppSettings(n));
+                                runOnUiThread(() -> openAppSettings(n,profile));
                             else throw new IOException();
                         } catch (Exception ex) {
                             notifyJS("receive("+n+",{error:'Монитор недоступен. Вернитесь в Mango и повторите.'})");
@@ -281,8 +304,9 @@ public final class Post extends Activity {
                         if(!bridgeReady()){deskError(n);return;}
                         try {
                             String profile=input.getString("profile");
+                            if(!core.active(profile))throw new IOException();
                             if(action.equals("pick378"))runOnUiThread(()->pickTree(n,profile));
-                            else if(action.equals("capture378"))runOnUiThread(()->captureWorkspace(n));
+                            else if(action.equals("capture378"))runOnUiThread(()->captureWorkspace(n,profile));
                             else if(action.equals("vault378"))sendDesk(n,Vault378.command(Post.this,profile,input.getJSONObject("request")));
                             else {
                                 JSONObject req = input.getJSONObject("request");

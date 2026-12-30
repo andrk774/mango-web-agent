@@ -49,7 +49,7 @@ function parseRules(raw){
   }
   if(data.startsWith('{')){
     let obj;
-    try{obj=JSON.parse(data)}catch{fail('Не удалось прочитать JSON базы.')}
+    try{obj=parseJSON(data,MAX_RULES_BYTES)}catch{fail('Не удалось прочитать JSON базы.')}
     if(Object.keys(obj).some(k=>!['name','hashes','domains'].includes(k))||
       ['hashes','domains'].some(k=>k in obj&&!Array.isArray(obj[k])))fail('Допустимы name и массивы hashes, domains.');
     if('name' in obj){
@@ -160,7 +160,7 @@ function checkName(name,r,inside=false){
   if(macroExt.test(ext)||base==='vbaproject.bin')r.add('warn','Возможны макросы Office. Открывайте документ с отключёнными макросами.');
   return ext;
 }
-function inspectZip(bytes,r){
+function inspectZip(bytes,r,collect=false){
   const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
   const u16=i=>v.getUint16(i,true), u32=i=>v.getUint32(i,true);
   let end=bytes.length-22;
@@ -178,7 +178,9 @@ function inspectZip(bytes,r){
   }
   const invalid=()=>r.add('warn','Структура ZIP противоречива. Не извлекайте содержимое без проверки.');
   // Inspect metadata only. Never inflate untrusted entries or allocate from declared sizes.
-  const decoder=new TextDecoder();
+  const decoder=new TextDecoder(), strict=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+  const names=new Set(),ranges=[],entries=[];
+  let nameBytes=0;
   for(let i=0;i<count;i++){
     if(pos+46>end||u32(pos)!==0x02014b50)return invalid();
     const n=u16(pos+28), next=pos+46+n+u16(pos+30)+u16(pos+32);
@@ -188,7 +190,25 @@ function inspectZip(bytes,r){
       local+30+n+u16(local+28)+packed>u32(end+16))return invalid();
     const path=bytes.subarray(pos+46,pos+46+n);
     if(path.some((b,j)=>b!==bytes[local+30+j]))return invalid();
-    const name=decoder.decode(path).replace(/\\/g,'/');
+    const flags=u16(pos+8),method=u16(pos+10),start=local+30+n+u16(local+28);
+    if(u16(pos+34)||(nameBytes+=n)>2*1024*1024)return invalid();
+    if(!(flags&8)&&(u32(local+14)!==u32(pos+16)||u32(local+18)!==packed||u32(local+22)!==size))return invalid();
+    if(method===0&&!(flags&1)&&size!==packed)return invalid();
+    if(![0,8].includes(method))r.add('unknown','Необычный метод сжатия ZIP. Проверен только каталог.');
+    ranges.push([local,start+packed]);
+    let name;
+    try{name=strict.decode(path)}
+    catch{
+      if(flags&0x0800)return invalid();
+      name=decoder.decode(path);
+      r.add('unknown','Не удалось точно определить кодировку имён ZIP.');
+    }
+    name=name.replace(/\\/g,'/');
+    const key=name.normalize('NFC').toUpperCase();
+    if(names.has(key))r.add('warn','В ZIP повторяются имена файлов.');
+    names.add(key);
+    if(collect)entries.push({name,size,crc:u32(pos+16),flags,time:u16(pos+12),date:u16(pos+14),
+      stored:method===0&&!(flags&1)?bytes.subarray(start,start+packed):null});
     if(/(?:^\/|^[a-z]:|(?:^|\/)\.\.(?:\/|$)|\0)/i.test(name))
       r.add('high','Путь внутри ZIP может выходить за пределы папки назначения.');
     if((u16(pos+40)&0xf000)===0xa000)r.add('warn','В ZIP есть символическая ссылка. Проверьте путь назначения.');
@@ -200,7 +220,10 @@ function inspectZip(bytes,r){
     pos=next;
   }
   if(pos!==end)return invalid();
+  ranges.sort((a,b)=>a[0]-b[0]);
+  for(let i=1;i<ranges.length;i++)if(ranges[i][0]<ranges[i-1][1])return invalid();
   r.add('info','Правила Mango проверили заголовки, пути и размеры ZIP. Результат сканирования ClamAV указан отдельно.');
+  return {entries,total};
 }
 function inspectBytes(bytes,ext,r,rules){
   const has=(...prefix)=>prefix.every((byte,i)=>bytes[i]===byte);
@@ -224,15 +247,15 @@ function inspectBytes(bytes,ext,r,rules){
     r.add('warn','Файл OLE может содержать макросы или встроенные объекты.');
     return;
   }
+  if(pdf){inspectPdf(bytes,r);return}
+  if(ext==='json'){
+    if(bytes.length>DEFAULT_JSON_BYTES)r.add('unknown','Разбор JSON доступен до 4 МиБ.');
+    else try{parseJSON(utf8(bytes))}catch(error){r.add('warn',error.message)}
+  }
   const sample=bytes.subarray(0,MAX_TEXT);
   const encoding=has(255,254)?'utf-16le':has(254,255)?'utf-16be':'utf-8';
-  if(!pdf&&encoding==='utf-8'&&sample.includes(0))return;
+  if(encoding==='utf-8'&&sample.includes(0))return;
   const value=new TextDecoder(encoding).decode(sample);
-  if(pdf){
-    if(/\/(?:JS|JavaScript|OpenAction|Launch|EmbeddedFile)\b/i.test(value))
-      r.add('warn','В PDF найдены признаки автоматических действий или вложений.');
-    return;
-  }
   if(/^#!\s*\//.test(value)||/<script[\s>]|<iframe[\s>]|\b(?:powershell(?:\.exe)?|wscript\.shell|cmd\.exe)\b/i.test(value))
     r.add('warn','В начале файла найден сценарий, вставка страницы или вызов командной оболочки.');
   checkText(value,rules,r);
@@ -259,5 +282,164 @@ async function scan(file,rules){
   else inspectBytes(bytes,ext,r,rules);
   return {...r.result(),hash};
 }
+// Shared by the desktop hub and the Android WebView. Bound work before JSON.parse.
+// Keep duplicate handling consistent with Mango's desktop JSON data imports.
+const DEFAULT_JSON_BYTES=4*1024*1024;
+function checkSize(size,limit){
+  if(!Number.isSafeInteger(limit)||limit<1||limit>MAX_BYTES)fail('Проверьте ограничение размера файла.');
+  if(!Number.isSafeInteger(size)||size<0||size>limit)
+    fail('Файл недоступен или превышает лимит '+Math.ceil(limit/1024)+' КиБ.');
+}
+async function readBytes(file,limit){
+  checkSize(file?.size,limit);
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(bytes.length!==file.size)fail('Размер файла изменился. Выберите его заново.');
+  return bytes;
+}
+function utf8(bytes){
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+  catch{fail('Проверьте кодировку файла. Поддерживается UTF-8.')}
+}
+async function readText(file,limit=DEFAULT_JSON_BYTES){
+  return utf8(await readBytes(file,limit));
+}
+function parseJSON(text,limit=DEFAULT_JSON_BYTES){
+  if(typeof text!=='string')fail('Нужен текст JSON.');
+  checkSize(text.length,limit);
+  checkSize(new TextEncoder().encode(text).length,limit);
+  if(text.charCodeAt(0)===0xfeff)text=text.slice(1);
+  const levels=[];
+  let fields=1;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(ch==='['||ch==='{'){
+      if(levels.length>=32)fail('В JSON допускается до 32 уровней.');
+      levels.push(ch==='{'?new Set():null);
+    }else if(ch===']'||ch==='}')levels.pop();
+    else if(ch===','||ch===':'){
+      if(++fields>250000)fail('В файле слишком много полей JSON.');
+    }else if(ch==='"'){
+      const start=i++;
+      while(i<text.length&&text[i]!=='"'){if(text[i]==='\\')i++;i++}
+      const keys=levels[levels.length-1];
+      if(!keys)continue;
+      let next=i+1;
+      while(next<text.length&&/\s/.test(text[next]))next++;
+      if(text[next]!==':')continue;
+      let key;
+      try{key=JSON.parse(text.slice(start,i+1))}catch{fail('Проверьте имена полей JSON.')}
+      if(keys.has(key))fail('В JSON есть повторяющиеся ключи.');
+      keys.add(key);
+    }
+  }
+  try{
+    return JSON.parse(text,(_,value)=>{
+      if(typeof value==='number'&&(!Number.isFinite(value)||Number.isInteger(value)&&!Number.isSafeInteger(value)))
+        fail('Число вне диапазона.');
+      return value;
+    });
+  }catch{fail('Проверьте синтаксис или числа в JSON.')}
+}
+async function readJSON(file,limit=DEFAULT_JSON_BYTES){
+  return parseJSON(await readText(file,limit),limit);
+}
+function readCard(body){
+  const prefix='Mango CRM 37.3\n';
+  if(typeof body!=='string'||!body.startsWith(prefix))fail('Выберите письмо с заявкой Mango.');
+  const card=parseJSON(body.slice(prefix.length),128*1024);
+  if(!card||typeof card.id!=='string'||!card.item||typeof card.item!=='object'||Array.isArray(card.item))
+    fail('Проверьте карточку заявки.');
+  return card;
+}
+function pdfHeader(bytes){
+  const decoder=new TextDecoder('latin1');
+  const header=/^%PDF-(1\.[0-7]|2\.0)(?:[\r\n \t]|$)/.exec(decoder.decode(bytes.subarray(0,12)));
+  const complete=/%%EOF[\s\0]*$/.test(decoder.decode(bytes.subarray(-1024)));
+  return {version:header?.[1],complete};
+}
+function pdfOptions(data){
+  // Course files and offline library have a 64 MiB cap. Their document readers
+  // and the smaller 8/32 MiB editors all render from local bytes only.
+  if(!(data instanceof Uint8Array)||data.length>64*1024*1024)fail('Выберите PDF до 64 МиБ.');
+  const {version,complete}=pdfHeader(data);
+  if(!version||!complete)fail('Неверный или неполный PDF.');
+  return {data,isEvalSupported:false,disableAutoFetch:true,disableStream:true,
+    maxImageSize:12000000,canvasMaxAreaInBytes:48000000,enableXfa:false};
+}
+function inspectPdf(bytes,r){
+  const decoder=new TextDecoder('latin1');
+  const {version,complete}=pdfHeader(bytes);
+  if(!version||!complete)
+    r.add('warn','Нет ожидаемого заголовка или конца PDF. Документ может быть повреждён.');
+  // Only look for plain metadata markers. Do not render the document or open links.
+  for(let start=0;start<bytes.length;start+=MAX_TEXT){
+    const sample=decoder.decode(bytes.subarray(Math.max(0,start-24),start+MAX_TEXT));
+    if(/\/(?:JS|JavaScript|OpenAction|Launch|EmbeddedFile|RichMedia)\b/i.test(sample))
+      r.add('warn','В PDF найдены признаки автоматических действий или вложений.');
+    if(/\/Encrypt\b/.test(sample))r.add('warn','В PDF есть признак шифрования. Содержимое может быть недоступно.');
+  }
+  return version;
+}
+function label(text){
+  return text.slice(0,160).replace(/[\x00-\x1f\x7f-\x9f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g,'�')+(text.length>160?'…':'');
+}
+// Pass bounded slices of stored ZIP data to the backup checker.
+// Always rebuild an archive from verified entries, never reuse the source blob.
+async function readCopy(file){
+  const bytes=await readBytes(file,12*1024*1024),r=report();
+  const zip=inspectZip(bytes,r,true),result=r.result();
+  if(!zip||result.level!=='info')fail(result.reasons[0]);
+  return zip.entries;
+}
+async function preview(file){
+  const warnings=[],r={add(level,note){if(level!=='info'&&!warnings.includes(note))warnings.push(note)}};
+  const ext=checkName(String(file?.name||''),r);
+  const items=[];
+  if(ext==='json'){
+    const value=await readJSON(file);
+    const array=Array.isArray(value),object=value!==null&&typeof value==='object';
+    const keys=object&&!array?Object.keys(value):[];
+    const summary=array?'Записей в массиве · '+value.length:object?'Полей верхнего уровня · '+keys.length:'Одно значение';
+    for(const key of keys.slice(0,12))items.push(label(key));
+    return {type:'JSON',summary,items,warnings};
+  }
+  if(ext!=='pdf'&&!/^(zip|docx|xlsx|pptx|odt|ods|odp|epub)$/.test(ext))
+    fail('Выберите JSON до 4 МиБ или PDF, ZIP, DOCX, XLSX, PPTX, ODT, ODS, ODP, EPUB до 32 МиБ.');
+  const bytes=await readBytes(file,MAX_BYTES);
+  if(ext==='pdf'){
+    const version=inspectPdf(bytes,r);
+    if(!version)fail('Заголовок PDF не распознан.');
+    items.push('Проверены открытые метки. Страницы, ссылки и вложения не открывались.');
+    return {type:'PDF',summary:'Версия '+version+' · '+bytes.length+' байт',items,warnings};
+  }
+  if(![0x04034b50,0x06054b50].includes(bytes.length>=4&&new DataView(bytes.buffer).getUint32(0,true)))
+    fail('Заголовок ZIP не распознан.');
+  const zip=inspectZip(bytes,r,true);
+  if(!zip)fail(warnings.join(' ')||'Не удалось прочитать каталог ZIP.');
+  for(const entry of zip.entries.slice(0,12))items.push(label(entry.name)+' · '+entry.size+' байт');
+  const summary='Записей · '+zip.entries.length+'  /  Объём по каталогу · '+zip.total+' байт';
+  if(!warnings.length&&root.MangoGuardZip376?.verifyManifest){
+    try{
+      const verified=await root.MangoGuardZip376.verifyManifest(zip.entries);
+      if(verified)items.unshift('Копия Mango · SHA-256 совпадает с описью для файлов · '+verified);
+    }catch{warnings.push('Не удалось подтвердить совпадение файлов с описью Mango.')}
+  }
+  return {type:ext.toUpperCase(),summary,items,warnings};
+}
+function selfTest(){
+  const rejects=(input,limit)=>{try{parseJSON(input,limit);return false}catch{return true}};
+  const tests=[
+    ()=>parseJSON('{"a":[1]}').a[0]===1,
+    ()=>rejects('{"a":1,"a":2}'),
+    ()=>rejects('['.repeat(33)+']'.repeat(33)),
+    ()=>rejects('"ё"',3),
+    ()=>inspectPdf(new TextEncoder().encode('%PDF-1.7\n%%EOF'),report())==='1.7',
+    ()=>{const empty=new Uint8Array(22);empty.set([80,75,5,6]);return inspectZip(empty,report(),true)?.entries.length===0}
+  ];
+  let ok=true;
+  for(const test of tests)try{if(!test())ok=false}catch{ok=false}
+  return {ok,checks:tests.length};
+}
+root.MangoImport380=Object.freeze({parseJSON,readJSON,readText,readCard,readCopy,pdfOptions,preview,selfTest});
 root.MangoGuardCore376=Object.freeze({text,scan,parseRules,MAX_BYTES,MAX_RULES_BYTES});
 })(globalThis);

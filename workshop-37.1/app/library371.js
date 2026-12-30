@@ -420,7 +420,7 @@ window.MangoLocal=(()=>{
    if(l.kind==='pdf'){
     const lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='/pdf.worker.min.mjs';
     const raw=await op('mediaOpen',args,true);
-    const doc=await lib.getDocument({data:raw,isEvalSupported:false,disableAutoFetch:true,disableStream:true}).promise;
+    const doc=await lib.getDocument(MangoImport380.pdfOptions(raw)).promise;
     if(stamp!==session){await doc.destroy();return}
     pdf=doc;await jump(l.position)
    }else{

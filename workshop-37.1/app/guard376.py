@@ -36,11 +36,20 @@ def compare(old, new):
 
 def _run(db, project, req):
     op = req['action']
+    if op in ('access380', 'authorize380', 'health380'):
+        import security380
+        if op == 'health380':
+            return dict(policy=security380.policy(db), ok=db.execute('PRAGMA quick_check(1)').fetchone()[0]=='ok')
+        return security380.access(db, req)
     if op == 'list':
         items = [dict(r) for r in db.execute('SELECT id, kind, name, size, hash, at FROM items ORDER BY at DESC')]
         history = [json.loads(r[0]) for r in db.execute('SELECT info FROM events ORDER BY n DESC LIMIT 100')]
         row = db.execute('SELECT value FROM settings WHERE id=1').fetchone()
-        return dict(items=items, history=history, rules=row[0] if row else '')
+        result = dict(items=items, history=history, rules=row[0] if row else '')
+        backup = db.execute('SELECT value FROM settings WHERE id=2').fetchone()
+        if backup:
+            result['previous'] = backup[0]
+        return result
     if op == 'event':
         data = req['entry']
         check(isinstance(data, dict) and set(data)=={'level','title','at'} and
@@ -52,7 +61,13 @@ def _run(db, project, req):
     if op == 'rules':
         value = req['value']
         check(type(value) is str and len(value.encode()) <= 2*MIB)
-        db.execute('INSERT OR REPLACE INTO settings VALUES (1,?)',(value,))
+        row = db.execute('SELECT value FROM settings WHERE id=1').fetchone()
+        current = row[0] if row else ''
+        if 'expected' in req:
+            check(sha(current.encode()) == req['expected'], 'Правила уже изменились. Откройте раздел заново.')
+        if value != current:
+            db.execute('INSERT OR REPLACE INTO settings VALUES (2,?)', (current,))
+            db.execute('INSERT OR REPLACE INTO settings VALUES (1,?)', (value,))
         return {}
     if op in ('put','project'):
         if op == 'project':

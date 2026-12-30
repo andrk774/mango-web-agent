@@ -5,6 +5,8 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.regex.*;
+import java.util.HashSet;
+import java.util.Set;
 import javax.net.ssl.*;
 import org.json.*;
 
@@ -14,7 +16,31 @@ final class MailCore {
     private final String identity;
     private URL url;
     private SSLSocketFactory tls;
-    private String device,token;
+    private String device,token,peer;
+    private volatile Set<String> profiles = new HashSet<>();
+    private volatile String selection = "local";
+    private static final Pattern ID = Pattern.compile("[0-9a-f]{32}");
+
+    // Only mailbox projects known after load or a committed save can use profile-scoped services.
+    private static Set<String> profileIds(JSONObject data) throws Exception {
+        Set<String> ids = new HashSet<>();
+        if(data == null)return ids;
+        data.getJSONArray("rows");
+        data.getJSONArray("acks");
+        JSONArray nodes=data.getJSONArray("nodes");
+        for(int i=0;i<nodes.length();i++){
+            Object id=nodes.getJSONObject(i).get("id");
+            if(!(id instanceof String key) || !ID.matcher(key).matches() || !ids.add(key))throw new IOException();
+        }
+        return ids;
+    }
+    private boolean known(String id){return "local".equals(id) || profiles.contains(id);}
+    boolean select(String id){
+        selection = known(id) ? id : null;
+        return selection != null;
+    }
+    boolean active(String id){return id!=null && id.equals(selection) && known(id);}
+
     private volatile HttpsURLConnection active;
     volatile boolean visible;
     static final Pattern QR=Pattern.compile("mangobridge://hub/([0-9.]{7,15})/([0-9]{4,5})/([0-9a-f]{64})/([A-Za-z0-9_-]{43})");
@@ -28,18 +54,33 @@ final class MailCore {
         int b=Integer.parseInt(a[1]);
         if(!(a[0].equals("10")||a[0].equals("172")&&b>=16&&b<=31||a[0].equals("192")&&b==168))throw new IOException();
     }
+    static boolean validPair(String qr){
+        if(qr==null || qr.length()>160)return false;
+        Matcher m=QR.matcher(qr);
+        if(!m.matches())return false;
+        try{validate(m);return true;}catch(IOException invalid){return false;}
+    }
     private JSONObject database(JSONObject d,boolean write)throws Exception{
         synchronized(MailCore.class){
             Path legacy=store.resolveSibling("mail.json.bak");
             if(!Files.exists(store)&&Files.isRegularFile(legacy))
                 Files.move(legacy,store,StandardCopyOption.ATOMIC_MOVE);
             JSONObject previous;
-            try{previous=new JSONObject(new String(Files.readAllBytes(store),StandardCharsets.UTF_8));}
+            try{
+                if(Files.size(store)>10*1024*1024)throw new IOException();
+                previous=new JSONObject(StandardCharsets.UTF_8.newDecoder().decode(
+                    java.nio.ByteBuffer.wrap(Files.readAllBytes(store))).toString());
+            }
             catch(NoSuchFileException empty){previous=new JSONObject().put("version",0);}
-            if(!write)return previous;
+            if(!write){
+                profiles=profileIds(previous.has("data")?previous.getJSONObject("data"):null);
+                return previous;
+            }
             if(previous.getInt("version")!=d.getInt("version"))
                 return new JSONObject().put("error","Почта обновилась. Откройте приложение заново.");
-            int version=d.getInt("version")+1;
+            Set<String> next = profileIds(d.getJSONObject("data"));
+            if(!next.containsAll(profiles))throw new IOException();
+            int version=Math.addExact(d.getInt("version"),1);
             byte[] raw=new JSONObject().put("version",version).put("data",d.getJSONObject("data")).toString().getBytes(StandardCharsets.UTF_8);
             if(raw.length>10*1024*1024)return new JSONObject().put("error","Почта заполнена. Удалите ненужные черновики или доставленные письма.");
             Path tmp=store.resolveSibling("mail.json.pending");
@@ -47,6 +88,7 @@ final class MailCore {
                 stream.write(raw);stream.getFD().sync();
             }
             Files.move(tmp,store,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            profiles=next;
             return new JSONObject().put("version",version);
         }
     }
@@ -57,11 +99,14 @@ final class MailCore {
         finally{con.disconnect();active=null;}
     }
     JSONObject joinValidated(Matcher m)throws Exception{
-        token=null;url=new URL("https://"+m.group(1)+":"+m.group(2));tls=WorkshopWire.factory(m.group(3));
+        token=null;peer=null;url=new URL("https://"+m.group(1)+":"+m.group(2));tls=WorkshopWire.factory(m.group(3));
         JSONObject v=send(m.group(4),new JSONObject().put("op","deckJoin").put("client","post11"));
         if(v.has("error"))return v;
-        device=v.getString("device");token=v.getString("token");
-        return new JSONObject().put("label",v.getString("label"));
+        String id=v.getString("device"),key=v.getString("token"),label=v.getString("label");
+        if(!ID.matcher(id).matches()||!key.matches("[a-zA-Z0-9_-]{43}")||label.isEmpty()||label.length()>256)
+            throw new IOException();
+        device=id;token=key;
+        return new JSONObject().put("label",label);
     }
     JSONObject perform(JSONObject d)throws Exception{
         String op=d.getString("op");
@@ -76,13 +121,33 @@ final class MailCore {
         if(token==null)throw new IOException();
         JSONObject msg=new JSONObject().put("device",device).put("op","deck");
         if(op.equals("leave")){
-            try{return send(token,msg.put("action","leave"));}finally{token=null;}
+            try{return send(token,msg.put("action","leave"));}finally{token=null;peer=null;}
         }
         if(op.equals("status"))return send(token,msg.put("action","status"));
         if(!op.equals("exchange"))throw new IOException();
         msg.put("cap","mail").put("action","mail").put("identity",identity).put("generation",d.getInt("generation"));
-        if(d.optBoolean("probe"))msg.put("probe",true);
-        else msg.put("node",d.getString("node")).put("send",d.getJSONArray("send")).put("ack",d.getJSONArray("ack"));
-        return send(token,msg);
+        if(Boolean.TRUE.equals(d.opt("probe"))){
+            peer=null;
+            JSONObject result=send(token,msg.put("probe",true));
+            if(!result.has("error")){
+                Object id=result.get("node");
+                if(!(id instanceof String node) || !ID.matcher(node).matches())throw new IOException();
+                peer=node;
+            }
+            return result;
+        }
+        if(peer==null||!peer.equals(d.get("node"))||!profiles.contains(peer))throw new IOException();
+        JSONArray out=d.getJSONArray("send"),acks=d.getJSONArray("ack"),batch=new JSONArray();
+        if(out.length()>12||acks.length()>100)throw new IOException();
+        for(int i=0;i<acks.length();i++)
+            if(!ID.matcher(acks.getString(i)).matches())throw new IOException();
+        for(int i=0;i<out.length();i++){
+            JSONObject item=out.getJSONObject(i);
+            if(!peer.equals(item.get("node"))||!"out".equals(item.get("kind"))||item.optBoolean("delivered")
+                    ||!ID.matcher(item.getString("id")).matches())throw new IOException();
+            batch.put(new JSONObject().put("id",item.getString("id")).put("title",item.getString("title"))
+                .put("body",item.getString("body")).put("room",item.optString("room","")));
+        }
+        return send(token,msg.put("node",peer).put("send",batch).put("ack",acks));
     }
 }

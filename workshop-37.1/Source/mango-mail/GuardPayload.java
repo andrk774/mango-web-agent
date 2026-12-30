@@ -15,6 +15,7 @@ final class GuardPayload implements Closeable {
     boolean begin(File cache,String value,int size) {
         if(file!=null || size<0 || size>MAX_BYTES || value==null || value.length()>140 ||
            value.startsWith(".") || value.indexOf('.')<1 || value.contains("/") || value.contains("\\"))return false;
+        if("Mango-Security.json".equalsIgnoreCase(value) && size>4*1024*1024)return false;
         name=value.replaceAll("[^a-zA-Zа-яА-ЯёЁ0-9._ ()-]","_");
         mime=switch (name.substring(name.lastIndexOf('.')+1).toLowerCase(Locale.ROOT)) {
             case "bin" -> "application/octet-stream";

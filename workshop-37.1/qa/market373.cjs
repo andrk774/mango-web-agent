@@ -19,6 +19,7 @@ const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
   });
   await p.goto('http://offline.test/');
   await p.addStyleTag({content:read(variant==='mobile'?(fs.existsSync(path.join(__dirname,'../android/assets/post.css'))?'android/assets/post.css':'Source/mango-mail/assets/post.css'):'app/hub37.css')+read('app/market373.css')});
+  await p.addScriptTag({content:read('app/guard-core376.js')});
   await p.addScriptTag({content:read('app/market373.js')});
   await p.evaluate(variant=>{
     window.mangoSaveFile=async(name,data)=>{window.saved={name,data};return true};

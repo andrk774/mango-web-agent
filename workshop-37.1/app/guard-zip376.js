@@ -114,5 +114,43 @@ globalThis.MangoGuardZip376=(()=>{
   }
   return {added,changed,removed:Array.from(previous.values(),row=>row.name),same};
  }
- return {create,compare};
+ // Recognise Mango copies, including 37.x. Check only bounded, stored entries
+ // against the copy's own index. This does not authenticate the sender.
+ async function checkedCopy(entries){
+  const index=entries.find(entry=>entry.name==='index.json');
+  if(!index||!entries.some(entry=>entry.name.startsWith('files/')))return 0;
+  if(entries.length>MAX_FILES+1||!index.stored||index.size>128*1024||
+     entries.some(entry=>entry.flags!==0x0800||!entry.stored||entry.crc!==crc32(entry.stored)))
+    throw Error('Неподдерживаемая опись Mango.');
+  const manifest=MangoImport380.parseJSON(new TextDecoder('utf-8',{fatal:true}).decode(index.stored),128*1024);
+  validate(manifest);
+  const files=new Map(entries.map(entry=>[entry.name,entry]));
+  if(manifest.length!==entries.length-1||files.size!==entries.length)throw Error('Проверьте состав копии.');
+  for(const item of manifest){
+   const file=files.get('files/'+item.name);
+   if(!file?.stored||file.size!==item.size||file.stored.length!==item.size)
+     throw Error('Проверьте размеры файлов в копии.');
+   const sum=await crypto.subtle.digest('SHA-256',file.stored);
+   const hash=Array.from(new Uint8Array(sum),b=>b.toString(16).padStart(2,'0')).join('');
+   if(hash!==item.hash)throw Error('Опись не совпадает с файлами копии.');
+  }
+  return {manifest:manifest.map(({name,size,hash})=>({name,size,hash})),files};
+ }
+ async function verifyManifest(entries){
+  const copy=await checkedCopy(entries);
+  return copy?copy.manifest.length:0;
+ }
+ async function restore(file){
+  const copy=await checkedCopy(await MangoImport380.readCopy(file));
+  if(!copy)throw Error('Нужен ZIP, созданный в разделе «Защита» Mango.');
+  const archive=writer();
+  for(const item of copy.manifest){
+   const entry=copy.files.get('files/'+item.name),{date,time}=entry;
+   const modified=new Date(1980+(date>>>9),((date>>>5)&15)-1,date&31,time>>>11,(time>>>5)&63,(time&31)*2);
+   archive.add('files/'+item.name,entry.stored,modified);
+  }
+  archive.add('index.json',utf8.encode(JSON.stringify(copy.manifest)),Date.now());
+  return {blob:archive.finish(),manifest:copy.manifest};
+ }
+ return {create,compare,verifyManifest,restore};
 })();

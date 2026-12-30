@@ -36,8 +36,9 @@ async function display37(d){
  let file=null;
  if(d.kind==='pdf'){
   const pdf=await import('./pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc='/pdf.worker.min.mjs';
-  file=await pdf.getDocument({data:Uint8Array.from(atob(d.body),c=>c.charCodeAt(0)),isEvalSupported:false,disableAutoFetch:true,disableStream:true,useSystemFonts:true,maxImageSize:12000000}).promise;
-  if(!file.numPages||file.numPages>300)throw Error('PDF до 300 страниц')
+  const options=MangoImport380.pdfOptions(Uint8Array.from(atob(d.body),c=>c.charCodeAt(0)));
+  file=await pdf.getDocument({...options,useSystemFonts:true}).promise;
+  if(!file.numPages||file.numPages>300){await file.destroy();throw Error('PDF до 300 страниц')}
  }
  if(pdf37)await pdf37.destroy();
  doc37=d;pdf37=file;page37=1;offset37=0;undo37=[];redo37=[];dirty37=false;$('drawer').open=false;

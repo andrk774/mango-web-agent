@@ -6,7 +6,7 @@ from pathlib import Path
 if __name__=='__main__':
     sys.path.insert(0,str(Path(__file__).resolve().parent))
 import writing372
-from formats372 import csv_reader,json_pairs
+from formats372 import csv_reader,read_json
 
 # Input, output, external dependency, label
 STEPS = {
@@ -111,7 +111,7 @@ def convert(step,body):
     elif step in ('json','csv'):
         try:
             if step=='json':
-                data=json.loads(body,object_pairs_hook=json_pairs)
+                data=read_json(body,LIMIT)
             else:
                 reader=csv_reader(body)
                 keys=[s.strip() for s in next(row for row in reader if row)]

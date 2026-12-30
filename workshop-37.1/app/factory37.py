@@ -1,6 +1,6 @@
 """Profile-local team definitions. Skills operate on text only."""
 import csv,json,re,math
-from formats372 import csv_reader,json_pairs
+from formats372 import csv_reader,read_json
 from project import guarded,dump,atomic,uid,text,check
 import assist37,tasks367
 
@@ -287,8 +287,7 @@ def local(x,query,body):
         return '\n'.join(dict.fromkeys(re.findall(pattern,body,re.I))) or 'Ссылок нет'
     if skill=='json':
         try:
-            def invalid(v):raise ValueError
-            json.loads(body,parse_constant=invalid,object_pairs_hook=json_pairs)
+            read_json(body,4*1024*1024)
         except json.JSONDecodeError as e:return f'Ошибка JSON · строка {e.lineno}, столбец {e.colno}'
         except (ValueError,RecursionError) as e:
             return str(e) if 'JSON' in str(e) else 'Значение или глубина JSON не поддерживается'

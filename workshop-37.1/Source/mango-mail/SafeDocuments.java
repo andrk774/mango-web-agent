@@ -28,6 +28,12 @@ final class SafeDocuments extends WebChromeClient {
         this.host=host;this.io=io;this.trusted=trusted;this.notifyExport=notifyExport;
     }
     private boolean available(){ return callback==null && encoded==null && staged==null && trusted.getAsBoolean(); }
+    @Override public void onPermissionRequest(android.webkit.PermissionRequest request) {
+        request.deny(); // The QR scanner is a separate native activity.
+    }
+    @Override public void onGeolocationPermissionsShowPrompt(String origin, android.webkit.GeolocationPermissions.Callback callback) {
+        callback.invoke(origin,false,false);
+    }
     @Override public boolean onJsConfirm(WebView view,String url,String message,android.webkit.JsResult answer){
         if(!trusted.getAsBoolean() || host.isFinishing()){answer.cancel();return true;}
         try{

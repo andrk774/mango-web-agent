@@ -216,15 +216,17 @@ function CreativeMedia({C,on,pick,saveFile,pdf,base,book,activeSession}){
  async function importPdf(file){
   check(file.size<=32*1024**2,'PDF до 32 МиБ');
   const lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='/pdf.worker.min.mjs';
-  const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableAutoFetch:true,disableStream:true,maxImageSize:12000000}).promise;
+  const doc=await lib.getDocument(MangoImport380.pdfOptions(new Uint8Array(await file.arrayBuffer()))).promise;
   try{
    check(doc.numPages+pages.length<=12,'Всего до 12 страниц');
+   const imported=[];
    for(let i=1;i<=doc.numPages;i++){
     const p=await doc.getPage(i),v=p.getViewport({scale:1}),view=p.getViewport({scale:2000/Math.max(v.width,v.height)});
     const canvas=D.canvas(Math.ceil(view.width),Math.ceil(view.height));
     await p.render({canvasContext:canvas.getContext('2d'),viewport:view}).promise;
-    addScan(canvas,(await p.getTextContent()).items.map(s=>s.str).join(' ').trim().slice(0,100000));p.cleanup()
+    imported.push({canvas,text:(await p.getTextContent()).items.map(s=>s.str).join(' ').trim().slice(0,100000)});p.cleanup()
    }
+   for(const {canvas,text} of imported)addScan(canvas,text)
   }finally{await doc.destroy()}
  }
  on('Paper',()=>pick('image/jpeg,image/png,image/webp,.pdf',async files=>{

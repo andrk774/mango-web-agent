@@ -63,7 +63,11 @@ async function mobileStore(profile){
     }else if(action==='remove'){
      assert(item&&item.hash===a.hash&&a.approved,'Запись изменилась.');
      table.delete(a.id);data.items=data.items.filter(i=>i.id!==a.id);
-    }else if(action==='rules')data.rules=a.value;
+    }else if(action==='rules'){
+     assert(typeof a.value==='string'&&new Blob([a.value]).size<=core.MAX_RULES_BYTES,'Слишком большой список.');
+     assert(data.rules===a.before,'Правила уже изменились. Обновите раздел.');
+     if(data.rules!==a.value){data.previous=data.rules;data.rules=a.value}
+    }
     else if(action==='event')data.history=[a.entry,...data.history].slice(0,100);
     else throw Error('Неизвестная операция.');
     table.put(data,'catalog');
@@ -100,7 +104,7 @@ function back(){
 function renderFrame(root){
  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Mango Защита');
  root.innerHTML=`<div class="g-wrap">
-  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>37.9</small></div>
+  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.0</small></div>
    <button type="button" data-g="close">Закрыть ×</button></div>
   <div class="g-hero">
    <div><span class="g-eyebrow">НА ЭТОМ УСТРОЙСТВЕ</span><h2>Защита</h2><p>Проверка без отправки файлов и ссылок в сеть</p></div>
@@ -115,7 +119,7 @@ function renderFrame(root){
   <div class="g-tabs" role="group" aria-label="Разделы защиты"></div>
   <div class="g-msg" role="status" aria-live="polite"></div>
   <div class="g-pane"></div>
-  <p class="g-foot">Проверка запускается вручную. Даже с актуальными базами возможны пропуски. Оставляйте системную антивирусную защиту включённой.</p>
+  <p class="g-foot">Проверка файлов запускается вручную. Даже с актуальными базами возможны пропуски. Оставляйте системную антивирусную защиту включённой.</p>
  </div>`;
 }
 async function open(options){
@@ -144,12 +148,19 @@ async function open(options){
  let engine, state=empty(),rules=parse(''),page='scan',message=options.text||'',results=[],textResult,delta,permissions;
  const current=()=>assert(s===active,'Окно закрыто.');
  const store=async(...args)=>{
-  current();const v=await s.store(...args);current();
-  if(['put','remove','rules'].includes(args[0]))changes?.postMessage('changed');
+  current();
+  if(args[0]==='rules'){
+   const before=state.rules;
+   args[1]=mobile?{...args[1],before}:{...args[1],expected:await hash(new Blob([before]))};
+   current();
+  }
+  const v=await s.store(...args);current();
+  if(['put','remove','rules','access380'].includes(args[0]))changes?.postMessage('changed');
   return v;
  };
  s.invalidate=()=>{
   if(!s.busy)run(async()=>{
+   if(page==='security')await inspectSecurity(false);
    await reload();draw(page);
    if(!rules.invalid)say('В другом окне изменены правила или хранилище. Данные обновлены.');
   });
@@ -375,7 +386,7 @@ async function open(options){
  }
  function parseApps(raw){
   assert(typeof raw==='string'&&raw.length<=4*MB,'Нужен отчёт разрешений до 4 МиБ.');
-  const list=JSON.parse(raw);
+  const list=window.MangoImport380.parseJSON(raw,4*MB);
   assert(Array.isArray(list)&&list.length<=5000,'Ожидается список приложений Android.');
   return list.map(a=>{
    assert(a&&typeof a.label==='string'&&typeof a.packageName==='string'&&[a.requested,a.granted].every(x=>Array.isArray(x)&&x.length<=1500&&x.every(y=>typeof y==='string')),'Некорректная запись в отчёте.');
@@ -400,7 +411,7 @@ async function open(options){
   else card.append(note('На телефоне откройте «Защита» → «Разрешения», проверьте приложения и сохраните отчёт. Перенесите его на ПК удобным способом.'));
   tools.append(picker('Открыть отчёт JSON','appsFile',false,async files=>{
    assert(files[0].size<=4*MB,'Отчёт больше 4 МиБ.');
-   await apps(await files[0].text());
+   await apps(await window.MangoImport380.readText(files[0],4*MB));
   }));
   if(permissions)tools.append(button('Сохранить отчёт',async()=>{
    if(confirm('В отчёте будут названия приложений и их разрешения. Сохранить JSON?')){
@@ -470,14 +481,35 @@ async function open(options){
   if(!state.history.length)pane.append(div('g-empty',note('Здесь появятся результаты проверок.')));
   for(const e of state.history)pane.append(div('g-event',badge(e.level,e.level==='info'?'Запись':statusNames[e.level]),el('span',e.title),el('small',stamp(e.at))));
  }
+ let report380;
+ async function inspectSecurity(recordEvent=true){
+  say('Проверяю настройки и файлы программы…');
+  engine=await av.status();
+  current();
+  report380=await window.MangoSecurity380.inspect({mobile,profile,store,engine,hash});
+  current();
+  if(recordEvent){
+   const count=report380.checks.filter(x=>!x.ok).length;
+   await log(count?'warn':'info','Самопроверка защиты · требуют внимания '+count+' из '+report380.checks.length);
+  }
+  say('');
+ }
+ async function refreshSecurity(recordEvent=true){
+  await inspectSecurity(recordEvent);await reload();draw('security');
+ }
+ function securityPage(){
+  window.MangoSecurity380.render(pane,{el,div,heading,note,row,button,picker,save,parse,assert,badge,
+   state,hash,record,store,say,log,current,mobile,profile,report:report380,refresh:refreshSecurity,
+   show:async which=>{await reload();draw(which)}});
+ }
  function draw(which){
   current();page=which;
   pane.replaceChildren();tabs.replaceChildren();
-  for(const [k,label] of [['scan','Проверка'],['vault','Карантин'],['projects','Проекты'],['apps','Разрешения'],['rules','Базы'],['journal','Журнал']]){
-   const b=button(label,async()=>{await reload();if(k==='rules')engine=await av.status();draw(k)},'',k);
+  for(const [k,label] of [['scan','Проверка'],['security','Безопасность'],['vault','Карантин'],['projects','Проекты'],['apps','Разрешения'],['rules','Базы'],['journal','Журнал']]){
+   const b=button(label,async()=>{if(k==='security')return refreshSecurity();await reload();if(k==='rules')engine=await av.status();draw(k)},'',k);
    b.setAttribute('aria-pressed',String(page===k));tabs.append(b);
   }
-  ({scan:scanPage,vault:()=>storagePage(true),projects:()=>storagePage(false),apps:appsPage,rules:rulesPage,journal:journalPage})[page]();
+  ({scan:scanPage,security:securityPage,vault:()=>storagePage(true),projects:()=>storagePage(false),apps:appsPage,rules:rulesPage,journal:journalPage})[page]();
  }
  await run(async()=>{
   const adapter=mobile?await mobileStore(profile):desktopStore();
@@ -485,6 +517,10 @@ async function open(options){
   s.store=adapter;
   engine=await av.status();
   await reload();draw('scan');
+  if(!window.MangoImport380?.selfTest()?.ok){
+   await log('warn','Самопроверка импорта не пройдена.');
+   say('Проверка импорта не пройдена. Проверьте установку Mango.',true);
+  }
   if(options.file)await checkFiles([options.file]);
   else if(message.trim())await checkMessage();
  });

@@ -47,20 +47,14 @@ public final class Motion extends Activity {
             android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::onBackPressed);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         String profile=getIntent().getStringExtra("profile");
+        if(profile!=null&&!profile.isEmpty()&&!profile.matches("[0-9a-f]{32}")){finish();return;}
         String namespace=profile==null||profile.isEmpty()?"motion":
             "motion-"+UUID.nameUUIDFromBytes(profile.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         origin="https://"+namespace+".mango.invalid/";
         home=origin+"motion374.html";
         forma=origin+"forma375.html";
         web=new WebView(this);
-        WebSettings s=web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setAllowFileAccess(false);s.setAllowContentAccess(false);
-        s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);
-        s.setGeolocationEnabled(false);s.setDomStorageEnabled(true);
-        s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(false);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        Security380.configure(web);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
                 return !r.isForMainFrame() || !"GET".equals(r.getMethod()) || !bundled(r.getUrl());
@@ -75,9 +69,7 @@ public final class Motion extends Activity {
                 if("GET".equals(req.getMethod())&&FILES.contains(name)&&req.isForMainFrame()==name.endsWith(".html")
                     &&(origin+name).equals(uri.buildUpon().fragment(null).clearQuery().build().toString())){
                     String type=name.endsWith(".html")?"text/html":name.endsWith(".js")?"text/javascript":"text/css";
-                    Map<String,String> headers=new HashMap<>();
-                    headers.put("Content-Security-Policy","default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-src 'none'");
-                    headers.put("Cache-Control","no-store");
+                    Map<String,String> headers=Security380.headers(true);
                     try{return new WebResourceResponse(type,"UTF-8",200,"OK",headers,getAssets().open(name));}
                     catch(IOException ignored){}
                 }
@@ -108,12 +100,14 @@ public final class Motion extends Activity {
     @Override protected void onDestroy(){
         visible=false;closed=true;main.removeCallbacks(timeout);
         stopSpeech();bridge.voiceClear();bridge.dispose();
-        documents.cancel();web.destroy();io.shutdown();super.onDestroy();
+        if(documents!=null)documents.cancel();
+        if(web!=null)web.destroy();
+        io.shutdown();super.onDestroy();
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         if(request==SAVE)bridge.write(result,data);
-        else documents.result(request,result,data);
+        else if(documents!=null)documents.result(request,result,data);
     }
     private void stopSpeech(){
         utterance=null;
@@ -178,7 +172,7 @@ public final class Motion extends Activity {
             main.post(()->{if(utterance!=null)voiceDone(false);});
         }
         @JavascriptInterface public synchronized int voiceSize(){
-            return closed||wav==null||wav.length()>32*1024*1024?0:(int)wav.length();
+            return !trusted()||wav==null||wav.length()>32*1024*1024?0:(int)wav.length();
         }
         @JavascriptInterface public synchronized String voiceRead(int offset){
             int size=voiceSize();

@@ -1,5 +1,6 @@
 """Bounded offline readers. No extraction, external links, live HTML or scripts."""
-import base64,datetime,io,json,re,zipfile
+import base64,datetime,io,re,zipfile
+from formats372 import checked_entries,read_json
 from email import policy
 from email.parser import BytesParser
 from email.utils import parseaddr
@@ -85,13 +86,11 @@ def qwk(blob,encoding):
     check(encoding in ('cp866','cp437','cp1251'))
     decode=lambda b:plain(b.decode(encoding,'replace'),120000)
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
-        files=z.infolist()
-        check(len(files)<=160 and sum(i.file_size for i in files)<=12*M,'Пакет QWK слишком большой')
+        files=checked_entries(z,160,12*M)
         contents={}
         for entry in files:
             if entry.is_dir():continue
             path=PurePosixPath(entry.filename.replace('\\','/'))
-            check(not path.is_absolute() and '..' not in path.parts and not entry.flag_bits&1 and entry.compress_type in (0,8),'Проверьте пути и сжатие QWK')
             name=path.name.upper()
             check(name not in contents,'Повтор имени внутри QWK')
             contents[name]=z.read(entry)
@@ -119,17 +118,25 @@ def qwk(blob,encoding):
         if extras:parts.append(mail('extra-'+sha(blob),'Вложения пакета','QWK','Файлы пакета без привязки к письму',files=extras))
         return parts
 def portable(data):
-    packet=json.loads(data)
-    check(packet.get('format')=='MangoPost/1' and type(packet.get('items'))==list,'Нужен пакет MangoPost/1')
+    packet=read_json(data,8*M)
+    check(type(packet) is dict and packet.get('format')=='MangoPost/1' and type(packet.get('items'))==list,'Нужен пакет MangoPost/1')
     out=[]
     check(len(packet['items'])<=300)
+    seen=set()
     for x in packet['items']:
+        check(type(x) is dict and type(x.get('id')) is str,'Проверьте запись MangoPost')
         key=x['id'];check(re.fullmatch('[a-f0-9]{32}',key))
+        identity=(key,x.get('receipt') is True)
+        check(identity not in seen,'В пакете повторяется запись')
+        seen.add(identity)
         if x.get('receipt') is True:
             out.append(item('receipt','ack-'+key,title='Подтверждение '+key[:12],ref=key,proof=text(x['proof'],64)))
         else:
             files=[]
+            check(all(type(x.get(k)) is str for k in ('title','sender','body')),'Проверьте текст письма')
+            check(type(x.get('files',[])) is list and len(x.get('files',[]))<=32,'Слишком много вложений')
             for f in x.get('files',[]):
+                check(type(f) is dict and all(type(f.get(k)) is str for k in ('name','data','digest')),'Проверьте вложения')
                 a=attachment(f['name'],base64.b64decode(f['data'],validate=True));check(a['digest']==f['digest'],'Повреждено вложение')
                 files.append(a)
             check(len(files)<=32)
@@ -137,6 +144,7 @@ def portable(data):
                             ref=key,proof=sha(dump(x))))
     return out
 def read(req):
+    check(type(req.get('payload')) is str and len(req['payload'])<=4*((8*M+2)//3),'Размер пакета до 8 МиБ')
     data=base64.b64decode(req['payload'],validate=True)
     check(0<len(data)<=8*M,'Размер пакета до 8 МиБ')
     ext=req['name'].lower().rsplit('.',1)[-1]

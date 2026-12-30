@@ -38,7 +38,7 @@ window.MangoOffline=(()=>{
  }
  async function previewPDF(box,api,title){
   const old=view,lib=await import('./pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='/pdf.worker.min.mjs';
-  const doc=await lib.getDocument({data:await api('preview',{},true),isEvalSupported:false,disableAutoFetch:true,disableStream:true}).promise;
+  const doc=await lib.getDocument(MangoImport380.pdfOptions(await api('preview',{},true))).promise;
   if(view!==old){await doc.destroy();return}
   pdf=doc;
   let num=1,seq=0;

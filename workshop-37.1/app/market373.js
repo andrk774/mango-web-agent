@@ -429,7 +429,7 @@ window.mountMarket373=function(container,mode,namespace){
       if(!f)return;
       if(f.size>24000000)fail('Размер копии превышает 24 МБ.');
       let bundle;
-      try{bundle=JSON.parse(await f.text());}catch{fail('Не удалось прочитать JSON.');}
+      try{bundle=await MangoImport380.readJSON(f,24000000);}catch{fail('Не удалось прочитать JSON.');}
       if(epoch!==auditEpoch)return;
       if(!Array.isArray(bundle?.files)||bundle.files.length>200)fail('Нужен файл mango-site.json с исходными страницами.');
       const entries=new Map();

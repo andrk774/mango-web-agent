@@ -162,7 +162,7 @@
  window.importCard373=async body=>{
   showArea373('biz');
   await guard(()=>{
-   const payload=JSON.parse(body.slice('Mango CRM 37.3\n'.length));check(keys(payload.id));
+   const payload=MangoImport380.readCard(body);check(keys(payload.id));
    const row=build(payload.item,null,[]);
    check(!data().cards.some(c=>c.id===payload.id),'Заявка уже добавлена');
    if(!leave())return;
@@ -267,8 +267,8 @@
   const save=()=>mangoSaveFile('Mango-Business-'+today()+'.json',JSON.stringify({format:'Mango.Business.373',created:now(),data:data()}),'application/json');
   const restore=async()=>{
    const source=file.files[0],target=ns();check(source,'Выберите файл JSON');check(source.size<=10*1024**2,'Файл больше 10 МиБ');
-   const doc=JSON.parse(await source.text());check(target===ns(),'Профиль изменился');
-   check(doc.format==='Mango.Business.373'&&doc.data,'Выберите копию «Бизнес» 37.3');
+   const doc=await MangoImport380.readJSON(source,10*1024**2);check(target===ns(),'Профиль изменился');
+   check(doc?.format==='Mango.Business.373'&&doc.data,'Выберите копию «Бизнес» 37.3');
    const b=doc.data;for(const k in names)check(Array.isArray(b[k]));
    check(b.cards.length<=2000&&b.texts.length<=500&&b.rules.length<=24);
    const cards=b.cards.map(restored),rules=b.rules.map(checkedRule),texts=b.texts.map(x=>{
@@ -285,9 +285,11 @@
       }else{if(key==='cards')checkSlot(current,item);current[key].push(item)}
      }
     }
+    check(current.cards.length<=2000&&current.texts.length<=500,'Недостаточно места для объединения заявок или текстов');
     check(current.flows.length<=30&&current.runs.length<=12,'Недостаточно места для объединения шаблонов или истории');
     if(!state.business373?.[target])current.rules=rules;
     else for(const r of rules)if(!current.rules.some(x=>JSON.stringify(x)===JSON.stringify(r)))current.rules.push(r)
+    check(current.rules.length<=24,'Недостаточно места для объединения правил');
    };
    merge(JSON.parse(JSON.stringify(data())));
    if(confirm('Добавить данные из файла в текущий профиль? '+counts(b)+'. Существующие записи сохранятся. Правила будут применяться к новым изменениям.'))await write(merge,'Копия восстановлена')

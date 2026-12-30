@@ -152,6 +152,7 @@ class Center:
         check(k is not None,'Нет подходящего GGUF в текущем лимите памяти')
         return k
     def route(self,model,prompt,stop,seconds=80,limit=220,memory=0,ctx=None,layers=-1,stamp=""):
+        if hasattr(self.app,'require_feature'):self.app.require_feature('model')
         cards=self.snapshot()['cards'] if layers!=0 else []
         profile,cap=self.compute.applied()
         tuned=bool(profile and layers==-1)

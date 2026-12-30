@@ -1,6 +1,7 @@
 """Bounded round-trip editing. Only targeted XML parts are serialized."""
 import base64,io,json,re,zipfile,math
 from xml.dom import minidom
+from formats372 import checked_entries
 from pathlib import Path
 from project import check,dump,atomic,sha,guarded,uid,now,text
 MAX=8*1024**2
@@ -65,9 +66,8 @@ def process(raw,kind,changes):
     check(kind in PART and 0<len(raw)<=MAX and isinstance(changes,dict),'Нужен файл Office до 8 МиБ')
     rows=[];updates={};strings=[];used=set();size=0
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        names=z.namelist()
-        check(len(names)<=2600 and len(names)==len(set(n.casefold() for n in names)) and '[Content_Types].xml' in names,'Неподдерживаемый пакет Office')
-        check(sum(i.file_size for i in z.infolist())<=48*1024**2 and all(not i.flag_bits&1 and i.compress_type in (0,8) for i in z.infolist()),'Архив защищён или слишком велик')
+        names=[i.filename for i in checked_entries(z,2600,48*1024**2)]
+        check('[Content_Types].xml' in names,'Неподдерживаемый пакет Office')
         check(all(not n.startswith('/') and '..' not in n.split('/') and not re.search(r'\\|:|vbaproject|_xmlsignatures|/activeX/',n,re.I) for n in names),'Макросы, подписи и особые пути не поддерживаются')
         elements=sorted((n for n in names if re.fullmatch(PART[kind],n)),key=lambda n:int(re.search(r'\d+',n)[0]) if kind!='docx' else 0)
         check(0<len(elements)<=300,'Нет доступных страниц')
@@ -111,12 +111,14 @@ def process(raw,kind,changes):
         check(out.tell()<=MAX,'Копия превысила 8 МиБ')
         return rows,out.getvalue()
 def openfile(d):
+    check(type(d.get('body')) is str and len(d['body'])<=4*((MAX+2)//3),'Выберите документ до 8 МиБ')
     raw=base64.b64decode(d['body'],validate=True)
     name=text(d['name'],140)
     kind=Path(name).suffix.lower()[1:]
     check(0<len(raw)<=MAX and kind in (*PART,'md','txt','html','pdf'),'Выберите документ до 8 МиБ')
     if kind=='pdf':
-        check(raw.startswith(b'%PDF-'),'Неверный PDF');rows=[]
+        check(re.match(br'%PDF-(?:1\.[0-7]|2\.0)[\r\n \t]',raw) and
+              re.search(br'%%EOF[\s\0]*$',raw[-1024:]),'Неверный или неполный PDF');rows=[]
     elif kind in PART:rows,_=process(raw,kind,{})
     else:
         check(len(raw)<=1000000,'Текст до 1 МБ')

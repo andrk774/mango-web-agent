@@ -7,6 +7,7 @@ sys.path.insert(0,str(BASE))
 from project import *
 from replica import Sync,filespace
 import platform36,readtab,drafts,gpu
+import security380
 import localai
 import build36
 import features as fx
@@ -33,6 +34,8 @@ class Workshop:
     def __init__(self,project,port=0,models=()):
         self.p=project;self.offline=os.getenv('MANGO_DEVICE_ONLY')=='1';self.sync=Sync(self);self.reader=readtab.Reader(self);self.lan=False;self.index=fx.Index();self.agent=Agent(port);self.models=[m.absolute() for m in models];self.gpu=gpu.Center(self,lambda *args,**kw:call_model(*args,**kw))
         self.key=secrets.token_hex(32);self.roles={};self.pending={};self.package=None;self.running=None
+    def require_feature(self,key):
+        security380.require_current(self,key)
     def permission(self,key):
         if hmac.compare_digest(self.key,key):return 'owner'
         r=self.roles.get(key)
@@ -225,12 +228,19 @@ class Workshop:
 
     def dispatch(self,key,op,b):
         p=self.p
-        d={} if op in ('scan','avscan') else json.loads(b)
+        d={} if op in ('scan','avscan') else security380.request(b) if op=='hub' else json.loads(b)
         role=self.permission(key)
         permitted={'state','picture','progress','report','table','read','search'}
         if role in ('comment','edit'):permitted.add('comment')
         if role=='edit':permitted.update(['create','save'])
         check(role=='owner' or op in permitted,'Роль не разрешает это действие')
+        if (op in ('push','pull','listen','tabgrant') or op=='pair' and d.get('op')!='stop'
+                or op=='torrent' and d.get('op')=='grant'
+                or op=='artex' and d.get('op') not in ('capabilities','cancel')
+                or op=='run' and d.get('phone') and d['phone']!='direct'):
+            self.require_feature('web')
+        if op=='inline' or op=='academy' and d.get('op')=='explain' or op=='artex' and d.get('op')=='answer':
+            self.require_feature('model')
         if op in ('avstatus','avscan'):
             # No archive paths, switches, or executables are supplied by the caller.
             # Host and owner checks precede all native calls. Keep sync locks free.
@@ -531,11 +541,15 @@ class Handler(BaseHTTPRequestHandler):
         ancestors = "'self'" if self.path in ('/physics.html','/forma375.html') else "'none'"
         images="data: blob:" if self.path=='/hub37.html' else "data:"
         self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src "+images+"; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
+        self.send_header('X-Frame-Options','SAMEORIGIN' if ancestors=="'self'" else 'DENY')
+        self.send_header('Cross-Origin-Resource-Policy','same-origin')
+        self.send_header('Permissions-Policy','geolocation=(), payment=(), usb=()')
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','no-referrer')
         self.end_headers();self.wfile.write(b)
     def do_GET(self):
+        if self.headers.get_all('Host')!=[self.server.host]:return self.reply(b'{}',code=403)
         if self.path.startswith('/study-media/'):
             import library371
             return library371.stream(self)
@@ -549,7 +563,7 @@ class Handler(BaseHTTPRequestHandler):
         for f in ('compute.js','compute-image.js','compute.css','physics.html', 'physics.css', 'physics.js', 'physics-kernel.js', 'physics-worker.js',
                   'physics-webgl.js', 'physics-view.js', 'coreload.js', 'coreload.css'):
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
-        for f in ['pro379.css','pro379.js','monitor379.js','space379.css','space379.js','desk378.js','desk378.css','vault378.js','vault378.css','widgets378.js','widgets378.css','av377.js','guard-core376.js','guard376.js','guard-zip376.js','guard376.css','care373.js','care373.css','suite373.css','suite373.js','player373.css','player373.js','market373.css','market373.js','automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
+        for f in ['security380.js','security380.css','pro379.css','pro379.js','monitor379.js','space379.css','space379.js','desk378.js','desk378.css','vault378.js','vault378.css','widgets378.js','widgets378.css','av377.js','guard-core376.js','guard376.js','guard-zip376.js','guard376.css','care373.js','care373.css','suite373.css','suite373.js','player373.css','player373.js','market373.css','market373.js','automation372.js','automation372.css','business372.css','business372.js','campaign372.js','creative372.css','creative372.js','creative-media.js','creative-forma.js','creative-draw.js','pdf.min.mjs', 'pdf.worker.min.mjs', 'skills14.js', 'skills14.json', 'pdf-lib.min.js', 'speed37.js', 'office37.js', 'hub37.html', 'hub37.js', 'hub37.css', 'speed37.html']:
             pages['/'+f]=(f,{'html':'text/html; charset=utf-8','js':'text/javascript','mjs':'text/javascript','css':'text/css','json':'application/json'}[f.split('.')[-1]])
         if self.path in ('/Forma.html' ,'/Review.html') and self.headers.get('Host')==self.server.host:
             try:html,policy=drafts.page(self.path[1:-5],self.server.app.gpu.render_mode() if self.path=='/Forma.html' else 'normal')
@@ -574,9 +588,11 @@ class Handler(BaseHTTPRequestHandler):
         self.reply((BASE/f).read_bytes(),typ,policy=academy if f in ('academy365.html','studio.html') or f.startswith('ocr365/') else None)
     def do_POST(self):
         try:
-            if self.headers.get('Origin')!='http://'+self.server.host or self.headers.get('Host')!=self.server.host or not re.fullmatch('/api/[a-z]+',self.path):return self.reply(b'{}',code=403)
+            if not security380.accepts(self.headers,self.server.host,self.path):return self.reply(b'{}',code=403)
+            self.connection.settimeout(15)
             if self.path=='/api/torrentgate':
                 import torrent37
+                self.server.app.require_feature('web')
                 n=int(self.headers['Content-Length']);check(0<n<=4*1024**2)
                 self.connection.settimeout(30)
                 return self.reply(dump(torrent37.gate(self.server.app,json.loads(self.rfile.read(n)))))
@@ -588,7 +604,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(dump(sync.drafts.access(sync,self.headers.get('X-Draft',''),data)))
             if self.path=='/api/reading':
                 n=int(self.headers['Content-Length']);check(0<n<80)
-                request=json.loads(self.rfile.read(n));return self.reply(dump(self.server.app.reader.visit(self.headers.get('X-Reading',''),request['op'])))
+                request=json.loads(self.rfile.read(n))
+                if request['op']=='read':self.server.app.require_feature('web')
+                return self.reply(dump(self.server.app.reader.visit(self.headers.get('X-Reading',''),request['op'])))
             key=self.headers.get('X-Workshop','')
             self.server.app.permission(key)
             n=int(self.headers['Content-Length'])

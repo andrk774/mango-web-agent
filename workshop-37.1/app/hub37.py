@@ -1,6 +1,7 @@
 """Mango 37. Local owner only. Profile-bound work, opt-in mobile handoff."""
 import os,time,json,threading,secrets,re,shutil,sys
 from pathlib import Path
+import security380
 import library371
 import suite373
 import factory37
@@ -79,6 +80,7 @@ class Hub:
             check(entry,'Запись уже удалена')
             memo=entry['value'][:650]
         check(kind in ('chat','doc','code') and type(body)==str and len(body)<=60000 and type(roles)==list and len(roles)==(len(team['agents']) if team else 3))
+        if any(type(i) is int and i>=0 for i in roles):security380.require(self.root,'model')
         names=[];stamps=[]
         for i in roles:
             check(type(i)==int and -1<=i<len(self.app.models),'Обновите список моделей')
@@ -292,10 +294,24 @@ def command(app,d):
                 out=vault378.command(h.root,d['request'])
             elif op=='guard376':
                 import guard376
-                out=guard376.command(h.root,app.p,d['request'])
+                req=d['request']
+                check(req['action'] not in ('health380','authorize380'))
+                if req['action']=='securityStatus':
+                    out=security380.status(h.root,app)
+                elif req['action']=='access380':
+                    with h.sync.guard:
+                        check(h.valid())
+                        out=guard376.command(h.root,app.p,req)
+                        if req['key']=='web' and not out['web']:
+                            app.reader.revoke()
+                            torrent=getattr(app,'torrent37',None)
+                            if torrent:torrent.agent_ticket=torrent.agent_key=''
+                            app.agent.close()
+                else:out=guard376.command(h.root,app.p,req)
             elif op=='offline':
                 import offline372
                 if not hasattr(h,'shelf'):h.shelf=offline372.Shelf(h)
+                if d['request']['action']=='rank':security380.require(h.root,'model')
                 out=h.shelf.command(d['request'])
             elif op=='automation':
                 import automation372

@@ -10,6 +10,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from formats372 import checked_entries, read_json
 from project import check, dump, guarded, safe, sha, text
 
 M = 1024*1024
@@ -44,14 +45,14 @@ def archive(files, title, version):
 def install(path, home, alive):
     # Expanded packages commit with one directory rename. Never replace earlier versions.
     with zipfile.ZipFile(path) as z:
-        names = z.namelist()
-        check(1 < len(names) <= 129 and len(names)==len(set(n.casefold() for n in names)))
-        check(all(not i.flag_bits&1 and i.compress_type in (0,8) and i.external_attr >> 28 != 10
-                  for i in z.infolist()),'Ссылки и шифрованные архивы не поддерживаются')
+        names = [i.filename for i in checked_entries(z,129,8*1024*M+65536)]
+        check(len(names)>1, 'В пакете нет файлов')
         check('manifest.json' in names and z.getinfo('manifest.json').file_size <= 65536)
-        data = json.loads(z.read('manifest.json'))
+        data = read_json(z.read('manifest.json'),65536)
+        check(type(data) is dict and data.get('format')=='Mango/1' and
+              type(data.get('files')) is list and all(type(f) is dict for f in data['files']),
+              'Повреждена опись пакета')
         files = data['files']
-        check(data['format']=='Mango/1' and isinstance(files,list))
         title,version = text(data['name'],50),text(data['version'],20)
         listed = [component(f['name']) for f in files]
         check(sorted(listed+['manifest.json'])==sorted(names))
