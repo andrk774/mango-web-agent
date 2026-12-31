@@ -1,0 +1,138 @@
+"""Offline Windows x64 test of the released Mango 38.1 -> 38.1.1 installer.
+
+Run with Python 3.11+ and the workshop-37.1 folder from 45bc33c8, including
+dist-381. No existing installation or personal profile is used. The test creates
+a new work directory and leaves the synthetic files there for inspection.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from zipfile import ZipFile
+
+
+OLD_SHA = 'b6795dfe0f128dbc5c4e7f8f5d567a3e3e6d6bf25f900be0546b1624e8605970'
+FULL_SHA = 'fe00d7dc4f2900c489a3bb70276bb42940cd72e6a3eae01849dc6f8428874887'
+
+
+def digest(path):
+    with path.open('rb') as src:
+        return hashlib.file_digest(src, 'sha256').hexdigest()
+
+
+def historical_qa(name, data):
+    # The 38.1 tag merged two QA-only changes after the ZIP was built.
+    # Restore those two originals, then require the same hash as every other file.
+    if name == 'qa/compute_tests.py':
+        data = data.replace(b'import identity\n', b'')
+        data = data[:data.index(b'class ProfileStorage(')] + data[data.index(b'class Service('):]
+        data = data.replace(b"base=Path(temp.name).resolve()\n        home=base/'project'\n        home.mkdir()",
+                            b"home=Path(temp.name).resolve()")
+        data = data.replace(b"str(base/'user')", b"str(home/'user')")
+    elif name == 'qa/test_model_download.py':
+        data = data[:data.index(b'\n\nif __name__ == "__main__":')]
+    return data
+
+
+def restore(source, archive, old):
+    with ZipFile(archive) as patch:
+        prefix = 'Mango-38.1-Update/'
+        files = json.loads(patch.read(prefix + 'manifest.json'))['files']
+        for name, (kind, sha) in files.items():
+            data = patch.read(prefix + 'payload/' + name) if kind == 'new' else (source / name).read_bytes()
+            if hashlib.sha256(data).hexdigest() != sha:
+                data = historical_qa(name, data)
+            assert hashlib.sha256(data).hexdigest() == sha, name
+            file = old / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            with file.open('xb') as out:
+                out.write(data)
+    print('PASS exact 38.1 baseline', len(files), flush=True)
+
+
+def seed_project(root, old):
+    project = root / 'Mango-37.9/demo'
+    for name in ('Mango-37.9', 'Mango-38.0'):
+        (root / name / 'app').mkdir(parents=True)
+        (root / name / 'app/server.py').write_bytes(b'')
+        (root / name / 'GPU-Models').mkdir()
+    project.mkdir()
+    (project / 'заметки.txt').write_text('Мои данные 38.1', encoding='utf-8')
+    (old / 'app/project373.txt').write_text(str(project), encoding='utf-8')
+    (old / 'GPU-Models/local.gguf').write_bytes(b'My test model reference')
+    (root / 'Mango-38.0/GPU-Models/earlier.gguf').write_bytes(b'Additional model')
+    (old / 'app/models375.json').write_text('["Mango-38.0"]', encoding='utf-8')
+
+
+def snapshot(root):
+    return {p.relative_to(root).as_posix(): digest(p) for p in root.rglob('*') if p.is_file()}
+
+
+def require_files(root, expected):
+    actual = snapshot(root)
+    changed = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))
+    assert not changed, (root.name, changed[:10])
+    print('PASS unchanged', root.name, len(expected), flush=True)
+
+
+def acceptance(source, update, work, expected_sha):
+    archive = source / 'dist-381/Mango-38.1-Update.zip'
+    assert digest(archive) == OLD_SHA, 'Unexpected base ZIP'
+    assert digest(update) == expected_sha, 'Unexpected full ZIP'
+    work.mkdir(parents=True)
+    root = work / 'Тест Mango'
+    root.mkdir()
+    old, new = root / 'Mango-38.1', root / 'Mango-38.1.1'
+    restore(source, archive, old)
+    seed_project(root, old)
+    with ZipFile(update) as package:
+        manifest = json.loads(package.read('Mango-38.1.1-Update/manifest.json'))
+        expected = {k: sha for k, (_, sha) in manifest['files'].items()}
+        for path in package.namelist():
+            if '/optional/' in path:
+                expected[path.split('/optional/')[1]] = hashlib.sha256(package.read(path)).hexdigest()
+        package.extractall(root)
+
+    probe = root / 'probe.py'
+    shutil.copyfile(Path(__file__).parent / 'fixtures3811win/profile.py', probe)
+    env = dict(os.environ, MANGO3811_NO_PAUSE='1', MANGO36_HOME=str(root / 'testprofile'),
+               MANGO_DEVICE_ONLY='1', TEMP=str(work), TMP=str(work))
+
+    def probe_profile(version, operation):
+        subprocess.run([version / 'runtime-win64/python.exe', '-I', '-B', '-X', 'utf8', probe, operation],
+                       cwd=root, env=env, check=True, timeout=900)
+
+    probe_profile(old, 'seed')
+    before = {path: snapshot(path) for path in (old, root / 'Mango-37.9', root / 'Mango-38.0', root / 'testprofile')}
+    assert all(before.values())
+    command = [Path(os.environ['SystemRoot']) / 'System32/cmd.exe', '/d', '/c',
+               r'Mango-38.1.1-Update\Update-Mango-38.1.1.cmd', old.name]
+    subprocess.run(command, cwd=root, env=env, check=True, timeout=900)
+    for path, previous in before.items():
+        require_files(path, previous)
+    for name in ('app/project373.txt', 'app/models375.json'):
+        expected[name] = digest(new / name)
+    require_files(new, expected)
+    probe_profile(new, 'read')
+    for path, previous in before.items():
+        require_files(path, previous)
+    print('PASS Windows offline upgrade from Mango 38.1 to 38.1.1', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--update', type=Path, required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--sha256', default=FULL_SHA, help='Trusted digest of a candidate full ZIP')
+    args = parser.parse_args()
+    if len(args.sha256) != 64 or any(c not in '0123456789abcdef' for c in args.sha256.lower()):
+        parser.error('--sha256 must contain 64 hex digits')
+    if sys.platform != 'win32' or not __debug__:
+        parser.error('Use Windows Python 3.11+ without -O')
+    acceptance(args.source.resolve(strict=True), args.update.resolve(strict=True), args.work.resolve(),
+               args.sha256.lower())
