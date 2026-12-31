@@ -1,8 +1,9 @@
 """Offline Windows x64 test of the released Mango 38.1 -> 38.1.1 installer.
 
-Run with Python 3.11+ and the workshop-37.1 folder from 45bc33c8, including
-dist-381. No existing installation or personal profile is used. The test creates
-a new work directory and leaves the synthetic files there for inspection.
+Use Windows Python 3.11+ with either --installed (original 38.1 folder,
+stock databases), or --source (workshop-37.1 at 45bc33c8 including dist-381).
+The input is read-only. The test requires a new work directory of its own
+and leaves synthetic files there for inspection. No personal profile is opened.
 """
 import argparse
 import hashlib
@@ -15,6 +16,7 @@ import sys
 from zipfile import ZipFile
 
 
+INDEX_SHA = '6adff539e5f33aff6d1e3c36399ece56e3c7838a9f20877f784651c7966cebb0'
 OLD_SHA = 'b6795dfe0f128dbc5c4e7f8f5d567a3e3e6d6bf25f900be0546b1624e8605970'
 FULL_SHA = 'fe00d7dc4f2900c489a3bb70276bb42940cd72e6a3eae01849dc6f8428874887'
 
@@ -54,6 +56,64 @@ def restore(source, archive, old):
     print('PASS exact 38.1 baseline', len(files), flush=True)
 
 
+def checked_file(source, name):
+    path = source / name
+    if path.resolve(strict=True) != path or not path.is_file():
+        raise ValueError(f'Unexpected link or non-file in the installed copy: {name}')
+    return path
+
+
+def from_installation(source, old):
+    """Only the original programs may run. Do not copy personal projects or model files."""
+    index = 'MANGO381-SHA256.txt'
+    path = checked_file(source, index)
+    if path.stat().st_size > 2 * 1024**2:
+        raise ValueError('Unexpected size of the 38.1 index')
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != INDEX_SHA:
+        raise ValueError('Expected the original Mango 38.1 index')
+    old.mkdir()
+    (old / index).write_bytes(raw)
+    (old / 'demo').mkdir()
+    (old / 'GPU-Models').mkdir()
+    count = 0
+    for line in raw.decode('utf-8').splitlines():
+        checksum, name = line.split('  ', 1)
+        if name.startswith(('demo/', 'GPU-Models/')):
+            continue
+        data = checked_file(source, name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError(f'Expected an unmodified Mango 38.1 file: {name}')
+        dst = old / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with dst.open('xb') as out:
+            out.write(data)
+        count += 1
+    print('PASS verified 38.1 installation files (no project or models copied)', count, flush=True)
+
+
+def prepare_workspace(source, work, installed):
+    protected = [source, Path.home() / '.mango-workshop']
+    if os.getenv('MANGO36_HOME'):
+        protected.append(Path(os.environ['MANGO36_HOME']))
+    marker = 'app/project373.txt'
+    if installed and os.path.lexists(source / marker):
+        link = checked_file(source, marker)
+        if link.stat().st_size > 131072:
+            raise ValueError('Unexpected project marker')
+        project = Path(link.read_text(encoding='utf-8-sig').rstrip('\r\n'))
+        if not project.is_absolute():
+            raise ValueError('Expected an absolute project location')
+        protected.append(project)
+    if any(work.is_relative_to(path.resolve()) for path in protected):
+        raise ValueError('Choose a separate work folder outside Mango, the project and the profile')
+    if any((parent / 'runtime-win64/python.exe').is_file() and (parent / 'app/server.py').is_file()
+           for parent in work.parents):
+        raise ValueError('Never run inside an existing installation')
+    # Refuse pre-existing paths, including empty directories and interrupted test runs.
+    work.mkdir(parents=True)
+
+
 def seed_project(root, old):
     project = root / 'Mango-37.9/demo'
     for name in ('Mango-37.9', 'Mango-38.0'):
@@ -79,15 +139,18 @@ def require_files(root, expected):
     print('PASS unchanged', root.name, len(expected), flush=True)
 
 
-def acceptance(source, update, work, expected_sha):
-    archive = source / 'dist-381/Mango-38.1-Update.zip'
-    assert digest(archive) == OLD_SHA, 'Unexpected base ZIP'
+def acceptance(source, update, work, expected_sha, installed):
     assert digest(update) == expected_sha, 'Unexpected full ZIP'
-    work.mkdir(parents=True)
+    prepare_workspace(source, work, installed)
     root = work / 'Тест Mango'
     root.mkdir()
     old, new = root / 'Mango-38.1', root / 'Mango-38.1.1'
-    restore(source, archive, old)
+    if installed:
+        from_installation(source, old)
+    else:
+        archive = source / 'dist-381/Mango-38.1-Update.zip'
+        assert digest(archive) == OLD_SHA, 'Unexpected base ZIP'
+        restore(source, archive, old)
     seed_project(root, old)
     with ZipFile(update) as package:
         manifest = json.loads(package.read('Mango-38.1.1-Update/manifest.json'))
@@ -125,7 +188,9 @@ def acceptance(source, update, work, expected_sha):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, required=True)
+    base = parser.add_mutually_exclusive_group(required=True)
+    base.add_argument('--source', type=Path)
+    base.add_argument('--installed', type=Path)
     parser.add_argument('--update', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--sha256', default=FULL_SHA, help='Trusted digest of a candidate full ZIP')
@@ -134,5 +199,5 @@ if __name__ == '__main__':
         parser.error('--sha256 must contain 64 hex digits')
     if sys.platform != 'win32' or not __debug__:
         parser.error('Use Windows Python 3.11+ without -O')
-    acceptance(args.source.resolve(strict=True), args.update.resolve(strict=True), args.work.resolve(),
-               args.sha256.lower())
+    acceptance((args.installed or args.source).resolve(strict=True), args.update.resolve(strict=True),
+               args.work.resolve(), args.sha256.lower(), args.installed is not None)

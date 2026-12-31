@@ -54,6 +54,7 @@ class Device:
         self.serial = serial
         self.temp = '/data/local/tmp/mango-' + secrets.token_hex(8) + '.xml'
         virtual = self.shell('getprop', 'ro.kernel.qemu') == '1' or self.shell('getprop', 'ro.boot.qemu') == '1'
+        self.virtual = virtual
         check(virtual or explicit, 'For a dedicated physical device specify --serial')
         check(self.shell('am', 'get-current-user') == '0', 'Use the primary test account')
         before = self.shell('pm', 'list', 'packages', '-u', PACKAGE)
@@ -79,20 +80,24 @@ class Device:
         return match.group(1).strip()
 
     def start(self):
-        self.shell('am', 'start', '-W', '-n', ACTIVITY)
-        self.wait('Написать')
+        result = self.shell('am', 'start', '-W', '-n', ACTIVITY)
+        check('Status: ok' in result, 'Activity failed to start')
+        self.dump_state = 'pending'
+        self.wait('Написать', timeout=65)
 
     def nodes(self):
         # No screenshots or app internals. Filter accessibility nodes before
         # reporting anything, and discard the transient UI dump on the device.
-        out = self.shell(f'uiautomator dump {self.temp} >/dev/null && cat {self.temp}; '
+        out = self.shell(f'uiautomator dump {self.temp} 2>&1 && cat {self.temp}; '
                          f'rm -f {self.temp}')
+        self.dump_state = 'uiautomator returned no usable XML'
         if '<hierarchy' not in out:
             return []
         try:
             root = ET.fromstring(out[out.index('<hierarchy'):out.rindex('</hierarchy>') + 12])
         except (ET.ParseError, ValueError):
             return []
+        self.dump_state = f'{len(list(root.iter("node")))} Android UI nodes in dump'
         found = []
         for node in root.iter('node'):
             if node.get('package') != PACKAGE:
@@ -125,7 +130,8 @@ class Device:
             if any('Не удалось распознать контрольную метку' in n[0] for n in nodes):
                 raise RuntimeError('ClamAV self-test returned failure')
             time.sleep(0.45 if timeout < 100 else 1.5)
-        labels = [n[0][:70] for n in nodes if n[0]]
+        print('Last UI status:', self.dump_state, flush=True)
+        labels = ([n[0][:70] for n in nodes if n[0]] if self.virtual else [])
         raise RuntimeError(f'Missing {label!r}, {len(nodes)} Mango nodes, visible: {labels[:40]}')
 
     def scroll(self):
@@ -137,6 +143,28 @@ class Device:
         self.shell('input', 'tap', x, y)
         time.sleep(.35)
 
+    def hide_keyboard(self):
+        if 'mInputShown=true' in self.shell('dumpsys', 'input_method'):
+            self.shell('input', 'keyevent', 4)
+
+    def check_vault(self, password, *, create):
+        # Creating and reopening the same password-protected header exercises
+        # the Android Keystore key, the local SQLite database and WebCrypto.
+        # Use only a disposable empty vault. No documents are imported.
+        self.tap('Рабочий стол')
+        self.tap('Сейф', scroll=True)
+        self.wait('Новая папка' if create else 'Введите пароль, чтобы открыть', scroll=True)
+        for index in range(2 if create else 1):
+            self.tap('Повторите пароль' if index else 'Пароль', field=index, scroll=True)
+            self.shell('input', 'text', password)
+            self.hide_keyboard()
+        self.tap('Создать папку' if create else 'Открыть папку', scroll=True)
+        self.wait('Закрыть папку')
+        self.wait('Папка создана.' if create else 'Папка открыта.')
+        self.tap('Закрыть папку')
+        self.wait('Папка закрыта.')
+        print('Android Keystore vault header', 'created' if create else 'reopened', flush=True)
+
     def create_records(self):
         self.tap('Написать')
         self.wait('Только на телефоне')
@@ -144,8 +172,7 @@ class Device:
         self.shell('input', 'text', TITLE)
         self.tap('Начните писать', field=2)
         self.shell('input', 'text', BODY)
-        if 'mInputShown=true' in self.shell('dumpsys', 'input_method'):
-            self.shell('input', 'keyevent', 4)
+        self.hide_keyboard()
         self.tap('В черновики', scroll=True)
         self.wait(TITLE, scroll=True)
         self.wait(BODY)
@@ -185,10 +212,15 @@ def main():
     initial = phone.install(args.original, 13)
     phone.start()
     phone.create_records()
+    test_password = secrets.token_hex(12)
+    phone.check_vault(test_password, create=True)
     phone.shell('am', 'force-stop', PACKAGE)
     check(phone.install(args.updated, 14) == initial, 'Install date changed')
     phone.start()
     phone.records()
+    phone.check_vault(test_password, create=False)
+    phone.shell('am', 'force-stop', PACKAGE)
+    phone.start()
     phone.antivirus()
     phone.shell('am', 'force-stop', PACKAGE)
     phone.start()
@@ -196,7 +228,7 @@ def main():
     phone.tap('Файлы и ссылки')
     phone.tap('Журнал', timeout=90)
     phone.wait('ClamAV · самопроверка пройдена', scroll=True)
-    print('PASS 2.1 -> 2.1.1, profile data, ClamAV and persistent journal', flush=True)
+    print('PASS 2.1 -> 2.1.1, profile data, Keystore, ClamAV and persistent journal', flush=True)
 
 
 if __name__ == '__main__':

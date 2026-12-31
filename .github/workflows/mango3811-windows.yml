@@ -34,6 +34,7 @@ jobs:
           path: baseline
           ref: 45bc33c8e239f53c2353d58ccdad596e258b3393
           sparse-checkout: |
+            /.gitattributes
             /workshop-37.1/
             !/workshop-37.1/dist-*
             /workshop-37.1/dist-381/
@@ -60,4 +61,4 @@ jobs:
             python -c "from pathlib import Path;import zstandard as z, sys;d=z.ZstdCompressionDict(Path('full.zip').read_bytes(),dict_type=z.DICT_TYPE_RAWCONTENT);Path('corrected.zip').write_bytes(z.ZstdDecompressor(dict_data=d).decompress(Path(sys.argv[1]).read_bytes()))" $delta
           }
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -I -B -X utf8 workshop-37.1/qa/device3811_win.py --source baseline/workshop-37.1 --update corrected.zip --work "$env:RUNNER_TEMP\ERROR logs" --sha256 53f2e0d3ca9792e04cece1f7da381d5f07db63a3bfbd30b00732bb9507b329c8
+          python -I -B -X utf8 workshop-37.1/qa/device3811_win.py --installed "$env:RUNNER_TEMP\baseline3811\Тест Mango\Mango-38.1" --update corrected.zip --work "$env:RUNNER_TEMP\ERROR logs" --sha256 53f2e0d3ca9792e04cece1f7da381d5f07db63a3bfbd30b00732bb9507b329c8
