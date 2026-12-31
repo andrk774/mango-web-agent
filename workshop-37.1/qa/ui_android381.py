@@ -1,4 +1,4 @@
-"""Offline 2.1 mail-to-Guard flow in Chromium. Native picker and AV are local test doubles."""
+"""Offline mail-to-Guard flow in Chromium. Native picker and AV are local test doubles."""
 import base64
 from io import BytesIO
 from pathlib import Path
@@ -115,6 +115,15 @@ def exercise(files, browser):
     expect(page.locator("#exportNotice")).to_contain_text("выберите файл заново")
     assert page.evaluate("scans===0")
     page.select_option("#pc", "")
+    # Desktop also uses the same transfer outside the Guard panel, where the owner is null.
+    # A round trip between profiles during the first chunk cannot resume a stale export.
+    assert page.evaluate("""async()=>{
+        const saved=saveGuard376('Mango-Backup-test.bin',new Blob(['copy']));
+        selected='a'.repeat(32);render();
+        selected='';render();
+        try{await saved;return false}catch{}
+        return !window.transfer && exports381.length===0
+    }""")
     choose().set_files(sample)
     idle()
     expect(page.locator(".g-pane")).to_contain_text("План.docx")

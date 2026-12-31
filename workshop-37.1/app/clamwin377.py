@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 ROOT = Path(__file__).resolve().parents[1] / 'ClamAV'
 TEST_DB = Path(__file__).resolve().with_name('mango377.ndb')
@@ -49,8 +50,8 @@ PINNED = {
 DATABASES = {
     'main': (63, '0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365',
              'c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2'),
-    'daily': (28210, 'e377c5e392bb563751fabc942384d06ac4ba9a9af3e91b0c2997e74b8f756319',
-              '7fef9bc77be83093e55977005fe9f7d749b48a905c02fce842956c9e00c6039a'),
+    'daily': (28227, '26c87812416795d73f26f2c2b1ad4eaf4aba8c393de31ac489c30f254e43d6a6',
+              '2f88a7d614d095145e593aa4dbd2eb2d362665c28b272c9e6d145f7a31f954e4'),
     'bytecode': (339, '6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb',
                  '94eb76eff8cf3ab90ec3a67992727e84f9be257f294d72504228e89fa566592f'),
 }
@@ -130,7 +131,9 @@ def status():
         return dict(summary, reason='Проверьте комплект ClamAV. Файлы отсутствуют, изменены или не прошли проверку.')
     if 'daily' not in found and 'main' not in found:
         return dict(summary, reason='Установите базу daily или main с подписью ClamAV.')
-    full = 'main' in found and 'daily' in found
+    full = DATABASES.keys() <= found.keys()
+    daily_at = found.get('daily', (0, 0))[1]
+    age = int(time.time()) - daily_at
     messages = []
     if not full:
         messages.append('Неполный набор баз ClamAV.')
@@ -139,11 +142,13 @@ def status():
     if 'daily' in found:
         date = datetime.date(1970, 1, 1) + datetime.timedelta(days=found['daily'][1] // 86400)
         messages.append('База daily от ' + date.strftime('%d.%m.%Y') + '.')
-        if (datetime.date.today() - date).days > 7:
+        if age < 0:
+            messages.append('Дата базы в будущем. Проверьте часы на устройстве.')
+        elif age > 7 * 86400:
             messages.append('База старше 7 дней. Нужен новый автономный комплект.')
     labels = [f'{key} {found[key][0]}' if key in DATABASES else 'mango377.ndb' for key in found]
     return dict(summary, ready=True, full=full, databases=labels, reason=' '.join(messages),
-                dailyAt=found.get('daily', (0, 0))[1])
+                dailyAt=daily_at, stale=not 0 <= age <= 7 * 86400)
 
 
 def _run(sample, labels):

@@ -37,6 +37,8 @@ function render(){
    scope380='';throw Error('Профиль недоступен. Откройте Почту заново.')
   }
   scope380=id380
+  // Changing the active profile must not rewrite the mailbox or send a message.
+  try{localStorage.setItem('mango.post.activeProfile',selected)}catch{}
  }
  window.refreshMobile?.();
  const pc=$('pc'),n=profiles().find(v=>v.id===selected);
@@ -158,8 +160,8 @@ for(const k of ['in','draft','out','shelf'])bind(k,()=>{tab=k;render()});
 for(const k of ['save','send'])bind(k,async()=>{
  if(saving)return;
  const v={id:id(),node:editing,title:$('subject').value.trim(),room:$('room').value.trim(),body:$('body').value.trim(),at:new Date().toISOString(),kind:k==='save'?'draft':'out'};
- if(!v.title||!v.body||v.title.length>150||v.body.length>12000)throw Error('Нужны тема до 150 знаков и текст до 12 000 знаков');
- if(/[\0-\x08\x0b-\x1f\u202a-\u202e\u2066-\u2069]/.test(v.title+v.body))throw Error('Уберите управляющие символы из текста');
+ if(!v.title||!v.body||v.title.length>150||v.body.length>12000||v.room.length>70)throw Error('Нужны тема до 150 знаков, текст до 12 000 знаков и название конференции до 70 знаков');
+ if(/[\0-\x08\x0b-\x1f\u202a-\u202e\u2066-\u2069]/.test(v.title+v.body+v.room))throw Error('Уберите управляющие символы из текста');
  if(k==='send'&&!v.node){
   const destination=current||profiles().find(n=>n.id===selected)?.id;
   if(!destination)throw Error('Подключите нужный ПК по QR или сохраните черновик');
@@ -235,6 +237,7 @@ async function sync(){
 }
 native('load').then(v=>{
  state=v.data||{rows:[],acks:[],nodes:[]};version=v.version;selected=state.last??state.nodes[0]?.id??'';
+ try{selected=localStorage.getItem('mango.post.activeProfile')??selected}catch{}
  if(selected&&!state.nodes.some(n=>n.id===selected))selected='';
  if(!selected&&state.rows.length)tab='draft';render();setInterval(sync,4500);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})

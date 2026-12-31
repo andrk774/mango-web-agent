@@ -293,7 +293,8 @@ window.MangoLocal=(()=>{
    }else details.append(node('p','Предпросмотр содержимого недоступен. Проверьте отправителя перед сохранением.'));
    details.append(node('small','SHA-256 · '+file.digest),button('Сохранить как .bin',async()=>{
     const v=await MangoGuard376.attachment(input);
-    if(v.blocked||v.r.level!=='info')throw Error('Доступ ограничен. Повторите проверку вложения.');
+    if(!current()||!details.open||v.blocked||v.r.level!=='info'||v.r.hash!==file.digest)
+     throw Error('Доступ ограничен. Повторите проверку вложения.');
     await download(f.name+'.bin',b)
    }))
   });
@@ -320,11 +321,20 @@ window.MangoLocal=(()=>{
   fill('pDest',[['','Пакет для другого ПК'],...data.devices.map(x=>[x.id,x.label+' · '+x.id.slice(0,7)])],m?.device||reply?.origin||'');
   $('pFrom').value=m?.sender||'Mango';$('pTo').value=m?.to||reply?.address||reply?.sender||'';
   $('pTitle').value=m?.title||(reply?'Re · '+reply.title:'');$('pBody').value=m?.body||'';
-  $('pArea').value=m?.room||reply?.room||area;$('pAttach').value='';put('pOld',m?.files[0]?.name||'');
-  $('pAttachLabel').hidden=!!$('pDest').value;$('pWrite').scrollIntoView({block:'nearest'})
+  $('pArea').value=m?.room||reply?.room||area;$('pAttach').value='';
+  attachmentLabel();$('pWrite').scrollIntoView({block:'nearest'})
+ }
+ function attachmentLabel(){
+  const phone=!!$('pDest').value,previous=draft?.files[0]?.name,selected=$('pAttach').files[0]?.name;
+  $('pAttachLabel').hidden=phone;
+  put('pOld',phone?
+   'На телефон передаётся только текст.'+(selected||previous?' Файл «'+(selected||previous)+'» не будет включён.':'')+
+    (previous?' Исходный черновик с вложением останется на ПК.':''):
+   previous?(selected?'Будет заменено вложение «'+previous+'».':'Вложение · '+previous):'');
  }
  function closeWriter(){$('pWrite').hidden=true;$('pRead').hidden=false;draft=null;mailDirty=false;delivery()}
- $('pWrite').oninput=()=>{mailDirty=true;nonce=''};$('pDest').onchange=()=>{$('pAttachLabel').hidden=!!$('pDest').value;$('pAttach').value=''};
+ $('pWrite').oninput=()=>{mailDirty=true;nonce=''};
+ $('pDest').onchange=$('pAttach').onchange=attachmentLabel;
  async function draftText(title,body){
   if(mailDirty&&!confirm('Заменить несохранённый текст открытого письма?'))return;
   await refreshData();mailDirty=false;show('inbox');compose();
@@ -333,12 +343,21 @@ window.MangoLocal=(()=>{
  }
  click('pNew',()=>compose());click('pCancel',()=>{if(!mailDirty||confirm('Закрыть сообщение без сохранения?'))closeWriter()});
  async function write(send){
-  const f=$('pAttach').files[0],params={draft:draft?.id,rev:draft?.rev,device:val('pDest'),to:val('pTo'),sender:val('pFrom'),room:val('pArea'),cat:val('pCat'),title:val('pTitle'),body:val('pBody')};
-  if(f)params.file={name:f.name,data:await reader(f,4194304)};
-  else if(draft?.files.length&&!params.device)params.copyFiles=draft.id;
-  if(!nonce)nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
-  const v=send?await op('submit',{...params,nonce}):await op('draft',params);
-  tab=send?'Исходящие':'Черновики';chosen=v.id;$('pRoom').value='';$('pFind').value='';closeWriter();await refreshMail();notice(send?'Добавлено в исходящие':'Черновик сохранён')
+  const f=$('pAttach').files[0],device=val('pDest');
+  // Switching to phone delivery must not erase the only draft containing an attachment.
+  const separate=device&&draft?.files.length;
+  if(device&&(f||separate)&&!confirm((send?'Добавить в исходящие':'Сохранить')+' только текст без файла?'+
+    (separate?' Исходный черновик с вложением останется на ПК.':'')))return;
+  const source=separate?null:draft;
+  const params={draft:source?.id,rev:source?.rev,device,to:val('pTo'),sender:val('pFrom'),room:val('pArea'),cat:val('pCat'),title:val('pTitle'),body:val('pBody')};
+  $('pWrite').inert=true;$('pNew').disabled=true;
+  try{
+   if(f&&!device)params.file={name:f.name,data:await reader(f,4194304)};
+   else if(source?.files.length&&!device)params.copyFiles=source.id;
+   if(!nonce)nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+   const v=send?await op('submit',{...params,nonce}):await op('draft',params);
+   tab=send?'Исходящие':'Черновики';chosen=v.id;$('pRoom').value='';$('pFind').value='';closeWriter();await refreshMail();notice(send?'Добавлено в исходящие':'Черновик сохранён')
+  }finally{$('pWrite').inert=false;$('pNew').disabled=false}
  }
  safeClick('pSave',()=>write(false));safeClick('pSend',()=>write(true));
  async function preview(){

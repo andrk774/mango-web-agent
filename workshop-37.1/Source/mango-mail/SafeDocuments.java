@@ -23,6 +23,9 @@ final class SafeDocuments extends WebChromeClient {
     private boolean picking;
     private boolean multi;
     private volatile String encoded;
+    // A save can outlive a profile, including a switch away and back during a system dialog.
+    private volatile long exportEpoch;
+    private long epoch(){return host instanceof Post app ? app.profileEpoch() : 0;}
     SafeDocuments(Post host, Executor io) { this(host,io,host::trusted,host::exportResult); }
     SafeDocuments(Activity host, Executor io, java.util.function.BooleanSupplier trusted, java.util.function.IntConsumer notifyExport) {
         this.host=host;this.io=io;this.trusted=trusted;this.notifyExport=notifyExport;
@@ -95,6 +98,7 @@ final class SafeDocuments extends WebChromeClient {
         if (name.length()>140 || name.startsWith(".") || !name.contains(".") || mime==null) {
             notifyExport.accept(-1);return;
         }
+        exportEpoch=epoch();
         encoded=payload;
         try {
             host.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
@@ -106,6 +110,7 @@ final class SafeDocuments extends WebChromeClient {
         if(!(host instanceof Post) || staged!=null || callback!=null || encoded!=null)return false;
         GuardPayload next=new GuardPayload();
         if(!next.begin(host.getCacheDir(),name,size))return false;
+        exportEpoch=epoch();
         staged=next;return true;
     }
     synchronized boolean guardChunk(String encoded){return staged!=null && staged.append(encoded);}
@@ -116,7 +121,7 @@ final class SafeDocuments extends WebChromeClient {
     synchronized void guardPick(){
         if(staged==null || picking)return;
         picking=true;
-        if(!trusted.getAsBoolean()){guardResult(Activity.RESULT_CANCELED,null);return;}
+        if(!trusted.getAsBoolean() || exportEpoch!=epoch()){guardResult(Activity.RESULT_CANCELED,null);return;}
         try{
             host.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE).setType(staged.mime)
@@ -126,13 +131,16 @@ final class SafeDocuments extends WebChromeClient {
     private synchronized void guardResult(int result,Intent data){
         if(!picking || staged==null)return;
         GuardPayload file=staged;
+        long owner=exportEpoch;
         staged=null;picking=false;
         Post app=(Post)host;
+        if(owner!=epoch()){file.close();app.guardResult(0);return;}
         Uri uri=data==null?null:data.getData();
         if(result!=Activity.RESULT_OK || !safe(uri)){
             file.close();app.guardResult(result==Activity.RESULT_OK?-1:0);return;
         }
         io.execute(()->{
+            if(owner!=epoch()){file.close();app.guardResult(0);return;}
             try{
                 try(file;OutputStream stream=host.getContentResolver().openOutputStream(uri,"wt")){
                     if(stream==null)throw new java.io.IOException();
@@ -161,13 +169,15 @@ final class SafeDocuments extends WebChromeClient {
             }
             answer.onReceiveValue(items.isEmpty()?null:items.toArray(new Uri[0]));
         } else if(request==SAVE && encoded!=null) {
+            long owner=exportEpoch;
             String raw=encoded;encoded=null;
-            if(result!=Activity.RESULT_OK || data==null){notifyExport.accept(0);return;}
+            if(owner!=epoch() || result!=Activity.RESULT_OK || data==null){notifyExport.accept(0);return;}
             Uri uri=data.getData();
             if(!safe(uri)){notifyExport.accept(-1);return;}
             io.execute(()->{
                 try {
                     byte[] body=android.util.Base64.decode(raw,android.util.Base64.NO_WRAP);
+                    if(owner!=epoch()){notifyExport.accept(0);return;}
                     try(OutputStream stream=host.getContentResolver().openOutputStream(uri,"wt")) {
                         if(stream==null)throw new java.io.IOException();
                         stream.write(body);stream.flush();

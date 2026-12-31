@@ -52,7 +52,9 @@ async function status(){
  try{
   const s=await call('status');
   if(typeof s.ready!=='boolean'||!Array.isArray(s.databases))throw error();
-  return s;
+  const age=Math.floor(Date.now()/1000)-s.dailyAt;
+  const dated=Number.isSafeInteger(s.dailyAt)&&s.dailyAt>0&&age>=0;
+  return {...s,full:s.full===true,dated,stale:!dated||!!s.stale||age>7*86400};
  }catch{return {ready:false,full:false,databases:[],reason:'Нет связи с ClamAV. Обновите приложение и проверьте установку движка.'}}
 }
 async function native(bytes){

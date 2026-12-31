@@ -51,5 +51,7 @@ async function check(name,bytes){
  assert.equal(doc.type,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
  assert.throws(()=>MangoDocuments381.cleanWord(''));
  assert.throws(()=>MangoDocuments381.cleanWord('x'.repeat(180001)));
+ assert.throws(()=>MangoDocuments381.cleanWord('x\t'.repeat(90000)),/TXT/);
+ assert(MangoDocuments381.cleanWord('\t'.repeat(16383)+'120').size<200000);
  console.log('PASS 381 VBA, embedded and encrypted storage markers, bounded directory walk, unsupported and ordinary files, output limits');
 })().catch(e=>{console.error(e);process.exitCode=1});

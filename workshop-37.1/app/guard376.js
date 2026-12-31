@@ -98,13 +98,13 @@ function lock(){
 }
 function back(){
  if(!active)return false;
- if(active.busy){active.say('Дождитесь окончания действия.');return true}
+ if(active.busy){if(!active.root.querySelector('.g-msg button'))active.say('Дождитесь окончания действия.');return true}
  lock();return true;
 }
 function renderFrame(root){
  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Mango Защита');
  root.innerHTML=`<div class="g-wrap">
-  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.1</small></div>
+  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.1.1</small></div>
    <button type="button" data-g="close">Закрыть ×</button></div>
   <div class="g-hero">
    <div><span class="g-eyebrow">НА ЭТОМ УСТРОЙСТВЕ</span><h2>Защита</h2><p>Проверка без отправки файлов и ссылок в сеть</p></div>
@@ -159,7 +159,8 @@ async function open(options){
   return v;
  };
  s.invalidate=()=>{
-  if(!s.busy)run(async()=>{
+  if(s.busy){s.refreshPending=true;return}
+  run(async()=>{
    if(page==='security')await inspectSecurity(false);
    await reload();draw(page);
    if(!rules.invalid)say('В другом окне изменены правила или хранилище. Данные обновлены.');
@@ -185,7 +186,12 @@ async function open(options){
   s.busy=true;say('');root.setAttribute('aria-busy','true');
   try{await fn()}
   catch(e){if(s===active){say(e.message||'Не удалось выполнить действие.',true);msg.scrollIntoView({block:'nearest'})}}
-  finally{if(s===active){s.busy=false;root.removeAttribute('aria-busy')}}
+  finally{
+   if(s===active){
+    s.busy=false;root.removeAttribute('aria-busy');
+    if(s.refreshPending){s.refreshPending=false;s.invalidate()}
+   }
+  }
  }
  function button(t,fn,cls='',key=''){
   const b=el('button',t,cls);b.type='button';
@@ -225,7 +231,9 @@ async function open(options){
  const isolated=h=>state.items.some(i=>i.kind==='quarantine'&&i.hash===h);
  async function checkFiles(files){
   assert(files.length<=32,'Выберите до 32 файлов за один раз.');
-  await reload();assert(!rules.invalid,'Сначала замените повреждённую базу.');results=[];
+  results=[];draw('scan');
+  await reload();assert(!rules.invalid,'Сначала замените повреждённую базу.');
+  const before=state.rules;
   let stop=false;
   for(const file of files){
    current();
@@ -241,7 +249,10 @@ async function open(options){
    await log(r.level,'Файл · '+file.name);
   }
   await reload();draw('scan');
-  const missed=results.filter(x=>!x.r.antivirus||x.r.antivirus==='unknown'||x.r.level==='unknown'||x.r.document?.complete===false).length;
+  if(before!==state.rules){
+   say('Список правил изменился. Повторите проверку файлов.',true);return;
+  }
+  const missed=results.filter(({r})=>!['info','high'].includes(r.antivirus)||r.level==='unknown'||r.document?.complete===false).length;
   say('Обработано файлов · '+results.length+' из '+files.length+(stop?' · Остановлено':'')+(missed?' · Неполная проверка · '+missed:''),!!missed);
  }
  async function checkMessage(){
@@ -252,8 +263,9 @@ async function open(options){
  }
  function engineBox(details){
   const name='ClamAV'+(engine.version?' · '+String(engine.version).replace(/^ClamAV[ /]*/,''):'');
-  const label=!engine.ready?'Недоступен':engine.full?'Полный набор баз':'Базовый набор';
-  const stateLabel=el('span',label,'g-engine-state'+(!engine.ready||!engine.full?' g-limited':''));
+  const label=!engine.ready?'Недоступен':!engine.dated?'Проверьте дату daily':
+    engine.stale?'Обновите daily':engine.full?'Полный набор баз':'Базовый набор';
+  const stateLabel=el('span',label,'g-engine-state'+(!engine.ready||!engine.full||engine.stale?' g-limited':''));
   const line=row(heading(name),stateLabel);
   const block=div('g-engine',line);
   if(engine.reason)block.append(note(engine.reason));
@@ -291,7 +303,7 @@ async function open(options){
   const doc=r.document,tools=row(),box=div('g-office381');
   const engineState=r.antivirus==='info'?'нет совпадений':r.antivirus==='high'?'обнаружение':'см. результат';
   box.append(row(el('strong',doc.summary),el('small','ClamAV · '+engineState)));
-  const blocked=isolated(r.hash)||!r.hash||r.antivirus==='high'||rules.hashes.includes(r.hash);
+  const blocked=isolated(r.hash)||!r.hash||r.antivirus!=='info'||rules.hashes.includes(r.hash);
   const exportFile=async(name,blob,kind)=>{
    const done=await save(name,blob);
    current();
@@ -313,7 +325,7 @@ async function open(options){
    };
    tools.append(button('Копия DOCX',()=>copy(true),'g-main','docWord381'),
     button('Копия TXT',()=>copy(false),'','docText381'));
-  }else box.append(note(blocked?'Просмотр и копирование ограничены результатом проверки или карантином.':
+  }else box.append(note(['unknown','warn'].includes(r.antivirus)?'ClamAV не закончил проверку содержимого. Устраните причину и выберите файл повторно.':blocked?'Просмотр и копирование ограничены результатом проверки или карантином.':
    'Нет доступного текста для копии. Для старых и зашифрованных форматов доступен только отчёт.'));
   tools.append(button('Сохранить отчёт',()=>exportFile('Mango-Document-Report.txt',
    new Blob([window.MangoDocuments381.report(r)],{type:'text/plain;charset=utf-8'}),'отчёт TXT'),'','docReport381'));

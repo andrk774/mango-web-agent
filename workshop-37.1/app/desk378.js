@@ -147,7 +147,7 @@ async function mount(s){
  function hero(){
   // Fixed, original scenery. File names and all other user content use textContent.
   scene.innerHTML='<svg class="d-hills" viewBox="0 0 630 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="453" cy="99" r="67" fill="#ffc26b"/><path d="M0 168L140 126 208 138 296 65 366 95 415 122 511 67 560 95 630 58V200H0" fill="#78b2a2"/><path d="m0 160 176-24 155-40 97 52 127-44 75-6v102H0" fill="#438b80"/><path d="m0 151 184-24 163 36 141-35 142 4v68H0" fill="#235b57"/><path d="m0 147 168-12 128 31 92 19 156-34 86 3v46H0" fill="#163e40"/><path d="M480 200q-78-17 15-35t-22-36q130 17 35 37t31 34" fill="#9bdfc1"/><path d="M245 44q9-5 16 2 5-8 14-7M349 31q7-2 12 3 4-5 10-4" fill="none" stroke="#f6f2cd" stroke-width="2"/></svg>';
-  scene.append(box('d-heading',el('span','d-kicker','MANGO   /   38.1'),el('h2','','Рабочий стол Pro'),
+  scene.append(box('d-heading',el('span','d-kicker','MANGO   /   38.1.1'),el('h2','','Рабочий стол Pro'),
    row(btn('Подключить папку',attach,'attach','folder','d-sun'),picker('Добавить файлы','single',true,addFiles))));
   theme();
  }

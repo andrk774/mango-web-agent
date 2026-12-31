@@ -2,6 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import io
+import json
 import os
 import tempfile
 
@@ -22,6 +23,9 @@ def fixtures():
     book.active['A1'] = 'Остаток на складе'
     book.active['A2'] = 20
     book.active['B2'] = '=SUM(A1:A2)'
+    book.active['A3'] = 'Итого'
+    book.active['C3'] = 240
+    book.active['C4'] = 120
     deck = Presentation()
     deck.slides.add_slide(deck.slide_layouts[0]).shapes.title.text = 'План на июль'
     for name, obj in [('docx', doc), ('xlsx', book), ('pptx', deck)]:
@@ -104,6 +108,16 @@ def run():
                     expect(g.locator('.g-report .g-info')).to_be_visible()
                     expect(control('docPreview381')).to_contain_text(title)
                     expect(control('docPreview381')).not_to_contain_text('SUM(')
+                check('Суммы.xlsx', samples['xlsx'])
+                expected_rows = ['Итого\t\t240', '\t\t120']
+                for line in expected_rows:
+                    assert line in control('docPreview381').locator('pre').text_content().splitlines()
+                assert save('docText381').decode().splitlines()[-2:] == expected_rows
+                table_data=save('docWord381')
+                table=Document(io.BytesIO(table_data))
+                assert [row.text for row in table.paragraphs[-2:]] == expected_rows
+                check('Суммы.docx',table_data)
+                assert control('docPreview381').locator('pre').text_content().splitlines()[-2:] == expected_rows
                 for name,extra,expected in [
                     ('Данные.xlsm',{'xl/vbaProject.bin':marker, 'xl/macrosheets/sheet1.xml':'<sheet/>'}, 'XLM'),
                     ('Отчёт.pptm',{'ppt/vbaProject.bin':marker, 'ppt/activeX/a.xml':'<control/>'},'ActiveX')]:
@@ -142,6 +156,24 @@ def run():
                 expect(control('docPreview381')).to_have_count(0)
                 av='info'
                 go('close')
+                # A changed verdict must prevent export of an already open document.
+                p.click('[data-page=office]')
+                p.set_input_files('#file',file('Оригинал.docx',samples['docx']))
+                expect(p.locator('#saved')).to_have_text('Сохранено на ПК',timeout=10000)
+                p.locator('#fields textarea').first.fill('Проверенные данные')
+                p.click('#review')
+                expect(p.locator('#preview')).to_be_visible()
+                before=len(scans)
+                av='high'
+                downloads=[]
+                p.on('download',lambda value:downloads.append(value))
+                p.click('#exportDoc')
+                expect(p.locator('#alert')).to_contain_text('Защита')
+                assert len(scans)>before and scans[-1]==samples['docx'] and not downloads
+                av='info'
+                with p.expect_download() as out:
+                    p.click('#exportDoc')
+                assert Document(out.value.path()).paragraphs[0].text=='Проверенные данные'
                 p.click('[data-page=inbox]')
                 p.click('#pNew')
                 p.fill('#pTitle','Смета')
@@ -152,6 +184,35 @@ def run():
                 status=p.locator('#pRead summary [data-verdict]')
                 expect(status).to_have_attribute('data-verdict','high')
                 assert len(scans)>before and scans[-1]==sample
+                p.click('#pRead button:has-text("Редактировать")')
+                # A synthetic phone in a disposable offline profile, no real connection or send.
+                store=next((root/'profile').rglob('library371.json'))
+                db=json.loads(store.read_bytes())
+                original=db['mail'][0]
+                db['devices'].append({'id':'phone','label':'Телефон'})
+                store.write_text(json.dumps(db),encoding='utf-8')
+                p.eval_on_selector('#pDest', "s=>s.add(new Option('Телефон','phone'))")
+                p.select_option('#pDest','phone')
+                expect(p.locator('#pOld')).to_contain_text('только текст')
+                expect(p.locator('#pOld')).to_contain_text('План.docm')
+                p.select_option('#pDest','')
+                p.set_input_files('#pAttach',file('Второй.docx',samples['docx']))
+                p.select_option('#pDest','phone')
+                p.select_option('#pDest','')
+                assert p.eval_on_selector('#pAttach','f=>f.files[0]?.name')=='Второй.docx'
+                p.select_option('#pDest','phone')
+                p.fill('#pTitle','Отдельная копия')
+                accept=False
+                p.click('#pSave')
+                expect(p.locator('#pWrite')).to_be_visible()
+                assert json.loads(store.read_bytes())['mail']==[original]
+                accept=True
+                p.click('#pSave')
+                expect(p.locator('#pRead h2')).to_have_text('Отдельная копия')
+                saved=json.loads(store.read_bytes())['mail']
+                assert len(saved)==2 and saved[1]==original and saved[0]['files']==[] and saved[0]['device']=='phone'
+                p.click('#pList button:has-text("Смета")')
+                expect(status).to_have_attribute('data-verdict','high')
                 p.click('#pRead summary')
                 expect(p.locator('#pRead details')).to_contain_text('Предпросмотр отключён')
                 expect(p.locator('#pRead details pre')).to_have_count(0)
@@ -166,7 +227,7 @@ def run():
                 expect(control('docPreview381')).to_have_count(0)
                 expect(control('docReport381')).to_be_visible()
                 assert not errors,errors
-                print('PASS Office, inert markers, inert preview, DOCX round trip, report, damage, auto mail, quarantine, offline')
+                print('PASS Office, sparse cells, inert markers, DOCX round trip, rechecked export, report, damage, auto mail, retained draft, quarantine, offline')
             except Exception:
                 print(errors,g.locator('.g-msg').all_text_contents(),flush=True)
                 p.screenshot(path=shots/'documents381-fail.png')

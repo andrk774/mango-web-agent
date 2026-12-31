@@ -22,7 +22,7 @@ MAIL = ROOT / 'Source/mango-mail'
 NATIVE = MAIL / 'clamav'
 DATA = ROOT / 'ClamAV/database'
 ASSETS = {**{'clamav/' + p.name: p for p in (MAIL / 'assets/clamav').iterdir() if p.is_file()},
-          'daily.cvd': DATA / 'daily.cvd', 'daily-28210.cvd.sign': DATA / 'daily-28210.cvd.sign',
+          **{line.split()[1]: DATA / line.split()[1] for line in (NATIVE / 'BASE-SHA256SUMS').read_text().splitlines()},
           'mango377.ndb': ROOT / 'app/mango377.ndb'}
 
 
@@ -34,12 +34,13 @@ class NativeClamAV(unittest.TestCase):
             self.addCleanup(apk.close)
             extra = {s.split()[1]: s.split()[0] for s in (NATIVE / 'FULL-SHA256SUMS').read_text().splitlines()}
             found = {name for name in extra if 'assets/' + name in apk.namelist()}
-            if found:
+            if 'main.cvd' in found or 'main-63.cvd.sign' in found:
                 self.assertEqual(found, set(extra))
                 for name, expected in extra.items():
                     self.assertEqual(hashlib.sha256(apk.read('assets/' + name)).hexdigest(), expected)
             for name, path in ASSETS.items():
-                self.assertEqual(apk.read('assets/' + name), path.read_bytes(), name)
+                self.assertEqual(hashlib.sha256(apk.read('assets/' + name)).digest(),
+                                 hashlib.sha256(path.read_bytes()).digest(), name)
         hashes = {s.split()[1]: s.split()[0] for s in (NATIVE / 'SHA256SUMS').read_text().splitlines()}
         for arch, machine in [('arm64-v8a', 183), ('x86_64', 62)]:
             bundle = NATIVE / (arch + '.zip')
@@ -86,7 +87,8 @@ class NativeClamAV(unittest.TestCase):
             # Simulated obsolete metadata and a truncated real CVD must not replace the baseline.
             old = b'ClamAV-VDB:date:1:1:90:unknown:unsigned:test:1000000000'.ljust(512)
             (work / 'old.cvd').write_bytes(old + gzip.compress(b'daily.info'.ljust(512, b'\0')))
-            (work / 'truncated.cvd').write_bytes((DATA / 'bytecode.cvd').read_bytes()[:-4096])
+            with (work / 'main.cvd').open('rb') as main:
+                (work / 'truncated.cvd').write_bytes(main.read(1 << 20))
             with ZipFile(NATIVE / 'x86_64.zip') as bundle:
                 bundle.extractall(work)
             lib = work / 'lib/x86_64'
@@ -126,6 +128,10 @@ import java.io.File;
 public class Test {
     public static void main(String[] args) {
         Context c=new Context();
+        if (args.length>0 && args[0].equals("state")) {
+            System.out.println(ClamMobile377.status(c));
+            return;
+        }
         if (args.length>0) {
             System.out.println(ClamMobile377.status(c));
             System.out.println(ClamMobile377.install(c,new Uri("main.cvd")));
@@ -147,11 +153,17 @@ public class Test {
                                              cwd=work, text=True, timeout=800)
             status, outside, clean, old, broken, bytecode, main, duplicate, hit = map(json.loads, output.splitlines())
             self.assertTrue(status['ready'] and not status['full'])
+            self.assertEqual(status['dailyVersion'], 28227)
+            print("Bionic Android x86-64 / ClamAV", status['version'], status['reason'], flush=True)
+            self.assertIn('bytecode.cvd', status['databases'])
             self.assertEqual(outside['level'], 'unknown')
             self.assertEqual(clean['level'], 'info')
+            self.assertIn('main.cvd', ' '.join(clean['reasons']))
             self.assertFalse(old['ok'] or broken['ok'] or duplicate['ok'])
             self.assertIn('уже', old['reason'])
-            self.assertTrue(bytecode['ok'] and main['ok'] and main['full'])
+            self.assertFalse(bytecode['ok'])
+            self.assertIn('уже', bytecode['reason'])
+            self.assertTrue(main['ok'] and main['full'])
             self.assertTrue(hit['full'] and hit['level'] == 'high')
             self.assertIn('Mango.Test.Offline-377', hit['reasons'][0])
             self.assertEqual(sorted(p.name for p in (work / 'cache').iterdir()), ['clean', 'marker'])
@@ -159,10 +171,11 @@ public class Test {
             # Simulate a fresh full APK. The first run must deploy all CVDs and reject re-imports.
             (work / 'files').rename(work / 'manual-install')
             (work / 'files').mkdir()
-            folder = Path(os.environ['MANGO_MAIN_CVD']).resolve().parent
+            folder = Path(os.environ['MANGO_MAIN_CVD']).absolute().parent
             for entry in (NATIVE / 'FULL-SHA256SUMS').read_text().splitlines():
                 name = entry.split()[1]
-                (work / 'assets' / name).symlink_to(folder / name)
+                if name not in ASSETS:
+                    (work / 'assets' / name).symlink_to(folder / name)
             output = subprocess.check_output(['java', '-cp', 'classes:' + str(jar), 'app.mango.bridge.Test', 'full'],
                                              cwd=work, text=True, timeout=360)
             full, repeat, hit = map(json.loads, output.splitlines())
@@ -170,6 +183,25 @@ public class Test {
             self.assertFalse(repeat['ok'])
             self.assertEqual(hit['level'], 'high')
             self.assertIn('Mango.Test.Offline-377', hit['reasons'][0])
+            # Replace the full package with the standard package. Metadata-only checks never
+            # pass the synthetic custom headers into the engine or installation path.
+            for name in ('main.cvd', 'main-63.cvd.sign'):
+                (work / 'assets' / name).unlink()
+            def status_only():
+                return json.loads(subprocess.check_output(
+                    ['java', '-cp', 'classes:' + str(jar), 'app.mango.bridge.Test', 'state'],
+                    cwd=work, text=True, timeout=60))
+            self.assertTrue(status_only()['full'])
+            custom = work / 'files/ClamAV/daily.cvd'
+            custom.write_bytes(b'interrupted')
+            recovered = status_only()
+            self.assertIn('повреждённые', recovered['reason'])
+            self.assertTrue(recovered['ready'] and recovered['full'])
+            self.assertEqual(custom.read_bytes(), b'interrupted')
+            header = b'ClamAV-VDB:date:28228:1:90:unknown:unsigned:test:1000000000'.ljust(512)
+            custom.write_bytes(header)
+            self.assertEqual(status_only()['dailyVersion'], 28228)
+            self.assertEqual(custom.read_bytes(), header)
 
 
 if __name__ == '__main__':

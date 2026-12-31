@@ -19,6 +19,7 @@ final class MailCore {
     private String device,token,peer;
     private volatile Set<String> profiles = new HashSet<>();
     private volatile String selection = "local";
+    private volatile long epoch;
     private static final Pattern ID = Pattern.compile("[0-9a-f]{32}");
 
     // Only mailbox projects known after load or a committed save can use profile-scoped services.
@@ -35,10 +36,13 @@ final class MailCore {
         return ids;
     }
     private boolean known(String id){return "local".equals(id) || profiles.contains(id);}
-    boolean select(String id){
-        selection = known(id) ? id : null;
+    synchronized boolean select(String id){
+        String next = known(id) ? id : null;
+        if(!java.util.Objects.equals(next,selection))epoch++;
+        selection = next;
         return selection != null;
     }
+    long profileEpoch(){return epoch;}
     boolean active(String id){return id!=null && id.equals(selection) && known(id);}
 
     private volatile HttpsURLConnection active;

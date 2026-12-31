@@ -12,7 +12,10 @@ async function inspect({mobile,profile,store,engine,hash}){
   {id:'import',ok:tests.ok,label:'Импорт документов',detail:'Контрольных примеров для JSON, ZIP и PDF · '+tests.checks},
   {id:'digest',label:'Контрольные суммы',ok:await hash(new Blob([]))==='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
    detail:'Проверка SHA-256 на известном образце.'},
-  {id:'av',label:'Движок ClamAV',ok:!!engine.ready,detail:engine.reason||'Статус движка. Обновление баз и тестовая метка доступны в разделе «Базы».'}
+  {id:'av',label:'Движок ClamAV',ok:!!engine.ready&&engine.full&&!engine.stale,
+   detail:[engine.reason,engine.ready&&!engine.full?'Установлен неполный комплект. Нужны main, daily и bytecode.':'',
+    engine.ready&&engine.stale?(engine.dated?'Обновите daily.':'Проверьте наличие daily и дату устройства.'):'',
+    'Самопроверка движка доступна в разделе «Базы».'].filter(Boolean).join(' ')}
  ];
  try{
   const data=mobile?await native('security380',{profile,request:{action:'status'}}):await store('securityStatus');

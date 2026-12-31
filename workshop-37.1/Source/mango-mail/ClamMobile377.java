@@ -22,11 +22,9 @@ final class ClamMobile377 {
     private static final String DAILY = "daily.cvd";
     private static final String[] SOURCES = {"main.cvd", DAILY, "bytecode.cvd"};
 
-    private static final String[][] OPTIONAL = {
+    private static final String[][] OPTIONAL_MAIN = {
         {"main.cvd", "0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365"},
-        {"main-63.cvd.sign", "c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2"},
-        {"bytecode.cvd", "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb"},
-        {"bytecode-339.cvd.sign", "94eb76eff8cf3ab90ec3a67992727e84f9be257f294d72504228e89fa566592f"}
+        {"main-63.cvd.sign", "c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2"}
     };
     private final File root, builtin, cache, executable, certs;
     private final boolean expanded;
@@ -34,11 +32,12 @@ final class ClamMobile377 {
     private String reason;
     private int dailyVersion;
     private long dailyAt;
-    private boolean stale;
+    private boolean stale, incomplete;
 
     private ClamMobile377(Context context) throws Exception {
         root = new File(context.getFilesDir(), "ClamAV");
         cache = context.getCacheDir().getCanonicalFile();
+        // Stable private directory from 2.1. A switch from Full to standard must retain main.
         builtin = new File(root, "builtin-28210");
         certs = new File(root, "certs");
         executable = new File(context.getApplicationInfo().nativeLibraryDir, "libclamscan.so");
@@ -46,13 +45,15 @@ final class ClamMobile377 {
             throw new IOException("Движок недоступен. Нужна сборка для ARM64 или x86-64.");
         asset(context, certs, "clamav/clamav.crt", "60200e4b4b1b1b7257bb4550487aeb142034341f3300a8526e77a3134a940e9d");
         asset(context, builtin, "mango377.ndb", "b51f09f3eeac6732070b051abc923c4742810152a1a39a37eb6cd19c9d4c9546");
-        asset(context, builtin, DAILY, "e377c5e392bb563751fabc942384d06ac4ba9a9af3e91b0c2997e74b8f756319");
-        asset(context, builtin, "daily-28210.cvd.sign", "7fef9bc77be83093e55977005fe9f7d749b48a905c02fce842956c9e00c6039a");
+        asset(context, builtin, "daily-28227.cvd.sign", "2f88a7d614d095145e593aa4dbd2eb2d362665c28b272c9e6d145f7a31f954e4");
+        asset(context, builtin, DAILY, "26c87812416795d73f26f2c2b1ad4eaf4aba8c393de31ac489c30f254e43d6a6");
+        asset(context, builtin, "bytecode-339.cvd.sign", "94eb76eff8cf3ab90ec3a67992727e84f9be257f294d72504228e89fa566592f");
+        asset(context, builtin, "bytecode.cvd", "6d4aa01f219e988060fc419f495d07f27e0cdf1a2cccc065971da922c76f7ffb");
         // A previously expanded installation keeps its intact baseline after an APK swap.
         List<String> assets = Arrays.asList(context.getAssets().list(""));
-        boolean supplied = assets.contains("main.cvd") || assets.contains("bytecode.cvd");
+        boolean supplied = assets.contains("main.cvd") || assets.contains("main-63.cvd.sign");
         boolean complete = true;
-        for (String[] item : OPTIONAL) {
+        for (String[] item : OPTIONAL_MAIN) {
             if (supplied) asset(context, builtin, item[0], item[1]);
             else if (!verified(new File(builtin, item[0]), item[1])) complete = false;
         }
@@ -62,12 +63,20 @@ final class ClamMobile377 {
 
     private void refresh() throws IOException {
         databases.clear();
+        List<String> invalid = new ArrayList<>();
         for (String name : SOURCES) {
-            File file = new File(root, name);
-            if (DAILY.equals(name) || expanded) {
-                File baseline = new File(builtin, name);
-                if (!file.isFile() || header(file)[0] <= header(baseline)[0]) file = baseline;
+            File installed = new File(root, name);
+            File file = !name.equals("main.cvd") || expanded ? new File(builtin, name) : null;
+            long baseline = file == null ? -1 : header(file)[0];
+            if (installed.isFile()) {
+                try {
+                    if (header(installed)[0] > baseline) file = installed;
+                } catch (IOException damaged) {
+                    // A malformed import must not prevent opening the repair/import dialog.
+                    invalid.add(name);
+                }
             }
+            if (file == null) continue;
             if (DAILY.equals(name)) {
                 long[] meta = header(file);
                 dailyVersion = (int) meta[0];
@@ -77,9 +86,11 @@ final class ClamMobile377 {
             if (file.isFile()) databases.add(file);
         }
         databases.add(new File(builtin, "mango377.ndb"));
+        incomplete = stale || databases.size() != 4 || !invalid.isEmpty();
         reason = "Daily " + dailyVersion + ". " + (databases.size() == 4
             ? "Подключены main, daily и bytecode."
-            : "Набор баз ограничен. Для расширения добавьте недостающие CVD.");
+            : "Набор баз ограничен. Для полной проверки добавьте main.cvd.");
+        if (!invalid.isEmpty()) reason += " Пропущены повреждённые базы: " + String.join(", ", invalid) + ".";
         if (stale) reason += " Базе daily больше 7 дней.";
     }
 
@@ -230,7 +241,9 @@ final class ClamMobile377 {
             String hit = current.run(file.getCanonicalFile(), null);
             String level = hit == null ? "info" : hit.startsWith("Heuristics.") ? "warn" : "high";
             String result = hit == null ? "ClamAV не нашёл совпадений в подключённых базах." : "ClamAV: " + hit;
-            return current.report().put("level", level).put("reasons", new JSONArray().put(result)).toString();
+            JSONArray reasons = new JSONArray().put(result);
+            if (current.incomplete) reasons.put(current.reason);
+            return current.report().put("level", level).put("reasons", reasons).toString();
         } catch (Exception e) {
             return failure(current, "ClamAV не завершил проверку. Проверьте базы, память и свободное место.");
         }

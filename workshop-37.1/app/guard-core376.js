@@ -1,4 +1,4 @@
-// Mango Защита 38.1. Purely local checks. Never opens links or runs/extracts file content.
+// Mango Защита 38.1.1. Local inspection only. Never follow links or run imported content.
 (function(root){
 'use strict';
 const MAX_BYTES=32*1024*1024, MAX_RULES_BYTES=2*1024*1024, MAX_RULES=30000;

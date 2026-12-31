@@ -133,6 +133,7 @@ public final class Post extends Activity {
     boolean trusted(){return bridgeReady() && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
+    long profileEpoch(){return core.profileEpoch();}
     private boolean bridgeReady(){return visible && bundled && !closed;}
     private static final String PAGE="https://post.mango.invalid/";
     static final Pattern QR=MailCore.QR;

@@ -1,4 +1,4 @@
-"""Playwright + packaged 2.0 UI with synthetic QR, mailbox and native callbacks. No LAN."""
+"""Playwright + packaged UI with synthetic QR, mailbox and native callbacks. No LAN."""
 import os
 import sys
 from zipfile import ZipFile
@@ -105,6 +105,26 @@ def exercise(apk):
         page.click("#leave")
         page.select_option("#pc", "")
         expect(page.locator("#rows")).to_contain_text("Сохранено")
+        # Changing accounts must survive a restart without modifying the mailbox.
+        page.select_option("#pc", NODE)
+        page.reload()
+        expect(page.locator("#pc")).to_have_value(NODE)
+        assert page.evaluate("profilesSeen") == [NODE]
+        page.select_option("#pc", "")
+        page.reload()
+        expect(page.locator("#rows")).to_contain_text("Сохранено")
+        assert page.evaluate("writes") == 0
+        page.click("#new")
+        page.fill("#subject", "План")
+        page.fill("#body", "Сохранить")
+        page.fill("#room", "Совет\u202e")
+        page.click("#save")
+        expect(page.locator("#composeError")).to_contain_text("Уберите управляющие")
+        assert page.evaluate("writes") == 0
+        page.fill("#room", "Совет")
+        page.click("#save")
+        expect(page.locator("#compose")).to_be_hidden()
+        assert page.evaluate("writes===1 && state.rows[0].room==='Совет'")
         assert not errors, errors
         browser.close()
         print("PASS QR validation, cancel/approve, same-profile callback expiry, receipt checks, preserved local draft")

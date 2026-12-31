@@ -49,7 +49,7 @@ async function display37(d){
  if(!d.revision){changed();await persist37()}
 }
 const officeType37=name=>/\.(docx|xlsx|pptx)$/i.exec(name)?.[1].toLowerCase();
-async function checkOffice37(file){
+async function checkOffice37(file,exporting=false){
  const kind=officeType37(file.name);
  if(!kind)return;
  const help='Для извлечения текста выберите файл в разделе «Защита → Проверка».';
@@ -60,7 +60,12 @@ async function checkOffice37(file){
  if(blocked)throw Error('Копия файла уже в карантине. Откройте раздел «Защита».');
  if(r?.antivirus==='unknown')throw Error('ClamAV не завершил проверку. '+help);
  if(r?.level!=='info'||!r.document?.complete||r.document.format!==kind)
-  throw Error('Редактор не открыл документ. Проверка обнаружила риск или не подтвердила формат. '+help)
+  throw Error((exporting?'Копия не выгружена. ':'Редактор не открыл документ. ')+'Проверка обнаружила риск или не подтвердила формат. '+help)
+}
+async function checkStoredOffice37(doc,exporting=false){
+ if(!officeType37(doc.name))return;
+ const data=Uint8Array.from(atob(doc.body),c=>c.charCodeAt(0));
+ await checkOffice37(new File([data],doc.name),exporting);
 }
 let selection37=0;
 async function open37(f){
@@ -81,10 +86,7 @@ async function resume37(id){
  const seq=++selection37,prev=doc37;
  await persist37();
  const doc=await office('resume',{id});
- if(officeType37(doc.name)){
-  const data=Uint8Array.from(atob(doc.body),c=>c.charCodeAt(0));
-  await checkOffice37(new File([data],doc.name))
- }
+ await checkStoredOffice37(doc);
  if(seq===selection37&&doc37===prev&&!dirty37)await display37(doc)
 }
 
@@ -184,8 +186,25 @@ click('review',async()=>{
  $('delta').textContent=list.join('\n\n')||'Нет изменений';$('preview').hidden=false
 });
 click('exportDoc',async()=>{
- await persist37();const d=doc37,rev=d.revision;
- const b=pdf37?await pdfExport37():await office('export',{id:d.id,revision:rev},true);
- if(doc37!==d||rev!==d.revision||dirty37)throw Error('Изменения обновились. Проверьте их ещё раз.');
- download('Mango-'+d.name,b)
+ const target=$('exportDoc'),label=target.textContent;
+ if(target.disabled||!doc37)return;
+ const d=doc37,session={...ctx37},version=version37;
+ target.disabled=true;
+ const unchanged=()=>{
+  if(doc37!==d||dirty37||version!==version37||ctx37.user!==session.user||ctx37.epoch!==session.epoch)
+   throw Error('Изменения обновились. Проверьте их ещё раз.');
+ };
+ try{
+  await persist37();unchanged();
+  const revision=d.revision;
+  // Quarantine, local rules and the engine can change while a document is open.
+  if(officeType37(d.name)){
+   target.textContent='Проверяю документ…';
+   await checkStoredOffice37(d,true);unchanged();
+  }
+  const b=pdf37?await pdfExport37():await office('export',{id:d.id,revision},true);
+  unchanged();
+  if(revision!==d.revision)throw Error('Копия изменилась. Повторите проверку.');
+  await download('Mango-'+d.name,b)
+ }finally{target.disabled=false;target.textContent=label}
 });

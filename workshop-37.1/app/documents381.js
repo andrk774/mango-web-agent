@@ -159,14 +159,32 @@ function collectText(doc,name,out,strings){
   for(const row of elements(doc,'row')){
    if(out.full)break;
    const values=[];
-   let length=0;
+   // OOXML omits blank cells. Keep totals under their original headers even when
+   // the first or an intermediate column is blank. Do not expand entire grids.
+   let length=0,column=0,lastWritten=0;
    for(const cell of row.children){
     if(cell.localName!=='c')continue;
+    const address=cell.getAttribute('r');
+    if(address){
+     const ref=/^([A-Z]{1,3})[1-9]\d{0,6}$/i.exec(address);
+     verify(ref);
+     let next=0;
+     for(const c of ref[1].toUpperCase())next=next*26+c.charCodeAt(0)-64;
+     verify(next>column);
+     column=next;
+    }else column++;
+    verify(column<=16384);
     const kind=cell.getAttribute('t');
     let value=elements(cell,'v')[0]?.textContent||'';
     if(kind==='s'){verify(/^\d+$/.test(value)&&Number(value)<strings.length);value=strings[Number(value)]}
     if(kind==='inlineStr')value=elements(cell,'t').map(t=>t.textContent).join('');
-    values.push(value.slice(0,180001));length+=value.length;
+    if(!value)continue;
+    const gap=column-lastWritten-1;
+    // A cell may itself contain tabs or newlines. Keep it within its column.
+    const part=value.slice(0,180001).replace(/[\t\r\n]/g,' ');
+    values.push('\t'.repeat(gap)+part);
+    length+=gap+part.length+(lastWritten?1:0);
+    lastWritten=column;
     if(length>180000)break;
    }
    out.add(values.join('\t'));
@@ -255,11 +273,17 @@ function cleanWord(text){
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const paragraphs=escaped.split('\n');
  verify(paragraphs.length<=14000,'В тексте много строк. Сохраните копию в TXT.');
- const body=paragraphs.map(s=>'<w:p><w:r><w:t xml:space="preserve">'+s+'</w:t></w:r></w:p>').join('');
+ // Preserve spreadsheet separators as Word tabs, without emitting empty text
+ // runs for every skipped cell. Apply the reader's limits to the expanded XML.
+ const body=paragraphs.map(s=>'<w:p><w:r>'+s.replace(/\t+|[^\t]+/g,part=>
+    part[0]==='\t'?'<w:tab/>'.repeat(part.length):'<w:t xml:space="preserve">'+part+'</w:t>')+'</w:r></w:p>').join('');
+ const main='<w:document xmlns:w="'+ns+'wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr/></w:body></w:document>';
+ verify(main.length<=2*MiB&&new TextEncoder().encode(main).length<=2*MiB&&
+        (main.match(/</g)||[]).length<239900,'Для DOCX слишком много текста или столбцов. Сохраните копию в TXT.');
  const blob=root.MangoGuardZip376.office({
   '[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="'+content+'.main+xml"/></Types>',
   '_rels/.rels':'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+ns+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
-  'word/document.xml':'<w:document xmlns:w="'+ns+'wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr/></w:body></w:document>'
+  'word/document.xml':main
  });
  return new Blob([blob],{type:content});
 }
@@ -267,7 +291,7 @@ function cleanWord(text){
 function report(r){
  const doc=r.document;
  const states={info:'признаки риска не обнаружены',warn:'требуется внимание',high:'высокий риск',unknown:'проверка неполная'};
- return ['Mango 38.1 · Проверка документа',doc.summary,'Оценка · '+states[r.level],
+ return ['Mango 38.1.1 · Проверка документа',doc.summary,'Оценка · '+states[r.level],
   'ClamAV · '+(states[r.antivirus]||'недоступен'),'SHA-256 · '+(r.hash||'недоступна'),'',
   ...r.reasons.map(x=>'• '+x),'','Анализ без запуска макросов и переходов по ссылкам.',
   'Отсутствие совпадений не гарантирует безопасность файла.'].join('\r\n');

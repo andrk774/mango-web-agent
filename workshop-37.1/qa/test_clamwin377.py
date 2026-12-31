@@ -47,10 +47,25 @@ class OfflineChecks(unittest.TestCase):
         self.assertTrue(av.status()['ready'])
         self.assertFalse(av.status()['full'])
         self.add_pair('main')
+        self.assertFalse(av.status()['full'])
+        self.add_pair('bytecode')
         self.assertTrue(av.status()['full'])
         (self.db / 'user.ndb').write_text('no')
         self.assertFalse(av.status()['ready'])
         self.run_process.assert_not_called()
+
+    def test_age_in_seconds_and_missing_daily(self):
+        stamp = av.status()['dailyAt']
+        for seconds, stale in [(-1, True), (0, False), (604800, False), (604801, True)]:
+            with self.subTest(seconds=seconds), patch.object(av.time, 'time', return_value=stamp+seconds):
+                self.assertEqual(av.status()['stale'], stale)
+        for p in self.db.glob('daily*'):
+            p.unlink()
+        self.add_pair('main')
+        state = av.status()
+        self.assertTrue(state['ready'])
+        self.assertFalse(state['full'])
+        self.assertTrue(state['stale'])
 
     def test_missing_or_mismatched_signature(self):
         next(self.db.glob('*.sign')).unlink()

@@ -21,9 +21,13 @@
   if(!confirm('Сохранить «'+name+'» на устройстве?'))return false;
   return new Promise(resolve=>{
    finish=resolve;
+   const epoch=epoch380;
    const reader=new FileReader();
-   reader.onerror=()=>finishExport373(-1);
-   reader.onload=()=>{try{MangoPost.saveFile(String(name),reader.result.split(',')[1])}catch{finishExport373(-1)}};
+   reader.onerror=reader.onabort=()=>finishExport373(-1);
+   reader.onload=()=>{
+    if(epoch!==epoch380||document.hidden)return finishExport373(0);
+    try{MangoPost.saveFile(String(name),reader.result.split(',')[1])}catch{finishExport373(-1)}
+   };
    reader.readAsDataURL(file)
   })
  };
@@ -37,7 +41,7 @@
  HTMLAnchorElement.prototype.click=function(){if(!link(this))click.call(this)};
  document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&link(a))e.preventDefault()},true);
  window.openMotion374=script=>{
-  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 2.1');
+  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 2.1.1');
   if(script.length>6000)return notice('Для анимации выберите текст до 6000 знаков');
   if(!state)return notice('Дождитесь загрузки профиля');
   MangoPost.openMotion(script,selected||'')
@@ -45,7 +49,7 @@
  $('openMotion').onclick=()=>openMotion374('');
  $('openForma').onclick=()=>{
   if(!state)return notice('Дождитесь загрузки профиля');
-  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 2.1');
+  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 2.1.1');
   MangoPost.openForma(selected||'')
  };
  const guardRoot=$('guard376');
@@ -124,11 +128,11 @@
   const native=window.MangoPost,chunk=96*1024;
   if(!native?.guardStart?.(String(name),blob.size))throw Error(message);
   guardJob={};
-  const owner=activeGuard;
+  const owner=activeGuard,epoch=epoch380;
   try{
    for(let i=0;i<blob.size;i+=chunk){
     const bytes=new Uint8Array(await blob.slice(i,i+chunk).arrayBuffer());
-    if(owner!==activeGuard)throw Error('Закрыт профиль защиты.');
+    if(owner!==activeGuard||epoch!==epoch380)throw Error('Профиль изменился. Повторите сохранение.');
     let part='';
     for(let j=0;j<bytes.length;j+=8192)part+=String.fromCharCode(...bytes.subarray(j,j+8192));
     if(!native.guardChunk(btoa(part)))throw Error(message);

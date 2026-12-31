@@ -35,6 +35,9 @@ class Android380 {
         assert state.getInt("version")==8;
         assert Files.readString(path).equals(bytes);
         assert core.active("local") && !core.active(first);
+        long epoch=core.profileEpoch();
+        assert core.select("local") && core.profileEpoch()==epoch;
+        assert core.select(first) && core.select("local") && core.profileEpoch()!=epoch;
         assert core.select(first) && core.active(first) && !core.active("local");
         assert !core.select(second) && !core.active(first) && !core.active(second);
         assert core.select("local") && !core.select("LOCAL");
