@@ -1,0 +1,65 @@
+name: Mango 38.1 to 38.1.1 device tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/mango-3811-devices]
+    paths:
+      - '.github/workflows/mango3811-devices.yml'
+      - 'workshop-37.1/qa/device3811*'
+      - 'workshop-37.1/tools/update3811/**'
+      - 'workshop-37.1/app/clamwin377.py'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: |
+            workshop-37.1/qa/device3811_android.py
+            workshop-37.1/dist-381/Mango-Mail-2.1.apk
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Download the unmodified signed APK
+        run: |
+          curl -fLsS --retry 3 -o full.apk https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/Mango-Mail-2.1.1-Full.apk
+      - name: Start a new Android 14 system with hardware acceleration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          sudo chown "runner:$(id -gn)" /dev/kvm
+          image="system-images;android-34;google_apis;x86_64"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "$image" > sdk.log 2>&1 || { tail -c 1200 sdk.log; exit 1; }
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n mango3811 -k "$image" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -avd mango3811 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 4096 -cores 2 > emulator.log 2>&1 &
+          pid=$!
+          for i in {1..120}; do
+            if ! kill -0 "$pid"; then tail -60 emulator.log; exit 1; fi
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == "1" ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" || { tail -60 emulator.log; exit 1; }
+          adb shell input keyevent 82
+          adb shell wm size 1080x1920
+          adb shell wm density 320
+          for k in animator_duration_scale transition_animation_scale window_animation_scale; do
+            adb shell settings put global "$k" 0
+          done
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell settings get global airplane_mode_on | grep -q 1
+      - name: Offline UI, install -r, local data and antivirus
+        run: python3 -u workshop-37.1/qa/device3811_android.py workshop-37.1/dist-381/Mango-Mail-2.1.apk full.apk
+      - name: Diagnostics on disposable emulator only
+        if: failure()
+        run: |
+          adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
+          adb logcat -d -s AndroidRuntime:E chromium:E libc:F | tail -80 || true
+      - name: Shut down the temporary emulator
+        if: always()
+        run: adb emu kill || true
