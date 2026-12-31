@@ -1,0 +1,65 @@
+name: Publish verified Mango 38.1.1 assets
+on:
+  push:
+    branches: [release-assets/mango-v38.1.1]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'andrk774/mango-web-agent'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      GH_REPO: andrk774/mango-web-agent
+      TAG: mango-v38.1.1
+      RELEASE_COMMIT: 939178abbff83b73643e179133977c8326fe16a5
+    steps:
+      - name: Fetch the original packages and the two binary deltas
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://raw.githubusercontent.com/$GH_REPO"
+          for f in SHA256SUMS.txt Mango-38.1.1-Update-Full.zip.zst Mango-Mail-2.1.1-Full.apk.zst; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 90 -o "$f" "$url/$GITHUB_SHA/.github/assets-3811/$f"
+          done
+          sha256sum -c <<'CHECK'
+          2e87df9183c3de81059c310fc2f7176f23222269e6848939ab075bb055abcad0  Mango-38.1.1-Update-Full.zip.zst
+          803a2000f96b17332e0b0ac3a22f5be9cd8c6d3d996ee7588d5e9112a180a7e7  Mango-Mail-2.1.1-Full.apk.zst
+          29bad741f5fc1837fe3eced27209b7d6f56cbf5ccb4e4b4328e0f0447d955471  SHA256SUMS.txt
+          CHECK
+          for f in Mango-38.1.1-Main.zip Mango-38.1.1-Update.zip Mango-Mail-2.1.1.apk; do
+            curl -fsSL --retry 4 --retry-all-errors --max-time 180 -o "$f" "$url/$RELEASE_COMMIT/workshop-37.1/dist-3811/$f"
+          done
+          grep -v -- '-Full\.' SHA256SUMS.txt | sha256sum -c -
+      - name: Restore the exact ZIP and signed APK without signing keys
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in Mango-38.1.1-Update.zip Mango-Mail-2.1.1.apk; do
+            full="${f%.*}-Full.${f##*.}"
+            cat "$f" Mango-38.1.1-Main.zip > source.bin
+            zstd -d --long=28 --patch-from=source.bin "$full.zst" -o "$full"
+          done
+          sha256sum -c SHA256SUMS.txt
+          unzip -tq Mango-38.1.1-Update-Full.zip
+          unzip -tq Mango-Mail-2.1.1-Full.apk
+      - name: Attach only missing files to release 505023538
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$RELEASE_COMMIT"
+          test "$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq .id)" = 505023538
+          for f in Mango-38.1.1-Update-Full.zip Mango-Mail-2.1.1-Full.apk SHA256SUMS.txt; do
+            gh api "repos/$GH_REPO/releases/505023538/assets" > assets.json
+            if ! jq -e --arg f "$f" 'any(.[]; .name == $f)' assets.json > /dev/null; then
+              gh release upload "$TAG" "$f" --repo "$GH_REPO"
+            fi
+            digest="sha256:$(sha256sum "$f" | cut -d' ' -f1)"
+            gh api "repos/$GH_REPO/releases/505023538/assets" |
+              jq -e --arg f "$f" --arg digest "$digest" 'any(.[]; .name == $f and .state == "uploaded" and .digest == $digest)'
+          done
