@@ -1,6 +1,19 @@
 # Mango
 
-## Mango 38.1 Document Security · предварительный выпуск
+## Mango 38.1.1 · автономное обновление защиты
+
+Для Windows с Mango 38.1 и Android с «Mango Почтой» 2.1. Обновлена база ClamAV daily до 28227 от 31.12.2026. Исправлены потеря вложения при смене способа доставки, выбор профиля на телефоне и сдвиг столбцов при извлечении текста Excel. Проверка файлов выполняется на устройстве без облака, внешних API и оплаты.
+
+| Платформа | Пакеты для загрузки | Установка |
+| --- | --- | --- |
+| Windows x64 | [Обновление](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-38.1.1-Update.zip) и [база main](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-38.1.1-Main.zip) | Распакуйте оба архива вместе. Перетащите папку 38.1 на `Update-Mango-38.1.1.cmd`. В новой папке запустите `Start-Mango-38.1.1-Offline.cmd`. |
+| Android 10+ | [Mango Почта 2.1.1](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-Mail-2.1.1.apk) и [база main](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-38.1.1-Main.zip) | Установите APK поверх 2.1. Если main отсутствует, извлеките из дополнения `main.cvd` и выберите его в **Защита → Базы → Установить CVD**. |
+
+Перед обновлением сохраните резервную копию. Оставьте старые папки Windows на месте. Не удаляйте приложение Android и не очищайте его данные. В **Защита → Базы** проверьте наличие main, daily и bytecode, затем запустите самопроверку. Базы обновляются вручную.
+
+[Выпуск](https://github.com/andrk774/mango-web-agent/releases/tag/mango-v38.1.1) · [Инструкция](docs/UPDATE-3811-RU.md) · [Проверки](docs/CHECKS-3811-RU.md) · [SHA-256](dist-3811/SHA256SUMS.txt)
+
+## Mango 38.1 Document Security · предыдущая версия
 
 Откройте **Защита → Проверка → Выбрать файлы**. Mango ищет признаки макросов, встроенных объектов и внешних связей в документах Word, Excel и PowerPoint. Если доступен текст, его можно прочитать без запуска Office и сохранить в новом DOCX или TXT. Оформление и формулы в копию не переносятся. Проверка работает на устройстве без облака, внешних API и оплаты.
 

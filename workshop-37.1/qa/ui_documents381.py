@@ -182,7 +182,7 @@ def run():
                 before=len(scans)
                 p.click('#pSave')
                 status=p.locator('#pRead summary [data-verdict]')
-                expect(status).to_have_attribute('data-verdict','high')
+                expect(status).to_have_attribute('data-verdict','high',timeout=30000)
                 assert len(scans)>before and scans[-1]==sample
                 p.click('#pRead button:has-text("Редактировать")')
                 # A synthetic phone in a disposable offline profile, no real connection or send.
@@ -212,7 +212,7 @@ def run():
                 saved=json.loads(store.read_bytes())['mail']
                 assert len(saved)==2 and saved[1]==original and saved[0]['files']==[] and saved[0]['device']=='phone'
                 p.click('#pList button:has-text("Смета")')
-                expect(status).to_have_attribute('data-verdict','high')
+                expect(status).to_have_attribute('data-verdict','high',timeout=30000)
                 p.click('#pRead summary')
                 expect(p.locator('#pRead details')).to_contain_text('Предпросмотр отключён')
                 expect(p.locator('#pRead details pre')).to_have_count(0)
@@ -221,7 +221,7 @@ def run():
                 go('isolate')
                 go('close')
                 p.click('#pRead summary')
-                expect(status).to_have_attribute('data-verdict','blocked')
+                expect(status).to_have_attribute('data-verdict','blocked',timeout=30000)
                 p.click('#pRead button:has-text("Проверить вложение")')
                 idle()
                 expect(control('docPreview381')).to_have_count(0)

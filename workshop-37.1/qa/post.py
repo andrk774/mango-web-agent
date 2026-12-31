@@ -92,11 +92,21 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile
         expect(w.locator('#pRead')).to_contain_text('Локальная почта')
         phase('draft')
         expect(m.locator('#pc option:checked')).to_contain_text('Алексей')
+        # The 4.5 s auto-sync may recover before Playwright reads the current status.
+        # Observe transitions rather than racing the timer. Leave automatic retries enabled.
+        m.evaluate("""() => {
+            const status = document.getElementById('status');
+            let receiptLosses = 0;
+            new MutationObserver(() => {
+                if (status.textContent.includes('прервано')) status.dataset.receiptLosses = ++receiptLosses;
+            }).observe(status, {childList:true, characterData:true, subtree:true});
+        }""")
         m.click('#new');m.fill('#subject','План выпуска');m.fill('#body','Первое письмо');m.click('#save')
         expect(m.locator('#rows')).to_contain_text('Первое письмо')
         m.locator('#rows button').first.click()
         m.click('#send')
-        expect(m.locator('#status')).to_contain_text('прервано',timeout=12000)
+        expect(m.locator('#status')).to_have_attribute('data-receipt-losses','1',timeout=12000)
+        assert lost == {'send'}
         phase('lost receipt')
         m.evaluate('sync()');expect(m.locator('#rows')).to_contain_text('Доставлено',timeout=12000)
         expect(w.locator('#pRead')).to_contain_text('Первое письмо',timeout=10000)
@@ -107,7 +117,8 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile
         expect(w.locator('#pList')).to_contain_text('Ожидает')
         phase('receive and lost confirmation')
         m.click('#in');m.evaluate('sync()');expect(m.locator('#rows')).to_contain_text('Ответ с ПК',timeout=12000)
-        m.evaluate('sync()');expect(m.locator('#status')).to_contain_text('прервано',timeout=10000)
+        m.evaluate('sync()');expect(m.locator('#status')).to_have_attribute('data-receipt-losses','2',timeout=10000)
+        assert lost == {'send', 'ack'}
         m.evaluate('sync()');expect(m.locator('#status')).to_contain_text('На связи',timeout=10000)
         saved=native(dict(op='load'));assert 'error' in native(dict(op='save',version=0,data={}))
         assert not saved['data']['acks'] and len(saved['data']['rows'])==3 and len(lost)==2
@@ -115,8 +126,9 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as pw,zipfile.ZipFile
         fits(m);fits(w);fits(p)
         for width in [320,360,430,390]:
             m.set_viewport_size(dict(width=width,height=844));fits(m)
-        m.screenshot(path=Path(os.environ['X'])/'Phone.png')
-        w.screenshot(path=Path(os.environ['X'])/'Delivery.png',style='#alert{visibility:hidden!important}')
+        shots=Path(os.environ.get('X',td))
+        m.screenshot(path=shots/'Phone.png')
+        w.screenshot(path=shots/'Delivery.png',style='#alert{visibility:hidden!important}')
         gen=bridge(dict(op='status'))['generation']['mail']
         p.click('[data-cap=mail]');expect(p.locator('[data-cap=mail]')).to_have_attribute('aria-pressed','false')
         assert 'error' in bridge(dict(op='exchange',generation=gen,probe=True))
