@@ -33,9 +33,18 @@ jobs:
           set -euo pipefail
           test -c /dev/kvm
           sudo chown "runner:$(id -gn)" /dev/kvm
+          export ANDROID_USER_HOME="$HOME/.android" ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
           image="system-images;android-34;google_apis;x86_64"
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "$image" > sdk.log 2>&1 || { tail -c 1200 sdk.log; exit 1; }
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "platform-tools" "$image" > sdk.log 2>&1 || { tail -c 1200 sdk.log; exit 1; }
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n mango3811 -k "$image" -d pixel_6
+          avdfile=$(find "$HOME" -name mango3811.ini -print -quit)
+          test -n "$avdfile"
+          export ANDROID_AVD_HOME="$(dirname "$avdfile")"
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -list-avds
           "$ANDROID_HOME/emulator/emulator" -avd mango3811 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 4096 -cores 2 > emulator.log 2>&1 &
           pid=$!
           for i in {1..120}; do

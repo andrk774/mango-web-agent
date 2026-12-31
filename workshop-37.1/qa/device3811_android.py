@@ -57,7 +57,7 @@ class Device:
         check(virtual or explicit, 'For a dedicated physical device specify --serial')
         check(self.shell('am', 'get-current-user') == '0', 'Use the primary test account')
         before = self.shell('pm', 'list', 'packages', '-u', PACKAGE)
-        check(PACKAGE not in before and not before, 'Package or saved data already present, refusing to modify')
+        check(not before, 'Package or saved data already present, refusing to modify')
         print('Android', self.shell('getprop', 'ro.build.version.release'),
               self.shell('getprop', 'ro.product.cpu.abi'),
               'emulator' if virtual else 'non-emulator reported', flush=True)
@@ -85,9 +85,8 @@ class Device:
     def nodes(self):
         # No screenshots or app internals. Filter accessibility nodes before
         # reporting anything, and discard the transient UI dump on the device.
-        out = self.adb('exec-out', 'sh', '-c',
-                       "'uiautomator dump " + self.temp + " >/dev/null && cat " +
-                       self.temp + "; rm -f " + self.temp + "'")
+        out = self.shell(f'uiautomator dump {self.temp} >/dev/null && cat {self.temp}; '
+                         f'rm -f {self.temp}')
         if '<hierarchy' not in out:
             return []
         try:
