@@ -4,14 +4,16 @@
 
 Для Windows с Mango 38.1 и Android с «Mango Почтой» 2.1. Обновлена база ClamAV daily до 28227 от 31.12.2026. Исправлены потеря вложения при смене способа доставки, выбор профиля на телефоне и сдвиг столбцов при извлечении текста Excel. Проверка файлов выполняется на устройстве без облака, внешних API и оплаты.
 
-| Платформа | Пакеты для загрузки | Установка |
+Обе полные сборки содержат ClamAV 1.5.5 и базы main 63, daily 28227, bytecode 339. В исправленной сборке Windows r2 слово ERROR в пути к папке больше не мешает проверке файлов и переносу баз.
+
+| Платформа | Загрузка | Установка |
 | --- | --- | --- |
-| Windows x64 | [Обновление](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-38.1.1-Update.zip) и [база main](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-38.1.1-Main.zip) | Распакуйте оба архива вместе. Перетащите папку 38.1 на `Update-Mango-38.1.1.cmd`. В новой папке запустите `Start-Mango-38.1.1-Offline.cmd`. |
-| Android 10+ | [Mango Почта 2.1.1](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-Mail-2.1.1.apk) и [база main](https://raw.githubusercontent.com/andrk774/mango-web-agent/mango-v38.1.1/workshop-37.1/dist-3811/Mango-38.1.1-Main.zip) | Установите APK поверх 2.1. Если main отсутствует, извлеките из дополнения `main.cvd` и выберите его в **Защита → Базы → Установить CVD**. |
+| Windows x64 | [Обновление с 38.1 · полный ZIP r2](https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/Mango-38.1.1-Update-Full-r2.zip) | Распакуйте в отдельный каталог. Перетащите папку 38.1 на `Update-Mango-38.1.1.cmd`. В новой папке запустите `Start-Mango-38.1.1-Offline.cmd`. |
+| Android 10+ | [Mango Почта 2.1.1 · полный APK](https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/Mango-Mail-2.1.1-Full.apk) | Откройте APK поверх версии 2.1 и выберите «Обновить». При конфликте подписи остановитесь. |
 
 Перед обновлением сохраните резервную копию. Оставьте старые папки Windows на месте. Не удаляйте приложение Android и не очищайте его данные. В **Защита → Базы** проверьте наличие main, daily и bytecode, затем запустите самопроверку. Базы обновляются вручную.
 
-[Выпуск](https://github.com/andrk774/mango-web-agent/releases/tag/mango-v38.1.1) · [Инструкция](workshop-37.1/docs/UPDATE-3811-RU.md) · [Проверки](workshop-37.1/docs/CHECKS-3811-RU.md) · [SHA-256](workshop-37.1/dist-3811/SHA256SUMS.txt)
+[Выпуск](https://github.com/andrk774/mango-web-agent/releases/tag/mango-v38.1.1) · [Инструкция](workshop-37.1/docs/UPDATE-3811-RU.md) · [Проверки](workshop-37.1/docs/CHECKS-3811-RU.md) · [Проверка на отдельном устройстве](workshop-37.1/docs/DEVICE-3811-RU.md) · [SHA-256 Windows r2](https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/SHA256SUMS-r2.txt) · [SHA-256 исходных пакетов](https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/SHA256SUMS.txt)
 
 ## Mango 38.1 Document Security · предыдущая версия
 
