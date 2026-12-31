@@ -5,6 +5,7 @@ import runpy
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -174,6 +175,20 @@ class OfflineUpdate(unittest.TestCase):
         self.assertFalse(self.new.exists())
         self.assertFalse(list(self.folder.glob(".mango-3811-*")))
         self.assertEqual(self.before, digests(self.old))
+
+    def test_database_probe_distinguishes_errors_from_folder_names(self):
+        ok = b"C:\\Error logs\\probe\\sample.txt: OK\r\n"
+        with patch.object(apply, "os", SimpleNamespace(name="nt", environ={})), \
+                patch.object(apply.subprocess, "CREATE_NO_WINDOW", 0, create=True), \
+                patch.object(apply.subprocess, "run") as run:
+            for code, text, expected in [
+                    (0, ok, True), (0, b"sample.txt: OK\n", True), (2, ok, False),
+                    (0, b"ERROR: signature check failed\n" + ok, False),
+                    (0, b"LibClamAV Error: " + ok, False),
+                    (0, b"other-sample.txt: OK\n", False)]:
+                with self.subTest(code=code, text=text):
+                    run.return_value = SimpleNamespace(returncode=code, stdout=text)
+                    self.assertEqual(apply.scanner_accepts(self.new, self.folder), expected)
 
     def test_prior_database_isolated_and_verified(self):
         revision = apply.MINIMUM["daily"] + 1

@@ -176,8 +176,12 @@ def scanner_accepts(stage, scratch):
                             shell=False, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, cwd=bin_dir, env=env, timeout=180,
                             creationflags=subprocess.CREATE_NO_WINDOW)
-    return (result.returncode == 0 and b"error" not in result.stdout.lower()
-            and any(line.endswith(b"sample.txt: OK") for line in result.stdout.splitlines()))
+    # The OK line can include a path such as C:\Error logs\...\sample.txt.
+    # Only ignore that exact result when checking the rest of the diagnostics.
+    lines = result.stdout.splitlines()
+    ok = re.compile(rb"(?:(?:[A-Za-z]:)?[\\/](?:[^:]*[\\/])?)?sample\.txt: OK")
+    return (result.returncode == 0 and any(ok.fullmatch(line) for line in lines)
+            and not any(b"error" in line.lower() for line in lines if not ok.fullmatch(line)))
 
 
 def check_prior(old, stage, scratch, key):

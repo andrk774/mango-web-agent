@@ -183,8 +183,11 @@ def _verdict(proc, state):
                     return _result('warn', 'ClamAV не смог проверить всё содержимое. ' + sig)
                 return _result('high', 'ClamAV обнаружил совпадение с сигнатурой ' + sig)
         return _result('high', 'ClamAV обнаружил подозрительное содержимое.')
-    if (proc.returncode != 0 or not any(line.endswith('sample.bin: OK') for line in lines)
-            or any('ERROR' in line or 'Error:' in line for line in lines)):
+    # "ERROR" can occur in the Windows temp path. Exempt only a well-formed
+    # result for our sample, never an error diagnostic or a different filename.
+    ok = re.compile(r'(?:(?:[A-Za-z]:)?[\\/](?:[^:]*[\\/])?)?sample\.bin: OK')
+    if (proc.returncode != 0 or not any(ok.fullmatch(line) for line in lines)
+            or any('error' in line.lower() for line in lines if not ok.fullmatch(line))):
         return _result('unknown', 'ClamAV не завершил проверку файла.')
     return _result('info', 'ClamAV не обнаружил совпадений. ' + state['reason'])
 

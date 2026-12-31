@@ -120,6 +120,10 @@ class OfflineChecks(unittest.TestCase):
                 (1, b'sample.bin: Heuristics.Encrypted.Zip FOUND', 'warn'),
                 (1, b'sample.bin: Heuristics.Limits.Exceeded.MaxScanSize FOUND', 'warn'),
                 (2, b'sample.bin: OK', 'unknown'), (0, b'', 'unknown'),
+                (0, b'C:\\ERROR logs\\mango-av\\sample.bin: OK\r\n', 'info'),
+                (0, b'other-sample.bin: OK', 'unknown'),
+                (0, b'LibClamAV Error: C:\\tmp\\sample.bin: OK', 'unknown'),
+                (0, b'error: problem\nsample.bin: OK', 'unknown'),
                 (0, b'ERROR: problem\nsample.bin: OK', 'unknown')]:
             with self.subTest(code=code, text=text):
                 self.run_process.return_value = SimpleNamespace(returncode=code, stdout=text)
