@@ -1,0 +1,63 @@
+name: Mango 38.1 offline Windows upgrade
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/mango-3811-devices]
+    paths:
+      - '.github/workflows/mango3811-windows.yml'
+      - '.github/assets-3811/Update-Full-r2.zst'
+      - 'workshop-37.1/qa/device3811_win.py'
+      - 'workshop-37.1/qa/fixtures3811win/**'
+      - 'workshop-37.1/tools/update3811/**'
+      - 'workshop-37.1/app/clamwin377.py'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: |
+            /.github/assets-3811/
+            /workshop-37.1/qa/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Retrieve the exact 38.1 base
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: baseline
+          ref: 45bc33c8e239f53c2353d58ccdad596e258b3393
+          sparse-checkout: |
+            /workshop-37.1/
+            !/workshop-37.1/dist-*
+            /workshop-37.1/dist-381/
+            !/workshop-37.1/docs/screenshots/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Upgrade with the original full ZIP
+        shell: pwsh
+        run: |
+          python --version
+          curl.exe -fsSL --retry 3 -o full.zip https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/Mango-38.1.1-Update-Full.zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B -X utf8 workshop-37.1/qa/device3811_win.py --source baseline/workshop-37.1 --update full.zip --work "$env:RUNNER_TEMP\baseline3811"
+      - name: Repeat with the corrected ZIP and an ERROR folder in the path
+        shell: pwsh
+        run: |
+          $delta = '.github/assets-3811/Update-Full-r2.zst'
+          if ((Get-FileHash $delta).Hash -ne '32a8616c4f855f5e6f6dd06cdf63c9e1dc715878d68ffe890a5fca488d50be49') { throw 'Wrong delta' }
+          if (Get-Command zstd.exe -ErrorAction SilentlyContinue) {
+            zstd.exe -d --long=28 --patch-from=full.zip $delta -o corrected.zip
+          } else {
+            python -m pip install --only-binary=:all: zstandard==0.25.0
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -c "from pathlib import Path;import zstandard as z, sys;d=z.ZstdCompressionDict(Path('full.zip').read_bytes(),dict_type=z.DICT_TYPE_RAWCONTENT);Path('corrected.zip').write_bytes(z.ZstdDecompressor(dict_data=d).decompress(Path(sys.argv[1]).read_bytes()))" $delta
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B -X utf8 workshop-37.1/qa/device3811_win.py --source baseline/workshop-37.1 --update corrected.zip --work "$env:RUNNER_TEMP\ERROR logs" --sha256 53f2e0d3ca9792e04cece1f7da381d5f07db63a3bfbd30b00732bb9507b329c8
