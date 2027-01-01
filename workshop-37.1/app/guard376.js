@@ -104,7 +104,7 @@ function back(){
 function renderFrame(root){
  root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Mango Защита');
  root.innerHTML=`<div class="g-wrap">
-  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.2.1</small></div>
+  <div class="g-top"><div class="g-brand"><span class="g-seed"></span>Mango <small>38.3</small></div>
    <button type="button" data-g="close">Закрыть ×</button></div>
   <div class="g-hero">
    <div><span class="g-eyebrow">НА ЭТОМ УСТРОЙСТВЕ</span><h2>Защита</h2><p>Проверка без отправки файлов и ссылок в сеть</p></div>

@@ -69,6 +69,11 @@ final class SafeDocuments extends WebChromeClient {
                     // The editor still validates the ZIP structure, media and CRC before import.
                     types.add("application/x-zip");
                     types.add("application/octet-stream");
+                } else if (host instanceof Motion && type.equals(".srt")) {
+                    types.add("application/x-subrip");
+                    types.add("application/srt");
+                    types.add("text/plain");
+                    types.add("application/octet-stream");
                 } else if (type.matches("[a-z0-9.+-]+/[a-z0-9.+*-]+")) types.add(type);
                 else types.add("*/*");
             }

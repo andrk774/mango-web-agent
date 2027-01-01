@@ -32,6 +32,9 @@ class Hub:
         if hasattr(self,"island"):self.island.close()
         if hasattr(self,"automation"):self.automation.close()
         if hasattr(self,"shelf"):self.shelf.close()
+        if getattr(self,'mesh383',None):
+            import mesh383
+            mesh383.close(self)
         library371.close(self)
         if self.speed:self.speed.close()
         for stop in self.stops.values():stop.set()
@@ -202,6 +205,9 @@ class Hub:
                     jobs=[{k:v for k,v in j.items() if k not in ('query','body','stamps','memo')} for j in self.jobs],running=(self.app.running or {}).get('action'))
     def fast(self,d):
         op=d['op']
+        if op=='mesh':
+            import mesh383
+            return mesh383.request(self,d)
         if op=='video382':
             import video382
             return video382.request(self.root,d)

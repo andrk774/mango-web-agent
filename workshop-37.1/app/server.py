@@ -537,7 +537,7 @@ class Handler(BaseHTTPRequestHandler):
         css="; style-src 'self' 'unsafe-inline'" if self.path in ('/artex.html','/hub37.html') else ''
         if self.path=='/forma375.html':css+="; style-src 'self' 'unsafe-inline'; worker-src blob:; script-src 'self' 'wasm-unsafe-eval'"
         if self.path=='/motion374.html':css+="; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
-        if self.path=='/hub37.html':css+="; worker-src 'self' blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
+        if self.path=='/hub37.html':css+="; connect-src 'self' blob: data:; worker-src 'self' blob:; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'"
         ancestors = "'self'" if self.path in ('/physics.html','/forma375.html') else "'none'"
         images="data: blob:" if self.path in ('/hub37.html','/motion374.html') else "data:"
         self.send_header('Content-Security-Policy',policy or "default-src 'self'; img-src "+images+"; frame-ancestors "+ancestors+"; object-src 'none'; form-action 'none'; base-uri 'none'"+css)
@@ -557,7 +557,7 @@ class Handler(BaseHTTPRequestHandler):
         for f,mime in [('gpu.html','text/html; charset=utf-8'),('gpu.js','text/javascript'),('gpu.css','text/css'),('reading.html','text/html; charset=utf-8'),('reading.js','text/javascript'),('records.js','text/javascript'),('artex.html','text/html; charset=utf-8'),('artex.js','text/javascript'),('merge.js','text/javascript'),('qrcode.js','text/javascript'),('owner.js','text/javascript'),('folders.js','text/javascript'),('peer.js','text/javascript'),('peer.html','text/html; charset=utf-8'),('peer.css','text/css')]:
             pages['/'+f]=(f,mime)
         for f,mime in [('ai368.css','text/css'),('ai368.js','text/javascript'),('center.css', 'text/css'),('common367.js', 'text/javascript'),('lab367.js', 'text/javascript'),('deck367.js', 'text/javascript'),('gallery367.js', 'text/javascript'),('lab367.html', 'text/html; charset=utf-8'),('deck367.html', 'text/html; charset=utf-8'),('gallery367.html', 'text/html; charset=utf-8'),('studio.html','text/html; charset=utf-8'),('studio.js','text/javascript'),('studio.css','text/css'),('academy365.html', 'text/html; charset=utf-8'), ('academy365.css', 'text/css'), ('cards-core.js', 'text/javascript'), ('academy365.js', 'text/javascript'), ('ocr365/eng.traineddata.gz', 'application/gzip'), ('ocr365/rus.traineddata.gz', 'application/gzip'), ('ocr365/tesseract-core-lstm.wasm.js', 'text/javascript'), ('ocr365/tesseract.min.js', 'text/javascript'), ('ocr365/worker.min.js', 'text/javascript')]:pages['/'+f]=(f,mime)
-        for f in ('video382.css','video382.js','video-core382.js','video-render382.js','video-zip382.js','video-speech382.js','video-vosk382.js','video-ru382.tar.gz'):
+        for f in ('voice383.js','center383.js','center383.css','hub383.js','mesh383.js','video382.css','video382.js','video-core382.js','video-render382.js','video-zip382.js','video-speech382.js','video-vosk382.js','video-ru382.tar.gz'):
             pages['/'+f]=(f,{'css':'text/css','js':'text/javascript','gz':'application/gzip'}[f.split('.')[-1]])
         for f in ('forma375.html','forma375.css','forma375.js','perf375.js','perf375.css',
                   'models375.js','render375.js','engine375.js','sculta375.js','motion374.html','motion374.css','motion374.js','motion-core374.js','motion-art374.js','motion-export374.js','service369.html','service369.js','service369.css','usbsha.js'):

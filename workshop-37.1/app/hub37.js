@@ -19,13 +19,14 @@ let state37,ctx37={},lastTick=0,section37='home',moving=false,skills37=[],custom
 async function hub(op,body={},binary=false){
  const r=await fetch('/api/hub',{method:'POST',headers:{'Content-Type':'application/json','X-Workshop':key367},body:JSON.stringify({op,...ctx37,...body}),signal:AbortSignal.timeout(90000)});
  if(r.ok&&binary)return new Uint8Array(await r.arrayBuffer());
- const v=await r.json();if(/^Сеанс (изменился|закрыт)/.test(v.error)){window.MangoLocal?.lockProfile();window.MangoGuard376?.lock();}if(!r.ok||v.error)throw Error(v.error||'Откройте через Start-Mango-37');return v
+ const v=await r.json();if(/^Сеанс (изменился|закрыт)/.test(v.error)){window.center383Controller?.lock();window.MangoLocal?.lockProfile();window.MangoGuard376?.lock();}if(!r.ok||v.error)throw Error(v.error||'Откройте через Start-Mango-37');return v
 }
 const gb=v=>v==null?'—':(v/1073741824).toLocaleString('ru',{maximumFractionDigits:1})+' ГиБ';
 const when=t=>new Date(t).toLocaleString('ru');
 const fill=(id,options,selected)=>{const s=$(id);s.replaceChildren(...options.map(([v,t])=>new Option(t,v)));if(options.some(([v])=>String(v)===String(selected)))s.value=selected};
 const info=(s,t)=>{const n=node('div','','item');n.append(node('span',s),node('small',t));return n};
 function show(page){
+ if(section37==='center383'&&page!=='center383')window.center383Controller?.suspend();
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==page);
  for(const b of $('tabs').children)b.classList.toggle('current',b.dataset.page===page);
  section37=page;window.MangoDesk378?.navigate(page);window.desktop373?.navigate(page);window.MangoFlow?.navigate(page);window.MangoBusiness?.navigate(page);window.MangoCreative?.navigate(page);window.MangoOffline?.navigate(page);window.MangoLocal?.navigate(page);window.scrollTo(0,0);if(page==='speed'&&state37&&!$('ip').value)loadAddresses().catch(e=>notice(e.message,true));if(['assist','team'].includes(page)&&state37)refreshMemory().catch(e=>notice(e.message,true))
@@ -66,6 +67,8 @@ function speedStatus(v){
 }
 function render(s){
  if(!state37&&section37==='offline')setTimeout(()=>window.MangoOffline?.navigate(section37),0);
+ if(state37&&(state37.epoch!==s.epoch||state37.user!==s.user))window.center383Controller?.lock();
+ if(state37?.lan&&!s.lan)window.MangoMesh383?.lock();
  state37=s;window.desktop373?.sync(s);window.MangoBusiness?.sync(s);window.MangoCreative?.sync(s);lastTick=Date.now();$('profile').textContent=s.user==='guest'?'Гостевой профиль':'Mango ID · '+s.user;
  $('connection').textContent=s.lan?'Разрешена локальная сеть':'Только этот ПК';
  $('fresh').textContent=(s.lan?'Домашняя сеть':'Локальный режим')+'  ·  обновлено в '+new Date(s.now).toLocaleTimeString('ru');

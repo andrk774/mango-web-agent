@@ -166,7 +166,7 @@ function create({mobile,monitor,notify,indicator,load,persist,save}){
     const exportBtn=btn('report','Сохранить CSV',async()=>{
      if(!history?.rows.length){notify('Пока нет измерений.');return}
      const data=['Начало UTC;ЦП %;ОЗУ %;ГП %;Диск %',...history.rows.map(([h,...r])=>[new Date(h*hour).toISOString(),...r].join(';'))];
-     try{const ok=await save('Mango-38.2.1.csv',new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv'}));if(!gone)notify(ok?'Отчёт сохранён.':'Сохранение отменено.')}
+     try{const ok=await save('Mango-38.3.csv',new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv'}));if(!gone)notify(ok?'Отчёт сохранён.':'Сохранение отменено.')}
      catch(e){if(!gone)notify(e.message,true)}
     });
     pane.append(el('h3','d-title','Часовые пики за 30 дней'),hint('Только на устройстве, без имён процессов. Наблюдение идёт при открытом рабочем столе. В фоне, на паузе и в сейфе измерений нет.'),info,line(switchHistory,exportBtn,clear),historyList,more);controls()

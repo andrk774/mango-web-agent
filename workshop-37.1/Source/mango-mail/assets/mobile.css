@@ -52,3 +52,19 @@
 #openGuard svg:last-child{margin-inline-start:auto;width:16px}
 body.guard-open{overflow:hidden}
 body.guard-open>header,body.guard-open>main{pointer-events:none}
+
+#areas button[data-area=center383]{flex-basis:100%;font-size:14px}
+#areas button[data-area=center383][aria-pressed=false]{background:#f8fcf9}
+body:has(#center383:not([hidden])) .studios{display:none}
+#apk383{width:min(92vw,580px);max-height:84vh;overflow:auto;overflow-wrap:anywhere;border:1px solid #b3d7c6;border-radius:20px;padding:0 16px 10px;color:#13392f;background:#fff;line-height:1.5}
+#apk383::backdrop{background:#0b332d99}
+#apk383 .apk-header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:white;padding:10px 0;border-bottom:1px solid #d1e9db;margin-bottom:14px}
+#apk383 h2{font-size:18px;margin:0}
+#apk383 button{padding:10px;font-size:14px}
+#apk383 p{font-size:14px;margin:9px 0}
+#apk383 .apk-alert,#apk383 .apk-ok{padding:11px;border-radius:12px}
+#apk383 .apk-alert{color:#8b2b14;background:#ffe6d8}
+#apk383 .apk-ok{color:#104b30;background:#e3f5eb}
+#apk383 summary{cursor:pointer}
+#apk383 code{display:block;direction:ltr;font-size:13px}
+#apk383 ul{padding-left:17px;font-size:14px}

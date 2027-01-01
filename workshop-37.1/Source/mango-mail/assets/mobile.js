@@ -41,7 +41,7 @@
  HTMLAnchorElement.prototype.click=function(){if(!link(this))click.call(this)};
  document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(a&&link(a))e.preventDefault()},true);
  window.openMotion374=script=>{
-  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 2.2.1');
+  if(typeof window.MangoPost?.openMotion!=='function')return notice('Откройте студию в Mango Почте 2.3');
   if(script.length>6000)return notice('Для анимации выберите текст до 6000 знаков');
   if(!state)return notice('Дождитесь загрузки профиля');
   MangoPost.openMotion(script,selected||'')
@@ -49,12 +49,12 @@
  $('openMotion').onclick=()=>openMotion374('');
  $('openVideo').onclick=()=>{
   if(!state)return notice('Дождитесь загрузки профиля');
-  if(typeof window.MangoPost?.openVideo!=='function')return notice('Для видеомонтажа нужна Mango Почта 2.2.1');
+  if(typeof window.MangoPost?.openVideo!=='function')return notice('Для видеомонтажа нужна Mango Почта 2.3');
   MangoPost.openVideo(selected||'')
  };
  $('openForma').onclick=()=>{
   if(!state)return notice('Дождитесь загрузки профиля');
-  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 2.2.1');
+  if(typeof window.MangoPost?.openForma!=='function')return notice('Откройте Forma 3D в Mango Почте 2.3');
   MangoPost.openForma(selected||'')
  };
  const guardRoot=$('guard376');
@@ -163,6 +163,7 @@
  window.refreshMobile=()=>{
   if(!state)return;
   window.MangoDesk378?.navigate(currentArea,profile());
+  window.mobileCenter383?.navigate(currentArea,profile());
   if(activeGuard&&activeGuard.profile!==profile()){
    try{window.MangoGuard376?.lock?.()}finally{closeGuard()}
   }
@@ -179,6 +180,7 @@
  };
  for(const btn of document.querySelectorAll('#areas button'))btn.onclick=()=>showArea373(btn.dataset.area);
  window.back373=()=>{
+  if(window.mobileCenter383?.back())return true;
   if(activeGuard){
    try{
     if(typeof window.MangoGuard376?.back==='function')window.MangoGuard376.back();

@@ -1,4 +1,4 @@
-"""Mango 38.2.1. Local request policy and profile-bound feature permissions."""
+"""Mango 38.3. Local request policy and profile-bound feature permissions."""
 import json
 import math
 import re
@@ -101,14 +101,14 @@ def require_current(app, key):
 
 def status(root, app):
     import guard376
-    from integrity3821 import verify
+    from integrity383 import verify
     local = guard376.command(root, None, dict(action='health380'))
     files = verify()
-    return dict(platform='windows', version='38.2.1', policy=local['policy'], checks=[
+    return dict(platform='windows', version='38.3', policy=local['policy'], checks=[
         dict(id='storage', label='Хранилище защиты', ok=local['ok'],
              detail='Проверка SQLite и чтение параметров профиля.'),
         dict(id='offline', label='Режим без сети', ok=app.offline,
-             detail='Для принудительной блокировки сети используйте Start-Mango-38.2.1-Offline.cmd.'
+             detail='Для принудительной блокировки сети используйте Start-Mango-38.3-Offline.cmd.'
                     if not app.offline else 'Для этого запуска обмен с другими устройствами отключён.'),
         dict(id='integrity', label='Файлы программы', ok=files['ok'], detail=files['detail'])
     ])

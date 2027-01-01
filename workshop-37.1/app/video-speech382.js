@@ -101,7 +101,11 @@
      workerUrl=await bundled('video-vosk382.js','q4G0t63ik1hjmBAikLYzVSo4303pQOC19IpZvfXYDNo=',signal);
      modelUrl=await bundled('video-ru382.tar.gz','qBwHmE9S+4+eRHBDHL4PxTVdjRLYI4UjwjsfTPf6gU8=',signal);
      if(signal?.aborted)throw cancelled();
-     worker=new Worker(workerUrl);
+     // Android Mail restricts WASM to the bundled worker's own CSP. The
+     // integrity-checked script and direct URL resolve to the same immutable
+     // asset in Post.java. Other clients retain their verified blob worker.
+     const mail=location.origin==='https://post.mango.invalid';
+     worker=new Worker(mail?'video-vosk382.js':workerUrl);
      return await transcribe(worker,modelUrl,samples,signal,onProgress);
    } finally {
      worker?.terminate();

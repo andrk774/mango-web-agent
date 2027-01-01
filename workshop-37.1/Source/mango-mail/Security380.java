@@ -23,7 +23,7 @@ final class Security380 {
     private static final String BASE = "default-src 'none'; style-src 'self' 'unsafe-inline'; "
         + "img-src 'self' blob: data:; media-src blob: data:; frame-src 'none'; "
         + "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; ";
-    private static final String MAIL = BASE + "script-src 'self'; connect-src blob: data:";
+    private static final String MAIL = BASE + "script-src 'self'; connect-src 'self' blob: data:; worker-src 'self'";
     private static final String STUDIO = BASE + "script-src 'self' 'wasm-unsafe-eval'; "
         + "connect-src 'self' blob: data:; worker-src 'self' blob:";
 

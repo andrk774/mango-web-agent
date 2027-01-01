@@ -57,6 +57,80 @@ public final class Post extends Activity {
             avResult(seq,"{\"error\":\"Нет приложения для выбора файла.\"}");
         }
     }
+    private static final int PICK_APK = 383;
+    private int pendingApk;
+    private long apkEpoch;
+    private String apkProfile;
+    private Apk383.Reference apkRef;
+
+    private void pickApk(int seq, String profile, Apk383.Reference ref) {
+        if (pendingApk != 0 || !trusted() || !core.active(profile)) {
+            notifyJS("receive("+seq+",{error:'Откройте текущий профиль и завершите выбор файла.'})");
+            return;
+        }
+        pendingApk = seq;
+        apkProfile = profile;
+        apkEpoch = profileEpoch();
+        apkRef = ref;
+        try {
+            Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).setType("*/*")
+                .putExtra(Intent.EXTRA_LOCAL_ONLY,true)
+                .putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/vnd.android.package-archive",
+                    "application/zip", "application/octet-stream"});
+            startActivityForResult(pick, PICK_APK);
+        } catch (RuntimeException ex) {
+            pendingApk=0; apkRef=null; apkProfile=null;
+            notifyJS("receive("+seq+",{error:'Нет приложения для выбора APK.'})");
+        }
+    }
+
+    private void apkSelected(android.net.Uri uri) {
+        final int seq = pendingApk;
+        final String profile = apkProfile;
+        final long epoch = apkEpoch;
+        final Apk383.Reference ref = apkRef;
+        pendingApk=0; apkRef=null; apkProfile=null;
+        if (seq == 0 || closed) return;
+        if (uri == null) {
+            notifyJS("receive("+seq+",{cancelled:true})");
+            return;
+        }
+        checks.execute(()->{
+            try {
+                if (closed || !core.active(profile) || epoch != profileEpoch()) throw new IOException();
+                JSONObject report = Apk383.read(Post.this,uri,ref);
+                if (closed || !core.active(profile) || epoch != profileEpoch()) throw new IOException();
+                sendDesk(seq,report);
+            } catch (Exception unavailable) {
+                notifyJS("receive("+seq+",{error:'Не удалось проверить APK. Проверьте файл, свободное место и выбранный профиль.'})");
+            }
+        });
+    }
+
+    private void openPartner(int seq, String profile, String key) {
+        // Explicit user action only. Never forward the active profile, paths or mail.
+        if (!trusted() || !core.active(profile)) {
+            notifyJS("receive("+seq+",{error:'Вернитесь в текущий профиль.'})");
+            return;
+        }
+        String[] ids = switch (key) {
+            case "messenger" -> new String[]{"com.mango.messenger", "com.mango.messenger.debug"};
+            case "atlas" -> new String[]{"ru.atlas.one", "ru.atlas.one.review411"};
+            default -> new String[0];
+        };
+        for (String id : ids) {
+            try {
+                Intent launch = getPackageManager().getLaunchIntentForPackage(id);
+                if (launch == null) continue;
+                startActivity(launch);
+                notifyJS("receive("+seq+",{opened:true})");
+                return;
+            } catch (RuntimeException ignored) {}
+        }
+        notifyJS("receive("+seq+",{error:'Приложение не установлено или недоступно в этом профиле Android.'})");
+    }
+
     private WebView web;
     private DeskFiles378 desktop;
     private Scratch379 scratch;
@@ -129,7 +203,7 @@ public final class Post extends Activity {
     private MailCore core;
     private String pendingScan;
     private SafeDocuments documents;
-    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","documents381.js","guard-zip376.js","security380.js","security380.css","guard376.js","guard376.css"};
+    private static final String[] ASSETS={"index.html","post.js","post.css","mobile.js","mobile.css","business.js","flows.js","suite373.js","suite373.css","market373.js","market373.css","player373.js","player373.css","care373.js","care373.css","space379.css","pro379.css","space379.js","pro379.js","monitor379.js","desk378.js","desk378.css","vault378.js","vault378.css","widgets378.js","widgets378.css","av377.js","guard-core376.js","documents381.js","guard-zip376.js","security380.js","security380.css","guard376.js","guard376.css","video-speech382.js","voice383.js","center383.js","center383.css","android383.js"};
     boolean trusted(){return bridgeReady() && web!=null && (PAGE+"index.html").equals(web.getUrl());}
     void exportResult(int result){notifyJS("window.finishExport373&&finishExport373("+result+")");}
     void guardResult(int result){notifyJS("window.guardExportDone376&&guardExportDone376("+result+")");}
@@ -161,6 +235,18 @@ public final class Post extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}
             @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
+                // The mail document may not run WebAssembly. Only the fixed worker
+                // has the studio policy. Preserve the original model archive bytes.
+                if ("GET".equals(r.getMethod()) && !r.isForMainFrame()) {
+                    String url = r.getUrl().toString();
+                    boolean worker = (PAGE+"video-vosk382.js").equals(url);
+                    if (worker || (PAGE+"video-ru382.tar.gz").equals(url)) {
+                        String name = worker ? "video-vosk382.js" : "video-ru382.tar.gz";
+                        try { return new WebResourceResponse(worker?"text/javascript":"application/gzip",
+                            worker?"UTF-8":null,200,"OK",Security380.headers(worker),getAssets().open(name)); }
+                        catch (IOException ignored) {}
+                    }
+                }
                 for(String file:ASSETS){
                     if("GET".equals(r.getMethod())&&(PAGE+file).equals(r.getUrl().toString())&&r.isForMainFrame()==file.endsWith(".html")){
                         try{return new WebResourceResponse(file.endsWith(".js")?"text/javascript":file.endsWith(".css")?"text/css":"text/html","UTF-8",200,"OK",Security380.headers(false),getAssets().open(file));}
@@ -192,6 +278,10 @@ public final class Post extends Activity {
     @Override protected void onDestroy(){closed=true;input.close();checks.shutdown();if(documents!=null)documents.cancel();if(core!=null)core.close();if(desktop!=null)io.execute(desktop::close);io.shutdown();if(web!=null)web.destroy();super.onDestroy();}
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if (request == PICK_APK) {
+            apkSelected(result == RESULT_OK && data != null ? data.getData() : null);
+            return;
+        }
         if(request==TREE){
             int n=choosing;String profile=chosenProfile;choosing=0;chosenProfile=null;
             if(n==0)return;
@@ -285,6 +375,18 @@ public final class Post extends Activity {
                     if (!bundled || closed) return;
                     if (!"load".equals(action) && !"save".equals(action) && !bridgeReady()) throw new IOException();
                     if ("join".equals(action) && !Boolean.TRUE.equals(input.opt("approved"))) throw new IOException();
+                    if ("apk383".equals(action) || "partner383".equals(action)) {
+                        String profile = input.getString("profile");
+                        if (!core.active(profile)) throw new IOException();
+                        if ("apk383".equals(action)) {
+                            Apk383.Reference ref = new Apk383.Reference(input.has("catalog") ? input.getJSONObject("catalog") : null);
+                            runOnUiThread(() -> pickApk(n,profile,ref));
+                        } else {
+                            String app = input.getString("key");
+                            runOnUiThread(() -> openPartner(n,profile,app));
+                        }
+                        return;
+                    }
                     if ("security380".equals(action)) {
                         String profile = input.getString("profile");
                         if (!core.active(profile) || !"status".equals(input.getJSONObject("request").getString("action")))

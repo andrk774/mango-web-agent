@@ -291,7 +291,7 @@
      const a=document.createElement('a');a.download=filename;a.href=URL.createObjectURL(blob);
      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
    }
-   note(filename+' · '+(blob.size/1048576).toFixed(2)+' МиБ');
+   note(filename+' · '+(blob.size<8192?blob.size+' Б':(blob.size/1048576).toFixed(2)+' МиБ'));
  }
  function projectMenu(){
    const body=sheet('Проект');
@@ -448,12 +448,115 @@
    check(c.len>=.05,'Передвиньте курсор в начало или укоротите дорожку.');
    mutate(q=>q.clips.push(c),c.id,c.start);
  }
+ // Only exchange lane 5. Keep cue IDs and styling in the project, never parse subtitle markup as HTML.
+ const milliseconds=t=>Math.round(t*1000);
+ const rangeKey=c=>milliseconds(c.start)+'/'+milliseconds(end(c));
+ const subtitles=()=>p.clips.filter(c=>c.lane===5).sort((a,b)=>a.start-b.start);
+ function srtStamp(t){
+   const ms=milliseconds(t),pad=n=>String(n).padStart(2,'0');
+   return '00:'+pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+','+String(ms%1000).padStart(3,'0');
+ }
+ function srtText(text,n){
+   check(text.length<=320,'Реплика '+n+' длиннее 320 знаков. Разделите её на части.');
+   check(!/[\0\uD800-\uDFFF]/u.test(text)&&!text.includes('-->')&&text.split('\n').every(line=>line.trim()),
+     'Проверьте реплику '+n+'. В тексте SRT недопустимы пустые строки и стрелки -->.');
+   return text;
+ }
+ function exportSrt(signal){
+   const cues=subtitles();
+   check(cues.length,'Сначала добавьте субтитры.');
+   const blocks=cues.map((c,i)=>{
+     const text=srtText(c.text.replace(/\r\n?/g,'\n'),i+1);
+     return [i+1,srtStamp(c.start)+' --> '+srtStamp(end(c)),text,'',''].join('\n');
+   });
+   return save(new Blob(blocks,{type:'application/x-subrip'}),'srt',signal);
+ }
+ function parseSrt(bytes){
+   let source;
+   try{source=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+   catch{throw Error('Сохраните файл SRT в кодировке UTF-8.')}
+   const lines=source.replace(/\r\n?/g,'\n').split('\n'),cues=[];
+   const range=/^(\d{1,4}:[0-5]\d:[0-5]\d[,.]\d{3})[ \t]*-->[ \t]*(\d{1,4}:[0-5]\d:[0-5]\d[,.]\d{3})$/;
+   const ms=stamp=>{
+     const [h,m,s,f]=stamp.split(/[:,.]/).map(Number);
+     return ((h*60+m)*60+s)*1000+f;
+   };
+   let prev=0;
+   for(let i=0;i<lines.length;){
+     if(!lines[i].trim()){i++;continue}
+     const n=cues.length+1;
+     check(n<=240,'Для монтажа доступно до 240 клипов вместе с субтитрами.');
+     if(/^\d{1,12}$/.test(lines[i].trim()))i++;
+     const match=range.exec(lines[i++]?.trim());
+     check(match,'Проверьте время реплики '+n+' по образцу 00:00:00,000 --> 00:00:02,500.');
+     const start=ms(match[1]),finish=ms(match[2]);
+     check(finish-start>=50&&finish<=C.limit*1000,'Реплика '+n+' должна длиться не менее 0,05 с и завершаться не позже 03:00.');
+     check(start>=prev,'Реплика '+n+' пересекается с предыдущей или нарушает порядок времени.');
+     prev=finish;
+     const begin=i;
+     while(i<lines.length&&lines[i].trim())i++;
+     const text=srtText(lines.slice(begin,i).join('\n'),n);
+     cues.push(C.clip({lane:5,text,start:start/1000,len:(finish-start)/1000,y:32,font:5.5}));
+   }
+   check(cues.length,'В файле SRT нет реплик.');
+   return cues;
+ }
+ async function importSrt(file){
+   const original=revision;
+   let cues;
+   await busy('Проверяем SRT',async signal=>{
+     check(file.size>0&&file.size<=256*1024,'Выберите непустой файл SRT до 256 КиБ.');
+     const bytes=await file.arrayBuffer();
+     signal.throwIfAborted();
+     cues=parseSrt(bytes);
+   });
+   if(!cues)return;
+   const current=subtitles(),rest=p.clips.length-current.length;
+   check(rest+cues.length<=240,'Вместе с другими дорожками в проекте будет '+(rest+cues.length)+' клипов. Допустимо до 240.');
+   const targets=new Map(current.map(c=>[rangeKey(c),c]));
+   // Atlas-One Фраза retains source intervals even when only some lines were translated.
+   const matched=cues.every(c=>targets.has(rangeKey(c)));
+   const body=sheet('Импорт SRT');
+   element(body,'p','Реплики · '+cues.length+' · '+srtStamp(cues[0].start)+' – '+srtStamp(end(cues.at(-1))));
+   const preview=element(body,'p',cues[0].text);
+   preview.style.overflowWrap='anywhere';preview.style.whiteSpace='pre-wrap';
+   if(p.clips.length&&end(cues.at(-1))>duration(p))element(body,'p','Субтитры продлят монтаж.');
+   function apply(merge){
+     check(revision===original,'Монтаж изменился. Откройте файл SRT ещё раз.');
+     const texts=new Map(cues.map(c=>[rangeKey(c),c.text]));
+     const first=merge?targets.get(rangeKey(cues[0])):cues[0];
+     mutate(q=>{
+       if(merge){
+         for(const c of q.clips)if(c.lane===5)c.text=texts.get(rangeKey(c))??c.text;
+       }else q.clips=q.clips.filter(c=>c.lane!==5).concat(cues);
+     },first.id,first.start);
+     note('Субтитры загружены. Кнопка «Отменить» вернёт прежнюю дорожку.');
+   }
+   if(matched){
+     element(body,'p','Время совпадает. Изменится только текст совпавших реплик. Оформление сохранится.');
+     item(body,'Применить перевод',()=>apply(true),'hot wide');
+   }else if(current.length){
+     element(body,'p','Время не совпадает. Все прежние субтитры ('+current.length+') и их оформление будут заменены. Титры останутся.');
+     item(body,'Заменить все реплики',()=>apply(false),'hot wide');
+   }else item(body,'Добавить субтитры',()=>apply(false),'hot wide');
+   item(body,'Отмена',()=>{});
+ }
+ $('Srt').onchange=safe(e=>{
+   const file=e.target.files[0];e.target.value='';
+   if(file)return importSrt(file);
+ });
  function subsMenu(){
    const body=sheet('Субтитры');
    element(body,'p','Русская речь · Vosk. Распознавание идёт на устройстве. Проверьте получившийся текст.');
    if(assets.get(selected()?.asset)?.audio)item(body,'Распознать выбранный клип',()=>captions(id),'hot wide');
    item(body,'Распознать весь монтаж',()=>captions(null));
    item(body,'Добавить реплику вручную',()=>addTitle(5));
+   element(body,'p','Для перевода сохраните SRT, выберите «Нейроперевод офлайн» во «Фразе» Atlas-One и откройте здесь переведённую копию с теми же таймкодами.');
+   const cues=subtitles();
+   item(body,'Сохранить SRT',()=>busy('Сохраняем SRT',exportSrt)).disabled=!cues.length;
+   item(body,'Открыть SRT',()=>$('Srt').click());
+   if(cues.length>60||cues.some(c=>c.text.length>180))
+     element(body,'p','Для редактора «Кадр» Atlas-One нужны до 60 реплик по 180 знаков. Mango сохранит файл без сокращений.');
  }
  function exportMenu(){
    const body=sheet('Экспорт видео');

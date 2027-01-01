@@ -8,7 +8,7 @@ function native(op,values={}){
  return new Promise((ok,fail)=>{
   const scoped=values.profile!==undefined,epoch=epoch380;
   if(scoped&&values.profile!==scope380)return fail(Error('Профиль изменился'));
-  const n=++serial,t=setTimeout(()=>{calls.delete(n);fail(Error('Истекло время ожидания'))},op==='pick378'?600000:40000);
+  const n=++serial,t=setTimeout(()=>{calls.delete(n);fail(Error('Истекло время ожидания'))},(op==='pick378'||op==='apk383')?600000:40000);
   calls.set(n,v=>{
    calls.delete(n);clearTimeout(t);
    if(scoped&&epoch!==epoch380)return fail(Error('Профиль изменился'));

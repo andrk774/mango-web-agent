@@ -1,4 +1,4 @@
-"""Check Mango Mail updates from 2.1 through 2.2.1 without installing it or accessing private keys."""
+"""Check Mango Mail updates from 2.1 through 2.3 without installing it or accessing private keys."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -8,12 +8,13 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "Source/mango-mail"
-VERSIONS = {13: "2.1", 14: "2.1.1", 15: "2.1.2", 16: "2.2", 17: "2.2.1"}
+VERSIONS = {13: "2.1", 14: "2.1.1", 15: "2.1.2", 16: "2.2", 17: "2.2.1", 18: "2.3"}
 # Older published UIs and databases predate the checked-out sources.
 RELEASE_211 = {
     "a8092e4fe04378a7293a925403b83fba7397048f559d64b90b7b409e0c99bf2c",
     "66908544651bc14ec7e8f7287d23dec9f6049dd270c206f90db0859623aeed75",
 }
+RELEASE_221 = "87f947af0b314fa763a8ca1b6a16b671065ca72b6cd4bcab35e311aad833702f"
 RELEASE_22 = "1c8f020b66c3457985e6579e5ca7f0e6c70328d31f63c0820d159dfd8653c1d8"
 RELEASE_212 = "f13534757078a3f8d538ed01d43d6d97c6b6f50cce28a49933a621bb8fb5e2ac"
 
@@ -40,7 +41,7 @@ def verify(apksig, aapt2, previous, release):
     label = f"{VERSIONS[before]} → {VERSIONS[after]}"
     if run(aapt2, "dump", "permissions", previous) != run(aapt2, "dump", "permissions", release):
         raise ValueError("Permission set changed")
-    published = {14: RELEASE_211, 15: {RELEASE_212}, 16: {RELEASE_22}}
+    published = {14: RELEASE_211, 15: {RELEASE_212}, 16: {RELEASE_22}, 17: {RELEASE_221}}
     if after in published:
         digest = hashlib.sha256()
         with release.open("rb") as f:
