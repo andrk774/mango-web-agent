@@ -86,15 +86,16 @@
  let scope='',tab='clients',dirty=false,editing='',pending='';
  const leave=()=>!dirty||confirm('Забыть несохранённые изменения?');
  async function write(fn,message='Сохранено',dest=tab) {
-  const target=ns();
+  const target=ns(),epoch=epoch380,view=root.firstElementChild;
   await update(d=>{
+   check(epoch===epoch380&&target===ns(),'Профиль изменился. Повторите сохранение.');
    d.business373=d.business373||{};
    const b=d.business373[target]||defaults();
    fn(b);
    check(b.cards.length<=2000&&b.rules.length<=24&&b.texts.length<=500,'Достигнут предел профиля: 2000 заявок, 24 правила, 500 текстов.');
    d.business373[target]=b
   });
-  if(target===ns()){dirty=false;page(dest);notice(message)}
+  if(epoch===epoch380&&target===ns()&&view===root.firstElementChild){dirty=false;page(dest);notice(message)}
  }
  function badge(){
   if(!state)return;
@@ -266,8 +267,8 @@
   const counts=b=>Object.entries(names).map(([k,n])=>n+' · '+b[k].length).concat('шаблонов · '+(b.flows?.length||0),'запусков · '+(b.runs?.length||0)).join(', ');
   const save=()=>mangoSaveFile('Mango-Business-'+today()+'.json',JSON.stringify({format:'Mango.Business.373',created:now(),data:data()}),'application/json');
   const restore=async()=>{
-   const source=file.files[0],target=ns();check(source,'Выберите файл JSON');check(source.size<=10*1024**2,'Файл больше 10 МиБ');
-   const doc=await MangoImport380.readJSON(source,10*1024**2);check(target===ns(),'Профиль изменился');
+   const source=file.files[0],target=ns(),epoch=epoch380;check(source,'Выберите файл JSON');check(source.size<=10*1024**2,'Файл больше 10 МиБ');
+   const doc=await MangoImport380.readJSON(source,10*1024**2);check(epoch===epoch380&&target===ns()&&file.isConnected&&file.files[0]===source,'Профиль или выбранный файл изменился. Выберите копию заново.');
    check(doc?.format==='Mango.Business.373'&&doc.data,'Выберите копию «Бизнес» 37.3');
    const b=doc.data;for(const k in names)check(Array.isArray(b[k]));
    check(b.cards.length<=2000&&b.texts.length<=500&&b.rules.length<=24);

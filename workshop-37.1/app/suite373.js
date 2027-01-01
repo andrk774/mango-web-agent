@@ -199,7 +199,7 @@ function mount(root,platform,ns){
  const mobile=platform==='mobile';
  root.classList.add('mx-suite');root.replaceChildren();
  const hero=element('div',null,'mx-header'),title=element('h1','Инструменты');
- hero.append(element('span','MANGO   /   38.1.1'),title);
+ hero.append(element('span','MANGO   /   38.1.1 r3'),title);
  if(!mobile)hero.append(action('Forma 3D Pro',()=>openForma375()),action('Студия анимации',()=>openMotion374()));
  const tabs=element('div',null,'mx-tabs');tabs.setAttribute('aria-label','Инструменты Mango');
  const panels={},buttons={};

@@ -26,9 +26,16 @@ function update(fn){
  });
  lock=task.catch(()=>{});return task
 }
-let selected='',editing='',saving=false;
+let selected='',editing='',draft=null,saving=false;
 const profiles=()=>state.nodes,display=n=>n?n.label+' · '+n.id.slice(0,6):'Только на телефоне';
 function report(msg,ok=false){$('status').textContent=msg;$('status').className=ok?'ready':''}
+// Sync can prepend mail, and legacy rows can lack IDs. Match just one unchanged snapshot.
+function rowIndex(rows,original){
+ const snapshot=JSON.stringify(original);
+ const i=rows.findIndex(r=>r.kind===original.kind&&r.node===original.node&&r.id===original.id&&JSON.stringify(r)===snapshot);
+ if(i<0)throw Error('Запись изменилась. Скопируйте нужный текст и откройте запись заново.');
+ return i
+}
 function render(){
  const id380=selected||'local';
  if(id380!==scope380){
@@ -79,11 +86,11 @@ function render(){
   if(r.body?.startsWith('Mango CRM 37.3\n'))add(buttons,'button','Открыть в CRM').onclick=()=>window.importCard373(r.body);
   if(library){
    add(buttons,'button',r.done?'Повторить':'Прочитано').onclick=()=>update(d=>{
-    const item=d.books.find(b=>b.id===r.id&&b.node===r.node);if(item)item.done=!item.done
+    const item=d.books[rowIndex(d.books,r)];item.done=!item.done
    }).catch(e=>$('error').textContent=e.message);
    add(buttons,'button','Снять с полки','quiet').onclick=()=>{
     if(confirm('Убрать сохранённый материал? Переписка сохранится.'))update(d=>{
-     d.books=d.books.filter(b=>b.id!==r.id||b.node!==r.node)
+     d.books.splice(rowIndex(d.books,r),1)
     }).catch(e=>$('error').textContent=e.message)
    };
    continue
@@ -98,7 +105,7 @@ function render(){
   }).catch(e=>$('error').textContent=e.message);
   if(tab==='draft'||(tab==='out'&&r.delivered)||tab==='in'&&!state.acks.some(x=>x.id===r.id&&x.node===r.node)){
    add(buttons,'button','Удалить','quiet').onclick=()=>{
-    if(confirm('Удалить только эту запись с телефона?'))update(d=>{d.rows=d.rows.filter(x=>!(x.kind===r.kind&&x.id===r.id&&x.node===r.node))}).catch(e=>$('error').textContent=e.message)
+    if(confirm('Удалить только эту запись с телефона?'))update(d=>{d.rows.splice(rowIndex(d.rows,r),1)}).catch(e=>$('error').textContent=e.message)
    }
   }
  }
@@ -134,13 +141,25 @@ function routeMap(parent,body){
  }catch(e){return false}
 }
 function openEditor(r){
- editing=r?.node||selected;
+ if(saving)return;
+ editing=r?.node??selected;
+ draft=r?.kind==='draft'?r:null;
+ $('compose').querySelector('h2').textContent=draft?'Черновик':'Новое письмо';
+ $('pc').disabled=true;
  $('subject').value=(r?.kind==='in'?'Re · ':'')+(r?.title||'');$('room').value=r?.room||'';
  $('body').value=r?.kind==='in'?'':(r?.body||'');
  $('composeError').textContent='';$('address').textContent='Кому · '+display(profiles().find(n=>n.id===editing));
  $('compose').hidden=false;document.body.classList.add('writing');$('compose').scrollTop=0
 }
-function hide(){document.body.classList.remove('writing');$('compose').hidden=true}
+function hide(){
+ document.body.classList.remove('writing');$('compose').hidden=true;
+ $('pc').disabled=false;draft=null
+}
+function setSaving(value){
+ saving=value;
+ for(const k of ['subject','body','room'])$(k).readOnly=value;
+ for(const k of ['save','send','close'])$(k).disabled=value
+}
 bind('new',()=>openEditor());
 bind('close',()=>{if(!saving&&(!$('body').value&&!$('subject').value||confirm('Закрыть редактор без сохранения?')))hide()});
 $('pc').onchange=()=>{selected=$('pc').value;$('bookQuery').value='';tab=selected?'in':'draft';render()};
@@ -168,13 +187,22 @@ for(const k of ['save','send'])bind(k,async()=>{
   if(!confirm('Передать локальный черновик в '+display(profiles().find(x=>x.id===destination))+'?'))return;
   v.node=destination
  }
- saving=true;
- try{await update(d=>{d.rows.unshift(v);d.last=v.node});const held=window.businessPending373?.()&&v.node!==selected;
+ const original=k==='save'?draft:null;
+ setSaving(true);
+ try{
+  await update(d=>{
+   if(original){
+    const i=rowIndex(d.rows,original);
+    d.rows[i]={...d.rows[i],...v,id:original.id||v.id}
+   }else d.rows.unshift(v);
+   d.last=v.node
+  });
+  const held=window.businessPending373?.()&&v.node!==selected;
   if(!held){selected=v.node;tab=v.kind}
   hide();window.showArea373('mail');render();
   if(held)$('error').textContent='Письмо сохранено в выбранном профиле. Сначала завершите правки в «Бизнес».';
   sync()}
- finally{saving=false}
+ finally{setSaving(false)}
 });
 function mailBatch380(res,send){
  const invalid=()=>{throw Error('Проверьте формат писем на ПК. Очередь сохранена.')};

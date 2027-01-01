@@ -72,6 +72,16 @@ def run():
                 expect(item('docReport381')).to_have_count(1)
                 if verdict in ('unknown','warn'):
                     expect(panel.locator('.g-msg')).to_contain_text('Неполная проверка')
+            # A rejected batch must not leave copies, hashes or previews of the previous selection.
+            item('files').set_input_files([dict(file,name=f'{n}.docx') for n in range(33)])
+            idle()
+            expect(panel.locator('.g-msg')).to_contain_text('до 32 файлов')
+            expect(item('docPreview381')).to_have_count(0)
+            expect(item('docWord381')).to_have_count(0)
+            expect(item('docReport381')).to_have_count(0)
+            item('files').set_input_files(file)
+            idle()
+            expect(item('docPreview381')).to_have_count(1)
             verdict='defer'
             item('files').set_input_files([file,dict(file,name='Другой.docx')])
             stop=panel.get_by_text('Остановить после файла')

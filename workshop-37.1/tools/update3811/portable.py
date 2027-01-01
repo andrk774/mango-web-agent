@@ -116,8 +116,8 @@ def package(entries, baseline, patch, portable=None):
     if not apply.REQUIRED.issubset(files):
         raise ValueError(f"Missing required files {sorted(apply.REQUIRED - files.keys())}")
 
-    raw = json.dumps(dict(version=apply.VERSION, previous=apply.BASE, files=files),
-                     sort_keys=True, separators=(",", ":")).encode("utf-8")
+    manifest = dict(version=apply.VERSION, revision=apply.REVISION, previous=[apply.BASE, apply.VERSION], files=files)
+    raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
     installer["apply.py"] = stamp(installer["apply.py"], b"@MANGO3811-MANIFEST@", sha(raw))
     installer["manifest.json"] = raw
     for name, data in sorted(installer.items()):
@@ -154,6 +154,34 @@ def append_main(stage, directory, full):
                 put(portable, FOLDER + name, data)
 
 
+# The r2 installer was published only as a full release asset. These are all
+# changes to its MANGO3811-SHA256.txt relative to the original checked-in ZIP.
+# Check the entire reconstructed index, including unchanged entries, before use.
+R2_CHANGES = {
+    "app/clamwin377.py": "b63151b41c7675f157cd3aebd25ede2567975e937e4b404c2d2b7ded3d30e3ed",
+    "app/integrity3811.py": "1617962f0e4556a12cd6dc9333b3dcd359b096ec1541a7a69c296a4db32ca67e",
+    "qa/device3811_android.py": "260b8b5a5ca50a7da212fceb24614e5da1fedef9b47e3e1ae6d8157904190ab7",
+    "qa/post.py": "c0981e4a054405195817d62db8fa6d209661625aa7fd0dee2b2700e8d0593e14",
+    "qa/test_clamwin377.py": "d0e62d1b0a947c1d640df48449fbc0abf149864db834d5c6050d3fb15f2b8e93",
+    "qa/test_update3811.py": "c4a9dbbebda8a5076f9fe3877de3b3b32828ec1a1c966e00e5599d6c8e4a0216",
+    "qa/ui_documents381.py": "51e0735059c1da51f10d348c48814f43dd9ebcac599c1cadae259becf6f035ca",
+    "tools/update3811/apply.py": "15483fcd1c8c026f74f986d745d5be3462af886372e025f2f11235f382aabc14",
+}
+
+
+def shared_baseline(tree):
+    """Only reuse bytes common to the three supported Windows releases."""
+    with ZipFile(io.BytesIO(git("cat-file", "blob", tree + ":dist-381/Mango-38.1-Update.zip"))) as base:
+        index = base.read("Mango-38.1-Update/payload/" + apply.BASE_INDEX)
+    baseline = apply.reusable_files(index, apply.BASE_HASH)
+    with ZipFile(io.BytesIO(git("cat-file", "blob", tree + ":dist-3811/" + PATCH))) as original:
+        index = original.read(PREFIX + "payload/" + apply.INDEX)
+    first = apply.reusable_files(index, apply.ORIGINAL_HASH)
+    index = apply.release_index({k: ("old", v) for k, v in (first | R2_CHANGES).items()})
+    second = apply.reusable_files(index, apply.R2_HASH)
+    return {k: v for k, v in baseline.items() if first.get(k) == v == second.get(k)}
+
+
 def release(destination, full=False, main=None):
     out = Path(destination).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -163,9 +191,7 @@ def release(destination, full=False, main=None):
     if any((out / name).exists() for name in targets):
         raise FileExistsError("Use a new output directory.")
     tree = git("rev-parse", "HEAD:workshop-37.1").decode().strip()
-    with ZipFile(io.BytesIO(git("cat-file", "blob", tree + ":dist-381/Mango-38.1-Update.zip"))) as base:
-        index = base.read("Mango-38.1-Update/payload/" + apply.BASE_INDEX)
-    baseline = apply.reusable_files(index, apply.BASE_HASH)
+    baseline = shared_baseline(tree)
     with tempfile.TemporaryDirectory(dir=out) as scratch:
         stage = Path(scratch)
         with ExitStack() as stack:

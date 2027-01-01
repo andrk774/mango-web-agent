@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the released 2.1 -> 2.1.1 APKs on a disposable test Android.
+"""Exercise the released 2.1 -> 2.1.1 or 2.1.1 -> 2.1.2 APKs on a disposable test Android.
 
 Run with two APK paths. For hardware, choose one unlocked, empty test device
 explicitly with --serial. Never run against a personal phone. Only synthetic
@@ -69,8 +69,8 @@ class Device:
     def shell(self, *args):
         return self.adb('shell', *args)
 
-    def install(self, path, code):
-        result = self.adb('install', *(['-r'] if code == 14 else []), path.resolve(), timeout=180)
+    def install(self, path, code, *, upgrade=False):
+        result = self.adb('install', *(['-r'] if upgrade else []), path.resolve(), timeout=180)
         check('Success' in result, result)
         package = self.shell('dumpsys', 'package', PACKAGE)
         check(f'versionCode={code} ' in package, 'Package version mismatch')
@@ -181,9 +181,23 @@ class Device:
         self.wait(BODY)
         print('Local profile draft and reading shelf written via UI', flush=True)
 
-    def records(self):
+    def edit_draft(self):
         self.tap('Черновики')
-        self.wait(TITLE, scroll=True)
+        self.tap('В редактор', scroll=True)
+        self.tap(TITLE, field=1)
+        self.shell('input', 'keyevent', 'KEYCODE_MOVE_END')
+        self.shell('input', 'text', 'r3edit')
+        self.hide_keyboard()
+        self.tap('В черновики', scroll=True)
+        self.wait('Черновики · 1', scroll=True)
+        self.wait(TITLE + 'r3edit', scroll=True)
+        print('Edited original draft without a duplicate', flush=True)
+
+    def records(self, edited=False):
+        self.tap('Черновики')
+        if edited:
+            self.wait('Черновики · 1', scroll=True)
+        self.wait(TITLE + ('r3edit' if edited else ''), scroll=True)
         self.wait(BODY)
         self.tap('Книги')
         self.wait('В подборке', scroll=True)
@@ -205,30 +219,35 @@ def main():
     parser.add_argument('original', type=Path)
     parser.add_argument('updated', type=Path)
     parser.add_argument('--serial')
+    parser.add_argument('--r3-sha256', help='Test full 2.1.1 -> 2.1.2 using the trusted SHA-256 of 2.1.2')
     args = parser.parse_args()
-    verify(args.original, OLD)
-    verify(args.updated, FULL)
+    r3 = bool(args.r3_sha256)
+    verify(args.original, FULL if r3 else OLD)
+    verify(args.updated, args.r3_sha256.lower() if r3 else FULL)
     phone = Device(args.serial)
-    initial = phone.install(args.original, 13)
+    initial = phone.install(args.original, 14 if r3 else 13)
     phone.start()
     phone.create_records()
     test_password = secrets.token_hex(12)
     phone.check_vault(test_password, create=True)
     phone.shell('am', 'force-stop', PACKAGE)
-    check(phone.install(args.updated, 14) == initial, 'Install date changed')
+    check(phone.install(args.updated, 15 if r3 else 14, upgrade=True) == initial, 'Install date changed')
     phone.start()
     phone.records()
+    if r3:
+        phone.edit_draft()
     phone.check_vault(test_password, create=False)
     phone.shell('am', 'force-stop', PACKAGE)
     phone.start()
     phone.antivirus()
     phone.shell('am', 'force-stop', PACKAGE)
     phone.start()
-    phone.records()
+    phone.records(edited=r3)
     phone.tap('Файлы и ссылки')
     phone.tap('Журнал', timeout=90)
     phone.wait('ClamAV · самопроверка пройдена', scroll=True)
-    print('PASS 2.1 -> 2.1.1, profile data, Keystore, ClamAV and persistent journal', flush=True)
+    print('PASS', '2.1.1 -> 2.1.2' if r3 else '2.1 -> 2.1.1',
+          'profile data, Keystore, ClamAV and persistent journal', flush=True)
 
 
 if __name__ == '__main__':

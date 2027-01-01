@@ -1,4 +1,4 @@
-"""Check a 2.1 → 2.1.1 release pair without installing it or accessing private keys."""
+"""Check a 2.1, 2.1.1 or 2.1.2 update path without installing it or accessing private keys."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -8,6 +8,12 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "Source/mango-mail"
+VERSIONS = {13: "2.1", 14: "2.1.1", 15: "2.1.2"}
+# The r2 UI and bundled databases predate the checked-out sources.
+RELEASE_211 = {
+    "a8092e4fe04378a7293a925403b83fba7397048f559d64b90b7b409e0c99bf2c",
+    "66908544651bc14ec7e8f7287d23dec9f6049dd270c206f90db0859623aeed75",
+}
 
 
 def run(*args):
@@ -19,12 +25,28 @@ def verify(apksig, aapt2, previous, release):
     result = run("java", "-cp", apksig, ROOT/"qa/Verify.java", previous, release)
     if result.count("v3=true SHA-256 " + signer) != 2:
         raise ValueError("Expected two v3 signatures matching the on-device reference")
-    for apk, code, name in [(previous, 13, "2.1"), (release, 14, "2.1.1")]:
+    versions = []
+    for apk in (previous, release):
         info = run(aapt2, "dump", "badging", apk)
-        if f"package: name='app.mango.post' versionCode='{code}' versionName='{name}'" not in info:
+        match = re.search(r"^package: name='app\.mango\.post' versionCode='([0-9]+)' versionName='([^']+)'", info, re.M)
+        if not match or VERSIONS.get(int(match[1])) != match[2]:
             raise ValueError(f"Unexpected identity for {apk}")
+        versions.append(int(match[1]))
+    before, after = versions
+    if before >= after:
+        raise ValueError("Version code must increase")
+    label = f"{VERSIONS[before]} → {VERSIONS[after]}"
     if run(aapt2, "dump", "permissions", previous) != run(aapt2, "dump", "permissions", release):
         raise ValueError("Permission set changed")
+    if after == 14:
+        digest = hashlib.sha256()
+        with release.open("rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() not in RELEASE_211:
+            raise ValueError("Unexpected 2.1.1 APK digest")
+        print(f"PASS {label} package, v3 certificate and runtime reference, permissions, published APK digest")
+        return
     html = (SRC / "assets/index.html").read_text()
     names = set(re.findall(r'(?:src|href)="([^"]+)"', html)) | {"index.html"}
     with ZipFile(previous) as old, ZipFile(release) as new:
@@ -51,7 +73,7 @@ def verify(apksig, aapt2, previous, release):
         for name, digest in pinned.items():
             if hashlib.sha256(new.read(name)).hexdigest() != digest:
                 raise ValueError(f"Database mismatch for {name}")
-    print(f"PASS 2.1 → 2.1.1 package, v3 certificate and runtime reference, permissions, libraries, {len(pinned)//2} database pairs, {len(names)} UI assets")
+    print(f"PASS {label} package, v3 certificate and runtime reference, permissions, libraries, {len(pinned)//2} database pairs, {len(names)} UI assets")
 
 
 if __name__ == "__main__":

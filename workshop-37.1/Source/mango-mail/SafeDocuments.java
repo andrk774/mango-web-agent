@@ -22,6 +22,7 @@ final class SafeDocuments extends WebChromeClient {
     private volatile GuardPayload staged;
     private boolean picking;
     private boolean multi;
+    private long pickEpoch;
     private volatile String encoded;
     // A save can outlive a profile, including a switch away and back during a system dialog.
     private volatile long exportEpoch;
@@ -52,6 +53,7 @@ final class SafeDocuments extends WebChromeClient {
             answer.onReceiveValue(null);return true;
         }
         multi=p.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE;
+        pickEpoch=epoch();
         callback=answer;
         Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).setType("*/*")
@@ -154,6 +156,7 @@ final class SafeDocuments extends WebChromeClient {
         if(request==GUARD){guardResult(result,data);return;}
         if(request==PICK && callback!=null) {
             ValueCallback<Uri[]> answer=callback;callback=null;
+            if(pickEpoch!=epoch()){answer.onReceiveValue(null);return;}
             LinkedHashSet<Uri> items=new LinkedHashSet<>();
             if(result==Activity.RESULT_OK && data!=null) {
                 if(safe(data.getData()))items.add(data.getData());

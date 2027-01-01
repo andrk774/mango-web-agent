@@ -1,4 +1,5 @@
 """Offline update regressions with synthetic program data. Run with python -B qa/test_update3811.py."""
+from io import BytesIO
 import json
 from pathlib import Path
 import runpy
@@ -79,6 +80,87 @@ class OfflineUpdate(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             apply.install(self.old, self.bundle)
         self.assertEqual(digests(self.old), self.before)
+
+    def test_builder_reuses_only_identical_files_from_all_three_indices(self):
+        def archive(path, rows, pin):
+            raw = apply.release_index({k: ("old", v) for k, v in rows.items()})
+            self.replace(pin, portable.sha(raw))
+            if not path:
+                return
+            out = BytesIO()
+            with ZipFile(out, "w") as z:
+                z.writestr(path, raw)
+            return out.getvalue()
+
+        base = {"same": "a" * 64, "changed": "b" * 64, "reverted": "c" * 64}
+        first = dict(base, changed="d" * 64)
+        updates = {"changed": base["changed"], "reverted": "e" * 64}
+        files = [
+            archive("Mango-38.1-Update/payload/" + apply.BASE_INDEX, base, "BASE_HASH"),
+            archive(portable.PREFIX + "payload/" + apply.INDEX, first, "ORIGINAL_HASH"),
+        ]
+        archive("", first | updates, "R2_HASH")
+        with patch.object(portable, "git", side_effect=files * 2), patch.object(portable, "R2_CHANGES", updates):
+            self.assertEqual(portable.shared_baseline("test"), {"same": "a" * 64})
+            updates.clear()
+            with self.assertRaisesRegex(ValueError, "списка файлов"):
+                portable.shared_baseline("test")
+
+    def prior_revision(self, revision):
+        """Keep this fixture small but distinguish its two source release indices."""
+        apply.install(self.old, self.bundle)
+        index = (self.new / apply.INDEX).read_bytes()
+        index += f"{'1' * 64}  qa/{revision}.py\n".encode()
+        write(self.new, apply.INDEX, index)
+        self.replace(revision, portable.sha(index))
+        return self.folder / "Mango-38.1.1-r3"
+
+    def test_original_3811_preserves_model_chain_and_does_not_overwrite(self):
+        project = self.folder / "Mango-37.9/demo"
+        write(project, "notes.txt", b"my notes")
+        write(self.old, apply.LINK, str(project).encode())
+        target = self.prior_revision("ORIGINAL_HASH")
+        write(self.new, "GPU-Models/second.gguf", b"another local model")
+        before = digests(self.folder)
+        self.assertEqual(apply.install(self.new, self.bundle), target)
+        self.assertEqual((target / apply.LINK).read_text(encoding="utf-8"), str(project))
+        self.assertEqual(json.loads((target / apply.MODELS).read_text(encoding="utf-8")),
+                         [self.new.name, self.old.name])
+        self.assertFalse((target / "GPU-Models/second.gguf").exists())
+        unchanged = {k: v for k, v in digests(self.folder).items() if not k.startswith(target.name + "/")}
+        self.assertEqual(unchanged, before)
+        with self.assertRaises(FileExistsError):
+            apply.install(self.new, self.bundle)
+        with self.assertRaisesRegex(ValueError, "уже установлена"):
+            apply.install(target, self.bundle)
+
+    def test_r2_with_renamed_folder_keeps_project_and_verified_databases(self):
+        target = self.prior_revision("R2_HASH")
+        renamed = self.new.rename(self.folder / "Установка с другим именем")
+        main = self.cvd("main", apply.MINIMUM["main"])
+        daily = self.cvd("daily", apply.MINIMUM["daily"] + 1)
+        self.replace("MAIN", {"ClamAV/database/" + k: portable.sha(v) for k, v in main.items()})
+        for name, value in {**main, **daily}.items():
+            write(renamed, "ClamAV/database/" + name, value)
+        before = digests(renamed)
+        with patch.object(apply, "scanner_accepts", return_value=True) as validator:
+            self.assertEqual(apply.install(renamed, self.bundle), target)
+            validator.assert_called_once()
+        self.assertEqual((target / apply.LINK).read_text(encoding="utf-8"), str(self.old / "demo"))
+        self.assertEqual(json.loads((target / apply.MODELS).read_text(encoding="utf-8")), [renamed.name])
+        for name, value in {**main, **daily}.items():
+            self.assertEqual((target / "ClamAV/database" / name).read_bytes(), value)
+        self.assertEqual(before, digests(renamed))
+
+    def test_reject_unknown_or_ambiguous_revision(self):
+        target = self.prior_revision("R2_HASH")
+        write(self.new, apply.INDEX, b"broken")
+        with self.assertRaisesRegex(ValueError, "списка файлов"):
+            apply.install(self.new, self.bundle)
+        write(self.new, apply.BASE_INDEX, (self.old / apply.BASE_INDEX).read_bytes())
+        with self.assertRaisesRegex(ValueError, "версии"):
+            apply.install(self.new, self.bundle)
+        self.assertFalse(target.exists())
 
     def test_intermediate_project_and_models(self):
         project = self.folder / "Mango-37.7/demo"

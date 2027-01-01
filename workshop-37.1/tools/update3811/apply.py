@@ -12,10 +12,14 @@ import sys
 import tempfile
 
 VERSION = "38.1.1"
+REVISION = "r3"
 BASE = "38.1"
 INDEX = "MANGO3811-SHA256.txt"
 BASE_INDEX = "MANGO381-SHA256.txt"
 BASE_HASH = "6adff539e5f33aff6d1e3c36399ece56e3c7838a9f20877f784651c7966cebb0"
+# MANGO3811-SHA256.txt, identical across the full and split kits for each revision.
+ORIGINAL_HASH = "9cb9ce9009ae2d343188a67fefe175c864db2a9830811a9058ce3d9b99f0b760"
+R2_HASH = "a2a01406f530a00045eadfb255490caf6ae8ce8aafed46c7bf83c17af3b1fba3"
 ENGINE_HASH = "bad6cce9347e6c98e914b2e3a0e16765bc9ba25a9811b61a54eacfff5e873b4e"
 # The release builder stamps this installer, separately from manifest.json and payload/.
 # Check the downloaded ZIP against the published checksum before running the installer.
@@ -76,8 +80,8 @@ def check_release(name):
         raise ValueError(f"В поставке не должно быть пользовательских данных — {name}")
 
 
-def reusable_files(index, expected):
-    if hashlib.sha256(index).hexdigest() != expected:
+def reusable_files(index, expected, *alternatives):
+    if hashlib.sha256(index).hexdigest() not in (expected, *alternatives):
         raise ValueError("Не совпала контрольная сумма списка файлов. Проверьте комплект Mango.")
     return {name: digest for digest, name in
             (row.split("  ", 1) for row in index.decode("utf-8").splitlines())}
@@ -307,6 +311,18 @@ def unique_object(pairs):
     return fields
 
 
+def upgrade_source(old, new_hash):
+    # Identify the actual installed revision, even if the user renamed its folder.
+    if os.path.lexists(old / INDEX):
+        if os.path.lexists(old / BASE_INDEX):
+            raise ValueError("В этой папке смешаны версии Mango. Проверьте путь к установке.")
+        index = read_index(old, INDEX)
+        if hashlib.sha256(index).hexdigest() == new_hash:
+            raise ValueError(f"Mango {VERSION} {REVISION} уже установлена.")
+        return f"Mango-{VERSION}-{REVISION}", reusable_files(index, ORIGINAL_HASH, R2_HASH)
+    return f"Mango-{VERSION}", reusable_files(read_index(old, BASE_INDEX), BASE_HASH)
+
+
 def install(previous, bundle):
     plain(Path(previous))
     old = Path(previous).resolve(strict=True)
@@ -314,9 +330,6 @@ def install(previous, bundle):
     folders = model_folders(old, project)
     for name in ("app/server.py", "runtime-win64/python.exe"):
         source(old, name)
-    target = old.parent / f"Mango-{VERSION}"
-    if os.path.lexists(target):
-        raise FileExistsError(f"Папка уже существует — {target}. Ничего не заменено.")
 
     plain(Path(bundle))
     bundle = Path(bundle).resolve(strict=True)
@@ -325,14 +338,18 @@ def install(previous, bundle):
     if hashlib.sha256(raw).hexdigest() != MANIFEST_HASH:
         raise ValueError("Не совпала контрольная сумма описания обновления.")
     manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
-    if manifest["version"] != VERSION or manifest["previous"] != BASE:
+    if (manifest["version"] != VERSION or manifest["revision"] != REVISION
+            or manifest["previous"] != [BASE, VERSION]):
         raise ValueError("Неподходящая версия обновления.")
     files = manifest["files"]
     if not isinstance(files, dict) or not REQUIRED.issubset(files):
         raise ValueError(f"В обновлении нет обязательных файлов Mango {VERSION}.")
     if files[INDEX] != ["new", hashlib.sha256(release_index(files)).hexdigest()]:
         raise ValueError("Неверная контрольная сумма индекса поставки.")
-    reusable = reusable_files(read_index(old, BASE_INDEX), BASE_HASH)
+    target_name, reusable = upgrade_source(old, files[INDEX][1])
+    target = old.parent / target_name
+    if os.path.lexists(target):
+        raise FileExistsError(f"Папка уже существует — {target}. Ничего не заменено.")
     seen = set()
     plan = []
     for name, (kind, digest) in files.items():
@@ -376,8 +393,8 @@ if __name__ == "__main__":
     try:
         previous = sys.argv[1] if len(sys.argv) == 2 else os.environ.get("MANGO3811_PREVIOUS")
         if not previous:
-            raise ValueError("Укажите папку предыдущей версии Mango 38.1.")
-        print(f"Проверяю файлы и собираю Mango {VERSION} рядом со старой версией…", flush=True)
+            raise ValueError("Укажите папку Mango 38.1, 38.1.1 или 38.1.1 r2.")
+        print(f"Проверяю файлы и собираю Mango {VERSION} {REVISION} рядом со старой версией…", flush=True)
         result = install(previous, Path(__file__).parent)
         print(f"Готово. Откройте {result / f'Start-Mango-{VERSION}-Offline.cmd'}")
         if not (result / "ClamAV/database/main.cvd").is_file():

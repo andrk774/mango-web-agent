@@ -66,9 +66,15 @@ def validate_profile(request, seed):
         vault('create', header=fixed(76), proof=fixed(32))
         vault('put', proof=fixed(32), id=key, meta=fixed(106), data=fixed(340))
 
+    if sys.argv[1] == 'add':
+        guard('event', entry={'title': 'Событие 38.1.1', 'level': 'info', 'at': 135})
+        return
     check = guard('list')
     assert check['rules'] == 'two.example' and check['previous'] == 'one.example'
-    assert check['history'][0]['title'] == 'Событие 38.1'
+    titles = [item['title'] for item in check['history']]
+    assert 'Событие 38.1' in titles
+    if sys.argv[1] == 'read-r3':
+        assert titles.count('Событие 38.1.1') == 1
     assert sorted(i['kind'] for i in check['items']) == ['backup', 'quarantine']
     for item in check['items']:
         assert guard('get', id=item['id']) == data
@@ -89,7 +95,8 @@ def validate_profile(request, seed):
 def main():
     folder = Path(__file__).resolve().parent
     seed = sys.argv[1] == 'seed'
-    root = folder / ('Mango-38.1' if seed else 'Mango-38.1.1')
+    r3 = sys.argv[1] == 'read-r3'
+    root = folder / ('Mango-38.1.1-r3' if r3 else 'Mango-38.1' if seed else 'Mango-38.1.1')
     profile = folder / 'testprofile'
     if seed:
         profile.mkdir()
@@ -99,7 +106,12 @@ def main():
     assert project == folder / 'Mango-37.9/demo'
     assert (project / 'заметки.txt').read_text(encoding='utf-8') == 'Мои данные 38.1'
     if not seed:
-        assert json.loads((root / 'app/models375.json').read_bytes()) == ['Mango-38.1', 'Mango-38.0']
+        models = ['Mango-38.1', 'Mango-38.0']
+        if r3:
+            models.insert(0, 'Mango-38.1.1')
+            assert (folder / models[0] / 'GPU-Models/added-in-3811.gguf').is_file()
+            assert b'38.1.1 r3' in (root / 'app/hub37.html').read_bytes()
+        assert json.loads((root / 'app/models375.json').read_bytes()) == models
         assert not (root / 'GPU-Models/local.gguf').exists()
 
     sys.path.insert(0, str(root / 'app'))
@@ -141,6 +153,6 @@ def main():
 
 
 if __name__ == '__main__':
-    if not __debug__ or sys.argv[1:] not in (['seed'], ['read']):
+    if not __debug__ or sys.argv[1:] not in (['seed'], ['read'], ['add'], ['read-r3']):
         raise SystemExit('Run qa/device3811_win.py instead')
     main()

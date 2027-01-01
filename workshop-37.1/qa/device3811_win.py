@@ -139,7 +139,9 @@ def require_files(root, expected):
     print('PASS unchanged', root.name, len(expected), flush=True)
 
 
-def acceptance(source, update, work, expected_sha, installed):
+def acceptance(source, update, work, expected_sha, installed, next_update=None, next_sha=None):
+    if next_update and digest(next_update) != next_sha:
+        raise ValueError('Unexpected follow-up ZIP')
     assert digest(update) == expected_sha, 'Unexpected full ZIP'
     prepare_workspace(source, work, installed)
     root = work / 'Тест Mango'
@@ -184,6 +186,38 @@ def acceptance(source, update, work, expected_sha, installed):
     for path, previous in before.items():
         require_files(path, previous)
     print('PASS Windows offline upgrade from Mango 38.1 to 38.1.1', flush=True)
+    if not next_update:
+        return
+    # Only touch the isolated installation created above. Seed a file *after*
+    # the first upgrade so a reset to 38.1 cannot pass the second comparison.
+    probe_profile(new, 'add')
+    (new / 'GPU-Models/added-in-3811.gguf').write_bytes(b'newer synthetic model')
+    before = {path: snapshot(path) for path in [*before, new]}
+    target = root / 'Mango-38.1.1-r3'
+    fresh = root / 'r3'
+    fresh.mkdir()
+    with ZipFile(next_update) as package:
+        manifest = json.loads(package.read('Mango-38.1.1-Update/manifest.json'))
+        assert manifest['revision'] == 'r3'
+        expected = {k: sha for k, (_, sha) in manifest['files'].items()}
+        for path in package.namelist():
+            if '/optional/' in path:
+                expected[path.split('/optional/')[1]] = hashlib.sha256(package.read(path)).hexdigest()
+        package.extractall(fresh)
+    # Use the real CMD from a separate unpacked directory, like a download.
+    cmd = [*command[:3], r'r3\Mango-38.1.1-Update\Update-Mango-38.1.1.cmd', new.name]
+    subprocess.run(cmd, cwd=root, env=env, check=True, timeout=900)
+    for name in ('app/project373.txt', 'app/models375.json'):
+        expected[name] = digest(target / name)
+    require_files(target, expected)
+    probe_profile(target, 'read-r3')
+    # A second click must fail without overwriting either copy.
+    after = snapshot(target)
+    assert subprocess.run(cmd, cwd=root, env=env, timeout=90).returncode != 0
+    require_files(target, after)
+    for path, previous in before.items():
+        require_files(path, previous)
+    print('PASS Windows 38.1.1 to r3, verified previous data and repeat-install refusal', flush=True)
 
 
 if __name__ == '__main__':
@@ -194,10 +228,15 @@ if __name__ == '__main__':
     parser.add_argument('--update', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--sha256', default=FULL_SHA, help='Trusted digest of a candidate full ZIP')
+    parser.add_argument('--next-update', type=Path, help='Full r3 ZIP to install after testing 38.1.1')
+    parser.add_argument('--next-sha256', help='Expected SHA-256 for the full r3 ZIP')
     args = parser.parse_args()
+    if bool(args.next_update) != bool(args.next_sha256):
+        parser.error('--next-update and --next-sha256 must be used together')
     if len(args.sha256) != 64 or any(c not in '0123456789abcdef' for c in args.sha256.lower()):
         parser.error('--sha256 must contain 64 hex digits')
     if sys.platform != 'win32' or not __debug__:
         parser.error('Use Windows Python 3.11+ without -O')
     acceptance((args.installed or args.source).resolve(strict=True), args.update.resolve(strict=True),
-               args.work.resolve(), args.sha256.lower(), args.installed is not None)
+               args.work.resolve(), args.sha256.lower(), args.installed is not None, args.next_update,
+               args.next_sha256.lower() if args.next_sha256 else None)
