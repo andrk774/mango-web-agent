@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 30
     env:
       PYTHONUTF8: '1'
-      ZIP_SHA: 'd2261fd68a03df7aa92f970144f22c670fb3eeb7880091c95cd5f3724a44381f'
+      ZIP_SHA: '9d011708e535f82c263e4178ad9f9e2e5762724e3d51cf55b38175984f270173'
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -49,7 +49,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if ((Get-FileHash base.zip).Hash -ne '5b0ff501ca52250332ad06504cf6b67c91daf69885bd08786296ae9c4a0a77f2') { throw 'Wrong 38.2 ZIP' }
           $delta = '.github/assets-3821/windows.zst'
-          if ((Get-FileHash $delta).Hash -ne '522ef8455d1f507beee22662430ad7d45892d640fbbcbd0fe8490eae203225eb') { throw 'Wrong delta' }
+          if ((Get-FileHash $delta).Hash -ne '5472c07f23cf544aaf6e2da159de47ba1197118d49040e8a259bc015eb95b30b') { throw 'Wrong delta' }
           if (Get-Command zstd.exe -ErrorAction SilentlyContinue) {
             zstd.exe -d --long=29 --patch-from=base.zip $delta -o full.zip
           } else {
