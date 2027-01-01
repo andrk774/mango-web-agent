@@ -60,6 +60,31 @@ class VideoDraft(unittest.TestCase):
             store.request(other, {'action': 'get', 'key': tail, 'rev': 0})
         self.assertEqual({p.name for p in self.folder.iterdir()}, {first, tail, 'project.json'})
 
+    def test_replacing_project_keeps_one_atomic_backup_with_media(self):
+        first = self.put(b'first')
+        self.save([first])
+        original = self.call('load')
+        second = self.put(b'second', 1)
+        self.call('commit', rev=1, backup=True, doc='{"title":"second"}', chunks=[second])
+        self.assertEqual(self.call('previous', rev=2), original)
+        self.assertEqual(self.call('get', rev=2, previous=True, key=first), b'first')
+        with self.assertRaises(ValueError):
+            self.call('get', rev=2, key=first)
+        self.save([second], 2, 'updated')
+        updated = self.call('load')
+        self.assertEqual(self.call('previous', rev=3), original)
+        with self.assertRaises(ValueError):
+            self.call('previous', rev=2)
+        with patch.object(store, 'atomic', side_effect=OSError('no space')):
+            with self.assertRaises(OSError):
+                self.call('commit', rev=3, backup=True, doc='{}', chunks=[])
+        self.assertEqual(self.call('previous', rev=3), original)
+        self.assertEqual(self.call('load'), updated)
+        self.call('commit', rev=3, backup=True, doc='{}', chunks=[])
+        self.assertEqual(self.call('previous', rev=4), updated)
+        self.assertEqual(self.call('get', rev=4, previous=True, key=second), b'second')
+        self.assertFalse((self.folder / first).exists())
+
     def test_stale_writer_does_not_change_the_current_project(self):
         keep = self.put(b'keep')
         self.save([keep])

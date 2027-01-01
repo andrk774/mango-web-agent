@@ -1,7 +1,19 @@
 'use strict';
 (()=>{
  const native=window.StudioBridge;
- let voice,exporting;
+ let voice,exporting,writing=false;
+ // The system may suspend rendering and audio capture when the screen times out.
+ // Keep it on only while this editor is visible and a local task is in progress.
+ if(typeof native?.studioBusy==='function'){
+  document.addEventListener('DOMContentLoaded',()=>{
+   const modals=[...document.querySelectorAll('#wait,#vBusy')];
+   const update=()=>native.studioBusy(!document.hidden&&modals.some(el=>el.open));
+   const observer=new MutationObserver(update);
+   for(const el of modals)observer.observe(el,{attributes:true,attributeFilter:['open']});
+   document.addEventListener('visibilitychange',update);
+   update();
+  },{once:true});
+ }
  const chunk=96*1024;
  const messages={
   voice:'Нет установленного локального голоса. Загрузите голос в настройках Android или добавьте запись.',
@@ -47,9 +59,10 @@
   },
   async save(name,blob,signal){
    signal?.throwIfAborted();
-   if(exporting)throw Error('Уже идёт сохранение');
+   if(writing)throw Error('Уже идёт сохранение');
    if(!blob?.size||blob.size>128*1024*1024)throw Error('Размер файла должен быть от 1 байта до 128 МиБ');
    if(!native.begin(String(name),blob.size))throw Error(messages.file);
+   writing=true;
    try{
     for(let i=0;i<blob.size;i+=chunk){
      const bytes=new Uint8Array(await blob.slice(i,i+chunk).arrayBuffer());
@@ -61,9 +74,10 @@
     signal?.throwIfAborted();
     return await new Promise((resolve,reject)=>{
      exporting={resolve,reject};
-     if(!native.finishSave())motionExportDone374(-1)
+     if(!native.finishSave())window.motionExportDone374(-1)
     })
    }catch(e){exporting=null;native.abortSave();throw e}
+   finally{writing=false}
   },
   close(){native.close()}
  })

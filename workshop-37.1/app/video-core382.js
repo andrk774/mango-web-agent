@@ -66,24 +66,40 @@
    let pos=0;
    p.clips.filter(c=>c.lane===lane).sort((a,b)=>a.start-b.start).forEach(c=>{c.start=pos;pos=end(c)});
  }
+ // A split is not a new transition. The source and timeline must both be
+ // contiguous. Moving, trimming or setting a new effect breaks the span.
+ function spans(p,audio=false){
+   const ranges=new Map();
+   let prev,span;
+   for(const c of [...p.clips].sort((a,b)=>a.lane-b.lane||a.start-b.start)){
+     const joined=prev&&c.lane===prev.lane&&c.asset===prev.asset&&c.speed===prev.speed&&
+       c.start===end(prev)&&Math.abs(c.offset-prev.offset-prev.len*prev.speed)<.00001&&
+       (audio?c.fade===prev.fade:c.transition==='cut'&&c.text===prev.text&&c.style===prev.style);
+     if(!joined)span={start:c.start,transition:c.transition};
+     span.end=end(c);
+     ranges.set(c,span);prev=c;
+   }
+   return ranges;
+ }
  // Only local audio buffers enter the mix. Preview, export and recognition share clip timing.
  async function mix(p,assets,rate=44100,only=null){
    const clips=p.clips.filter(c=>(!only||only===c.id)&&c.asset&&assets.get(c.asset)?.audio&&c.volume>0);
    if(!clips.length)return null;
+   const ranges=spans(p,true);
    const context=new OfflineAudioContext(rate===16000?1:2,Math.ceil(duration(p)*rate),rate);
    for(const c of clips){
      const node=context.createBufferSource(),g=context.createGain(),v=g.gain;
      node.buffer=assets.get(c.asset).audio;node.playbackRate.value=c.speed;
      node.connect(g);g.connect(context.destination);
-     const fade=Math.min(c.fade,c.len/2);
-     v.setValueAtTime(fade?0:c.volume,c.start);
+     const {start,end:until}=ranges.get(c),fade=Math.min(c.fade,(until-start)/2);
+     v.setValueAtTime(fade?0:c.volume,start);
      if(fade){
-       v.linearRampToValueAtTime(c.volume,c.start+fade);
-       v.setValueAtTime(c.volume,c.start+c.len-fade);v.linearRampToValueAtTime(0,c.start+c.len);
+       v.linearRampToValueAtTime(c.volume,start+fade);
+       v.setValueAtTime(c.volume,until-fade);v.linearRampToValueAtTime(0,until);
      }
-     node.start(c.start,c.offset);node.stop(c.start+c.len);
+     node.start(c.start,c.offset);node.stop(end(c));
    }
    return context.startRendering();
  }
- window.VideoCore382={clamp,round,check,uid,limit,bytes,lanes,empty,clip,end,duration,layout,validate,split,trim,pack,mix};
+ window.VideoCore382={clamp,round,check,uid,limit,bytes,lanes,empty,clip,end,duration,layout,validate,split,trim,pack,spans,mix};
 })();

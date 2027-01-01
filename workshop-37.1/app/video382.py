@@ -18,19 +18,23 @@ def request(root, d):
     manifest = guarded(directory, 'project.json')
     current = {'rev': 0, 'chunks': []}
     if manifest.exists():
-        check(manifest.stat().st_size <= 1024**2)
+        check(manifest.stat().st_size <= 2*1024**2)
         current = json.loads(manifest.read_bytes())
     action = d['action']
+    previous = current.pop('previous', {})
     if action == 'load':
         return current
     check(type(d['rev']) is int and d['rev'] == current['rev'],
           'Проект уже изменён в другой вкладке. Сохраните свою версию в файл.')
+    if action == 'previous':
+        return previous
     if action in ('put', 'get'):
         key = d['key']
         check(type(key) is str and SHA.fullmatch(key))
         path = guarded(directory, key)
         if action == 'get':
-            check(key in current['chunks'] and path.stat().st_size <= CHUNK)
+            source = previous if d.get('previous') is True else current
+            check(key in source.get('chunks', []) and path.stat().st_size <= CHUNK)
             raw = path.read_bytes()
             check(hashlib.sha256(raw).hexdigest() == key, 'Повреждены медиа черновика.')
             return raw
@@ -60,13 +64,19 @@ def request(root, d):
         size += length
     check(size <= MAX)
     data = dict(rev=current['rev'] + 1, doc=d['doc'], chunks=keys)
+    # One atomic manifest owns both snapshots. A failed write leaves the old pair intact.
+    if d.get('backup') is True and current['rev']:
+        previous = current
+    if previous:
+        data['previous'] = previous
     encoded = dump(data)
-    check(len(encoded) <= 1024**2)
+    check(len(encoded) <= 2*1024**2)
     atomic(manifest, encoded)
     # A stale writer cannot commit after this point. Only remove our own blobs.
+    keep = verified.union(previous.get('chunks', []))
     try:
         for path in directory.iterdir():
-            if SHA.fullmatch(path.name) and path.name not in keys:
+            if SHA.fullmatch(path.name) and path.name not in keep:
                 guarded(directory, path.name).unlink(missing_ok=True)
     except OSError:
         pass

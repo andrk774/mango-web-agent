@@ -65,6 +65,10 @@ final class SafeDocuments extends WebChromeClient {
                 if (host instanceof Motion && (type.equals(".zip") || type.equals(".mango.zip"))) {
                     types.add("application/zip");
                     types.add("application/x-zip-compressed");
+                    // Some offline providers report custom .mango.zip archives as generic data.
+                    // The editor still validates the ZIP structure, media and CRC before import.
+                    types.add("application/x-zip");
+                    types.add("application/octet-stream");
                 } else if (type.matches("[a-z0-9.+-]+/[a-z0-9.+*-]+")) types.add(type);
                 else types.add("*/*");
             }

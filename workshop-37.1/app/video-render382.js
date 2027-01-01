@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const {check,clamp,end,duration}=VideoCore382,canvas=()=>document.createElement('canvas');
+ const {check,clamp,end,duration,spans}=VideoCore382,canvas=()=>document.createElement('canvas');
  const wait=(node,event,ready)=>new Promise((resolve,reject)=>{
    if(ready())return resolve();
    const finish=()=>{
@@ -163,42 +163,50 @@
    });
  }
  function renderer(surface,project,assets){
-   const g=surface.getContext('2d',{alpha:false}),w=surface.width,h=surface.height,active=new Set();
+   const g=surface.getContext('2d',{alpha:false}),w=surface.width,h=surface.height,active=new Map();
+   let revision=0;
+   const ranges=spans(project);
    const layers=[...project.clips].sort((a,b)=>a.lane-b.lane);
    function frame(t,mode='still'){
      t=clamp(t,0,Math.max(0,duration(project)-.0005));
-     const items=[],waiting=[],used=new Set();
+     const current=++revision,live=mode==='live',items=[],waiting=[],used=new Map();
      for(const c of layers){
        if(c.start>t||t>=end(c)||c.lane===2||c.lane===3)continue;
        const a=assets.get(c.asset);let image=a?.views[0];
        if(a?.kind==='video'){
-         if(used.has(image))image=a.views[1]??=video(a.url);
-         used.add(image);
-         const pos=Math.min(a.length-.001,c.offset+(t-c.start)*c.speed);
-         if(mode==='live'){
-           image.playbackRate=c.speed;
-           if(image.paused||(!image.seeking&&Math.abs(image.currentTime-pos)>.14)){
-             image.currentTime=pos;if(image.paused)image.play().catch(()=>{});
-           }
-         }else{
-           image.pause();
-           if(Math.abs(image.currentTime-pos)>.003)image.currentTime=pos;
-           if(image.seeking||image.readyState<2)waiting.push(wait(image,'seeked',()=>!image.seeking&&image.readyState>=2));
+         if(used.has(image)||(c.lane===1&&active.has(a.views[1])))image=a.views[1]??=video(a.url);
+         used.set(image,c.id);
+         const pos=clamp(c.offset+(t-c.start)*c.speed,0,a.length-.001);
+         if(!live)image.pause();
+         // Seeking even to the current frame clears HAVE_CURRENT_DATA. Never
+         // paint that gap into the preview or the recording. A second layer
+         // loaded at t=0 emits loadeddata without necessarily emitting seeked.
+         const exact=!live||image.paused||active.get(image)!==c.id;
+         if(Math.abs(image.currentTime-pos)>(exact ? .003 : .08*c.speed))image.currentTime=pos;
+         if(image.seeking||image.readyState<2){
+           const event=image.seeking?'seeked':image.readyState<1?'loadeddata':'canplay';
+           waiting.push(wait(image,event,()=>!image.seeking&&image.readyState>=2));
          }
        }
        items.push({c,a,image});
      }
-     for(const v of active)if(!used.has(v)){v.pause();active.delete(v)}
-     for(const v of used)active.add(v);
+     for(const v of active.keys())if(!used.has(v)){v.pause();active.delete(v)}
+     for(const [v,id] of used)active.set(v,id);
      function paint(){
+       if(current!==revision)return;
        g.fillStyle=project.color;g.fillRect(0,0,w,h);
        for(const {c,a,image} of items){
-         const age=t-c.start;
+         if(live&&a?.kind==='video'){
+           if(image.playbackRate!==c.speed)image.playbackRate=c.speed;
+           // When autoplay is denied the paused frame is sought explicitly on each tick.
+           if(image.paused)image.play().catch(()=>{});
+         }
+         const span=ranges.get(c),age=t-span.start;
          g.save();g.globalAlpha=c.opacity;
-         const k=clamp(age/Math.min(.6,c.len*.45),0,1);
-         if(c.transition==='fade')g.globalAlpha*=Math.min(k,(end(c)-t)/Math.min(.6,c.len*.45));
-         if(c.transition==='slide')g.translate(-w*(1-k)**3,0);
-         if(c.transition==='wipe'){g.beginPath();g.rect(0,0,w*k,h);g.clip()}
+         const ramp=Math.min(.6,(span.end-span.start)*.45),k=clamp(age/ramp,0,1);
+         if(span.transition==='fade')g.globalAlpha*=Math.min(k,(span.end-t)/ramp);
+         if(span.transition==='slide')g.translate(-w*(1-k)**3,0);
+         if(span.transition==='wipe'){g.beginPath();g.rect(0,0,w*k,h);g.clip()}
          if(!c.asset)title(g,c,w,h,age);
          else if(a.kind!=='video'||image.readyState>=2)picture(g,c,a,image,w,h);
          g.restore();
@@ -207,7 +215,7 @@
      if(waiting.length)return Promise.all(waiting).then(paint);
      paint();
    }
-   return {frame,pause(){for(const v of active)v.pause();active.clear()}};
+   return {frame,pause(){revision++;for(const v of active.keys())v.pause();active.clear()}};
  }
  window.VideoRender382={renderer,loadMedia,dispose,autoKey,backend:()=>software?'CPU':gpu?'WebGL 2':'Авто'};
 })();

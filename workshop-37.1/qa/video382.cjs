@@ -55,11 +55,22 @@ function timeline(){
   assert.equal(tail.transition,'cut'); assert.equal(c.transition,'fade');
   assert.equal(C.end(c),tail.start);
   nearly(tail.offset,3.5); nearly(C.end(tail),4.125);
+  for(const audio of [true,false]){
+    const ranges=C.spans(p,audio);
+    assert.equal(ranges.get(c),ranges.get(tail));
+    nearly(ranges.get(c).end,4.125);
+  }
+  tail.transition='slide';
+  const ranges=C.spans(p);
+  assert.notEqual(ranges.get(c),ranges.get(tail));
+  tail.transition='cut';
   C.trim(c,1.5,true); C.trim(tail,3.5,false);
   nearly(c.offset,1.75); nearly(c.len,.875);
   nearly(tail.offset,3.5); nearly(tail.len,1.125);
   C.validate(p,assets);
   const next={...tail,id:C.uid(),start:6};
+  const separated=C.spans({...p,clips:[c,next]});
+  assert.notEqual(separated.get(c),separated.get(next));
   p.clips.push(next);
   next.len=C.round(next.len*next.speed/.5); next.speed=.5;
   nearly(next.len*next.speed,tail.len*tail.speed);

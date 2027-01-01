@@ -291,7 +291,7 @@ function cleanWord(text){
 function report(r){
  const doc=r.document;
  const states={info:'признаки риска не обнаружены',warn:'требуется внимание',high:'высокий риск',unknown:'проверка неполная'};
- return ['Mango 38.2 · Проверка документа',doc.summary,'Оценка · '+states[r.level],
+ return ['Mango 38.2.1 · Проверка документа',doc.summary,'Оценка · '+states[r.level],
   'ClamAV · '+(states[r.antivirus]||'недоступен'),'SHA-256 · '+(r.hash||'недоступна'),'',
   ...r.reasons.map(x=>'• '+x),'','Анализ без запуска макросов и переходов по ссылкам.',
   'Отсутствие совпадений не гарантирует безопасность файла.'].join('\r\n');

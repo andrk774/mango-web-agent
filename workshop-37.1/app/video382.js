@@ -21,7 +21,10 @@
  const button=(parent,label,fn,cls='wide')=>{
    const b=element(parent,'button',label,cls);b.onclick=safe(fn);return b;
  };
- const clock=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0');
+ const clock=t=>{
+   const ticks=Math.round(t*100);
+   return Math.floor(ticks/6000)+':'+((ticks%6000)/100).toFixed(2).padStart(5,'0');
+ };
  const last=lane=>p.clips.reduce((v,c)=>c.lane===lane?Math.max(v,end(c)):v,0);
  const status=(s,bad=false)=>{$('Save').textContent=s;$('Save').classList.toggle('bad',bad)};
  function changed(){
@@ -64,7 +67,7 @@
    const x=time*Number($('Zoom').value);
    $('Head').style.left=x+'px';
    const sc=$('Scroll');
-   if(playing&&(x<sc.scrollLeft||x>sc.scrollLeft+sc.clientWidth-10))sc.scrollLeft=Math.max(0,x-24);
+   if((x<sc.scrollLeft||x>sc.scrollLeft+sc.clientWidth-10)&&sc.clientWidth)sc.scrollLeft=Math.max(0,x-24);
    if(draw&&p.clips.length){
      // Paint asynchronously sought video frames on a separate canvas so old seeks cannot overwrite newer ones.
      const token=++paintToken,buf=document.createElement('canvas'),canvas=$('Canvas');
@@ -73,7 +76,7 @@
      Promise.resolve(still.frame(time)).then(()=>{
        if(token===paintToken&&!playing){
          canvas.getContext('2d',{alpha:false}).drawImage(buf,0,0);
-         $('Engine').textContent=R.backend()+' · '+assets.size+' файлов';
+         $('Engine').textContent=R.backend()+' · '+new Set(p.clips.map(c=>c.asset).filter(Boolean)).size+' файлов';
        }
      }).catch(e=>{if(token===paintToken)error(e)});
    }
@@ -97,13 +100,14 @@
        player=ac.createBufferSource();player.buffer=mix;player.connect(ac.destination);player.start(0,start);
      }
      const origin=performance.now();
-     const tick=()=>{
+     const tick=async()=>{
        if(!playing||token!==paintToken)return;
        try{
          seek(start+(performance.now()-origin)/1000,false);
-         view.frame(time,'live');
+         await view.frame(time,'live');
+         if(!playing||token!==paintToken)return;
          if(time>=duration(p)){stop();seek(0)}else ticker=requestAnimationFrame(tick);
-       }catch(e){stop();error(e)}
+       }catch(e){if(token===paintToken){stop();error(e)}}
      };
      tick();
    }catch(e){stop();throw e}
@@ -291,15 +295,25 @@
  }
  function projectMenu(){
    const body=sheet('Проект');
-   element(body,'p','Один локальный черновик на профиль. Сохраните ZIP, чтобы перенести монтаж вместе с исходниками.');
+   element(body,'p','При замене непустого монтажа остаётся одна предыдущая версия. Для постоянной копии сохраните ZIP с исходниками.');
    item(body,'Сохранить проект в файл',()=>busy('Сохраняем проект',async signal=>{
      await save(await F.pack(F.snapshot(p,assets)),'mango.zip',signal);
    }),'hot wide');
    item(body,'Открыть проект',()=>$('File').click());
-   item(body,'Новый монтаж',()=>{
-     if(p.clips.length&&!confirm('Начать заново? Текущий черновик будет заменён. Сохраните его в файл, если он нужен.'))return;
-     mutate(q=>Object.assign(q,C.empty()),'',0);
-   });
+   item(body,'Новый монтаж',()=>busy('Создаём монтаж',async signal=>{
+     if(p.clips.length&&!confirm('Начать заново? Текущий монтаж займёт место предыдущей копии.'))return;
+     const empty=C.empty();
+     await persistReplacement(empty,new Map(),signal);
+     stop();undo.push(p);if(undo.length>30)undo.shift();
+     p=empty;redo=[];id='';time=0;prune();refresh();
+   }));
+   item(body,'Вернуть предыдущий монтаж',()=>busy('Возвращаем монтаж',async(signal,progress)=>{
+     check(storage,'Нет доступа к локальному хранилищу.');
+     await flush();
+     const raw=await storage.previous();
+     check(raw,'Предыдущей копии в этом профиле пока нет.');
+     await restore(raw,signal,progress,true);
+   }));
    item(body,'Сохранить черновик',async()=>{changed();await flush()});
  }
  function templates(){
@@ -366,6 +380,17 @@
      }finally{prune()}
    });
  }
+ // Keep the current canvas and source objects alive until the replacement commits.
+ async function persistReplacement(project,bank,signal){
+   if(!storage){
+     check(!p.clips.length,'Нет автосохранения. Сохраните проект в файл и перезапустите студию.');
+     signal.throwIfAborted();changed();return;
+   }
+   await flush();
+   signal.throwIfAborted();
+   await storage.save(F.snapshot(project,bank),p.clips.length>0);
+   status('Сохранено');
+ }
  async function restore(raw,signal,progress,replace){
    const {project,media}=F.parse(raw.doc),next=new Map();
    try{
@@ -377,25 +402,43 @@
        await readMedia(new File([raw.files[i]],m.name,{type:m.type}),next,m.id,signal);
        progress((i+1)/media.length);
      }
-     C.validate(project,next);
-     if(replace&&p.clips.length&&!confirm('Открыть проект вместо текущего черновика? Сохраните нужные изменения в файл до замены.'))return;
+     signal.throwIfAborted();C.validate(project,next);
+     if(replace&&p.clips.length&&!confirm('Открыть другой проект? Текущий монтаж займёт место предыдущей копии.'))return;
+     if(replace)await persistReplacement(project,next,signal);
      stop();for(const a of assets.values())R.dispose(a);
      p=project;assets=next;id=p.clips[0]?.id||'';undo=[];redo=[];time=0;
-     if(replace)changed();else status('Сохранено');
+     if(!replace)status('Сохранено');
      refresh();
    }finally{if(next!==assets)for(const a of next.values())R.dispose(a)}
  }
  async function captions(only){
-   if(p.clips.some(c=>c.lane===5)&&!confirm('Заменить текущие субтитры после успешного распознавания?'))return;
+   const range=p.clips.find(c=>c.id===only);
+   const start=range?.start??0,finish=range?end(range):duration(p);
+   const overlaps=c=>c.lane===5&&c.start<finish&&end(c)>start;
+   if(p.clips.some(overlaps)&&!confirm(range?'Заменить субтитры только в пределах выбранного клипа?':'Заменить текущие субтитры после успешного распознавания?'))return;
    await busy('Распознаём речь на устройстве',async(signal,progress)=>{
      progress('Подготовка звука…');
      const mix=await C.mix(p,assets,16000,only);
      check(mix,'Добавьте клип с доступным звуком и проверьте громкость.');
      const words=await MangoSpeech382.recognize(mix.getChannelData(0),{signal,onProgress:progress});
      signal.throwIfAborted();
-     const subs=words.map(w=>C.clip({lane:5,text:w.text,start:round(w.start),len:round(round(w.end)-round(w.start)),y:32,font:5.5}));
+     const subs=[];
+     for(const w of words){
+       const at=Math.max(start,round(w.start)),len=round(Math.min(finish,round(w.end))-at);
+       if(len>=.05)subs.push(C.clip({lane:5,text:w.text,start:at,len,y:32,font:5.5}));
+     }
      check(subs.length,'Речь не найдена. Проверьте запись или добавьте текст вручную.');
-     mutate(q=>q.clips=q.clips.filter(c=>c.lane!==5).concat(subs),subs[0].id,subs[0].start);
+     mutate(q=>{
+       const kept=[];
+       for(const c of q.clips){
+         if(!overlaps(c)){kept.push(c);continue}
+         // Preserve the portions of a manually edited cue outside the selected clip.
+         const left=round(start-c.start),right=round(end(c)-finish);
+         if(left>=.05)kept.push({...c,len:left});
+         if(right>=.05)kept.push({...c,id:C.uid(),start:finish,len:right});
+       }
+       q.clips=kept.concat(subs);
+     },subs[0].id,subs[0].start);
      note('Фрагментов: '+subs.length+'. Проверьте текст и время на дорожке «Субтитры».');
    });
  }

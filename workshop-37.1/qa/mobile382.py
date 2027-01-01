@@ -1,6 +1,6 @@
 """Exercise the APK's video page and actual WASM using WebView origins in Chromium.
 
-The native picker and StudioBridge are simulated. For adb use device382_android.py.
+The native picker and StudioBridge are simulated. For adb use device3821_android.py.
 """
 import argparse
 import base64
@@ -8,6 +8,7 @@ import hashlib
 import os
 import tempfile
 from pathlib import Path
+from contextlib import ExitStack
 from urllib.parse import urlsplit
 import uuid
 from zipfile import ZipFile
@@ -27,7 +28,9 @@ if(location.hostname==='post.mango.invalid'){
       nodes:[{label:'Проект 2',id:'a'.repeat(32)}],rows:[],acks:[],last:''}}))
  };
 }else{
+ window.studioBusyLog=[];
  window.StudioBridge={
+   studioBusy:value=>studioBusyLog.push(value),
    availableRamMiB:()=>3072,totalRamMiB:()=>4096,
    begin:(name,length)=>{
       if(!/\\.(mango\\.zip|webm|mp4|srt|wav|png|gif)$/i.test(name)||length>128*1024**2)return false;
@@ -51,7 +54,8 @@ if(location.hostname==='post.mango.invalid'){
 """
 
 
-def test(apk, pcm=None):
+def test(apk, pcm=None, previous=None):
+    active = previous or apk
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM', '/usr/bin/chromium'),
                                      args=['--disable-background-networking'])
@@ -71,7 +75,7 @@ def test(apk, pcm=None):
             requests.append(name)
             mime = {'html': 'text/html; charset=utf-8', 'css': 'text/css; charset=utf-8',
                     'js': 'text/javascript; charset=utf-8', 'gz': 'application/gzip'}[name.split('.')[-1]]
-            return route.fulfill(body=apk.read('assets/' + name), content_type=mime, headers={
+            return route.fulfill(body=active.read('assets/' + name), content_type=mime, headers={
                 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
                 'Content-Security-Policy': mail_csp if mail else studio_csp,
                 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'})
@@ -119,13 +123,18 @@ def test(apk, pcm=None):
                 expect(page.locator('#vSave')).to_have_text('Сохранено')
                 assert page.evaluate("""async()=> (await (await VideoFiles382.storage()).load())
                     ?.files?.length===1""")
+            # Upgrade the assets in place without resetting WebView storage.
+            active = apk
             page.reload()
             expect(page.locator('#vName')).to_have_value('Мой первый ролик')
             expect(page.locator('#vTracks')).to_contain_text('Новый заголовок')
             expect(page.locator('#vTracks')).to_contain_text('sample.png')
+            if previous:
+                print('PASS previous IndexedDB draft and source media after APK asset upgrade', flush=True)
             page.click('#vProject')
             page.get_by_role('button', name='Сохранить проект в файл').click()
             expect(page.locator('#vMessage')).to_contain_text('.mango.zip')
+            page.wait_for_function('studioBusyLog.includes(true) && studioBusyLog.at(-1)===false')
             archive = page.evaluate('async()=>Array.from(new Uint8Array(await saved.arrayBuffer()))')
             assert page.evaluate("""async()=>{
               const draft=await (await VideoFiles382.storage()).load();
@@ -187,6 +196,9 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('apk', type=Path)
     cli.add_argument('--pcm', type=Path, help='Optional local 16 kHz mono float32 LE Russian speech sample')
+    cli.add_argument('--previous', type=Path, help='Optional signed 2.2 APK to seed the video draft before upgrade')
     args = cli.parse_args()
-    with ZipFile(args.apk) as package:
-        test(package, args.pcm)
+    with ExitStack() as stack:
+        package = stack.enter_context(ZipFile(args.apk))
+        previous = stack.enter_context(ZipFile(args.previous)) if args.previous else None
+        test(package, args.pcm, previous)

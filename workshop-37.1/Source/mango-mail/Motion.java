@@ -57,11 +57,15 @@ public final class Motion extends Activity {
         forma=origin+"forma375.html";
         web=new WebView(this);
         Security380.configure(web);
+        // Only this allowlisted, offline editor plays clips after async mixing and
+        // seeking. WebView's default gesture gate can stall the next clip.
+        web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
                 return !r.isForMainFrame() || !"GET".equals(r.getMethod()) || !bundled(r.getUrl());
             }
             @Override public void onPageStarted(WebView view,String url,android.graphics.Bitmap icon){
+                view.setKeepScreenOn(false);
                 loaded=bundled(Uri.parse(url));
                 if(!loaded)finish();
             }
@@ -172,6 +176,12 @@ public final class Motion extends Activity {
         }
         @JavascriptInterface public long availableRamMiB(){return ramMiB(false);}
         @JavascriptInterface public long totalRamMiB(){return ramMiB(true);}
+        // Scope the screen timeout override to the visible WebView, without a wake lock.
+        @JavascriptInterface public void studioBusy(boolean busy) {
+            main.post(()->{
+                if(!closed && loaded)web.setKeepScreenOn(busy);
+            });
+        }
         @JavascriptInterface public void close(){main.post(()->{if(trusted())finish();});}
         @JavascriptInterface public void speak(String text){main.post(()->synthesize(text));}
         @JavascriptInterface public void cancelVoice(){

@@ -38,5 +38,17 @@ const api=window.MangoMobile374;
  await assert.rejects(api.speak('Тест'),/голоса/);
  await assert.rejects(api.save('обрыв.png',new Blob([bytes])),/записать/);assert.equal(aborted,2);
  fail=false;answer=1;assert.equal(await api.save('повтор.png',new Blob([bytes])),true);
- console.log('PASS transfer, bounds, cancellation, concurrent speech, errors and retry')
+ const pending=api.save('первый.png',new Blob([bytes]));
+ await assert.rejects(api.save('второй.png',new Blob([bytes])),/Уже идёт/);
+ assert.equal(await pending,true);
+ const picker=window.StudioBridge.finishSave;
+ window.StudioBridge.finishSave=()=>false;
+ await assert.rejects(api.save('сбой.png',new Blob([bytes])),/записать/);
+ window.StudioBridge.finishSave=picker;
+ const controller=new AbortController();
+ const interrupted=api.save('прервать.png',new Blob([bytes]),controller.signal);
+ controller.abort();await assert.rejects(interrupted,{name:'AbortError'});
+ assert.equal(received.length,0);
+ assert.equal(await api.save('снова.png',new Blob([bytes])),true);
+ console.log('PASS transfer, bounds, cancellation, concurrent save and speech, errors and retry')
 })().catch(e=>{console.error(e);process.exitCode=1});

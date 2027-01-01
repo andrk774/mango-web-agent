@@ -94,22 +94,24 @@
      open.onerror=()=>reject(open.error);open.onsuccess=()=>resolve(open.result);
    });
    let rev=0;
-   function transaction(data){
+   function transaction(data,backup=false,previous=false){
      return new Promise((resolve,reject)=>{
        const tx=db.transaction('drafts',data?'readwrite':'readonly');
        const store=tx.objectStore('drafts'),read=store.get('main');
-       let result,conflict=false;
+       let result,conflict=false,prior;
        read.onsuccess=()=>{
          result=read.result;
-         if(!data)return;
+         if(!data&&!previous)return;
          if(rev!==(result?.rev||0)){conflict=true;tx.abort();return}
+         if(previous){prior=store.get('previous');return}
+         if(backup&&result)store.put(result,'previous');
          store.put({...data,rev:rev+1},'main');
        };
-       tx.oncomplete=()=>{rev=data?rev+1:result?.rev||0;resolve(result)};
+       tx.oncomplete=()=>{rev=data?rev+1:result?.rev||0;resolve(previous?prior.result:result)};
        tx.onabort=()=>reject(Error(conflict?'Черновик изменён в другом окне.':'Не удалось записать черновик. Проверьте свободное место.'));
      });
    }
-   return {load:()=>transaction(),save:transaction};
+   return {load:()=>transaction(),previous:()=>transaction(null,false,true),save:transaction};
  }
  async function desktop(){
    let rev=0,known=new Set(),identity={};
@@ -121,22 +123,23 @@
    }
    const {user,epoch}=await hub({op:'init'});identity={user,epoch};
    const hashes=new WeakMap();
-   async function load(){
-     const data=await hub({action:'load'});rev=data.rev;
-     if(!rev)return;
+   async function load(previous=false){
+     const data=await hub({action:previous?'previous':'load'});
+     if(!previous)rev=data.rev;
+     if(!data.rev)return;
      const files=[],{media}=parse(data.doc);
      let i=0;
      for(const m of media){
        const parts=[];
        for(let offset=0;offset<m.size;offset+=chunk){
-         const key=data.chunks[i++],blob=await hub({action:'get',key},true);
+         const key=data.chunks[i++],blob=await hub({action:'get',key,previous},true);
          valid(blob.size===Math.min(chunk,m.size-offset));parts.push(blob);known.add(key);
        }
        files.push(new Blob(parts));
      }
      valid(i===data.chunks.length);return {doc:data.doc,files};
    }
-   async function save({doc,files}){
+   async function save({doc,files},backup=false){
      const chunks=[];
      for(const file of files){
        const keys=hashes.get(file)||[];
@@ -157,10 +160,10 @@
        }
        hashes.set(file,keys);
      }
-     const next=await hub({action:'commit',doc,chunks});
+     const next=await hub({action:'commit',doc,chunks,backup});
      rev=next.rev;known=new Set(chunks);
    }
-   return {load,save};
+   return {load,previous:()=>load(true),save};
  }
  window.VideoFiles382={snapshot,parse,pack,unpack,storage:()=>window.MangoMobile374||location.protocol!=='http:'?local():desktop()};
 })();
