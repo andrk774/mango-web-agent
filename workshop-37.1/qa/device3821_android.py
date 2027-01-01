@@ -8,10 +8,32 @@ uninstalled or erased. Keep device3811_android.py next to this script.
 import argparse
 from pathlib import Path
 import secrets
+import time
 
-from device3811_android import Device, PACKAGE, check, verify
+from device3811_android import Device as BaseDevice, PACKAGE, check, verify
 
 PREVIOUS = "1c8f020b66c3457985e6579e5ca7f0e6c70328d31f63c0820d159dfd8653c1d8"
+
+
+class Device(BaseDevice):
+    def tap(self, label, **options):
+        if label not in ('В книги', 'В редактор'):
+            return super().tap(label, **options)
+        # The fixed attachment/compose bar can cover accessible article buttons.
+        # Move the row above it before tapping instead of opening DocumentsUI.
+        self.wait(label, **options)
+        for attempt in range(3):
+            nodes = self.nodes()
+            row = min((n for n in nodes if label in n[0]), key=lambda n: len(n[0]), default=None)
+            footer = next((n for n in nodes if 'Написать' in n[0]), None)
+            if row and footer:
+                if row[3] < footer[3] * .92:
+                    self.shell('input', 'tap', row[2], row[3])
+                    time.sleep(.35)
+                    return
+                self.scroll()
+            time.sleep(.6)
+        raise RuntimeError(f'Could not bring {label} above fixed mail actions')
 
 
 def restart(phone):
