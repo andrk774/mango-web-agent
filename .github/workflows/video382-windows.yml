@@ -1,0 +1,64 @@
+name: Mango 38.2 Windows upgrade and Video Studio
+on:
+  push:
+    branches: [qa/mango-382]
+    paths:
+      - '.github/workflows/video382-windows.yml'
+      - '.github/assets-382/windows.zst'
+      - 'workshop-37.1/qa/device382_win.py'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      ZIP_SHA: '5b0ff501ca52250332ad06504cf6b67c91daf69885bd08786296ae9c4a0a77f2'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: |
+            /.gitattributes
+            /.github/assets-382/windows.zst
+            /workshop-37.1/qa/device3811_win.py
+            /workshop-37.1/qa/device382_win.py
+            /workshop-37.1/qa/fixtures382win/profile.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Retrieve the program files reused by the 38.1.1 r3 installer
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: baseline
+          ref: bdd3148d28162dd5e3ca79b8fb932bf06fb60771
+          sparse-checkout: |
+            /.gitattributes
+            /workshop-37.1/
+            !/workshop-37.1/dist-*
+            !/workshop-37.1/docs/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify and reconstruct the two full offline kits
+        shell: pwsh
+        run: |
+          python --version
+          curl.exe -fsSL --retry 3 -o r3.zip https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1-r3/Mango-38.1.1-Update-Full-r3.zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash r3.zip).Hash -ne '63500afa2a6fdbc3da0ea075da6d3291ed21d2a85a4cacc0728b1a890033e1ca') { throw 'Wrong r3 ZIP' }
+          $delta = '.github/assets-382/windows.zst'
+          if ((Get-FileHash $delta).Hash -ne '63cd7baac4d347d231572deee58ba87f256eb451c695f9aace915c70d3328948') { throw 'Wrong delta' }
+          if (Get-Command zstd.exe -ErrorAction SilentlyContinue) {
+            zstd.exe -d --long=29 --patch-from=r3.zip $delta -o full.zip
+          } else {
+            python -m pip install --only-binary=:all: zstandard==0.25.0
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -c "from pathlib import Path;import zstandard as z,sys;d=z.ZstdCompressionDict(Path('r3.zip').read_bytes(),dict_type=z.DICT_TYPE_RAWCONTENT);Path('full.zip').write_bytes(z.ZstdDecompressor(dict_data=d,max_window_size=2**29).decompress(Path(sys.argv[1]).read_bytes()))" $delta
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash full.zip).Hash -ne $env:ZIP_SHA) { throw 'Wrong 38.2 ZIP' }
+      - name: Install 38.2 on an isolated r3 and reopen the video project offline
+        shell: pwsh
+        run: |
+          python -I -B -X utf8 workshop-37.1/qa/device382_win.py --source baseline/workshop-37.1 --r3 r3.zip --update full.zip --sha256 $env:ZIP_SHA --work "$env:RUNNER_TEMP\M382 Проверка"
