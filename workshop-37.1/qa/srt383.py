@@ -154,6 +154,42 @@ def check(browser, url, root, mobile):
     assert export() == boundary
     page.click('#vUndo')
     assert export() == after
+    # A short cue can become six lines on return from Atlas-One. Start after
+    # the title ends so only the caption contributes white pixels to the frame.
+    expect(page.locator('#vRatio')).to_have_value('16:9')
+    timing = '1\n00:00:03,100 --> 00:00:04,900\n'
+    open_srt((timing+'МОРЕ\n\n').encode())
+    menu('Заменить все реплики').click()
+    size_field.fill('16')
+    size_field.blur()
+    six_lines = (timing+'МОРЕ\nНЕБО\nВЕТЕР\nSEA\nSKY\nWIND\n\n').encode()
+    open_srt(six_lines)
+    menu('Применить перевод').click()
+    expect(size_field).to_have_value('16')
+    expect(page.get_by_label('По вертикали, %', exact=True)).to_have_value('32')
+    assert export() == six_lines
+    # Count separate rows of bright glyphs in the real painted preview. Reject
+    # both a missing line and partially clipped first/last rows.
+    bands = page.locator('#vCanvas').evaluate("""canvas => {
+      const {width:w, height:h} = canvas;
+      const {data} = canvas.getContext('2d').getImageData(0,0,w,h);
+      const lines = [];
+      for (let y=0; y<h; y++) {
+        for (let i=y*w*4; i<(y+1)*w*4; i+=4) {
+          if (data[i]<220 || data[i+1]<220 || data[i+2]<220) continue;
+          const last = lines.at(-1);
+          if (last && last[1]===y-1) last[1]=y;
+          else lines.push([y,y]);
+          break;
+        }
+      }
+      return {w,h,lines};
+    }""")
+    lines = bands['lines']
+    assert bands['w']*9 == bands['h']*16 and len(lines) == 6, bands
+    assert lines[0][0] > 0 and lines[-1][1] < bands['h']-1, bands
+    assert all(end-start >= bands['h']*.05 for start,end in lines), bands
+    print('PASS six translated lines, 16:9', bands)
     assert not errors, errors
     ctx.close()
     print('PASS SRT import, validation, export, translation, timing, styles, undo and restart',
