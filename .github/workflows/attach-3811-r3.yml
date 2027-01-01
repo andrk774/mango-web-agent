@@ -1,0 +1,67 @@
+name: Attach verified Mango 38.1.1 r3 packages
+on:
+  push:
+    branches: [release-assets/mango-v38.1.1-r3]
+    paths: ['.github/workflows/attach-3811-r3.yml']
+permissions: {}
+jobs:
+  attach:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_REPO: andrk774/mango-web-agent
+      TAG: mango-v38.1.1-r3
+      SOURCE: bdd3148d28162dd5e3ca79b8fb932bf06fb60771
+      DRAFT: '506217889'
+      WINDOWS: Mango-38.1.1-Update-Full-r3.zip
+      ANDROID: Mango-Mail-2.1.2-Full.apk
+      KIT: Mango-38.1.1-r3-Device-Tests.zip
+    steps:
+      - name: Reproduce the exact packages tested on Windows and Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          previous="https://github.com/$GH_REPO/releases/download/mango-v38.1.1"
+          files="https://raw.githubusercontent.com/$GH_REPO/$SOURCE"
+          curl -fsSL --retry 3 -o r2.zip "$previous/Mango-38.1.1-Update-Full-r2.zip"
+          curl -fsSL --retry 3 -o old.apk "$previous/Mango-Mail-2.1.1-Full.apk"
+          for f in r3-windows.zst r3-android.zst; do
+            curl -fsSL --retry 3 -o "$f" "$files/.github/assets-3811/$f"
+          done
+          for f in "$KIT" SHA256SUMS.txt; do
+            curl -fsSL --retry 3 -o "$f" "$files/workshop-37.1/dist-3811-r3/$f"
+          done
+          sha256sum -c <<'CHECK'
+          53f2e0d3ca9792e04cece1f7da381d5f07db63a3bfbd30b00732bb9507b329c8  r2.zip
+          66908544651bc14ec7e8f7287d23dec9f6049dd270c206f90db0859623aeed75  old.apk
+          f63f90ce238e9d2edbef986b1ccb7c42bd36c780c885452cce2daace05cba93b  r3-windows.zst
+          c6e10da39f105c198c4efb0e487bdaaca632ee160e953fe826559fbafdd2f092  r3-android.zst
+          7a6b67b3550a856e1a864d3cf21208a68de5802e5aa83d0879a7953487cef5f6  SHA256SUMS.txt
+          CHECK
+          zstd -d --long=28 --patch-from=r2.zip r3-windows.zst -o "$WINDOWS"
+          zstd -d --long=28 --patch-from=old.apk r3-android.zst -o "$ANDROID"
+          sha256sum -c SHA256SUMS.txt
+          for f in "$WINDOWS" "$ANDROID" "$KIT"; do unzip -tq "$f"; done
+      - name: Attach files only to the specific unpublished draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$SOURCE"
+          for run in 53103342195 53103342067 53103691059; do
+            test "$(gh api "repos/$GH_REPO/actions/runs/$run" --jq .conclusion)" = success
+          done
+          for f in "$WINDOWS" "$ANDROID" "$KIT" SHA256SUMS.txt; do
+            gh api "repos/$GH_REPO/releases/$DRAFT" | jq -e --arg t "$TAG" '.draft and (.tag_name==$t)' > /dev/null
+            gh api "repos/$GH_REPO/releases/$DRAFT/assets" > assets.json
+            if ! jq -e --arg f "$f" 'any(.[]; .name == $f)' assets.json > /dev/null; then
+              gh release upload "$TAG" "$f" --repo "$GH_REPO"
+            fi
+            sha="sha256:$(sha256sum "$f" | cut -d' ' -f1)"
+            gh api "repos/$GH_REPO/releases/$DRAFT/assets" |
+              jq -e --arg f "$f" --arg sha "$sha" 'any(.[]; .name == $f and .state == "uploaded" and .digest == $sha)'
+          done
