@@ -1,10 +1,11 @@
-name: Mango 38.1 to 38.1.1 device tests
+name: Mango 38.1.1 r3 Android upgrade
 on:
   workflow_dispatch:
   push:
-    branches: [qa/mango-3811-devices]
+    branches: [qa/mango-3811-r3]
     paths:
       - '.github/workflows/mango3811-devices.yml'
+      - '.github/assets-3811/r3-android.zst'
       - 'workshop-37.1/qa/device3811_android.py'
 
 permissions:
@@ -19,12 +20,15 @@ jobs:
         with:
           sparse-checkout: |
             workshop-37.1/qa/device3811_android.py
-            workshop-37.1/dist-381/Mango-Mail-2.1.apk
+            /.github/assets-3811/r3-android.zst
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - name: Download the unmodified signed APK
+      - name: Verify signed APKs
         run: |
-          curl -fLsS --retry 3 -o full.apk https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/Mango-Mail-2.1.1-Full.apk
+          curl -fLsS --retry 3 -o previous.apk https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1/Mango-Mail-2.1.1-Full.apk
+          echo '66908544651bc14ec7e8f7287d23dec9f6049dd270c206f90db0859623aeed75  previous.apk' | sha256sum -c -
+          echo 'c6e10da39f105c198c4efb0e487bdaaca632ee160e953fe826559fbafdd2f092  .github/assets-3811/r3-android.zst' | sha256sum -c -
+          zstd -d --long=28 --patch-from=previous.apk .github/assets-3811/r3-android.zst -o full.apk
       - name: Start a new Android 14 system with hardware acceleration
         shell: bash
         run: |
@@ -67,7 +71,7 @@ jobs:
           sleep 20
           adb shell wm dismiss-keyguard
       - name: Offline UI, install -r, local data and antivirus
-        run: python3 -u workshop-37.1/qa/device3811_android.py workshop-37.1/dist-381/Mango-Mail-2.1.apk full.apk
+        run: python3 -u workshop-37.1/qa/device3811_android.py previous.apk full.apk --r3-sha256 f13534757078a3f8d538ed01d43d6d97c6b6f50cce28a49933a621bb8fb5e2ac
       - name: Diagnostics on disposable emulator only
         if: failure()
         run: |
