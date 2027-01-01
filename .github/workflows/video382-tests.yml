@@ -1,0 +1,36 @@
+name: Mango Video Studio project and desktop regression tests
+on:
+  push:
+    branches: [qa/mango-382, main]
+    paths:
+      - '.github/workflows/video382-tests.yml'
+      - 'workshop-37.1/app/video*382.*'
+      - 'workshop-37.1/app/monitor379.py'
+      - 'workshop-37.1/qa/test_video382.py'
+      - 'workshop-37.1/qa/video382.cjs'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          sparse-checkout: |
+            /workshop-37.1/app/*.py
+            /workshop-37.1/app/video-core382.js
+            /workshop-37.1/app/video-zip382.js
+            /workshop-37.1/qa/test_video382.py
+            /workshop-37.1/qa/video382.cjs
+            /workshop-37.1/qa/test_monitor379.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Test timeline, archive roundtrip and audio slicing
+        working-directory: workshop-37.1
+        run: node qa/video382.cjs
+      - name: Test draft storage and Windows desktop integration
+        working-directory: workshop-37.1
+        run: python -B -m unittest -v qa.test_video382 qa.test_monitor379
