@@ -1,0 +1,85 @@
+name: Mango 38.2 Android upgrade and Video Studio
+on:
+  push:
+    branches: [qa/mango-382]
+    paths:
+      - '.github/workflows/video382-android.yml'
+      - '.github/assets-382/android.zst'
+      - 'workshop-37.1/qa/device382_android.py'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      APK_SHA: '1c8f020b66c3457985e6579e5ca7f0e6c70328d31f63c0820d159dfd8653c1d8'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: |
+            /workshop-37.1/qa/device3811_android.py
+            /workshop-37.1/qa/device382_android.py
+            /.github/assets-382/android.zst
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify signed APKs
+        run: |
+          curl -fLsS --retry 3 -o old.apk https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.1.1-r3/Mango-Mail-2.1.2-Full.apk
+          echo 'f13534757078a3f8d538ed01d43d6d97c6b6f50cce28a49933a621bb8fb5e2ac  old.apk' | sha256sum -c -
+          echo 'e6eb019f84dd0a0058789ea3b43f31b9dad9af0826e2003c6227169d33047582  .github/assets-382/android.zst' | sha256sum -c -
+          zstd -d --long=29 --patch-from=old.apk .github/assets-382/android.zst -o full.apk
+          echo "$APK_SHA  full.apk" | sha256sum -c -
+      - name: Start a new Android 14 system with hardware acceleration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          sudo chown "runner:$(id -gn)" /dev/kvm
+          export ANDROID_USER_HOME="$HOME/.android" ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          image="system-images;android-34;default;x86_64"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator" "platform-tools" "$image" > sdk.log 2>&1 || { tail -c 1200 sdk.log; exit 1; }
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n mango382 -k "$image" -d pixel_6
+          avdfile=$(find "$HOME" -name mango382.ini -print -quit)
+          test -n "$avdfile"
+          export ANDROID_AVD_HOME="$(dirname "$avdfile")"
+          echo 'hw.keyboard=yes' >> "$ANDROID_AVD_HOME/mango382.avd/config.ini"
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -avd mango382 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 4096 -cores 4 > emulator.log 2>&1 &
+          pid=$!
+          for i in {1..120}; do
+            if ! kill -0 "$pid"; then tail -60 emulator.log; exit 1; fi
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == "1" ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" || { tail -60 emulator.log; exit 1; }
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb shell wm size 1080x1920
+          adb shell wm density 320
+          for k in animator_duration_scale transition_animation_scale window_animation_scale; do
+            adb shell settings put global "$k" 0
+          done
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell settings get global airplane_mode_on | grep -q 1
+          adb shell dumpsys webviewupdate | head -14
+          sleep 20
+          adb shell wm dismiss-keyguard
+      - name: Offline UI, install -r, local data, video draft and antivirus
+        run: python3 -u workshop-37.1/qa/device382_android.py old.apk full.apk --sha256 "$APK_SHA"
+      - name: Diagnostics on disposable emulator only
+        if: failure()
+        run: |
+          adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
+          adb logcat -d -s AndroidRuntime:E chromium:E libc:F | tail -80 || true
+      - name: Shut down the temporary emulator
+        if: always()
+        run: adb emu kill || true

@@ -97,6 +97,10 @@ def test(apk, pcm=None):
             page.get_by_role('button', name='Титры', exact=True).click()
             expect(page.get_by_text('Сохранено', exact=True)).to_be_visible()
             expect(page.locator('#vTracks')).to_contain_text('Новый заголовок')
+            # Wait for autosave while the keyboard field still owns focus.
+            page.fill('#vName', 'Мой первый ролик')
+            expect(page.locator('#vSave')).to_have_text('Сохранено')
+            assert page.evaluate('document.activeElement===document.querySelector("#vName")')
             # Select an actual on-disk image. The committed draft must include
             # its bytes after the source file and picker grant disappear.
             image = page.evaluate("""()=>{
@@ -116,6 +120,7 @@ def test(apk, pcm=None):
                 assert page.evaluate("""async()=> (await (await VideoFiles382.storage()).load())
                     ?.files?.length===1""")
             page.reload()
+            expect(page.locator('#vName')).to_have_value('Мой первый ролик')
             expect(page.locator('#vTracks')).to_contain_text('Новый заголовок')
             expect(page.locator('#vTracks')).to_contain_text('sample.png')
             page.click('#vProject')
