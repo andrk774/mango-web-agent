@@ -1,0 +1,74 @@
+name: Mango 38.3 Windows upgrade and Video Studio
+on:
+  push:
+    branches: [feat/mango-383-offline]
+    paths:
+      - '.github/workflows/video383-windows.yml'
+      - '.github/assets-383/windows.zst'
+      - 'workshop-37.1/qa/device383_win.py'
+      - 'workshop-37.1/qa/edge3821.py'
+      - 'workshop-37.1/qa/fixtures383win/profile.py'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      ZIP_SHA: '7913dbdcaf38d67836232b9ae5b216dea0e1cb89b1aad64c7a9b9cf8c6be71b0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          sparse-checkout: |
+            /.gitattributes
+            /.github/assets-383/windows.zst
+            /workshop-37.1/qa/device3811_win.py
+            /workshop-37.1/qa/device383_win.py
+            /workshop-37.1/qa/edge3821.py
+            /workshop-37.1/qa/fixtures383win/profile.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Retrieve the program files reused by the 38.2.1 installer
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: baseline
+          ref: 0b4f7d1e0033fe8115363d0df4ac157506c6ef8e
+          sparse-checkout: |
+            /.gitattributes
+            /workshop-37.1/
+            !/workshop-37.1/dist-*
+            !/workshop-37.1/docs/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify and reconstruct the two full offline kits
+        shell: pwsh
+        run: |
+          python --version
+          curl.exe -fsSL --retry 3 -o base.zip https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.2.1/Mango-38.2.1-Update-Full.zip
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash base.zip).Hash -ne '9d011708e535f82c263e4178ad9f9e2e5762724e3d51cf55b38175984f270173') { throw 'Wrong 38.2.1 ZIP' }
+          $delta = '.github/assets-383/windows.zst'
+          if ((Get-FileHash $delta).Hash -ne 'c8d10864529997bf1f753e1ad758ecedd9a59d9ded174f6940f17efb522795f5') { throw 'Wrong delta' }
+          if (Get-Command zstd.exe -ErrorAction SilentlyContinue) {
+            zstd.exe -d --long=29 --patch-from=base.zip $delta -o full.zip
+          } else {
+            python -m pip install --only-binary=:all: zstandard==0.25.0
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            python -c "from pathlib import Path;import zstandard as z,sys;d=z.ZstdCompressionDict(Path('base.zip').read_bytes(),dict_type=z.DICT_TYPE_RAWCONTENT);Path('full.zip').write_bytes(z.ZstdDecompressor(dict_data=d,max_window_size=2**29).decompress(Path(sys.argv[1]).read_bytes()))" $delta
+          }
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash full.zip).Hash -ne $env:ZIP_SHA) { throw 'Wrong 38.3 ZIP' }
+      - name: Install 38.3 on an isolated 38.2.1 and reopen the video project offline
+        shell: pwsh
+        run: |
+          python -I -B -X utf8 workshop-37.1/qa/device383_win.py --source baseline/workshop-37.1 --base base.zip --update full.zip --sha256 $env:ZIP_SHA --work "$env:RUNNER_TEMP\M383 Проверка"
+      - name: Exercise the installed programs through Microsoft Edge in a disposable profile
+        shell: pwsh
+        run: |
+          python -m pip install --only-binary=:all: playwright==1.58.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $root = Join-Path $env:RUNNER_TEMP 'M383 Проверка\Тест Mango'
+          python -B -X utf8 workshop-37.1/qa/edge3821.py "$root\Mango-38.2.1" "$root\Mango-38.3"
