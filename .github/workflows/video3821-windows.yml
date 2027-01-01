@@ -6,6 +6,7 @@ on:
       - '.github/workflows/video3821-windows.yml'
       - '.github/assets-3821/windows.zst'
       - 'workshop-37.1/qa/device3821_win.py'
+      - 'workshop-37.1/qa/edge3821.py'
       - 'workshop-37.1/qa/fixtures3821win/profile.py'
 
 permissions:
@@ -26,6 +27,7 @@ jobs:
             /.github/assets-3821/windows.zst
             /workshop-37.1/qa/device3811_win.py
             /workshop-37.1/qa/device3821_win.py
+            /workshop-37.1/qa/edge3821.py
             /workshop-37.1/qa/fixtures3821win/profile.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -63,3 +65,10 @@ jobs:
         shell: pwsh
         run: |
           python -I -B -X utf8 workshop-37.1/qa/device3821_win.py --source baseline/workshop-37.1 --base base.zip --update full.zip --sha256 $env:ZIP_SHA --work "$env:RUNNER_TEMP\M3821 Проверка"
+      - name: Exercise the installed programs through Microsoft Edge in a disposable profile
+        shell: pwsh
+        run: |
+          python -m pip install --only-binary=:all: playwright==1.58.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $root = Join-Path $env:RUNNER_TEMP 'M3821 Проверка\Тест Mango'
+          python -B -X utf8 workshop-37.1/qa/edge3821.py "$root\Mango-38.2" "$root\Mango-38.2.1"
