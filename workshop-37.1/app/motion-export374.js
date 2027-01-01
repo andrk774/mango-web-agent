@@ -140,7 +140,7 @@
     const centiseconds = i => Math.round(i * duration * 100 / count);
     for (let i=0; i<count; i++) {
       guard(signal);
-      draw(i * duration / count);
+      await draw(i * duration / count);
       ctx.fillStyle = '#000';
       ctx.fillRect(0,0,w,h);
       ctx.drawImage(canvas,0,0,w,h);
@@ -200,10 +200,10 @@
         guard(signal);
         if (ctx.state !== 'running') throw new Error('Разрешите звук и повторите экспорт');
       }
-      draw(0);
+      await draw(0);
       stream = canvas.captureStream();
       const warm = playable(stream);
-      draw(0);
+      await draw(0);
       await warm;
       guard(signal);
       if (audio) {
@@ -217,7 +217,7 @@
       let failure = null;
       for (const mimeType of candidates(format,!!audio)) {
         try {
-          recorder = new MediaRecorder(stream,{mimeType,videoBitsPerSecond:3500000,audioBitsPerSecond:128000});
+          recorder = new MediaRecorder(stream,{mimeType,videoBitsPerSecond:canvas.width*canvas.height>=1800000?6200000:3500000,audioBitsPerSecond:128000});
           recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
           recorder.onerror = e => { failure = e.error || new Error('Ошибка кодирования видео'); stop(); };
           recorder.onstop = () => stop();
@@ -226,7 +226,7 @@
         } catch (_) { recorder = null; }
       }
       if (!recorder) throw new Error('Браузер не поддерживает запись ' + format.toUpperCase() + (audio ? ' со звуком' : ''));
-      draw(0);
+      await draw(0);
       source?.start();
       const start = performance.now();
       let frame = 0;
@@ -236,13 +236,13 @@
         if (document.hidden || recorder.state !== 'recording') throw new Error('Запись прервана. Оставьте вкладку студии открытой');
         const elapsed = (performance.now()-start)/1000;
         if (elapsed >= duration) break;
-        draw(elapsed);
+        await draw(elapsed, true);
         onProgress(elapsed/duration);
         frame = Math.max(frame+1,Math.floor(elapsed*fps)+1);
         await wait(Math.max(1,Math.min(duration,frame/fps)*1000+start-performance.now()));
       }
       // Flush the last video frame and audio packets before finishing the file.
-      draw(Math.max(0,duration-0.001));
+      await draw(Math.max(0,duration-0.001));
       await wait(audio ? 90 : 45);
       recorder.stop();
       let timer;

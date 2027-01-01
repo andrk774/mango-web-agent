@@ -7,12 +7,13 @@ function openForma375(text=''){
  else notice('Разрешите открыть вкладку Forma 3D Pro.',true);
 }
 document.querySelectorAll('[data-solid]').forEach(b=>b.onclick=guard(()=>openForma375()));
-function openMotion374(text=''){
+function openMotion374(text='',video=false){
  if(text.length>6000)throw Error('Сократите текст до 6 000 знаков.');
- const win=window.open('motion374.html'+(text?'#text='+encodeURIComponent(text):''),'_blank');
+ const win=window.open('motion374.html'+(video?'#video':text?'#text='+encodeURIComponent(text):''),'_blank');
  if(win)win.opener=null;
  else notice('Разрешите открыть вкладку Студии анимации.',true);
 }
+document.querySelectorAll('[data-video382]').forEach(b=>b.onclick=guard(()=>openMotion374('',true)));
 document.querySelectorAll('[data-motion]').forEach(b=>b.onclick=guard(()=>openMotion374()));
 let state37,ctx37={},lastTick=0,section37='home',moving=false,skills37=[],custom37=[],view37,qr37='',pending37=null,jobRev='',roleRev='',phoneRev='';
 async function hub(op,body={},binary=false){

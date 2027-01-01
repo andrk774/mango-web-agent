@@ -1,4 +1,4 @@
-"""Check a 2.1, 2.1.1 or 2.1.2 update path without installing it or accessing private keys."""
+"""Check Mango Mail updates from 2.1 through 2.2 without installing it or accessing private keys."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -8,12 +8,13 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "Source/mango-mail"
-VERSIONS = {13: "2.1", 14: "2.1.1", 15: "2.1.2"}
-# The r2 UI and bundled databases predate the checked-out sources.
+VERSIONS = {13: "2.1", 14: "2.1.1", 15: "2.1.2", 16: "2.2"}
+# Older published UIs and databases predate the checked-out sources.
 RELEASE_211 = {
     "a8092e4fe04378a7293a925403b83fba7397048f559d64b90b7b409e0c99bf2c",
     "66908544651bc14ec7e8f7287d23dec9f6049dd270c206f90db0859623aeed75",
 }
+RELEASE_212 = "f13534757078a3f8d538ed01d43d6d97c6b6f50cce28a49933a621bb8fb5e2ac"
 
 
 def run(*args):
@@ -38,23 +39,42 @@ def verify(apksig, aapt2, previous, release):
     label = f"{VERSIONS[before]} → {VERSIONS[after]}"
     if run(aapt2, "dump", "permissions", previous) != run(aapt2, "dump", "permissions", release):
         raise ValueError("Permission set changed")
-    if after == 14:
+    if after in (14, 15):
         digest = hashlib.sha256()
         with release.open("rb") as f:
             for chunk in iter(lambda: f.read(1024 * 1024), b""):
                 digest.update(chunk)
-        if digest.hexdigest() not in RELEASE_211:
-            raise ValueError("Unexpected 2.1.1 APK digest")
+        if digest.hexdigest() not in (RELEASE_211 if after == 14 else {RELEASE_212}):
+            raise ValueError(f"Unexpected {VERSIONS[after]} APK digest")
         print(f"PASS {label} package, v3 certificate and runtime reference, permissions, published APK digest")
         return
     html = (SRC / "assets/index.html").read_text()
     names = set(re.findall(r'(?:src|href)="([^"]+)"', html)) | {"index.html"}
+    # Motion is a separate origin served from the native allowlist. Include its
+    # dynamically requested scripts, worker and model as well as both entry pages.
+    allowlist = (SRC / "Motion.java").read_text().split("FILES=", 1)[1].split(";", 1)[0]
+    studio = set(re.findall(r'"([a-zA-Z0-9.-]+)"', allowlist))
+    video = {"video382.css", "video382.js", "video-core382.js", "video-render382.js",
+             "video-speech382.js", "video-zip382.js", "video-vosk382.js", "video-ru382.tar.gz"}
+    if not (video | {"motion374.html", "forma375.html", "mobile-motion.js"}) <= studio:
+        raise ValueError("Studio asset missing from WebView allowlist")
+    names.update(studio)
     with ZipFile(previous) as old, ZipFile(release) as new:
+        if len(new.namelist()) != len(set(new.namelist())):
+            raise ValueError("Duplicate APK paths")
+        if "assets/main.cvd" in old.namelist() and "assets/main.cvd" not in new.namelist():
+            raise ValueError("Full update is missing main.cvd")
+        notice = "licenses/Video-Speech-382.txt"
+        if new.read("assets/" + notice) != (ROOT / notice).read_bytes():
+            raise ValueError("Speech license mismatch")
         for name in names:
             path = SRC / "assets" / name
             if not path.is_file():
                 path = ROOT / "app" / name
-            if new.read("assets/" + name) != path.read_bytes():
+            expected = path.read_bytes()
+            if name in ("motion374.html", "forma375.html"):
+                expected = expected.replace(b"<head>", b'<head><script src="mobile-motion.js"></script>', 1)
+            if new.read("assets/" + name) != expected:
                 raise ValueError(f"Source mismatch for {name}")
         for name in old.namelist():
             if name.startswith("lib/") or name.endswith((".ndb", ".crt")):

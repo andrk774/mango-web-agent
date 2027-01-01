@@ -202,6 +202,9 @@ class Hub:
                     jobs=[{k:v for k,v in j.items() if k not in ('query','body','stamps','memo')} for j in self.jobs],running=(self.app.running or {}).get('action'))
     def fast(self,d):
         op=d['op']
+        if op=='video382':
+            import video382
+            return video382.request(self.root,d)
         if op=='motion374':
             import motion374
             return motion374.draft(self.root,d)

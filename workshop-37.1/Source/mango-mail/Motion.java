@@ -19,6 +19,8 @@ public final class Motion extends Activity {
     private static final Set<String> FILES=new HashSet<>(Arrays.asList(
         "motion374.html","motion374.css","motion374.js","motion-art374.js",
         "motion-core374.js","motion-export374.js","mobile-motion.js",
+        "video382.css","video382.js","video-core382.js","video-render382.js","video-zip382.js",
+        "video-speech382.js","video-vosk382.js","video-ru382.tar.gz",
         "forma375.html","forma375.css","forma375.js","perf375.js","perf375.css",
         "models375.js","render375.js","engine375.js","sculta375.js"));
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -68,9 +70,11 @@ public final class Motion extends Activity {
                 String name=uri.getLastPathSegment();
                 if("GET".equals(req.getMethod())&&FILES.contains(name)&&req.isForMainFrame()==name.endsWith(".html")
                     &&(origin+name).equals(uri.buildUpon().fragment(null).clearQuery().build().toString())){
-                    String type=name.endsWith(".html")?"text/html":name.endsWith(".js")?"text/javascript":"text/css";
+                    // Vosk's worker unpacks the archive. WebView must deliver the original gzip bytes.
+                    boolean model="video-ru382.tar.gz".equals(name);
+                    String type=model?"application/gzip":name.endsWith(".html")?"text/html":name.endsWith(".js")?"text/javascript":"text/css";
                     Map<String,String> headers=Security380.headers(true);
-                    try{return new WebResourceResponse(type,"UTF-8",200,"OK",headers,getAssets().open(name));}
+                    try{return new WebResourceResponse(type,model?null:"UTF-8",200,"OK",headers,getAssets().open(name));}
                     catch(IOException ignored){}
                 }
                 return new WebResourceResponse("text/plain","UTF-8",403,"Offline",null,new ByteArrayInputStream(new byte[0]));
@@ -85,7 +89,9 @@ public final class Motion extends Activity {
         web.addJavascriptInterface(bridge,"StudioBridge");
         setContentView(web);
         String text=getIntent().getStringExtra("script");
-        web.loadUrl(getIntent().getBooleanExtra("forma",false)?forma:home+(text==null||text.isEmpty()?"":"#text="+Uri.encode(text)));
+        String hash=getIntent().getBooleanExtra("video",false)?"#video":
+            (text==null||text.isEmpty()?"":"#text="+Uri.encode(text));
+        web.loadUrl(getIntent().getBooleanExtra("forma",false)?forma:home+hash);
     }
     @Override public void onBackPressed(){
         if(!trusted()||web==null){finish();return;}
@@ -191,6 +197,7 @@ public final class Motion extends Activity {
                 case "mp4" -> "video/mp4";case "webm" -> "video/webm";
                 case "gif" -> "image/gif";case "png" -> "image/png";
                 case "json" -> "application/json";case "wav" -> "audio/wav";
+                case "zip" -> name.toLowerCase(Locale.ROOT).endsWith(".mango.zip")?"application/zip":null;
                 case "glb" -> "model/gltf-binary";case "obj" -> "model/obj";
                 case "step","stp" -> "model/step";case "stl" -> "model/stl";
                 case "svg" -> "image/svg+xml";
@@ -232,13 +239,19 @@ public final class Motion extends Activity {
                 ||uri.getAuthority().contains("@")||uri.getAuthority().startsWith(getPackageName())){
                 dispose();dispatch("motionExportDone374(-1)");return;
             }
-            File file=output;output=null;picking=false;
+            File file=output;
+            int size=expected;
+            output=null;picking=false;
             io.execute(()->{
                 try{
+                    // Cache files can be evicted while Android's picker is open.
+                    if(file.length()!=size)throw new IOException();
                     try(InputStream input=new FileInputStream(file);OutputStream stream=getContentResolver().openOutputStream(uri,"wt")){
                         if(stream==null)throw new IOException();
                         byte[] buf=new byte[65536];
-                        for(int n;(n=input.read(buf))!=-1;)stream.write(buf,0,n);
+                        int copied=0;
+                        for(int n;(n=input.read(buf))!=-1;){stream.write(buf,0,n);copied+=n;}
+                        if(copied!=size)throw new IOException();
                         stream.flush();
                     }
                     dispatch("motionExportDone374(1)");

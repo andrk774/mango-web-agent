@@ -38,12 +38,15 @@ def payload(apk):
     private = {'Apache-2.0.txt', 'mango377.ndb', 'daily.cvd', 'daily-28227.cvd.sign',
                'bytecode.cvd', 'bytecode-339.cvd.sign',
                'clamav/clamav.crt', 'clamav/THIRD_PARTY_NOTICES.txt'}
+    if 'video382.js' in studio:
+        private.add('licenses/Video-Speech-382.txt')
     if 'main.cvd' in assets:
         private.update({'main.cvd','main-63.cvd.sign'})
     assert not private.intersection(letter | studio)
     assert assets == studio | letter | private, (assets-studio-letter,studio-assets,letter-assets)
     for name in assets:
         file=mail/'assets'/name
+        if name.startswith('licenses/'):file=root/name
         if name.startswith(('main.', 'main-')):
             file=Path(os.environ.get('MANGO_FULL_CVD',root/'ClamAV/database'))/name
         if name.startswith(('daily','bytecode')):file=root/'ClamAV/database'/name

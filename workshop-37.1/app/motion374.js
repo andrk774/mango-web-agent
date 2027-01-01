@@ -244,7 +244,7 @@
  }
  click('play',play);click('preview',play);
  document.addEventListener('keydown',guard(e=>{
-   if(e.code==='Space'&&!e.repeat&&!document.querySelector('dialog[open]')&&!e.target.closest('button,input,textarea,select')){
+   if(!document.body.classList.contains('video382')&&e.code==='Space'&&!e.repeat&&!document.querySelector('dialog[open]')&&!e.target.closest('button,input,textarea,select')){
      e.preventDefault();return play();
    }
  }));
@@ -270,6 +270,7 @@
    if(mobile)mobile.close();else location.href='hub37.html';
  }
  window.mangoBack375=back;
+ window.pauseMotion382=stop;
  click('back',back);
  async function busy(title,fn){
    const ctrl=new AbortController(),bar=el('wait').querySelector('progress');
@@ -300,6 +301,18 @@
      signal.throwIfAborted();await saveFile(blob,format,signal);
    });
  }
+ click('toVideo382',async()=>{
+   const format=out.formats(!!track).find(f=>f==='mp4'||f==='webm');
+   if(!format)throw Error('Видеокодеки недоступны.');
+   let file;
+   await busy('Подготовка сцен для монтажа',async(signal,onProgress)=>{
+     const canvas=document.createElement('canvas');[canvas.width,canvas.height]=C.ratios[p.ratio];
+     const cx=canvas.getContext('2d');
+     const blob=await out.render({format,canvas,duration:total(),draw:t=>C.frame(cx,p,t),audio:track?.buffer||null,onProgress,signal});
+     file=new File([blob],p.name+'.'+format,{type:blob.type});
+   });
+   if(file)await window.openVideo382(file,p.ratio);
+ });
  click('quick',async()=>{
    const format=out.formats().find(f=>f==='mp4'||f==='webm');
    if(!format)throw Error('Видеокодеки не поддерживаются. Создайте сцены и выберите GIF.');

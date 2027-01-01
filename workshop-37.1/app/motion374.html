@@ -3,19 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Студия анимации · Mango 38.1.1</title>
+<title>Студия анимации · Mango 38.2</title>
 <link rel="stylesheet" href="motion374.css">
 <script defer src="motion-art374.js"></script>
 <script defer src="motion-core374.js"></script>
 <script defer src="motion-export374.js"></script>
 <script defer src="motion374.js"></script>
+<link rel="stylesheet" href="video382.css">
+<script defer src="video-core382.js"></script>
+<script defer src="video-zip382.js"></script>
+<script defer src="video-render382.js"></script>
+<script defer src="video-speech382.js"></script>
+<script defer src="video382.js"></script>
 </head>
 <body>
 <header>
  <button id="back" title="Вернуться в Mango" aria-label="Вернуться в Mango">‹</button>
- <span class="brand"><i></i>Mango</span><span class="version">38.1.1</span>
+ <span class="brand"><i></i>Mango</span><span class="version">38.2</span>
  <h1>Студия анимации</h1>
  <div class="actions">
+ <button id="videoStudio382">Видеомонтаж</button>
  <button id="project">Проект <span>⌄</span></button>
  <button id="export" class="hot"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M4 14v6h16v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Экспорт</button>
  </div>
@@ -48,6 +55,7 @@
   <h2>Из текста в видео</h2>
   <p>Каждая строка или предложение станет сценой. Заголовок можно отделить от текста знаком |.</p>
   <textarea id="script" rows="8" maxlength="6100" placeholder="Напишите историю…"></textarea>
+  <button id="toVideo382" class="wide">Отправить сцены в монтаж</button>
   <button id="generate" class="hot wide">✦ &nbsp; Создать сцены</button>
   <button id="quick" class="wide">Создать и сохранить видео</button>
   <button id="fromScenes" class="link">Взять текст из сцен</button>
@@ -107,4 +115,61 @@
 </dialog>
 <dialog id="wait"><h2 id="activity">Сохраняем…</h2><progress max="1"></progress><p id="notice"></p><button id="cancel">Отмена</button></dialog>
 <script type="application/json" id="sample">["Рассвет в горах | Первые лучи касаются вершин","Долина просыпается | Ветер шевелит листья деревьев","У самого моря | Солнечный свет играет на волнах","Город в движении | На улицы возвращаются краски"]</script>
+<div id="vStudio" hidden>
+ <div class="vtop">
+  <button id="vExit" title="К студии анимации">‹ Анимация</button>
+  <strong class="brand"><i></i> Video Studio</strong>
+  <input id="vName" maxlength="72" aria-label="Название монтажа">
+  <span id="vSave" role="status"></span>
+  <button id="vProject">Проект</button>
+  <button id="vExport" class="hot">Экспорт ↗</button>
+ </div>
+ <div class="vwork">
+  <div class="vviewer">
+   <div class="vbuttons">
+    <button id="vAdd" class="hot">＋ Добавить файлы</button><button id="vTitle">Титры</button>
+    <button id="vSub">Субтитры</button><button id="vTemplate">Шаблоны</button>
+    <input id="vMedia" type="file" multiple accept="video/*,audio/*,image/*" hidden>
+    <input id="vFile" type="file" accept=".zip,application/zip" hidden>
+   </div>
+   <div class="vbox">
+    <canvas id="vCanvas" width="960" height="540" aria-label="Предпросмотр монтажа"></canvas>
+    <div id="vStart">
+     <svg viewBox="0 0 156 102" width="146" fill="none" aria-hidden="true">
+      <rect x="15" y="22" width="104" height="68" rx="11" fill="#484666" transform="rotate(-11 15 22)"/>
+      <rect x="41" y="7" width="106" height="71" rx="12" fill="#c26f55" transform="rotate(8 41 7)"/>
+      <rect x="26" y="19" width="106" height="71" rx="12" fill="#ffac79"/>
+      <path d="M26 65L48 44Q52 40 56 44L75 68 99 45Q103 41 107 45L132 66V78Q132 90 120 90H38Q26 90 26 78Z" fill="#fc7848"/>
+      <circle cx="111" cy="34" r="8" fill="#ffe6ac"/>
+      <circle cx="79" cy="55" r="21" fill="#211f2f"/>
+      <path d="M74 46L88 55 74 64Z" fill="#fff"/>
+     </svg>
+     <b>Начните с первого клипа</b>
+     <span>Видео, фото или звук с устройства</span>
+     <button id="vPick">Выбрать файлы</button>
+    </div>
+   </div>
+   <div class="vplay"><button id="vPlay" aria-label="Воспроизвести монтаж">▶</button><output id="vCurrent"></output>
+    <input id="vSeek" type="range" aria-label="Позиция монтажа" step=".01" min="0" max="180"><output id="vTotal"></output></div>
+  </div>
+  <div class="vside">
+   <div class="vrow"><strong>Кадр</strong><input type="color" id="vColor" aria-label="Цвет фона">
+    <select id="vRatio" aria-label="Формат кадра"><option>16:9</option><option>9:16</option><option>1:1</option></select>
+   </div>
+   <div id="vInspect"></div>
+  </div>
+  <div class="vstrip">
+   <div class="vbuttons">
+    <button id="vUndo" aria-label="Отменить правку" title="Отменить">↶</button><button id="vRedo" aria-label="Повторить правку" title="Повторить">↷</button>
+    <button id="vSplit">Разрезать</button><button id="vJoin">Склеить</button>
+    <button id="vCopy">Копия</button><button id="vDelete">Удалить</button>
+    <select id="vZoom" aria-label="Масштаб шкалы"><option value="24">×1</option><option value="48" selected>×2</option><option value="96">×4</option><option value="192">×8</option></select>
+   </div>
+   <div class="vtracks"><div id="vLanes"></div><div id="vScroll"><div id="vTracks"></div></div></div>
+  </div>
+  <div class="vinfo"><span id="vMessage" role="status"></span><span id="vEngine"></span></div>
+ </div>
+ <dialog id="vSheet"><div class="vrow"><h2 id="vHeading"></h2><button id="vClose" aria-label="Закрыть окно">✕</button></div><div id="vBody"></div></dialog>
+ <dialog id="vBusy"><h2 id="vTask"></h2><progress id="vProgress" max="1"></progress><p id="vDetails"></p><button id="vCancel">Отмена</button></dialog>
+</div>
 </body></html>

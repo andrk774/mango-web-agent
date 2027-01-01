@@ -263,6 +263,13 @@ public final class Post extends Activity {
             if(script==null || script.length()>6000 || profile==null || profile.length()>128)return;
             runOnUiThread(()->{if(trusted() && core.active(profile.isEmpty()?"local":profile)) startActivity(new Intent(Post.this,Motion.class).putExtra("script",script).putExtra("profile",profile));});
         }
+        @JavascriptInterface public void openVideo(String profile){
+            if(profile==null || profile.length()>128)return;
+            runOnUiThread(()->{
+                if(trusted() && core.active(profile.isEmpty()?"local":profile))
+                    startActivity(new Intent(Post.this,Motion.class).putExtra("video",true).putExtra("profile",profile));
+            });
+        }
         @JavascriptInterface public void openForma(String profile){
             if(profile==null || profile.length()>128)return;
             runOnUiThread(()->{if(trusted() && core.active(profile.isEmpty()?"local":profile)) startActivity(new Intent(Post.this,Motion.class).putExtra("forma",true).putExtra("profile",profile));});

@@ -62,7 +62,10 @@ final class SafeDocuments extends WebChromeClient {
         for (String r:p.getAcceptTypes()) {
             for (String type:r.split(",")) {
                 type=type.trim().toLowerCase(Locale.ROOT);
-                if (type.matches("[a-z0-9.+-]+/[a-z0-9.+*-]+")) types.add(type);
+                if (host instanceof Motion && (type.equals(".zip") || type.equals(".mango.zip"))) {
+                    types.add("application/zip");
+                    types.add("application/x-zip-compressed");
+                } else if (type.matches("[a-z0-9.+-]+/[a-z0-9.+*-]+")) types.add(type);
                 else types.add("*/*");
             }
         }
@@ -160,9 +163,10 @@ final class SafeDocuments extends WebChromeClient {
             LinkedHashSet<Uri> items=new LinkedHashSet<>();
             if(result==Activity.RESULT_OK && data!=null) {
                 if(safe(data.getData()))items.add(data.getData());
-                if(multi && data.getClipData()!=null) {
+                // Some Android document providers return a single selection only in ClipData.
+                if((multi || items.isEmpty()) && data.getClipData()!=null) {
                     android.content.ClipData clip=data.getClipData();
-                    if(clip.getItemCount()>128){answer.onReceiveValue(null);return;}
+                    if(clip.getItemCount()>(multi?128:1)){answer.onReceiveValue(null);return;}
                     for(int i=0;i<clip.getItemCount();i++) {
                         Uri u=clip.getItemAt(i).getUri();
                         if(!safe(u)){answer.onReceiveValue(null);return;}
@@ -170,7 +174,7 @@ final class SafeDocuments extends WebChromeClient {
                     }
                 }
             }
-            answer.onReceiveValue(items.isEmpty()?null:items.toArray(new Uri[0]));
+            answer.onReceiveValue(items.isEmpty()||items.size()>128?null:items.toArray(new Uri[0]));
         } else if(request==SAVE && encoded!=null) {
             long owner=exportEpoch;
             String raw=encoded;encoded=null;
