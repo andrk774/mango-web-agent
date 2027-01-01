@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:
-      APK_SHA: '5cbe47d1da79a4562fb8916461ca46df620e430eae4792ab2b4c13eb1fb1e4d8'
+      APK_SHA: '961309138afbe85274bb707bb4d00a4da7be4fb29401645900aa1f0578d07021'
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -29,7 +29,7 @@ jobs:
         run: |
           curl -fLsS --retry 3 -o old.apk https://github.com/andrk774/mango-web-agent/releases/download/mango-v38.2.1/Mango-Mail-2.2.1-Full.apk
           echo '87f947af0b314fa763a8ca1b6a16b671065ca72b6cd4bcab35e311aad833702f  old.apk' | sha256sum -c -
-          echo 'bf22ff54a0a4027fe4cd70ec5c2487b26297e654fd28a66e0a688f3d678876ad  .github/assets-383/android.zst' | sha256sum -c -
+          echo 'c2419c7616ff703d0c83504ba58808bcd1f3cba1961d20e8c8bfaca1d1dee147  .github/assets-383/android.zst' | sha256sum -c -
           zstd -d --long=29 --patch-from=old.apk .github/assets-383/android.zst -o full.apk
           echo "$APK_SHA  full.apk" | sha256sum -c -
       - name: Start a new Android 14 system with hardware acceleration
