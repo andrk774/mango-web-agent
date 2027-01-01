@@ -38,6 +38,10 @@ def session(browser, url, work, create):
         route.abort()
     ctx.route('**/*', allow_local)
     ctx.on('page', lambda page: page.on('pageerror', lambda e: errors.append(str(e))))
+    def response(r):
+        if not r.ok and r.url.endswith('/api/hub'):
+            print('Hub status',r.status,r.json().get('error'),flush=True)
+    ctx.on('response',response)
     h = ctx.new_page()
     h.goto(url)
     with h.expect_popup() as popup:
@@ -46,6 +50,7 @@ def session(browser, url, work, create):
     p.set_default_timeout(16000)
     expect(p.locator('#vStudio')).to_be_visible()
     expect(p.locator('#vBusy')).to_be_hidden()
+    print('Studio initial status',p.locator('#vSave').text_content(),p.locator('#vMessage').text_content(),flush=True)
     if create:
         # Real local file picker data with Unicode names and a PCM soundtrack.
         image = work/'Изображение.png'
@@ -61,7 +66,11 @@ def session(browser, url, work, create):
         p.locator('#vInspect textarea').blur()
         p.fill('#vName','Монтаж до обновления')
         p.locator('#vName').blur()
-    expect(p.locator('#vSave')).to_have_text('Сохранено', timeout=30000)
+    try:
+        expect(p.locator('#vSave')).to_have_text('Сохранено', timeout=15000)
+    except AssertionError:
+        print('Save failure',p.locator('#vMessage').text_content(),errors,flush=True)
+        raise
     expect(p.locator('#vName')).to_have_value('Монтаж до обновления')
     expect(p.locator('.vclip')).to_have_count(3)
     expect(p.locator('#vTracks')).to_contain_text('Титры из 38.2')
@@ -98,7 +107,7 @@ def session(browser, url, work, create):
 
 def check(old, new):
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
-        work = Path(tmp)
+        work = Path(tmp).resolve()
         (work/'project').mkdir()
         options = {'channel':'msedge'} if sys.platform == 'win32' else {'executable_path':'/usr/bin/chromium'}
         browser = pw.chromium.launch(**options,args=['--disable-background-networking'])
