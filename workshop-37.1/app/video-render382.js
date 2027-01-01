@@ -145,7 +145,17 @@
      }
      lines.push(line);
    }
-   const step=size*(list?1.88:1.38);g.translate(0,-(lines.length-1)*step/2);
+   const step=size*(list?1.88:1.38),half=(lines.length-1)*step/2;
+   if(c.lane===5){
+     // A translation can wrap onto more lines than the saved source cue.
+     // Fit the painted block without rewriting its font, position or SRT.
+     const extent=half+size*.75+(paper?w*.46*Math.sin(.035):0);
+     const scale=Math.min(1,h*.48/extent),padding=extent*scale+h*.02;
+     const y=h*(.5+c.y/100);
+     g.translate(0,clamp(y,padding,Math.max(padding,h-padding))-y);
+     if(scale<1)g.scale(scale,scale);
+   }
+   g.translate(0,-half);
    lines.forEach((line,i)=>{
      const width=list?w*.86:Math.min(w*.92,g.measureText(line).width+size*.8);
      if(list&&age<i*.28)return;

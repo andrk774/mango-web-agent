@@ -74,6 +74,20 @@ def check(browser, url, tmp):
     feed.set_input_files(index)
     expect(msg).to_contain_text('Не удалось')
     expect(center.locator('.mc-package strong')).to_have_text('Пример.apk')
+    if folder:=os.getenv('MANGO_NAS_383'):
+        folder=Path(folder)
+        feed.set_input_files(folder/'mango-updates.json')
+        expect(msg).to_contain_text('каталоге · 2')
+        packages=[folder/entry['name'] for entry in json.loads((folder/'mango-updates.json').read_bytes())['files']]
+        for i, path in enumerate(packages):
+            verify.nth(i).set_input_files(path)
+            expect(msg).to_have_text('Совпадают размер и SHA-256 · '+path.name,timeout=70000)
+            print('PASS packaged file',path.name)
+        with page.expect_download(timeout=120000) as download:
+            center.locator('input[multiple]').set_input_files(packages)
+        download.value.save_as(tmp/'full.json')
+        assert json.loads((tmp/'full.json').read_bytes())==json.loads((folder/'mango-updates.json').read_bytes())
+        print('PASS generated NAS catalog matches')
     button('Mesh').click()
     for w in [375,1376]:
         page.set_viewport_size({'width':w,'height':928})
