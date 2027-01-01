@@ -1,7 +1,7 @@
-"""Offline Windows x64 test of the released Mango 38.1 -> 38.1.1 installer.
+"""Offline Windows x64 test of the released Mango 38.1, 38.1.1 and r3 installers.
 
-Use Windows Python 3.11+ with either --installed (original 38.1 folder,
-stock databases), or --source (workshop-37.1 at 45bc33c8 including dist-381).
+Use Windows Python 3.11+ with --installed-r2 or --installed (original 38.1 folder),
+stock databases, or --source (workshop-37.1 at 45bc33c8 including dist-381).
 The input is read-only. The test requires a new work directory of its own
 and leaves synthetic files there for inspection. No personal profile is opened.
 """
@@ -17,6 +17,12 @@ from zipfile import ZipFile
 
 
 INDEX_SHA = '6adff539e5f33aff6d1e3c36399ece56e3c7838a9f20877f784651c7966cebb0'
+R2_INDEX_SHA = 'a2a01406f530a00045eadfb255490caf6ae8ce8aafed46c7bf83c17af3b1fba3'
+R3_SHA = '63500afa2a6fdbc3da0ea075da6d3291ed21d2a85a4cacc0728b1a890033e1ca'
+R2_MAIN = [
+    '0b2182d229f46981ec8f535382222f7c9dfdd656b250ad47988b910a8d302365  ClamAV/database/main.cvd',
+    'c030a2235e0ac8b53f95bc6f79563c2b3ddfdcf4fd1d722634578a79530898e2  ClamAV/database/main-63.cvd.sign',
+]
 OLD_SHA = 'b6795dfe0f128dbc5c4e7f8f5d567a3e3e6d6bf25f900be0546b1624e8605970'
 FULL_SHA = 'fe00d7dc4f2900c489a3bb70276bb42940cd72e6a3eae01849dc6f8428874887'
 
@@ -63,33 +69,36 @@ def checked_file(source, name):
     return path
 
 
-def from_installation(source, old):
+def from_installation(source, old, *, r2=False):
     """Only the original programs may run. Do not copy personal projects or model files."""
-    index = 'MANGO381-SHA256.txt'
+    index = 'MANGO3811-SHA256.txt' if r2 else 'MANGO381-SHA256.txt'
     path = checked_file(source, index)
     if path.stat().st_size > 2 * 1024**2:
-        raise ValueError('Unexpected size of the 38.1 index')
+        raise ValueError('Unexpected size of the program index')
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != INDEX_SHA:
-        raise ValueError('Expected the original Mango 38.1 index')
+    if hashlib.sha256(raw).hexdigest() != (R2_INDEX_SHA if r2 else INDEX_SHA):
+        raise ValueError('Unexpected release index for the selected version')
     old.mkdir()
     (old / index).write_bytes(raw)
     (old / 'demo').mkdir()
     (old / 'GPU-Models').mkdir()
     count = 0
-    for line in raw.decode('utf-8').splitlines():
+    lines = raw.decode('utf-8').splitlines()
+    if r2:
+        lines.extend(R2_MAIN)
+    for line in lines:
         checksum, name = line.split('  ', 1)
         if name.startswith(('demo/', 'GPU-Models/')):
             continue
         data = checked_file(source, name).read_bytes()
         if hashlib.sha256(data).hexdigest() != checksum:
-            raise ValueError(f'Expected an unmodified Mango 38.1 file: {name}')
+            raise ValueError(f'Expected an unmodified Mango file: {name}')
         dst = old / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         with dst.open('xb') as out:
             out.write(data)
         count += 1
-    print('PASS verified 38.1 installation files (no project or models copied)', count, flush=True)
+    print('PASS verified installation files (no project or models copied)', count, flush=True)
 
 
 def prepare_workspace(source, work, installed):
@@ -139,7 +148,7 @@ def require_files(root, expected):
     print('PASS unchanged', root.name, len(expected), flush=True)
 
 
-def acceptance(source, update, work, expected_sha, installed, next_update=None, next_sha=None):
+def acceptance(source, update, work, expected_sha, installed, next_update=None, next_sha=None, r2=False):
     if next_update and digest(next_update) != next_sha:
         raise ValueError('Unexpected follow-up ZIP')
     assert digest(update) == expected_sha, 'Unexpected full ZIP'
@@ -147,21 +156,6 @@ def acceptance(source, update, work, expected_sha, installed, next_update=None, 
     root = work / 'Тест Mango'
     root.mkdir()
     old, new = root / 'Mango-38.1', root / 'Mango-38.1.1'
-    if installed:
-        from_installation(source, old)
-    else:
-        archive = source / 'dist-381/Mango-38.1-Update.zip'
-        assert digest(archive) == OLD_SHA, 'Unexpected base ZIP'
-        restore(source, archive, old)
-    seed_project(root, old)
-    with ZipFile(update) as package:
-        manifest = json.loads(package.read('Mango-38.1.1-Update/manifest.json'))
-        expected = {k: sha for k, (_, sha) in manifest['files'].items()}
-        for path in package.namelist():
-            if '/optional/' in path:
-                expected[path.split('/optional/')[1]] = hashlib.sha256(package.read(path)).hexdigest()
-        package.extractall(root)
-
     probe = root / 'probe.py'
     shutil.copyfile(Path(__file__).parent / 'fixtures3811win/profile.py', probe)
     env = dict(os.environ, MANGO3811_NO_PAUSE='1', MANGO36_HOME=str(root / 'testprofile'),
@@ -171,23 +165,53 @@ def acceptance(source, update, work, expected_sha, installed, next_update=None, 
         subprocess.run([version / 'runtime-win64/python.exe', '-I', '-B', '-X', 'utf8', probe, operation],
                        cwd=root, env=env, check=True, timeout=900)
 
-    probe_profile(old, 'seed')
-    before = {path: snapshot(path) for path in (old, root / 'Mango-37.9', root / 'Mango-38.0', root / 'testprofile')}
-    assert all(before.values())
     command = [Path(os.environ['SystemRoot']) / 'System32/cmd.exe', '/d', '/c',
                r'Mango-38.1.1-Update\Update-Mango-38.1.1.cmd', old.name]
-    subprocess.run(command, cwd=root, env=env, check=True, timeout=900)
-    for path, previous in before.items():
-        require_files(path, previous)
-    for name in ('app/project373.txt', 'app/models375.json'):
-        expected[name] = digest(new / name)
-    require_files(new, expected)
-    probe_profile(new, 'read')
-    for path, previous in before.items():
-        require_files(path, previous)
-    print('PASS Windows offline upgrade from Mango 38.1 to 38.1.1', flush=True)
-    if not next_update:
-        return
+    if r2:
+        # Build a verified disposable r2 from the program files alone. Leave
+        # the actual project path, private model files and existing profile out.
+        from_installation(source, new, r2=True)
+        (old / 'app').mkdir(parents=True)
+        (old / 'app/server.py').write_bytes(b'')
+        (old / 'GPU-Models').mkdir()
+        seed_project(root, old)
+        shutil.copyfile(old / 'app/project373.txt', new / 'app/project373.txt')
+        (new / 'app/models375.json').write_text('["Mango-38.1", "Mango-38.0"]', encoding='utf-8')
+        probe_profile(new, 'seed-r2')
+        probe_profile(new, 'read')
+        before = [old, root / 'Mango-37.9', root / 'Mango-38.0', root / 'testprofile']
+        next_update = update
+    else:
+        if installed:
+            from_installation(source, old)
+        else:
+            archive = source / 'dist-381/Mango-38.1-Update.zip'
+            assert digest(archive) == OLD_SHA, 'Unexpected base ZIP'
+            restore(source, archive, old)
+        seed_project(root, old)
+        with ZipFile(update) as package:
+            manifest = json.loads(package.read('Mango-38.1.1-Update/manifest.json'))
+            expected = {k: sha for k, (_, sha) in manifest['files'].items()}
+            for path in package.namelist():
+                if '/optional/' in path:
+                    expected[path.split('/optional/')[1]] = hashlib.sha256(package.read(path)).hexdigest()
+            package.extractall(root)
+
+        probe_profile(old, 'seed')
+        before = {path: snapshot(path) for path in (old, root / 'Mango-37.9', root / 'Mango-38.0', root / 'testprofile')}
+        assert all(before.values())
+        subprocess.run(command, cwd=root, env=env, check=True, timeout=900)
+        for path, previous in before.items():
+            require_files(path, previous)
+        for name in ('app/project373.txt', 'app/models375.json'):
+            expected[name] = digest(new / name)
+        require_files(new, expected)
+        probe_profile(new, 'read')
+        for path, previous in before.items():
+            require_files(path, previous)
+        print('PASS Windows offline upgrade from Mango 38.1 to 38.1.1', flush=True)
+        if not next_update:
+            return
     # Only touch the isolated installation created above. Seed a file *after*
     # the first upgrade so a reset to 38.1 cannot pass the second comparison.
     probe_profile(new, 'add')
@@ -225,18 +249,23 @@ if __name__ == '__main__':
     base = parser.add_mutually_exclusive_group(required=True)
     base.add_argument('--source', type=Path)
     base.add_argument('--installed', type=Path)
+    base.add_argument('--installed-r2', type=Path, help='Unmodified full r2 installation, read-only')
     parser.add_argument('--update', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--sha256', default=FULL_SHA, help='Trusted digest of a candidate full ZIP')
     parser.add_argument('--next-update', type=Path, help='Full r3 ZIP to install after testing 38.1.1')
     parser.add_argument('--next-sha256', help='Expected SHA-256 for the full r3 ZIP')
     args = parser.parse_args()
+    if args.installed_r2:
+        if args.next_update or args.next_sha256 or args.sha256 not in (FULL_SHA, R3_SHA):
+            parser.error('--installed-r2 uses the released r3 ZIP as --update')
+        args.sha256 = R3_SHA
     if bool(args.next_update) != bool(args.next_sha256):
         parser.error('--next-update and --next-sha256 must be used together')
     if len(args.sha256) != 64 or any(c not in '0123456789abcdef' for c in args.sha256.lower()):
         parser.error('--sha256 must contain 64 hex digits')
     if sys.platform != 'win32' or not __debug__:
         parser.error('Use Windows Python 3.11+ without -O')
-    acceptance((args.installed or args.source).resolve(strict=True), args.update.resolve(strict=True),
-               args.work.resolve(), args.sha256.lower(), args.installed is not None, args.next_update,
-               args.next_sha256.lower() if args.next_sha256 else None)
+    acceptance((args.installed_r2 or args.installed or args.source).resolve(strict=True), args.update.resolve(strict=True),
+               args.work.resolve(), args.sha256.lower(), bool(args.installed or args.installed_r2), args.next_update,
+               args.next_sha256.lower() if args.next_sha256 else None, r2=bool(args.installed_r2))

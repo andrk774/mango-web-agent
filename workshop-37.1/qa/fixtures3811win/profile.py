@@ -94,9 +94,9 @@ def validate_profile(request, seed):
 
 def main():
     folder = Path(__file__).resolve().parent
-    seed = sys.argv[1] == 'seed'
+    seed = sys.argv[1] in ('seed', 'seed-r2')
     r3 = sys.argv[1] == 'read-r3'
-    root = folder / ('Mango-38.1.1-r3' if r3 else 'Mango-38.1' if seed else 'Mango-38.1.1')
+    root = folder / ('Mango-38.1.1-r3' if r3 else 'Mango-38.1' if sys.argv[1] == 'seed' else 'Mango-38.1.1')
     profile = folder / 'testprofile'
     if seed:
         profile.mkdir()
@@ -153,6 +153,6 @@ def main():
 
 
 if __name__ == '__main__':
-    if not __debug__ or sys.argv[1:] not in (['seed'], ['read'], ['add'], ['read-r3']):
+    if not __debug__ or sys.argv[1:] not in (['seed'], ['seed-r2'], ['read'], ['add'], ['read-r3']):
         raise SystemExit('Run qa/device3811_win.py instead')
     main()

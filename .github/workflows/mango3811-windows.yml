@@ -82,3 +82,8 @@ jobs:
             $testArgs += @('--next-update', 'corrected.zip', '--next-sha256', $digest)
           }
           python -I -B -X utf8 workshop-37.1/qa/device3811_win.py @testArgs
+      - name: Exercise the physical-PC test script with just an existing r2
+        if: matrix.base == 'r2'
+        shell: pwsh
+        run: |
+          python -I -B -X utf8 workshop-37.1/qa/device3811_win.py --installed-r2 "$env:RUNNER_TEMP\ERROR logs\Тест Mango\Mango-38.1.1" --update corrected.zip --work "$env:RUNNER_TEMP\r2 check"
