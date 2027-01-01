@@ -1,0 +1,3 @@
+63500afa2a6fdbc3da0ea075da6d3291ed21d2a85a4cacc0728b1a890033e1ca  Mango-38.1.1-Update-Full-r3.zip
+5034c099bc3ec2b247941d8940dfecccffc4f8b16102abecada57bb9dd47760d  Mango-38.1.1-r3-Device-Tests.zip
+f13534757078a3f8d538ed01d43d6d97c6b6f50cce28a49933a621bb8fb5e2ac  Mango-Mail-2.1.2-Full.apk
