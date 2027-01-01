@@ -87,3 +87,10 @@ jobs:
         shell: pwsh
         run: |
           python -I -B -X utf8 workshop-37.1/qa/device3811_win.py --installed-r2 "$env:RUNNER_TEMP\ERROR logs\Тест Mango\Mango-38.1.1" --update corrected.zip --work "$env:RUNNER_TEMP\r2 check"
+      - name: Run native Windows monitor tests and ClamAV against the installed r3
+        if: matrix.base == 'direct'
+        shell: pwsh
+        run: |
+          $env:MANGO_CLAM_QA = "$env:RUNNER_TEMP\direct\Тест Mango\Mango-38.1.1"
+          Set-Location -LiteralPath $env:MANGO_CLAM_QA
+          python -B -X utf8 -m unittest -v qa.test_monitor379 qa.test_clamwin377.RealEngine
