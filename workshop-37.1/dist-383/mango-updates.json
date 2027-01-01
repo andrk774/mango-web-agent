@@ -1,0 +1,15 @@
+{
+  "format": "MangoUpdates/1",
+  "files": [
+    {
+      "name": "Mango-38.3-Update-Full.zip",
+      "size": 183130505,
+      "sha256": "1ad7f965bf2e268906b44caa5789b88acfbda2e9e02b2b54d83cfd3bf08b3e52"
+    },
+    {
+      "name": "Mango-Mail-2.3-Full.apk",
+      "size": 182917967,
+      "sha256": "961309138afbe85274bb707bb4d00a4da7be4fb29401645900aa1f0578d07021"
+    }
+  ]
+}
