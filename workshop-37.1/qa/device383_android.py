@@ -10,12 +10,19 @@ from pathlib import Path
 import secrets
 import time
 
-from device3811_android import Device as BaseDevice, PACKAGE, check, verify
+from device3811_android import Device as BaseDevice, BODY, PACKAGE, check, verify
 
 PREVIOUS = "87f947af0b314fa763a8ca1b6a16b671065ca72b6cd4bcab35e311aad833702f"
 
 
 class Device(BaseDevice):
+    def wait(self, label, **options):
+        # Books adds a search bar. On a short screen the status of the first
+        # book can be visible while its body is below the accessibility viewport.
+        if label == BODY:
+            options['scroll'] = True
+        return super().wait(label, **options)
+
     def tap(self, label, **options):
         if label not in ('В книги', 'В редактор'):
             return super().tap(label, **options)
@@ -98,6 +105,7 @@ def main():
     phone.start()
     phone.records()
     phone.edit_draft()
+    restart(phone)
     phone.check_vault(password, create=False)
     verify_and_edit(phone)
     restart(phone)
@@ -130,6 +138,7 @@ def main():
     phone.antivirus()
     restart(phone)
     phone.records(edited=True)
+    restart(phone)
     phone.tap('Файлы и ссылки')
     phone.tap('Журнал', timeout=90)
     phone.wait('ClamAV · самопроверка пройдена', scroll=True)
