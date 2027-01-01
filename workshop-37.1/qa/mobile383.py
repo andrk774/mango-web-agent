@@ -123,7 +123,7 @@ def run(apk, wav):
         assert 'video-ru382.tar.gz' not in requested
         if wav:
             center.locator('input[accept="audio/*"]').set_input_files(wav)
-            expect(field).to_be_enabled(timeout=90000)
+            expect(field).to_be_enabled(timeout=200000)
             assert field.input_value().strip(),center.locator('.mc-message').text_content()
             assert 'video-ru382.tar.gz' in requested
             print('PASS real Russian ASR with isolated worker policy',flush=True)

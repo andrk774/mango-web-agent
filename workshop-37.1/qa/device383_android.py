@@ -107,13 +107,24 @@ def main():
     phone.wait('Комната без интернета', scroll=True)
     phone.tap('Обновления', scroll=True)
     phone.wait('Открыть каталог', scroll=True)
-    phone.tap('Сервисы')
+    restart(phone)
+    phone.tap('Связь и команды', scroll=True)
+    phone.wait('Сервисы', scroll=True)
+    # The narrow layout puts the APK tile near the bottom of a long list.
+    for _ in range(8):
+        if any('Проверить APK' in node[0] for node in phone.nodes()):
+            break
+        phone.scroll()
     phone.tap('Проверить APK', scroll=True)
     # Exercise the native Android document picker without reading personal data.
-    time.sleep(1.5)
-    check('documentsui' in phone.shell('dumpsys', 'window').lower(), 'No Android picker')
+    for _ in range(12):
+        time.sleep(.5)
+        if 'documentsui' in phone.shell('dumpsys', 'window').lower():
+            break
+    else:
+        raise RuntimeError('No Android document picker')
     phone.shell('input', 'keyevent', 'KEYCODE_BACK')
-    phone.wait('Сервисы', scroll=True)
+    phone.wait('Проверить APK', scroll=True)
     print('PASS local center, Mesh, catalog and APK picker cancellation', flush=True)
     restart(phone)
     phone.antivirus()
