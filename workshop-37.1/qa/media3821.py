@@ -43,6 +43,10 @@ def test():
             C.split(p,c,1);
             C.validate(p,assets);
             const edit=R.renderer(surface,p,assets);
+            for(let i=0;i<220;i++){
+              await edit.frame(i%2?1.75:.35);
+              if(pixel()[i%2?2:0]<180)throw Error('Stale seek frame '+i);
+            }
             await edit.frame(.35);const red=pixel();
             await edit.frame(1.75);const blue=pixel();
             await edit.frame(0);await edit.frame(0,'live');const first=pixel();

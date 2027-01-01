@@ -182,7 +182,18 @@
          // paint that gap into the preview or the recording. A second layer
          // loaded at t=0 emits loadeddata without necessarily emitting seeked.
          const exact=!live||image.paused||active.get(image)!==c.id;
-         if(Math.abs(image.currentTime-pos)>(exact ? .003 : .08*c.speed))image.currentTime=pos;
+         const distance=Math.abs(image.currentTime-pos);
+         if(distance>(exact ? .003 : .08*c.speed)){
+           // For large jumps Chromium may emit seeked while the compositor still
+           // displays the previous frame. Bound this wait for paused decoders.
+           if(!live&&distance>.45&&!document.hidden&&image.requestVideoFrameCallback&&image.cancelVideoFrameCallback){
+             waiting.push(new Promise(resolve=>{
+               const handle=image.requestVideoFrameCallback(()=>{clearTimeout(timer);resolve()});
+               const timer=setTimeout(()=>{image.cancelVideoFrameCallback(handle); resolve()},24);
+             }));
+           }
+           image.currentTime=pos;
+         }
          if(image.seeking||image.readyState<2){
            const event=image.seeking?'seeked':image.readyState<1?'loadeddata':'canplay';
            waiting.push(wait(image,event,()=>!image.seeking&&image.readyState>=2));
